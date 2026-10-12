@@ -173,7 +173,7 @@ const enforceLectureOrder = (schedule, lectures, completions) => {
 
   Object.entries(schedule.resolved).forEach(([id, meta]) => {
     const lecture = lectureMap.get(String(id));
-    if (!lecture || completions[lecture.id] === 'completed') return;
+    if (!lecture) return;
     const oldItem = oldItemMap.get(String(lecture.id));
     const item = {
       ...lecture,
@@ -324,19 +324,60 @@ const computeBatchSchedule = (
   const chapterOrderedLectures = applyChapterOrderToLectures(combinedLectures, settings.chapterOrder);
   const scheduledLectures = shiftLecturesToStartDate(chapterOrderedLectures, origStart, startDate);
 
-  const completedToday = scheduledLectures
-    .filter((lecture) => completions[lecture.id] === 'completed' && lecture.newStudyDate === today)
-    .map((lecture) => ({ ...lecture, isBacklog: false, resolvedDate: today }));
-  const completedTodayIds = new Set(completedToday.map((lecture) => lecture.id));
-  const schedulerCompletions = { ...completions };
-  completedTodayIds.forEach((id) => {
-    delete schedulerCompletions[id];
-  });
-
   const isAdaptivePhases = settings.adaptivePhases !== false && (batch.adaptivePhases !== false);
   const targetDailyCap = (settings.dailyCap && Number(settings.dailyCap) > 0)
     ? Number(settings.dailyCap)
     : (batch.dailyCap || null);
+
+  // 1. Determine or retrieve Today's assigned lectures for this batch.
+  // This guarantees that Today's study plan is 100% stable regardless of completions,
+  // page reloads, or mobile pull-to-refresh across all batches.
+  let assignedTodayIds = new Set();
+  if (
+    batch.todayAssignments &&
+    batch.todayAssignments.date === today &&
+    Array.isArray(batch.todayAssignments.lectureIds) &&
+    batch.todayAssignments.lectureIds.length > 0
+  ) {
+    assignedTodayIds = new Set(batch.todayAssignments.lectureIds);
+  } else {
+    // Brand new day or initial compute: discover Today's official scheduled plan
+    const baselineSchedule = computeResolvedSchedule({
+      lectures: scheduledLectures,
+      completions,
+      today,
+      offDays: settings.offDays || [],
+      autoShift: settings.autoShift !== false,
+      adaptivePhases: isAdaptivePhases,
+      dailyCap: targetDailyCap,
+      phaseRanges: settings.phaseRanges || null,
+      chapterPhases: settings.chapterPhases || {},
+    });
+    const discoveredIds = (baselineSchedule.dayMap[today] || []).map((l) => l.id);
+
+    // Also include any lectures completed today (either via completionDates or scheduled on today)
+    const completedTodayList = scheduledLectures.filter(
+      (l) =>
+        completions[l.id] === 'completed' &&
+        ((batch.completionDates && batch.completionDates[l.id] === today) || l.newStudyDate === today)
+    );
+    const completedTodayIds = completedTodayList.map((l) => l.id);
+
+    const mergedTodayIds = [...new Set([...completedTodayIds, ...discoveredIds])];
+    assignedTodayIds = new Set(mergedTodayIds);
+    batch.todayAssignments = {
+      date: today,
+      lectureIds: mergedTodayIds,
+    };
+  }
+
+  // 2. Prepare scheduler completions:
+  // Any lecture assigned to Today must occupy its slot on Today, whether completed or not.
+  // It must NOT be treated as a vacancy that pulls future/tomorrow lectures into Today.
+  const schedulerCompletions = { ...completions };
+  assignedTodayIds.forEach((id) => {
+    delete schedulerCompletions[id];
+  });
 
   const schedule = computeResolvedSchedule({
     lectures: scheduledLectures,
@@ -352,24 +393,25 @@ const computeBatchSchedule = (
 
   const enforced = enforceLectureOrder(schedule, scheduledLectures, completions);
 
-  if (completedToday.length > 0) {
-    const existing = enforced.dayMap[today] || [];
-    const existingIds = new Set(existing.map((lecture) => String(lecture.id)));
-    const merged = [
-      ...existing,
-      ...completedToday.filter((lecture) => !existingIds.has(String(lecture.id))),
-    ];
-    merged.sort(
-      (a, b) =>
-        (Number(a.slot) || 0) - (Number(b.slot) || 0) ||
-        (Number(a.lectureNumber) || 0) - (Number(b.lectureNumber) || 0) ||
-        compareLectureIds(a.id, b.id)
-    );
-    enforced.dayMap[today] = merged;
-    completedToday.forEach((lecture) => {
-      enforced.resolved[lecture.id] = { resolvedDate: today, isBacklog: false };
-    });
-  }
+  // 3. For any lecture completed on or before today that isn't in enforced.resolved,
+  // ensure it has its resolved date recorded on its completion date or scheduled date
+  scheduledLectures.forEach((l) => {
+    if (completions[l.id] === 'completed' && !enforced.resolved[l.id]) {
+      const completionDate =
+        (batch.completionDates && batch.completionDates[l.id]) ||
+        (l.newStudyDate <= today ? l.newStudyDate : today);
+      const date = completionDate <= today ? completionDate : today;
+      enforced.resolved[l.id] = { resolvedDate: date, isBacklog: false };
+      if (!enforced.dayMap[date]) enforced.dayMap[date] = [];
+      if (!enforced.dayMap[date].some((item) => String(item.id) === String(l.id))) {
+        enforced.dayMap[date].push({
+          ...l,
+          resolvedDate: date,
+          isBacklog: false,
+        });
+      }
+    }
+  });
 
   applyManualOverrides(enforced, settings.manualOverrides, scheduledLectures);
 
@@ -725,6 +767,13 @@ const useStore = create(
           }
 
           set({
+            batches: {
+              ...s.batches,
+              [activeBatch.id]: {
+                ...activeBatch,
+                todayAssignments: activeBatch.todayAssignments,
+              },
+            },
             schedule: { ...schedule, today },
             lectures,
             dashboard: activeBatch.dashboard,
@@ -741,33 +790,94 @@ const useStore = create(
         // Completion actions (applied to active batch)
         // -------------------------------------------------------------------
         markComplete: (id) => {
-          get().updateActiveBatchState((batch) => ({
-            ...batch,
-            completions: { ...batch.completions, [id]: 'completed' },
-          }), true);
+          const s = get();
+          const today = s.schedule?.today || getToday();
+          s.updateActiveBatchState((batch) => {
+            const todayAssignments =
+              batch.todayAssignments && batch.todayAssignments.date === today
+                ? { ...batch.todayAssignments }
+                : {
+                    date: today,
+                    lectureIds: (s.schedule?.dayMap?.[today] || []).map((l) => l.id),
+                  };
+            if (!todayAssignments.lectureIds.includes(id)) {
+              todayAssignments.lectureIds = [...todayAssignments.lectureIds, id];
+            }
+            return {
+              ...batch,
+              completions: { ...batch.completions, [id]: 'completed' },
+              completionDates: { ...(batch.completionDates || {}), [id]: today },
+              todayAssignments,
+            };
+          }, true);
         },
         markIncomplete: (id) => {
-          get().updateActiveBatchState((batch) => ({
-            ...batch,
-            completions: { ...batch.completions, [id]: 'not_started' },
-          }), true);
+          get().updateActiveBatchState((batch) => {
+            const completions = { ...batch.completions, [id]: 'not_started' };
+            const completionDates = { ...(batch.completionDates || {}) };
+            delete completionDates[id];
+            return {
+              ...batch,
+              completions,
+              completionDates,
+            };
+          }, true);
         },
         toggleComplete: (id) => {
-          get().updateActiveBatchState((batch) => ({
-            ...batch,
-            completions: {
+          const s = get();
+          const today = s.schedule?.today || getToday();
+          s.updateActiveBatchState((batch) => {
+            const isComp = batch.completions?.[id] === 'completed';
+            const completions = {
               ...batch.completions,
-              [id]: batch.completions[id] === 'completed' ? 'not_started' : 'completed',
-            },
-          }), true);
+              [id]: isComp ? 'not_started' : 'completed',
+            };
+            const completionDates = { ...(batch.completionDates || {}) };
+            let todayAssignments = batch.todayAssignments;
+
+            if (isComp) {
+              delete completionDates[id];
+            } else {
+              completionDates[id] = today;
+              if (todayAssignments && todayAssignments.date === today) {
+                if (!todayAssignments.lectureIds.includes(id)) {
+                  todayAssignments = {
+                    date: today,
+                    lectureIds: [...todayAssignments.lectureIds, id],
+                  };
+                }
+              } else {
+                const currentTodayIds = (s.schedule?.dayMap?.[today] || []).map((l) => l.id);
+                todayAssignments = {
+                  date: today,
+                  lectureIds: currentTodayIds.includes(id) ? currentTodayIds : [...currentTodayIds, id],
+                };
+              }
+            }
+            return {
+              ...batch,
+              completions,
+              completionDates,
+              todayAssignments,
+            };
+          }, true);
         },
         completeMany: (ids) => {
-          get().updateActiveBatchState((batch) => {
+          const s = get();
+          const today = s.schedule?.today || getToday();
+          s.updateActiveBatchState((batch) => {
             const completions = { ...batch.completions };
+            const completionDates = { ...(batch.completionDates || {}) };
             ids.forEach((id) => {
               completions[id] = 'completed';
+              completionDates[id] = today;
             });
-            return { ...batch, completions };
+            let todayAssignments = batch.todayAssignments;
+            if (todayAssignments && todayAssignments.date === today) {
+              const merged = [...new Set([...todayAssignments.lectureIds, ...ids])];
+              todayAssignments = { date: today, lectureIds: merged };
+            }
+            return { ...batch, completions, completionDates, todayAssignments };
           }, true);
         },
 
@@ -1002,8 +1112,22 @@ const useStore = create(
             manualOverrides[lectureId] = {
               resolvedDate: nextDate,
             };
+            let todayAssignments = batch.todayAssignments;
+            if (
+              todayAssignments &&
+              todayAssignments.date === today &&
+              Array.isArray(todayAssignments.lectureIds)
+            ) {
+              todayAssignments = {
+                date: today,
+                lectureIds: todayAssignments.lectureIds.filter(
+                  (id) => String(id) !== String(lectureId)
+                ),
+              };
+            }
             return {
               ...batch,
+              todayAssignments,
               settings: {
                 ...batch.settings,
                 manualOverrides,
@@ -1042,8 +1166,28 @@ const useStore = create(
               resolvedDate: sourceMeta.resolvedDate,
               slot: sourceSlot,
             };
+            let todayAssignments = batch.todayAssignments;
+            const currentToday = schedule.today || getToday();
+            if (
+              todayAssignments &&
+              todayAssignments.date === currentToday &&
+              Array.isArray(todayAssignments.lectureIds)
+            ) {
+              const ids = [...todayAssignments.lectureIds];
+              const sIdx = ids.indexOf(sourceId);
+              const tIdx = ids.indexOf(targetId);
+              if (sIdx >= 0 && tIdx >= 0) {
+                ids[sIdx] = targetId;
+                ids[tIdx] = sourceId;
+              }
+              todayAssignments = {
+                date: currentToday,
+                lectureIds: ids,
+              };
+            }
             return {
               ...batch,
+              todayAssignments,
               settings: {
                 ...batch.settings,
                 manualOverrides,
