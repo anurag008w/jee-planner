@@ -204,7 +204,7 @@ export default function RoutinePage() {
 
       {/* Next up: the one action that matters right now. Hidden when it is
           the same lecture already shown inside Study Block 1. */}
-      {nextLecture && nextLecture.id !== lectureBySlot[1]?.id && (
+      {nextLecture && !(adaptiveOn && isOffDay) && nextLecture.id !== lectureBySlot[1]?.id && (
         <button
           onClick={() => setSelectedLecture(nextLecture)}
           className="animate-fadeIn stagger-1 w-full text-left card-surface p-4 flex items-center gap-3 hover:shadow-md transition-shadow duration-200 ring-1 ring-indigo-100 dark:ring-indigo-500/20"
