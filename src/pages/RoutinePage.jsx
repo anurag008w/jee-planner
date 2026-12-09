@@ -201,6 +201,10 @@ export default function RoutinePage() {
           {formatDateFull(today)} — day starts at {formatTime12(dayStart || baseRoutine.wakeTime)}
         </p>
         <div className="ml-[34px] mt-2 flex items-center gap-2 flex-wrap">
+          {/* Batch chip: the pace numbers below belong to this batch. */}
+          <span className="text-[10.5px] font-bold px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">
+            {batches?.[activeBatchId]?.name || 'Schedule'}
+          </span>
           {dayStart ? (
             <>
               <span className="text-[10.5px] font-bold px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
