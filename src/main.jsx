@@ -52,7 +52,7 @@ const checkLatestGitHubRelease = async () => {
 // The user can disable all periodic update checks from Settings → Updates.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').then((reg) => {
+    navigator.serviceWorker.register('sw.js').then((reg) => {
       reg.addEventListener('updatefound', () => {
         const sw = reg.installing
         if (!sw) return

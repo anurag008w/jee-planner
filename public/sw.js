@@ -29,7 +29,7 @@ self.addEventListener('fetch', (e) => {
   const isNav = req.mode === 'navigate' || NAV_RE.test(u.pathname);
   if (isNav) {
     // app shell → network-first, fall back to cached copy (still opens offline)
-    e.respondWith(networkFirst(req).catch(() => caches.match(req).then(m => m || caches.match('/'))));
+    e.respondWith(networkFirst(req).catch(() => caches.match(req).then(m => m || caches.match(self.registration.scope))));
     return;
   }
   if (ASSET_RE.test(u.pathname)) {
