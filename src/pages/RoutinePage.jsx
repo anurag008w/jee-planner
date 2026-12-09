@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import useStore from '../store/useStore';
-import ProgressBar from '../components/ProgressBar';
-import { getToday, formatDateFull, formatDateShort, getSubjectColor } from '../utils/helpers';
-import { buildTimeline, formatTime12, timeToMinutes, ROUTINE_TYPES } from '../store/routine';
+import { getToday, formatDateFull } from '../utils/helpers';
+import { buildTimeline, formatTime12, ROUTINE_TYPES } from '../store/routine';
+import { computePace } from '../store/pace';
 import {
   Sunrise, BookOpen, Brain, UtensilsCrossed, Coffee, Sparkles, BedDouble, Zap,
   Check, X, Plus, Trash2, RotateCcw, TrendingUp, Target, Flame,
-  AlertTriangle, CheckCircle2, ChevronRight, Pencil,
+  AlertTriangle, CheckCircle2, ChevronRight, Pencil, Gauge,
 } from 'lucide-react';
 
 const TYPE_META = {
@@ -22,12 +22,9 @@ const TYPE_META = {
 
 const TYPE_LABEL = Object.fromEntries(ROUTINE_TYPES.map(t => [t.id, t.label]));
 
-const toDateStr = (d) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-
 export default function RoutinePage() {
   const {
-    routine, routineLog, schedule, settings, lectures, completions, dashboard,
+    routine, routineLog, schedule, settings, lectures, completions,
     setSelectedLecture, setPage,
     setRoutineWakeTime, updateRoutineBlock, addRoutineBlock, removeRoutineBlock,
     resetRoutine, cycleRoutineBlockStatus,
@@ -46,50 +43,15 @@ export default function RoutinePage() {
     });
     return map;
   }, [todayPlan]);
+  const pace = useMemo(
+    () => computePace(lectures, completions, schedule, settings),
+    [lectures, completions, schedule, settings]
+  );
 
   const now = new Date();
   const nowMin = now.getHours() * 60 + now.getMinutes();
   const doneCount = timeline.filter(b => dayLog[b.id] === 'done').length;
   const missedCount = timeline.filter(b => dayLog[b.id] === 'missed').length;
-
-  const pace = useMemo(() => {
-    const total = lectures.length;
-    const done = Object.values(completions).filter(v => v === 'completed').length;
-    const remaining = Math.max(0, total - done);
-    const backlog = (schedule.backlogList || []).length;
-    const planDates = [...new Set(lectures.map(l => l.newStudyDate).filter(Boolean))].sort();
-    const planStart = planDates[0] || (dashboard && dashboard.startDate) || today;
-    const planEnd = planDates[planDates.length - 1] || (dashboard && dashboard.endDate) || today;
-    const off = new Set(settings.offDays || []);
-    const countStudyDays = (from, to) => {
-      if (from > to) return 0;
-      let n = 0;
-      const d = new Date(`${from}T00:00:00`);
-      const end = new Date(`${to}T00:00:00`);
-      while (d <= end) {
-        if (!off.has(toDateStr(d))) n += 1;
-        d.setDate(d.getDate() + 1);
-      }
-      return n;
-    };
-    const daysLeft = countStudyDays(today, planEnd);
-    const elapsedEnd = today < planEnd ? today : planEnd;
-    const daysElapsed = countStudyDays(planStart, elapsedEnd);
-    const requiredPace = daysLeft > 0 ? remaining / daysLeft : 0;
-    const currentPace = daysElapsed > 0 ? done / daysElapsed : 0;
-    const onTrack = remaining === 0 || (daysLeft > 0 && requiredPace <= Math.max(currentPace, 0.01) * 1.05);
-    const subjects = [...new Set(lectures.map(l => l.subject).filter(Boolean))].map((s) => {
-      const sLectures = lectures.filter(l => l.subject === s);
-      const sDone = sLectures.filter(l => completions[l.id] === 'completed').length;
-      return { name: s, total: sLectures.length, done: sDone, color: getSubjectColor(s) };
-    });
-    return {
-      total, done, remaining, backlog, planStart, planEnd, daysLeft, daysElapsed,
-      requiredPace, currentPace, onTrack, subjects,
-      projected: schedule.estimatedEndDate || '',
-      overallPct: total ? Math.round((done / total) * 100) : 0,
-    };
-  }, [lectures, completions, schedule, settings, dashboard, today]);
 
   return (
     <div className="space-y-6 pb-4">
@@ -109,7 +71,7 @@ export default function RoutinePage() {
         <StatCard icon={<Sunrise size={18} />} label="Wake up" value={formatTime12(routine.wakeTime)} sub="editable below" color="from-amber-500 to-orange-500" />
         <StatCard icon={<CheckCircle2 size={18} />} label="Blocks today" value={`${doneCount}/${timeline.length}`} sub={missedCount ? `${missedCount} missed` : 'tap a block to mark it'} color="from-emerald-500 to-teal-500" />
         <StatCard icon={<Flame size={18} />} label="Behind" value={pace.backlog} sub={pace.backlog === 1 ? 'lecture pending' : 'lectures pending'} color={pace.backlog > 0 ? 'from-red-500 to-rose-500' : 'from-gray-400 to-gray-500'} />
-        <StatCard icon={<TrendingUp size={18} />} label="Needed pace" value={pace.remaining === 0 ? 'Done' : `${pace.requiredPace.toFixed(1)}/day`} sub={`your pace ${pace.currentPace.toFixed(1)}/day`} color="from-blue-500 to-cyan-500" />
+        <StatCard icon={<Gauge size={18} />} label="Needed pace" value={pace.remaining === 0 ? 'Done' : `${pace.requiredPace.toFixed(1)}/day`} sub={`your pace ${pace.currentPace.toFixed(1)}/day`} color="from-blue-500 to-cyan-500" />
       </div>
 
       {/* Today's blocks */}
@@ -193,84 +155,35 @@ export default function RoutinePage() {
         <p className="text-[10.5px] text-gray-400 dark:text-gray-500 mt-3 px-1">Tap the circle to mark a block done, again for missed, once more to clear.</p>
       </div>
 
-      {/* Pace tracker */}
-      <div className="animate-fadeIn stagger-3 card-surface p-5">
-        <div className="flex items-center justify-between mb-1">
-          <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <TrendingUp size={16} className="text-indigo-500" /> Track Your Pace
-          </h3>
-          <span className={`text-[10.5px] font-bold px-2 py-1 rounded-lg ${
-            pace.remaining === 0
-              ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
-              : pace.onTrack
-              ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
-              : 'bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300'
-          }`}>
-            {pace.remaining === 0 ? 'Complete' : pace.onTrack ? 'On track' : 'Behind'}
-          </span>
-        </div>
-        <p className="text-[11.5px] text-gray-500 dark:text-gray-400 mb-4">
-          {pace.remaining === 0
-            ? 'Every lecture in this batch is done. Nothing left to chase.'
-            : pace.onTrack
-            ? `Your current pace covers the plan — keep ${Math.max(pace.currentPace, pace.requiredPace).toFixed(1)} lectures per study day going.`
-            : `You are ${pace.backlog} lecture${pace.backlog === 1 ? '' : 's'} behind. To finish by ${formatDateShort(pace.planEnd)}, you need ${pace.requiredPace.toFixed(1)} lectures per study day but are averaging ${pace.currentPace.toFixed(1)}.`}
-        </p>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-          <MiniStat label="Done" value={`${pace.done}/${pace.total}`} />
-          <MiniStat label="Behind" value={pace.backlog} alert={pace.backlog > 0} />
-          <MiniStat label="Study days left" value={pace.daysLeft} />
-          <MiniStat label="Projected finish" value={pace.projected ? formatDateShort(pace.projected) : '—'} />
-        </div>
-
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-[11.5px] font-medium text-gray-500 dark:text-gray-400">Overall progress</span>
-          <span className="text-[13px] font-bold text-indigo-600 dark:text-indigo-400">{pace.overallPct}%</span>
-        </div>
-        <ProgressBar value={pace.overallPct} size="lg" showShimmer />
-        <div className="flex justify-between mt-2 text-[11px] text-gray-500 dark:text-gray-400">
-          <span>Plan ends {formatDateShort(pace.planEnd)}</span>
-          <span>Need {pace.requiredPace.toFixed(1)}/day · averaging {pace.currentPace.toFixed(1)}/day</span>
-        </div>
-
-        {pace.subjects.length > 0 && (
-          <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3">
-            {pace.subjects.map((s) => (
-              <SubjectMini key={s.name} label={s.name} total={s.total} completed={s.done} color={(s.color && s.color.bar) || 'bg-indigo-500'} />
-            ))}
+      {/* Recovery options: point at the planner's existing catch-up tools */}
+      {pace.backlog > 0 && (
+        <div className="animate-fadeIn stagger-3 rounded-2xl border border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/[.07] p-4">
+          <div className="flex items-start gap-2">
+            <AlertTriangle size={14} className="text-amber-500 shrink-0 mt-0.5" />
+            <p className="text-[11.5px] text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
+              Backlog first: the planner already shifts missed lectures forward, oldest first. Clearing about 1 extra lecture per study day erases {pace.backlog} backlog lecture{pace.backlog === 1 ? '' : 's'} in ~{pace.backlog} study day{pace.backlog === 1 ? '' : 's'}. The app already has the tools for it:
+            </p>
           </div>
-        )}
-
-        {pace.backlog > 0 && (
-          <div className="mt-4 rounded-xl border border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/[.07] p-3.5">
-            <div className="flex items-start gap-2">
-              <AlertTriangle size={14} className="text-amber-500 shrink-0 mt-0.5" />
-              <p className="text-[11.5px] text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
-                Backlog first: the planner already shifts missed lectures forward, oldest first. Clearing about 1 extra lecture per study day erases {pace.backlog} backlog lecture{pace.backlog === 1 ? '' : 's'} in ~{pace.backlog} study day{pace.backlog === 1 ? '' : 's'}. Use the tools that are already in the app:
-              </p>
-            </div>
-            <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button onClick={() => setPage('today')} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors">
-                <ChevronRight size={12} className="text-amber-500 shrink-0" />
-                <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Backlog pool on Today's Plan - oldest first</span>
-              </button>
-              <button onClick={() => setPage('calendar')} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors">
-                <ChevronRight size={12} className="text-amber-500 shrink-0" />
-                <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Off-day catch-up on Calendar - finish backlog on a free day</span>
-              </button>
-              <button onClick={() => setPage('today')} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors">
-                <ChevronRight size={12} className="text-amber-500 shrink-0" />
-                <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Shift any lecture to the next study day from its card</span>
-              </button>
-              <button onClick={() => setPage('settings')} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors">
-                <ChevronRight size={12} className="text-amber-500 shrink-0" />
-                <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Settings: Auto-shift, Adaptive Phase Pacing, off days</span>
-              </button>
-            </div>
+          <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button onClick={() => setPage('today')} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors">
+              <ChevronRight size={12} className="text-amber-500 shrink-0" />
+              <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Backlog pool on Today's Plan - oldest first</span>
+            </button>
+            <button onClick={() => setPage('calendar')} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors">
+              <ChevronRight size={12} className="text-amber-500 shrink-0" />
+              <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Off-day catch-up on Calendar - finish backlog on a free day</span>
+            </button>
+            <button onClick={() => setPage('today')} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors">
+              <ChevronRight size={12} className="text-amber-500 shrink-0" />
+              <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Shift any lecture to the next study day from its card</span>
+            </button>
+            <button onClick={() => setPage('stats')} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors">
+              <ChevronRight size={12} className="text-amber-500 shrink-0" />
+              <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Full pace and progress stats on Statistics</span>
+            </button>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Routine settings */}
       <div className="animate-fadeIn stagger-4 card-surface p-5">
@@ -383,28 +296,6 @@ function StatCard({ icon, label, value, sub, color }) {
       <p className="text-[11px] font-medium text-gray-400 uppercase tracking-wider mb-0.5">{label}</p>
       <p className="text-xl font-bold text-gray-900 dark:text-white">{value}</p>
       <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">{sub}</p>
-    </div>
-  );
-}
-
-function MiniStat({ label, value, alert }) {
-  return (
-    <div className="rounded-xl border border-gray-100 dark:border-white/5 bg-gray-50/70 dark:bg-white/[.03] p-3 text-center">
-      <p className={`text-lg font-bold ${alert ? 'text-red-500' : 'text-gray-900 dark:text-white'}`}>{value}</p>
-      <p className="text-[10px] font-medium text-gray-400 uppercase tracking-wider mt-0.5">{label}</p>
-    </div>
-  );
-}
-
-function SubjectMini({ label, total, completed, color }) {
-  const pct = total ? Math.round((completed / total) * 100) : 0;
-  return (
-    <div className="text-center">
-      <div className="w-full h-1.5 bg-gray-100 dark:bg-white/5 rounded-full overflow-hidden mb-1.5">
-        <div className={`h-full rounded-full ${color} transition-all duration-500`} style={{ width: `${pct}%` }} />
-      </div>
-      <p className="text-[10.5px] font-medium text-gray-500 dark:text-gray-400">{label}</p>
-      <p className="text-[10.5px] text-gray-400 dark:text-gray-500">{completed}/{total}</p>
     </div>
   );
 }
