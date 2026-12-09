@@ -246,7 +246,7 @@ export default function RoutinePage() {
           <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/[.07] p-3">
             <AlertTriangle size={14} className="text-amber-500 shrink-0 mt-0.5" />
             <p className="text-[11.5px] text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
-              Comeback rule: do today's blocks first, then clear the oldest backlog lecture in the revision block. One extra lecture a day erases {pace.backlog} backlog lecture{pace.backlog === 1 ? '' : 's'} in about {pace.backlog} study day{pace.backlog === 1 ? '' : 's'}.
+              Comeback rule: backlog first. The planner already shifts missed lectures forward - clear the oldest backlog lecture before new ones, then use the revision block for one extra. One extra lecture a day erases {pace.backlog} backlog lecture{pace.backlog === 1 ? '' : 's'} in about {pace.backlog} study day{pace.backlog === 1 ? '' : 's'}.
             </p>
           </div>
         )}

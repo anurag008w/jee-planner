@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import dataset from '../data/dataset.json' with { type: 'json' };
 import mission100Dataset from '../data/mission100Dataset.json' with { type: 'json' };
+import mhBoardDataset from '../data/mhBoardDataset.json' with { type: 'json' };
 import { computeResolvedSchedule, getSundaysBetween, getSaturdaysBetween, COMMON_HOLIDAYS } from './scheduleEngine.js';
 import { getToday, detectChapterClass } from '../utils/helpers.js';
 import { DEFAULT_ROUTINE } from './routine.js';
@@ -422,6 +423,7 @@ const computeBatchSchedule = (
 // Built-in initial default batches
 export const DEFAULT_BATCH_ID = 'default';
 export const MISSION100_BATCH_ID = 'mission-100-2027';
+export const MHBOARD_BATCH_ID = 'mh-board-12th-dec-2026';
 
 const defaultDates = getBatchOriginalDates(dataset.lectures);
 const initialDefaultBatch = {
@@ -456,6 +458,23 @@ const initialMission100Batch = {
   createdAt: '2026-09-28',
 };
 
+const mhBoardDates = getBatchOriginalDates(mhBoardDataset.lectures);
+const initialMhBoardBatch = {
+  id: MHBOARD_BATCH_ID,
+  name: mhBoardDataset.name,
+  isInbuilt: true,
+  dashboard: deriveDashboard(mhBoardDataset.name, mhBoardDataset.lectures),
+  lectures: mhBoardDataset.lectures,
+  chapterProgress: deriveChapterProgress(mhBoardDataset.lectures),
+  completions: {},
+  extraLectureCounts: {},
+  settings: {
+    ...getDefaultBatchSettings(mhBoardDates.startDate, mhBoardDates.endDate),
+    offDays: mhBoardDataset.settings.offDays,
+  },
+  createdAt: '2026-12-08',
+};
+
 const useStore = create(
   persist(
     (set, get) => {
@@ -471,6 +490,7 @@ const useStore = create(
         batches: {
           [DEFAULT_BATCH_ID]: initialDefaultBatch,
           [MISSION100_BATCH_ID]: initialMission100Batch,
+          [MHBOARD_BATCH_ID]: initialMhBoardBatch,
         },
         activeBatchId: DEFAULT_BATCH_ID,
         defaultBatchId: DEFAULT_BATCH_ID,
@@ -1434,6 +1454,18 @@ const useStore = create(
           } else {
             base.batches[MISSION100_BATCH_ID] = initialMission100Batch;
           }
+          if (base.batches[MHBOARD_BATCH_ID]) {
+            const mhBatch = base.batches[MHBOARD_BATCH_ID];
+            mhBatch.isInbuilt = true;
+            if (!mhBatch.settings) mhBatch.settings = initialMhBoardBatch.settings;
+            if (!mhBatch.lectures || mhBatch.lectures.length < 70) {
+              mhBatch.lectures = initialMhBoardBatch.lectures;
+              mhBatch.dashboard = initialMhBoardBatch.dashboard;
+              mhBatch.chapterProgress = initialMhBoardBatch.chapterProgress;
+            }
+          } else {
+            base.batches[MHBOARD_BATCH_ID] = initialMhBoardBatch;
+          }
           return {
             ...base,
             activeBatchId: base.activeBatchId || DEFAULT_BATCH_ID,
@@ -1474,6 +1506,7 @@ const useStore = create(
           batches: {
             [DEFAULT_BATCH_ID]: migratedDefaultBatch,
             [MISSION100_BATCH_ID]: initialMission100Batch,
+            [MHBOARD_BATCH_ID]: initialMhBoardBatch,
           },
           activeBatchId: DEFAULT_BATCH_ID,
           defaultBatchId: DEFAULT_BATCH_ID,
@@ -1514,6 +1547,18 @@ const useStore = create(
               mBatch.lectures = initialMission100Batch.lectures;
               mBatch.dashboard = initialMission100Batch.dashboard;
               mBatch.chapterProgress = initialMission100Batch.chapterProgress;
+            }
+          }
+          if (!state.batches[MHBOARD_BATCH_ID]) {
+            state.batches[MHBOARD_BATCH_ID] = JSON.parse(JSON.stringify(initialMhBoardBatch));
+          } else {
+            const mhBatch = state.batches[MHBOARD_BATCH_ID];
+            mhBatch.isInbuilt = true;
+            if (!mhBatch.settings) mhBatch.settings = JSON.parse(JSON.stringify(initialMhBoardBatch.settings));
+            if (!mhBatch.lectures || mhBatch.lectures.length < 70) {
+              mhBatch.lectures = initialMhBoardBatch.lectures;
+              mhBatch.dashboard = initialMhBoardBatch.dashboard;
+              mhBatch.chapterProgress = initialMhBoardBatch.chapterProgress;
             }
           }
           // On fresh load, if user set a default batch, open that default batch
