@@ -28,7 +28,7 @@ const toDateStr = (d) =>
 export default function RoutinePage() {
   const {
     routine, routineLog, schedule, settings, lectures, completions, dashboard,
-    setSelectedLecture,
+    setSelectedLecture, setPage,
     setRoutineWakeTime, updateRoutineBlock, addRoutineBlock, removeRoutineBlock,
     resetRoutine, cycleRoutineBlockStatus,
   } = useStore();
@@ -243,11 +243,31 @@ export default function RoutinePage() {
         )}
 
         {pace.backlog > 0 && (
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/[.07] p-3">
-            <AlertTriangle size={14} className="text-amber-500 shrink-0 mt-0.5" />
-            <p className="text-[11.5px] text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
-              Comeback rule: backlog first. The planner already shifts missed lectures forward - clear the oldest backlog lecture before new ones, then use the revision block for one extra. One extra lecture a day erases {pace.backlog} backlog lecture{pace.backlog === 1 ? '' : 's'} in about {pace.backlog} study day{pace.backlog === 1 ? '' : 's'}.
-            </p>
+          <div className="mt-4 rounded-xl border border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/[.07] p-3.5">
+            <div className="flex items-start gap-2">
+              <AlertTriangle size={14} className="text-amber-500 shrink-0 mt-0.5" />
+              <p className="text-[11.5px] text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
+                Backlog first: the planner already shifts missed lectures forward, oldest first. Clearing about 1 extra lecture per study day erases {pace.backlog} backlog lecture{pace.backlog === 1 ? '' : 's'} in ~{pace.backlog} study day{pace.backlog === 1 ? '' : 's'}. Use the tools that are already in the app:
+              </p>
+            </div>
+            <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button onClick={() => setPage('today')} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors">
+                <ChevronRight size={12} className="text-amber-500 shrink-0" />
+                <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Backlog pool on Today's Plan - oldest first</span>
+              </button>
+              <button onClick={() => setPage('calendar')} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors">
+                <ChevronRight size={12} className="text-amber-500 shrink-0" />
+                <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Off-day catch-up on Calendar - finish backlog on a free day</span>
+              </button>
+              <button onClick={() => setPage('today')} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors">
+                <ChevronRight size={12} className="text-amber-500 shrink-0" />
+                <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Shift any lecture to the next study day from its card</span>
+              </button>
+              <button onClick={() => setPage('settings')} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors">
+                <ChevronRight size={12} className="text-amber-500 shrink-0" />
+                <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Settings: Auto-shift, Adaptive Phase Pacing, off days</span>
+              </button>
+            </div>
           </div>
         )}
       </div>
