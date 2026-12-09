@@ -156,6 +156,10 @@ export default function RoutinePage() {
 
   const now = new Date();
   const nowMin = now.getHours() * 60 + now.getMinutes();
+  // Off days come from the engine's own offDays list (Sundays, holidays,
+  // custom). Preview mode = Settings preview date is simulating another day.
+  const isOffDay = (settings.offDays || []).includes(today);
+  const isPreview = !!settings.previewDate;
 
   const visibleTimeline = useMemo(() => {
     if (!rescueActive || showFullDay) return timeline;
@@ -235,7 +239,18 @@ export default function RoutinePage() {
             {doneCount + missedCount} of {visibleTimeline.length} marked
           </span>
         </h3>
-        {rescueActive && !showFullDay && (
+        {adaptiveOn && isOffDay ? (
+          <div className="mb-3 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[.04] px-3 py-2.5 flex items-center gap-2 flex-wrap">
+            <p className="text-[11px] text-gray-600 dark:text-gray-300 leading-relaxed flex-1 min-w-[180px]">
+              Planned off day in your schedule. Nothing counts as missed today — the blocks are here only if you feel like them.
+            </p>
+            {rescueActive && !showFullDay && (
+              <button onClick={() => setShowFullDay(true)} className="btn btn-secondary px-3 py-1.5 text-[11px] whitespace-nowrap">
+                Show the full day
+              </button>
+            )}
+          </div>
+        ) : rescueActive && !showFullDay && (
           <div className="mb-3 rounded-xl border border-emerald-200 dark:border-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/[.07] px-3 py-2.5 flex items-center gap-2 flex-wrap">
             <p className="text-[11px] text-emerald-700 dark:text-emerald-300 leading-relaxed flex-1 min-w-[180px]">
               Comeback day: only your first study block and a short practice are shown. The rest of the day is hidden, not deleted.
@@ -250,7 +265,7 @@ export default function RoutinePage() {
             const meta = TYPE_META[block.type] || TYPE_META.custom;
             const Icon = meta.icon;
             const status = statusOf(block.id);
-            const isNow = nowMin >= block.startMin && nowMin < block.endMin;
+            const isNow = !isPreview && nowMin >= block.startMin && nowMin < block.endMin;
             const lecture = block.type === 'study' && block.slot ? lectureBySlot[Number(block.slot)] : null;
             return (
               <div key={block.id} className="relative pl-8">

@@ -207,5 +207,21 @@ check('without fitting flag, 5 PM start still wraps (feature is opt-in)', endOf(
 // --- defaults ---
 check('adaptive defaults: master + all four on', DEFAULT_ADAPTIVE.enabled && DEFAULT_ADAPTIVE.rescueDay && DEFAULT_ADAPTIVE.practiceAutoSize && DEFAULT_ADAPTIVE.honestPacing && DEFAULT_ADAPTIVE.timelineLearning);
 
+
+// --- backup round-trip covers adaptive state ---
+const { default: useStore } = await import('./src/store/useStore.js');
+const bk = useStore.getState().exportBackup();
+check(
+  'backup includes routine, log, adaptive toggles and setup flags',
+  !!bk.routine && bk.routineLog !== undefined && !!bk.adaptive &&
+    bk.setupDone !== undefined && bk.dayStartOverrides !== undefined &&
+    bk.routineEnriched !== undefined && bk.routineClassRemoved !== undefined
+);
+const before = useStore.getState().routine;
+useStore.getState().importBackup(JSON.stringify({ ...bk, routine: { ...bk.routine, wakeTime: '07:15' } }));
+check('restore applies the backup routine', useStore.getState().routine.wakeTime === '07:15');
+useStore.getState().importBackup(JSON.stringify(bk));
+check('restore round-trips back', useStore.getState().routine.wakeTime === before.wakeTime);
+
 console.log(failures ? `\n${failures} FAILURES` : '\nALL PASSED');
 process.exit(failures ? 1 : 0);

@@ -1372,7 +1372,7 @@ const useStore = create(
           }
           return {
             app: 'jee-planner',
-            version: 7,
+            version: 8,
             exportedAt: new Date().toISOString(),
             batches: s.batches,
             activeBatchId: s.activeBatchId,
@@ -1381,6 +1381,14 @@ const useStore = create(
             completions: s.completions,
             settings: s.settings,
             extraLectureCounts: s.extraLectureCounts,
+            // Adaptive plan state: routine template, marks, toggles, setup.
+            routine: s.routine,
+            routineLog: s.routineLog,
+            adaptive: s.adaptive,
+            setupDone: s.setupDone,
+            dayStartOverrides: s.dayStartOverrides,
+            routineEnriched: s.routineEnriched,
+            routineClassRemoved: s.routineClassRemoved,
           };
         },
 
@@ -1426,6 +1434,15 @@ const useStore = create(
               activeBatchId,
               defaultBatchId,
               theme: parsed.theme === 'dark' ? 'dark' : 'light',
+              // Adaptive plan state rides along when the backup has it;
+              // older backups simply leave the current values in place.
+              ...(parsed.routine ? { routine: parsed.routine } : {}),
+              ...(parsed.routineLog ? { routineLog: parsed.routineLog } : {}),
+              ...(parsed.adaptive ? { adaptive: parsed.adaptive } : {}),
+              ...(parsed.setupDone !== undefined ? { setupDone: !!parsed.setupDone } : {}),
+              ...(parsed.dayStartOverrides ? { dayStartOverrides: parsed.dayStartOverrides } : {}),
+              ...(parsed.routineEnriched !== undefined ? { routineEnriched: !!parsed.routineEnriched } : {}),
+              ...(parsed.routineClassRemoved !== undefined ? { routineClassRemoved: !!parsed.routineClassRemoved } : {}),
             });
             get().recompute();
             return;
