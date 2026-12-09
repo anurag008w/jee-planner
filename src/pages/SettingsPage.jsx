@@ -157,14 +157,25 @@ export default function SettingsPage() {
   const [checking, setChecking] = useState(false);
   const [checkError, setCheckError] = useState('');
 
-  const sundayOn = (settings.offDays || []).some(d => {
-    const p = String(d).split('T')[0].split('-').map(Number);
-    return new Date(p[0], p[1] - 1, p[2]).getDay() === 0;
-  });
-  const saturdayOn = (settings.offDays || []).some(d => {
-    const p = String(d).split('T')[0].split('-').map(Number);
-    return new Date(p[0], p[1] - 1, p[2]).getDay() === 6;
-  });
+  const weekdayFullyOff = (weekday) => {
+    const offSet = new Set(settings.offDays || []);
+    const start = settings.startDate || activeBatchOrigStart;
+    if (!start || !activeBatchOrigEnd) return false;
+    const d = new Date(start + 'T00:00:00');
+    const end = new Date(activeBatchOrigEnd + 'T00:00:00');
+    let found = false;
+    while (d <= end) {
+      if (d.getDay() === weekday) {
+        found = true;
+        const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        if (!offSet.has(iso)) return false;
+      }
+      d.setDate(d.getDate() + 1);
+    }
+    return found;
+  };
+  const sundayOn = weekdayFullyOff(0);
+  const saturdayOn = weekdayFullyOff(6);
   const adaptivePhasesOn = settings.adaptivePhases !== false;
 
   const updateAvailable = useMemo(() => {
