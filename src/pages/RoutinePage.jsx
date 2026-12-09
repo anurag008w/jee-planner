@@ -58,6 +58,7 @@ export default function RoutinePage() {
   const [editOpen, setEditOpen] = useState(false);
   const [editTarget, setEditTarget] = useState('weekday');
   const [showFullDay, setShowFullDay] = useState(false);
+  const [extraReveals, setExtraReveals] = useState(0);
   const [dismissedWakeTip, setDismissedWakeTip] = useState(false);
 
   const today = schedule.today || getToday();
@@ -172,9 +173,30 @@ export default function RoutinePage() {
 
   const visibleTimeline = useMemo(() => {
     if (!rescueActive || showFullDay) return timeline;
-    const core = timeline.filter((b) => (b.type === 'study' && Number(b.slot) === 1) || b.type === 'practice');
+    // Comeback starts small: first study block + short practice. Only
+    // meaningful work blocks (study, revision, practice, work) can join the
+    // view - rest, meals, breaks and free time never appear as reveal steps.
+    const isMeaningful = (b) => ['study', 'practice', 'revision', 'work'].includes(b.type);
+    const chain = timeline.filter(isMeaningful);
+    const base = timeline.filter((b) => (b.type === 'study' && Number(b.slot) === 1) || b.type === 'practice');
+    const extras = chain.filter((b) => !base.includes(b)).slice(0, extraReveals);
+    const core = [...base, ...extras].sort((a, b) => timeline.indexOf(a) - timeline.indexOf(b));
     return core.length ? core : timeline;
-  }, [rescueActive, showFullDay, timeline]);
+  }, [rescueActive, showFullDay, timeline, extraReveals]);
+
+  // The next hidden meaningful block, offered one deliberate tap at a time
+  // once everything visible is handled (done or missed) - never auto-popped.
+  const nextComebackBlock = useMemo(() => {
+    if (!rescueActive || showFullDay) return null;
+    const isMeaningful = (b) => ['study', 'practice', 'revision', 'work'].includes(b.type);
+    const chain = timeline.filter(isMeaningful);
+    const hidden = chain.filter((b) => !visibleTimeline.includes(b));
+    if (!hidden.length) return null;
+    const allHandled = visibleTimeline
+      .filter(isMeaningful)
+      .every((b) => statusOf(b.id) === 'done' || statusOf(b.id) === 'missed');
+    return allHandled ? hidden[0] : null;
+  }, [rescueActive, showFullDay, timeline, visibleTimeline, dayLog]);
 
   const doneCount = visibleTimeline.filter(b => statusOf(b.id) === 'done').length;
   const missedCount = visibleTimeline.filter(b => statusOf(b.id) === 'missed').length;
@@ -370,6 +392,14 @@ export default function RoutinePage() {
             );
           })}
         </div>
+        {nextComebackBlock && (
+          <button
+            onClick={() => setExtraReveals((n) => n + 1)}
+            className="mt-3 w-full btn btn-secondary justify-center px-3 py-2 text-[12px]"
+          >
+            Next block: {nextComebackBlock.label}
+          </button>
+        )}
         <p className="text-[10.5px] text-gray-400 dark:text-gray-500 mt-3 px-1">Tap the circle to mark a block done, again for missed, once more to clear.</p>
         {dayCompressed && !(rescueActive && !showFullDay) && (
           <p className="text-[10.5px] text-indigo-400 dark:text-indigo-300 mt-1 px-1">
