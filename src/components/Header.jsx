@@ -14,7 +14,7 @@ export default function Header() {
   const totalCompleted = Object.values(completions).filter(v => v === 'completed').length;
   const totalLectures = lectures.length;
   const overallPercent = Math.round((totalCompleted / Math.max(1, totalLectures)) * 100);
-  const pageTitles = { today:"Today's Plan", calendar:'Calendar', schedule:'Master Schedule', subjects:'Subjects', arena:'Study Arena', chemistry:'Study Arena', chapters:'Chapter Progress', stats:'Statistics', settings:'Settings' };
+  const pageTitles = { today:"Today's Plan", routine:'Daily Routine', calendar:'Calendar', schedule:'Master Schedule', subjects:'Subjects', arena:'Study Arena', chemistry:'Study Arena', chapters:'Chapter Progress', stats:'Statistics', settings:'Settings' };
   const handleMenu = () => {
     if (window.matchMedia('(min-width: 1024px)').matches) window.dispatchEvent(new Event('jee-planner-toggle-desktop-sidebar'));
     else setSidebarOpen(!sidebarOpen);

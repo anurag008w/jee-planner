@@ -1,5 +1,6 @@
 import useStore from '../store/useStore';
 import { getSubjectColor, getBranchColor, getPhaseColor, formatDateFull } from '../utils/helpers';
+import { computePace } from '../store/pace';
 import { differenceInDays, parseISO } from 'date-fns';
 import ProgressBar from '../components/ProgressBar';
 import { BarChart3, Target, Calendar, BookOpen, Zap, TrendingUp, Clock, CheckCircle2, AlertTriangle, PartyPopper } from 'lucide-react';
@@ -11,6 +12,8 @@ export default function StatisticsPage() {
   const totalCompleted = Object.values(completions).filter(v => v === 'completed').length;
   const totalRemaining = totalLectures - totalCompleted;
   const overallPct = Math.round((totalCompleted / totalLectures) * 100);
+
+  const pace = computePace(lectures, completions, schedule, settings);
 
   const allDates = [...new Set(lectures.map(l => l.newStudyDate))];
   const totalStudyDays = allDates.length;
@@ -103,6 +106,20 @@ export default function StatisticsPage() {
           gradient={backlogCount > 0 ? 'from-red-500 to-rose-500' : 'from-gray-400 to-gray-500'}
         />
         <StatCard icon={<Clock size={18} />} label="Off Days Taken" value={offDaysCount} sub="holidays in plan" gradient="from-fuchsia-500 to-pink-500" />
+        <StatCard
+          icon={<TrendingUp size={18} />}
+          label="Needed Pace"
+          value={totalRemaining === 0 ? 'Done' : `${pace.requiredPace.toFixed(1)}/day`}
+          sub={`${pace.daysLeft} study days left`}
+          gradient="from-blue-500 to-cyan-500"
+        />
+        <StatCard
+          icon={<CheckCircle2 size={18} />}
+          label="Your Pace"
+          value={`${pace.currentPace.toFixed(1)}/day`}
+          sub={pace.onTrack ? 'on track' : 'below needed pace'}
+          gradient={pace.onTrack ? 'from-emerald-500 to-teal-500' : 'from-red-500 to-rose-500'}
+        />
       </div>
 
       <div className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-5 text-white flex items-center justify-between">

@@ -2,8 +2,11 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import dataset from '../data/dataset.json' with { type: 'json' };
 import mission100Dataset from '../data/mission100Dataset.json' with { type: 'json' };
+import mhBoardDataset from '../data/mhBoardDataset.json' with { type: 'json' };
 import { computeResolvedSchedule, getSundaysBetween, getSaturdaysBetween, COMMON_HOLIDAYS } from './scheduleEngine.js';
 import { getToday, detectChapterClass } from '../utils/helpers.js';
+import { DEFAULT_ROUTINE, DEFAULT_SUNDAY_ROUTINE, buildRoutineForHours, enrichRoutine, removeAutoClassBlock } from './routine.js';
+import { DEFAULT_ADAPTIVE } from './adaptive.js';
 import { shiftLecturesToStartDate, shiftSundayOffDays, getNextStudyDate } from './scheduleDateUtils.js';
 import {
   buildLecturesWithExtras,
@@ -421,6 +424,7 @@ const computeBatchSchedule = (
 // Built-in initial default batches
 export const DEFAULT_BATCH_ID = 'default';
 export const MISSION100_BATCH_ID = 'mission-100-2027';
+export const MHBOARD_BATCH_ID = 'mh-board-12th-dec-2026';
 
 const defaultDates = getBatchOriginalDates(dataset.lectures);
 const initialDefaultBatch = {
@@ -455,6 +459,23 @@ const initialMission100Batch = {
   createdAt: '2026-09-28',
 };
 
+const mhBoardDates = getBatchOriginalDates(mhBoardDataset.lectures);
+const initialMhBoardBatch = {
+  id: MHBOARD_BATCH_ID,
+  name: mhBoardDataset.name,
+  isInbuilt: true,
+  dashboard: deriveDashboard(mhBoardDataset.name, mhBoardDataset.lectures),
+  lectures: mhBoardDataset.lectures,
+  chapterProgress: deriveChapterProgress(mhBoardDataset.lectures),
+  completions: {},
+  extraLectureCounts: {},
+  settings: {
+    ...getDefaultBatchSettings(mhBoardDates.startDate, mhBoardDates.endDate),
+    offDays: mhBoardDataset.settings.offDays,
+  },
+  createdAt: '2026-12-08',
+};
+
 const useStore = create(
   persist(
     (set, get) => {
@@ -470,6 +491,7 @@ const useStore = create(
         batches: {
           [DEFAULT_BATCH_ID]: initialDefaultBatch,
           [MISSION100_BATCH_ID]: initialMission100Batch,
+          [MHBOARD_BATCH_ID]: initialMhBoardBatch,
         },
         activeBatchId: DEFAULT_BATCH_ID,
         defaultBatchId: DEFAULT_BATCH_ID,
@@ -527,6 +549,124 @@ const useStore = create(
 
         completions: {},
         settings: initialDefaultBatch.settings,
+
+        // Device-local daily routine (adjustable schedule: blocks reflow from wake time)
+        routine: DEFAULT_ROUTINE,
+        // Sunday's own template (revision + practice only, shorter day)
+        routineSunday: DEFAULT_SUNDAY_ROUTINE,
+        routineLog: {},
+        // Adaptive plan (learns from real behavior; every piece is toggleable)
+        adaptive: DEFAULT_ADAPTIVE,
+        // First-time quick setup: runs once on a fresh install only
+        setupDone: false,
+        // One-day "start my day now" overrides: { 'YYYY-MM-DD': 'HH:MM' }
+        dayStartOverrides: {},
+        // One-time upgrade flag: saved routines gain a Work slot once
+        routineEnriched: false,
+        // One-time cleanup flag: auto-inserted Class / Coaching block removed once
+        routineClassRemoved: false,
+        setAdaptive: (patch) =>
+          set((s) => ({ adaptive: { ...DEFAULT_ADAPTIVE, ...(s.adaptive || {}), ...patch } })),
+        setSetupDone: (done) => set({ setupDone: !!done }),
+        startDayNow: (date) =>
+          set((s) => {
+            const n = new Date();
+            const hhmm = `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`;
+            return { dayStartOverrides: { ...(s.dayStartOverrides || {}), [date]: hhmm } };
+          }),
+        clearDayStart: (date) =>
+          set((s) => {
+            const next = { ...(s.dayStartOverrides || {}) };
+            delete next[date];
+            return { dayStartOverrides: next };
+          }),
+        // Quick setup: pick the batch and seed the routine from wake time + hours
+        applyQuickSetup: ({ batchId, wakeTime, studyHours }) => {
+          set({
+            routine: buildRoutineForHours(wakeTime, studyHours),
+            setupDone: true,
+          });
+          const s = get();
+          if (batchId && s.batches && s.batches[batchId]) {
+            if (!s.defaultBatchId || !s.batches[s.defaultBatchId]) set({ defaultBatchId: batchId });
+            get().setActiveBatch(batchId);
+          }
+        },
+        setRoutineWakeTime: (wakeTime) =>
+          set((s) => ({ routine: { ...s.routine, wakeTime } })),
+        updateRoutineBlock: (id, patch) =>
+          set((s) => ({
+            routine: {
+              ...s.routine,
+              blocks: (s.routine?.blocks || []).map((b) => (b.id === id ? { ...b, ...patch } : b)),
+            },
+          })),
+        addRoutineBlock: () =>
+          set((s) => ({
+            routine: {
+              ...s.routine,
+              blocks: [
+                ...(s.routine?.blocks || []),
+                { id: `block-${Date.now()}`, label: 'New block', type: 'custom', minutes: 30 },
+              ],
+            },
+          })),
+        addPracticeBlock: () =>
+          set((s) => {
+            const blocks = [...(s.routine?.blocks || [])];
+            const block = { id: `practice-${Date.now()}`, label: 'Practice — PYQs & DPP', type: 'practice', minutes: 45 };
+            // Insert right after the last study block, not at the end of the day.
+            let idx = -1;
+            blocks.forEach((b, i) => { if (b.type === 'study') idx = i; });
+            if (idx >= 0) blocks.splice(idx + 1, 0, block);
+            else blocks.push(block);
+            return { routine: { ...s.routine, blocks } };
+          }),
+        removeRoutineBlock: (id) =>
+          set((s) => ({
+            routine: { ...s.routine, blocks: (s.routine?.blocks || []).filter((b) => b.id !== id) },
+          })),
+        resetRoutine: () => set({ routine: DEFAULT_ROUTINE }),
+        // Sunday template editing (same shape, separate state)
+        setSundayWakeTime: (wakeTime) =>
+          set((s) => ({ routineSunday: { ...(s.routineSunday || DEFAULT_SUNDAY_ROUTINE), wakeTime } })),
+        updateSundayBlock: (id, patch) =>
+          set((s) => {
+            const cur = s.routineSunday || DEFAULT_SUNDAY_ROUTINE;
+            return {
+              routineSunday: {
+                ...cur,
+                blocks: (cur.blocks || []).map((b) => (b.id === id ? { ...b, ...patch } : b)),
+              },
+            };
+          }),
+        addSundayBlock: () =>
+          set((s) => {
+            const cur = s.routineSunday || DEFAULT_SUNDAY_ROUTINE;
+            return {
+              routineSunday: {
+                ...cur,
+                blocks: [...(cur.blocks || []), { id: `block-${Date.now()}`, label: 'New block', type: 'custom', minutes: 30 }],
+              },
+            };
+          }),
+        removeSundayBlock: (id) =>
+          set((s) => {
+            const cur = s.routineSunday || DEFAULT_SUNDAY_ROUTINE;
+            return { routineSunday: { ...cur, blocks: (cur.blocks || []).filter((b) => b.id !== id) } };
+          }),
+        resetSundayRoutine: () => set({ routineSunday: DEFAULT_SUNDAY_ROUTINE }),
+        cycleRoutineBlockStatus: (date, blockId) =>
+          set((s) => {
+            const dayLog = { ...((s.routineLog || {})[date] || {}) };
+            const cur = dayLog[blockId];
+            const curStatus = !cur ? null : typeof cur === 'string' ? cur : cur.status;
+            const at = new Date().toISOString();
+            if (!curStatus) dayLog[blockId] = { status: 'done', at };
+            else if (curStatus === 'done') dayLog[blockId] = { status: 'missed', at };
+            else delete dayLog[blockId];
+            return { routineLog: { ...(s.routineLog || {}), [date]: dayLog } };
+          }),
         schedule: { ...initialSchedule, today: getToday() },
 
         // UI & Navigation
@@ -1263,7 +1403,7 @@ const useStore = create(
           }
           return {
             app: 'jee-planner',
-            version: 7,
+            version: 8,
             exportedAt: new Date().toISOString(),
             batches: s.batches,
             activeBatchId: s.activeBatchId,
@@ -1272,6 +1412,15 @@ const useStore = create(
             completions: s.completions,
             settings: s.settings,
             extraLectureCounts: s.extraLectureCounts,
+            // Adaptive plan state: routine template, marks, toggles, setup.
+            routine: s.routine,
+            routineSunday: s.routineSunday,
+            routineLog: s.routineLog,
+            adaptive: s.adaptive,
+            setupDone: s.setupDone,
+            dayStartOverrides: s.dayStartOverrides,
+            routineEnriched: s.routineEnriched,
+            routineClassRemoved: s.routineClassRemoved,
           };
         },
 
@@ -1317,6 +1466,16 @@ const useStore = create(
               activeBatchId,
               defaultBatchId,
               theme: parsed.theme === 'dark' ? 'dark' : 'light',
+              // Adaptive plan state rides along when the backup has it;
+              // older backups simply leave the current values in place.
+              ...(parsed.routine ? { routine: parsed.routine } : {}),
+              ...(parsed.routineSunday ? { routineSunday: parsed.routineSunday } : {}),
+              ...(parsed.routineLog ? { routineLog: parsed.routineLog } : {}),
+              ...(parsed.adaptive ? { adaptive: parsed.adaptive } : {}),
+              ...(parsed.setupDone !== undefined ? { setupDone: !!parsed.setupDone } : {}),
+              ...(parsed.dayStartOverrides ? { dayStartOverrides: parsed.dayStartOverrides } : {}),
+              ...(parsed.routineEnriched !== undefined ? { routineEnriched: !!parsed.routineEnriched } : {}),
+              ...(parsed.routineClassRemoved !== undefined ? { routineClassRemoved: !!parsed.routineClassRemoved } : {}),
             });
             get().recompute();
             return;
@@ -1365,10 +1524,20 @@ const useStore = create(
         theme: state.theme,
         currentPage: state.currentPage,
         sync: state.sync,
+        routine: state.routine,
+        routineSunday: state.routineSunday,
+        routineLog: state.routineLog,
+        routineEnriched: state.routineEnriched,
+        routineClassRemoved: state.routineClassRemoved,
+        adaptive: state.adaptive,
+        setupDone: state.setupDone,
+        dayStartOverrides: state.dayStartOverrides,
       }),
-      version: 9,
+      version: 10,
       migrate: (persisted) => {
         const base = persisted || {};
+        // Anyone with stored data has already used the app: never show setup.
+        if (base.setupDone === undefined) base.setupDone = true;
         // If persisted data already has batches, retain them and ensure inbuilt batches exist
         if (base.batches && typeof base.batches === 'object') {
           if (base.batches[DEFAULT_BATCH_ID]) {
@@ -1393,6 +1562,18 @@ const useStore = create(
             }
           } else {
             base.batches[MISSION100_BATCH_ID] = initialMission100Batch;
+          }
+          if (base.batches[MHBOARD_BATCH_ID]) {
+            const mhBatch = base.batches[MHBOARD_BATCH_ID];
+            mhBatch.isInbuilt = true;
+            if (!mhBatch.settings) mhBatch.settings = initialMhBoardBatch.settings;
+            if (!mhBatch.lectures || mhBatch.lectures.length < 70) {
+              mhBatch.lectures = initialMhBoardBatch.lectures;
+              mhBatch.dashboard = initialMhBoardBatch.dashboard;
+              mhBatch.chapterProgress = initialMhBoardBatch.chapterProgress;
+            }
+          } else {
+            base.batches[MHBOARD_BATCH_ID] = initialMhBoardBatch;
           }
           return {
             ...base,
@@ -1434,6 +1615,7 @@ const useStore = create(
           batches: {
             [DEFAULT_BATCH_ID]: migratedDefaultBatch,
             [MISSION100_BATCH_ID]: initialMission100Batch,
+            [MHBOARD_BATCH_ID]: initialMhBoardBatch,
           },
           activeBatchId: DEFAULT_BATCH_ID,
           defaultBatchId: DEFAULT_BATCH_ID,
@@ -1452,6 +1634,19 @@ const useStore = create(
       },
       onRehydrateStorage: () => (state) => {
         if (state) {
+          // One-time: older saved routines get a Work slot inserted.
+          // Only the missing type is added; his blocks, order and wake time stay.
+          if (!state.routineEnriched && state.routine && Array.isArray(state.routine.blocks)) {
+            state.routine = enrichRoutine(state.routine);
+            state.routineEnriched = true;
+          }
+          // One-time: the auto-inserted Class / Coaching block is removed (he
+          // already has coaching in his own setup). Only the enrichment's own
+          // block is touched, never one he made himself.
+          if (!state.routineClassRemoved && state.routine && Array.isArray(state.routine.blocks)) {
+            state.routine = removeAutoClassBlock(state.routine);
+            state.routineClassRemoved = true;
+          }
           if (!state.batches) state.batches = {};
           if (!state.batches[DEFAULT_BATCH_ID]) {
             state.batches[DEFAULT_BATCH_ID] = JSON.parse(JSON.stringify(initialDefaultBatch));
@@ -1474,6 +1669,18 @@ const useStore = create(
               mBatch.lectures = initialMission100Batch.lectures;
               mBatch.dashboard = initialMission100Batch.dashboard;
               mBatch.chapterProgress = initialMission100Batch.chapterProgress;
+            }
+          }
+          if (!state.batches[MHBOARD_BATCH_ID]) {
+            state.batches[MHBOARD_BATCH_ID] = JSON.parse(JSON.stringify(initialMhBoardBatch));
+          } else {
+            const mhBatch = state.batches[MHBOARD_BATCH_ID];
+            mhBatch.isInbuilt = true;
+            if (!mhBatch.settings) mhBatch.settings = JSON.parse(JSON.stringify(initialMhBoardBatch.settings));
+            if (!mhBatch.lectures || mhBatch.lectures.length < 70) {
+              mhBatch.lectures = initialMhBoardBatch.lectures;
+              mhBatch.dashboard = initialMhBoardBatch.dashboard;
+              mhBatch.chapterProgress = initialMhBoardBatch.chapterProgress;
             }
           }
           // On fresh load, if user set a default batch, open that default batch
