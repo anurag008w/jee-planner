@@ -2,6 +2,7 @@
 // plain explanation of what the option does. Used by the new adaptive
 // settings and the quick setup. Closes on backdrop tap, X, or Escape.
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 export default function InfoSheet({ info, onClose }) {
@@ -13,7 +14,9 @@ export default function InfoSheet({ info, onClose }) {
   }, [info, onClose]);
 
   if (!info) return null;
-  return (
+  // Portal: page sections use entrance animations with transforms, and a
+  // transformed ancestor would trap a normally "fixed" overlay off-viewport.
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4"
       onClick={onClose}
@@ -41,6 +44,7 @@ export default function InfoSheet({ info, onClose }) {
           <p className="text-[11px] text-gray-400 dark:text-gray-500 leading-relaxed mt-2">{info.note}</p>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
