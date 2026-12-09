@@ -60,7 +60,7 @@
         position: absolute; width: 208px; height: 208px; border-radius: 50%;
         box-shadow: 0 0 52px rgba(255,45,61,.38), inset 0 0 30px rgba(255,45,61,.18);
         opacity: 0;
-        animation: bs-ring-in .5s .15s ease-out forwards, bs-ring-pulse 2.6s .8s ease-in-out infinite;
+        animation: bs-ring-in .5s .15s ease-out forwards, bs-ring-pulse 2.6s .8s ease-in-out infinite, bs-stage-out .5s 2.02s ease-in forwards;
       }
       .bs-ring::before {
         content: ''; position: absolute; inset: 0; border-radius: 50%;
@@ -68,14 +68,24 @@
         transform: rotate(-90deg);
         animation: bs-ring-draw .7s .1s cubic-bezier(.4,0,.2,1) forwards;
       }
-      .bs-icon {
-        position: relative; width: 148px; height: 148px; border-radius: 50%;
-        box-shadow: 0 24px 60px rgba(0,0,0,.7), 0 0 46px rgba(255,45,61,.30);
+      .bs-mono {
+        position: relative; width: 172px; height: 172px;
         opacity: 0;
-        animation: bs-icon-in .8s .55s cubic-bezier(.2,.9,.25,1.18) forwards;
+        animation: bs-icon-in .8s .55s cubic-bezier(.2,.9,.25,1.18) forwards, bs-stage-out .5s 2.02s ease-in forwards;
+      }
+      .bs-swoosh {
+        position: absolute; inset: -14%; width: 128%; height: 128%; overflow: visible;
+        filter: drop-shadow(0 0 16px rgba(225,29,72,.8));
+      }
+      .bs-r {
+        position: absolute; inset: 0; display: grid; place-items: center;
+        font: italic 800 124px/1 Georgia, 'Times New Roman', serif;
+        background: linear-gradient(180deg, #FFFFFF 0%, #E4E9F2 34%, #9BA4B9 60%, #646D82 82%, #C3CAD9 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 3px 8px rgba(0,0,0,.85)) drop-shadow(0 0 26px rgba(255,255,255,.16));
       }
       .bs-streak {
-        position: absolute; width: 148px; height: 148px; border-radius: 50%; overflow: hidden; pointer-events: none;
+        position: absolute; width: 190px; height: 190px; border-radius: 50%; overflow: hidden; pointer-events: none;
       }
       .bs-streak::before {
         content: ''; position: absolute; top: -30%; left: -80%; width: 46%; height: 160%;
@@ -138,12 +148,13 @@
       @keyframes bs-streak { from { left: -80%; } to { left: 135%; } }
       @keyframes bs-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
       @keyframes bs-out { to { opacity: 0; } }
+      @keyframes bs-stage-out { to { opacity: 0; transform: scale(.55) translateY(16px); } }
       @keyframes bs-fill { from { width: 0%; } to { width: 100%; } }
       @keyframes bs-draw { to { stroke-dashoffset: 0; } }
       @media (prefers-reduced-motion: reduce) {
-        .bs-bg, .bs-ring, .bs-ring::before, .bs-icon, .bs-streak::before, .bs-crown, .bs-title, .bs-tag,
+        .bs-bg, .bs-ring, .bs-ring::before, .bs-mono, .bs-streak::before, .bs-crown, .bs-title, .bs-tag,
         .bs-loading, .bs-fill, .bs-ready, .bs-ready circle, .bs-ready path { animation: none; }
-        .bs-bg, .bs-ring, .bs-icon, .bs-crown, .bs-title, .bs-tag, .bs-ready { opacity: 1; transform: none; filter: none; }
+        .bs-bg, .bs-ring, .bs-mono, .bs-crown, .bs-title, .bs-tag, .bs-ready { opacity: 1; transform: none; filter: none; }
         .bs-loading { opacity: 0; }
         .bs-ready circle, .bs-ready path { stroke-dashoffset: 0; }
       }
@@ -155,7 +166,19 @@
       <div class="bs-shade" aria-hidden="true"></div>
       <div class="bs-stage">
         <div class="bs-ring" aria-hidden="true"></div>
-        <img class="bs-icon" id="bs-icon" src="icons/monogram-192.png" alt="" />
+        <div class="bs-mono" aria-hidden="true">
+          <svg class="bs-swoosh" viewBox="0 0 200 200">
+            <defs>
+              <linearGradient id="bsRed" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#7F1D1D" />
+                <stop offset=".55" stop-color="#E11D48" />
+                <stop offset="1" stop-color="#FF8FA3" />
+              </linearGradient>
+            </defs>
+            <path d="M10 150 C 55 176 130 168 190 52 C 182 100 138 152 86 158 C 55 162 26 160 10 150 Z" fill="url(#bsRed)" />
+          </svg>
+          <div class="bs-r">R</div>
+        </div>
         <div class="bs-streak" aria-hidden="true"></div>
       </div>
       <div class="bs-brand">
@@ -177,18 +200,15 @@
     </div>
     <script>
       (function () {
-        var ICON = 'monogram', SPLASH = 'crimson-moon';
-        var ICONS = { monogram: 1, climber: 1, chess: 1, crown: 1, hourglass: 1, target: 1 };
+        var SPLASH = 'crimson-moon';
         var SPLASHES = { 'crimson-moon': 1, embers: 1, grandmaster: 1, aurora: 1, minimal: 1 };
         try {
           var saved = JSON.parse(localStorage.getItem('jee-planner-storage') || '{}');
           var st = (saved && saved.state) || {};
-          if (ICONS[st.appIcon]) ICON = st.appIcon;
           if (SPLASHES[st.appSplash]) SPLASH = st.appSplash;
         } catch (e) {}
         var el = document.getElementById('boot-splash');
         el.className = 'sp-' + SPLASH;
-        document.getElementById('bs-icon').src = 'icons/' + ICON + '-192.png';
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!reduced) {
           var pct = document.getElementById('bs-pct'), p = 0;
