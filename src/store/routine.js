@@ -8,6 +8,8 @@ export const ROUTINE_TYPES = [
   { id: 'morning', label: 'Morning' },
   { id: 'study', label: 'Study' },
   { id: 'practice', label: 'Practice' },
+  { id: 'class', label: 'Class / Coaching' },
+  { id: 'work', label: 'Work / Tasks' },
   { id: 'revision', label: 'Revision' },
   { id: 'meal', label: 'Meal' },
   { id: 'break', label: 'Break' },
@@ -23,15 +25,41 @@ export const DEFAULT_ROUTINE = {
     { id: 'breakfast', label: 'Breakfast', type: 'meal', minutes: 30 },
     { id: 'study-1', label: 'Study Block 1 — hardest lecture', type: 'study', minutes: 150, slot: 1 },
     { id: 'lunch', label: 'Lunch & rest', type: 'meal', minutes: 60 },
+    { id: 'class-1', label: 'Class / Coaching', type: 'class', minutes: 120 },
     { id: 'study-2', label: 'Study Block 2', type: 'study', minutes: 150, slot: 2 },
     { id: 'practice-1', label: 'Practice — PYQs & DPP', type: 'practice', minutes: 45 },
     { id: 'evening-break', label: 'Evening break / walk', type: 'break', minutes: 45 },
+    { id: 'work-1', label: 'Work / pending tasks', type: 'work', minutes: 60 },
     { id: 'revision', label: 'Revision & backlog catch-up', type: 'revision', minutes: 90 },
     { id: 'dinner', label: 'Dinner', type: 'meal', minutes: 45 },
     { id: 'free', label: 'Free time / chill', type: 'free', minutes: 60 },
     { id: 'sleep', label: 'Wind down & plan tomorrow', type: 'sleep', minutes: 20 },
   ],
 };
+
+// One-time upgrade for routines saved before class/work slots existed:
+// insert only the missing slot types at sensible positions. Existing
+// blocks, order, minutes and wake time are kept as they are.
+export function enrichRoutine(routine) {
+  const blocks = [...(routine?.blocks || [])];
+  if (!blocks.length) return routine;
+  const has = (t) => blocks.some((b) => b.type === t);
+  const insertAfterLast = (pred, block) => {
+    let idx = -1;
+    blocks.forEach((b, i) => { if (pred(b)) idx = i; });
+    if (idx >= 0) blocks.splice(idx + 1, 0, block);
+    else blocks.push(block);
+  };
+  if (!has('class')) {
+    const classBlock = { id: 'class-1', label: 'Class / Coaching', type: 'class', minutes: 120 };
+    if (blocks.some((b) => /lunch/i.test(b.label || ''))) insertAfterLast((b) => /lunch/i.test(b.label || ''), classBlock);
+    else insertAfterLast((b) => b.type === 'study', classBlock);
+  }
+  if (!has('work')) {
+    insertAfterLast((b) => b.type === 'break', { id: 'work-1', label: 'Work / pending tasks', type: 'work', minutes: 60 });
+  }
+  return { ...(routine || {}), blocks };
+}
 
 export function timeToMinutes(t) {
   const parts = String(t || '08:00').split(':').map(Number);
@@ -81,9 +109,16 @@ export function buildRoutineForHours(wakeTime, hours) {
     { id: 'wake', label: 'Wake up & freshen up', type: 'morning', minutes: 30 },
     { id: 'breakfast', label: 'Breakfast', type: 'meal', minutes: 30 },
     study[0],
-    ...(study.length > 1 ? [{ id: 'lunch', label: 'Lunch & rest', type: 'meal', minutes: 60 }, ...study.slice(1)] : []),
+    ...(study.length > 1
+      ? [
+          { id: 'lunch', label: 'Lunch & rest', type: 'meal', minutes: 60 },
+          { id: 'class-1', label: 'Class / Coaching', type: 'class', minutes: 120 },
+          ...study.slice(1),
+        ]
+      : [{ id: 'class-1', label: 'Class / Coaching', type: 'class', minutes: 120 }]),
     { id: 'practice-1', label: 'Practice — PYQs & DPP', type: 'practice', minutes: 45 },
     { id: 'evening-break', label: 'Evening break / walk', type: 'break', minutes: 45 },
+    { id: 'work-1', label: 'Work / pending tasks', type: 'work', minutes: 60 },
     { id: 'revision', label: 'Revision & backlog catch-up', type: 'revision', minutes: 90 },
     { id: 'dinner', label: 'Dinner', type: 'meal', minutes: 45 },
     { id: 'free', label: 'Free time / chill', type: 'free', minutes: 60 },
@@ -97,8 +132,8 @@ export function buildRoutineForHours(wakeTime, hours) {
 // Compression order: drop free time, shrink low-priority blocks toward
 // sensible floors, and only then shrink study/practice. Wind down and
 // dinner keep their place at the end of the day.
-const FIT_FLOORS = { morning: 15, study: 30, practice: 15, revision: 30, meal: 20, break: 15, free: 0, sleep: 15, custom: 10 };
-const DROP_RANK = { morning: 0, break: 1, meal: 2, custom: 3, revision: 4, sleep: 5, practice: 6, study: 7 };
+const FIT_FLOORS = { morning: 15, study: 30, practice: 15, class: 30, work: 15, revision: 30, meal: 20, break: 15, free: 0, sleep: 15, custom: 10 };
+const DROP_RANK = { morning: 0, break: 1, meal: 2, custom: 3, revision: 4, work: 4, sleep: 5, practice: 6, study: 7, class: 8 };
 
 export function fitBlocksToDay(blocks, startMin) {
   const available = 1440 - startMin;
@@ -110,7 +145,7 @@ export function fitBlocksToDay(blocks, startMin) {
   list = list.filter((b) => b.type !== 'free');
 
   // 2. Shrink toward floors, lowest priority first; study and practice last.
-  const shrinkOrder = ['break', 'revision', 'meal', 'morning', 'custom', 'sleep', 'practice', 'study'];
+  const shrinkOrder = ['break', 'revision', 'work', 'meal', 'morning', 'custom', 'sleep', 'practice', 'study', 'class'];
   for (const type of shrinkOrder) {
     if (total() <= available) break;
     for (const b of list) {

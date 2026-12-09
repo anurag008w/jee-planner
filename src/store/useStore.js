@@ -5,7 +5,7 @@ import mission100Dataset from '../data/mission100Dataset.json' with { type: 'jso
 import mhBoardDataset from '../data/mhBoardDataset.json' with { type: 'json' };
 import { computeResolvedSchedule, getSundaysBetween, getSaturdaysBetween, COMMON_HOLIDAYS } from './scheduleEngine.js';
 import { getToday, detectChapterClass } from '../utils/helpers.js';
-import { DEFAULT_ROUTINE, buildRoutineForHours } from './routine.js';
+import { DEFAULT_ROUTINE, buildRoutineForHours, enrichRoutine } from './routine.js';
 import { DEFAULT_ADAPTIVE } from './adaptive.js';
 import { shiftLecturesToStartDate, shiftSundayOffDays, getNextStudyDate } from './scheduleDateUtils.js';
 import {
@@ -559,6 +559,8 @@ const useStore = create(
         setupDone: false,
         // One-day "start my day now" overrides: { 'YYYY-MM-DD': 'HH:MM' }
         dayStartOverrides: {},
+        // One-time upgrade flag: saved routines gain Class and Work slots once
+        routineEnriched: false,
         setAdaptive: (patch) =>
           set((s) => ({ adaptive: { ...DEFAULT_ADAPTIVE, ...(s.adaptive || {}), ...patch } })),
         setSetupDone: (done) => set({ setupDone: !!done }),
@@ -1472,6 +1474,7 @@ const useStore = create(
         sync: state.sync,
         routine: state.routine,
         routineLog: state.routineLog,
+        routineEnriched: state.routineEnriched,
         adaptive: state.adaptive,
         setupDone: state.setupDone,
         dayStartOverrides: state.dayStartOverrides,
@@ -1577,6 +1580,12 @@ const useStore = create(
       },
       onRehydrateStorage: () => (state) => {
         if (state) {
+          // One-time: older saved routines get Class and Work slots inserted.
+          // Only missing types are added; his blocks, order and wake time stay.
+          if (!state.routineEnriched && state.routine && Array.isArray(state.routine.blocks)) {
+            state.routine = enrichRoutine(state.routine);
+            state.routineEnriched = true;
+          }
           if (!state.batches) state.batches = {};
           if (!state.batches[DEFAULT_BATCH_ID]) {
             state.batches[DEFAULT_BATCH_ID] = JSON.parse(JSON.stringify(initialDefaultBatch));

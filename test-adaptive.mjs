@@ -1,4 +1,4 @@
-import { logStatus, buildTimeline, buildRoutineForHours, DEFAULT_ROUTINE, fitBlocksToDay } from './src/store/routine.js';
+import { logStatus, buildTimeline, buildRoutineForHours, DEFAULT_ROUTINE, fitBlocksToDay, enrichRoutine } from './src/store/routine.js';
 import { analyzeBehavior, practiceMinutes, honestFinishDate, DEFAULT_ADAPTIVE } from './src/store/adaptive.js';
 
 let failures = 0;
@@ -141,6 +141,33 @@ check('zero pace -> no honest date', honestFinishDate(10, 0, [], TODAY) === null
 check('nothing remaining -> no honest date', honestFinishDate(0, 1, [], TODAY) === null);
 const finOff = honestFinishDate(2, 1, [day(-1)], TODAY); // tomorrow off
 check('off day skipped in honest finish', finOff === '2026-12-11', `got ${finOff}`);
+
+// --- whole-day slots: class + work ---
+check('default template has a class/coaching slot', DEFAULT_ROUTINE.blocks.some(b => b.type === 'class'));
+check('default template has a work slot', DEFAULT_ROUTINE.blocks.some(b => b.type === 'work'));
+check('default template class sits after lunch', DEFAULT_ROUTINE.blocks.findIndex(b => b.type === 'class') > DEFAULT_ROUTINE.blocks.findIndex(b => /lunch/i.test(b.label)));
+check('wizard template has class and work', ['3', '6', '9'].every(h => { const r = buildRoutineForHours('09:00', Number(h)); return r.blocks.some(b => b.type === 'class') && r.blocks.some(b => b.type === 'work'); }));
+
+const oldRoutine = {
+  wakeTime: '09:30',
+  blocks: [
+    { id: 'wake', label: 'Wake up', type: 'morning', minutes: 30 },
+    { id: 'study-1', label: 'Study Block 1', type: 'study', minutes: 150, slot: 1 },
+    { id: 'lunch', label: 'Lunch & rest', type: 'meal', minutes: 60 },
+    { id: 'study-2', label: 'Study Block 2', type: 'study', minutes: 150, slot: 2 },
+    { id: 'evening-break', label: 'Evening break', type: 'break', minutes: 45 },
+    { id: 'sleep', label: 'Wind down', type: 'sleep', minutes: 20 },
+  ],
+};
+const enriched = enrichRoutine(oldRoutine);
+check('enrich adds class and work', enriched.blocks.some(b => b.type === 'class') && enriched.blocks.some(b => b.type === 'work'));
+check('enrich keeps wake time', enriched.wakeTime === '09:30');
+check('enrich keeps existing blocks in order', enriched.blocks.filter(b => ['wake','study-1','lunch','study-2','evening-break','sleep'].includes(b.id)).map(b=>b.id).join(',') === 'wake,study-1,lunch,study-2,evening-break,sleep');
+check('enrich puts class after lunch', enriched.blocks.findIndex(b => b.type === 'class') === enriched.blocks.findIndex(b => b.id === 'lunch') + 1);
+check('enrich is idempotent', enrichRoutine(enriched).blocks.length === enriched.blocks.length);
+
+const enrichedLate = buildTimeline(enriched, '17:00', true);
+check('enriched 5 PM start still fits before midnight', Math.max(...enrichedLate.map(b => b.endMin)) <= 1440);
 
 // --- fitBlocksToDay: late starts never wrap past midnight ---
 const endOf = (tl) => Math.max(...tl.map(b => b.endMin));
