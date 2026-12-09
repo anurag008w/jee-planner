@@ -26,7 +26,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   const u = new URL(req.url);
-  const isNav = req.mode === 'navigate' || NAV_RE.test(u.pathname opera);
+  const isNav = req.mode === 'navigate' || NAV_RE.test(u.pathname);
   if (isNav) {
     // app shell → network-first, fall back to cached copy (still opens offline)
     e.respondWith(networkFirst(req).catch(() => caches.match(req).then(m => m || caches.match('/'))));
