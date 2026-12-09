@@ -168,7 +168,7 @@ jobs:
           test -f dist/sw.js
           grep -q 'id="root"' dist/index.html
           grep -q 'manifest.webmanifest' dist/index.html
-          grep -q 'JEE Planner' dist/index.html
+          grep -q 'RankUp' dist/index.html
           node -e "JSON.parse(require('node:fs').readFileSync('dist/manifest.webmanifest','utf8'))"
           echo 'SMOKE OK'
 
