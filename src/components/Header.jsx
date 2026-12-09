@@ -25,7 +25,7 @@ export default function Header() {
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button onClick={handleMenu} aria-label="Toggle navigation sidebar" title="Toggle sidebar" className="btn-icon tap-target -ml-1 flex-shrink-0"><Menu size={20}/></button>
           <div className="min-w-0">
-            <h2 className="text-[15px] font-semibold text-gray-900 dark:text-white truncate">{pageTitles[currentPage]||'JEE Planner'}</h2>
+            <h2 className="text-[15px] font-semibold text-gray-900 dark:text-white truncate">{pageTitles[currentPage]||'RankUp'}</h2>
             <p className="text-[11.5px] text-gray-500 dark:text-gray-400 hidden sm:block">{formatDateFull(today)}</p>
           </div>
         </div>

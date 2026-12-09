@@ -8,6 +8,7 @@ import LectureModal from './components/LectureModal';
 import SyncModal from './components/SyncModal';
 import BatchModal from './components/BatchModal';
 import SetupWizard from './components/SetupWizard';
+import { applyAppIcon } from './lib/appIcons';
 import TodayPage from './pages/TodayPage';
 import RoutinePage from './pages/RoutinePage';
 import CalendarPage from './pages/CalendarPage';
@@ -32,11 +33,12 @@ const pages = {
 };
 
 export default function App() {
-  const { theme, searchOpen, selectedLecture, sidebarOpen, currentPage, syncOpen, batchModalOpen, setupDone } = useStore();
+  const { theme, searchOpen, selectedLecture, sidebarOpen, currentPage, syncOpen, batchModalOpen, setupDone, appIcon } = useStore();
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
   const promptedRef = useRef(false);
 
   useEffect(() => { document.documentElement.classList.toggle('dark', theme === 'dark'); }, [theme]);
+  useEffect(() => { applyAppIcon(appIcon); }, [appIcon]);
   useEffect(() => { useStore.getState().recompute(); }, []);
   useEffect(() => {
     const toggle = () => setDesktopSidebarOpen(v => !v);

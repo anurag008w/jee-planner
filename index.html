@@ -8,10 +8,10 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="JEE Planner" />
+    <meta name="apple-mobile-web-app-title" content="RankUp" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2307070B'/%3E%3Cpath d='M36 20h28v48c0 11 6 17 16 17s16-6 16-17V20h16v52c0 22-12 36-32 36S48 94 48 73V46H36z' fill='white'/%3E%3Cpath d='M56 27h29L70 52h11L50 101l7-34H45z' fill='%23FF2D3D'/%3E%3Cpath d='M30 109h68v6H30z' fill='%23FF2D3D'/%3E%3C/svg%3E" />
-    <title>JEE Planner</title>
+    <title>RankUp</title>
 
     <style>
       html { margin: 0; min-height: 100%; background: #07070B; }
@@ -35,48 +35,62 @@
         transition: opacity 420ms ease, visibility 420ms ease;
       }
       #boot-splash.boot-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-      .boot-card { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+      .boot-card { display: flex; flex-direction: column; align-items: center; gap: 18px; position: relative; }
+      .boot-glow {
+        position: absolute; top: -34px; width: 150px; height: 150px; border-radius: 44px;
+        background: radial-gradient(circle, rgba(99,102,241,.35), transparent 70%);
+        filter: blur(18px); animation: boot-glow 2.4s ease-in-out infinite;
+      }
       .boot-mark {
-        width: 96px; height: 96px; border-radius: 26px;
-        filter: drop-shadow(0 18px 34px rgba(255,45,61,.16));
+        width: 96px; height: 96px; border-radius: 26px; position: relative;
+        box-shadow: 0 18px 40px rgba(0,0,0,.55);
         animation: boot-float 1.7s ease-in-out infinite, boot-in .65s cubic-bezier(.2,.8,.2,1) both;
       }
       .boot-title {
-        color: #fff; font: 800 22px/1.1 Inter, system-ui, sans-serif;
-        letter-spacing: .04em; opacity: 0;
+        font: 800 30px/1.1 Inter, system-ui, sans-serif; letter-spacing: -.01em;
+        background: linear-gradient(90deg, #a5b4fc, #ffffff 45%, #c4b5fd);
+        -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 0;
         animation: boot-title .55s .2s ease-out forwards;
       }
       .boot-subtitle {
-        color: rgba(255,255,255,.52); font: 500 12px/1 Inter, system-ui, sans-serif;
-        letter-spacing: .16em; text-transform: uppercase; opacity: 0;
+        color: rgba(255,255,255,.48); font: 600 11px/1 Inter, system-ui, sans-serif;
+        letter-spacing: .42em; text-transform: uppercase; opacity: 0; margin-top: -8px;
         animation: boot-title .55s .3s ease-out forwards;
       }
-      .boot-line { width: 86px; height: 3px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.08); }
-      .boot-line::after { content: ''; display: block; width: 42%; height: 100%; border-radius: inherit; background: #FF2D3D; animation: boot-progress 1.15s ease-in-out infinite; }
+      .boot-line { width: 110px; height: 3px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.08); }
+      .boot-line::after { content: ''; display: block; width: 42%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #6366f1, #a855f7); animation: boot-progress 1.15s ease-in-out infinite; }
       @keyframes boot-in { from { opacity: 0; transform: scale(.78) rotate(-10deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
       @keyframes boot-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
       @keyframes boot-title { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
       @keyframes boot-progress { 0% { transform: translateX(-130%); } 100% { transform: translateX(330%); } }
+      @keyframes boot-glow { 0%,100% { opacity: .6; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
       @media (prefers-reduced-motion: reduce) {
-        .boot-mark, .boot-title, .boot-subtitle, .boot-line::after { animation: none; }
+        .boot-mark, .boot-title, .boot-subtitle, .boot-line::after, .boot-glow { animation: none; }
         .boot-title, .boot-subtitle { opacity: 1; }
       }
     </style>
   </head>
   <body>
-    <div id="boot-splash" aria-label="JEE Planner loading">
+    <div id="boot-splash" aria-label="RankUp loading">
       <div class="boot-card">
-        <svg class="boot-mark" viewBox="0 0 128 128" aria-hidden="true">
-          <rect width="128" height="128" rx="28" fill="#101017"/>
-          <path d="M36 20h28v48c0 11 6 17 16 17s16-6 16-17V20h16v52c0 22-12 36-32 36S48 94 48 73V46H36z" fill="#fff"/>
-          <path d="M56 27h29L70 52h11L50 101l7-34H45z" fill="#FF2D3D"/>
-          <path d="M30 109h68v6H30z" fill="#FF2D3D"/>
-        </svg>
-        <div class="boot-title">JEE Planner</div>
-        <div class="boot-subtitle">JEE 2027 · Study OS</div>
+        <div class="boot-glow" aria-hidden="true"></div>
+        <img class="boot-mark" id="boot-mark" src="icons/classic.svg" alt="" />
+        <div class="boot-title">RankUp</div>
+        <div class="boot-subtitle">Study OS</div>
         <div class="boot-line" aria-hidden="true"></div>
       </div>
     </div>
+    <script>
+      (function () {
+        try {
+          var saved = JSON.parse(localStorage.getItem('jee-planner-storage') || '{}');
+          var id = saved && saved.state && saved.state.appIcon;
+          if (id && /^[a-z]+$/.test(id)) {
+            document.getElementById('boot-mark').src = 'icons/' + id + '.svg';
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <div id="root"></div>
     <script>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import useStore from '../store/useStore';
+import { getAppIcon } from '../lib/appIcons';
 import { formatDateShort } from '../utils/helpers';
 import {
   Home, Calendar, BookOpen, GraduationCap, BarChart3, List, Settings2,
@@ -21,7 +22,7 @@ const navItems = [
 export default function Sidebar({ mobile }) {
   const {
     currentPage, setPage, setSidebarOpen,
-    setBatchModalOpen, settings, dashboard,
+    setBatchModalOpen, settings, dashboard, appIcon,
   } = useStore();
   const [desktopVisible, setDesktopVisible] = useState(true);
 
@@ -38,14 +39,16 @@ export default function Sidebar({ mobile }) {
     <aside className={`${mobile ? 'flex h-full' : desktopVisible ? 'hidden lg:flex' : 'hidden'} fixed top-0 left-0 h-screen w-[var(--sidebar-width)] flex-col bg-white dark:bg-[#1a1c2b] border-r border-[var(--color-border)] dark:border-[#2c2f40] z-50 transition-all duration-200`}>
       <div className="p-4 border-b border-[var(--color-border)] dark:border-[#2c2f40]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-indigo-500/25 shrink-0">
-            JEE
-          </div>
+          <img
+            src={getAppIcon(appIcon).src}
+            alt="RankUp"
+            className="w-10 h-10 rounded-xl shadow-lg shadow-black/25 shrink-0"
+          />
           <div className="min-w-0 flex-1">
             <h1 className="font-bold text-[14.5px] text-gray-900 dark:text-white leading-tight truncate">
-              Lecture Planner
+              RankUp
             </h1>
-            <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">Study Engine</p>
+            <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">Study OS</p>
           </div>
         </div>
       </div>

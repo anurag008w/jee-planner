@@ -557,6 +557,8 @@ const useStore = create(
         routineLog: {},
         // Adaptive plan (learns from real behavior; every piece is toggleable)
         adaptive: DEFAULT_ADAPTIVE,
+        // Chosen premium app icon (see Settings -> App icon)
+        appIcon: 'classic',
         // First-time quick setup: runs once on a fresh install only
         setupDone: false,
         // One-day "start my day now" overrides: { 'YYYY-MM-DD': 'HH:MM' }
@@ -567,6 +569,7 @@ const useStore = create(
         routineClassRemoved: false,
         setAdaptive: (patch) =>
           set((s) => ({ adaptive: { ...DEFAULT_ADAPTIVE, ...(s.adaptive || {}), ...patch } })),
+        setAppIcon: (id) => set({ appIcon: id }),
         setSetupDone: (done) => set({ setupDone: !!done }),
         startDayNow: (date) =>
           set((s) => {
@@ -1531,6 +1534,7 @@ const useStore = create(
         routineEnriched: state.routineEnriched,
         routineClassRemoved: state.routineClassRemoved,
         adaptive: state.adaptive,
+        appIcon: state.appIcon,
         setupDone: state.setupDone,
         dayStartOverrides: state.dayStartOverrides,
       }),
