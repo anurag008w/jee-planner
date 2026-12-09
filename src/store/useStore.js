@@ -5,7 +5,7 @@ import mission100Dataset from '../data/mission100Dataset.json' with { type: 'jso
 import mhBoardDataset from '../data/mhBoardDataset.json' with { type: 'json' };
 import { computeResolvedSchedule, getSundaysBetween, getSaturdaysBetween, COMMON_HOLIDAYS } from './scheduleEngine.js';
 import { getToday, detectChapterClass } from '../utils/helpers.js';
-import { DEFAULT_ROUTINE, DEFAULT_SUNDAY_ROUTINE, buildRoutineForHours, enrichRoutine, removeAutoClassBlock } from './routine.js';
+import { DEFAULT_ROUTINE, DEFAULT_SUNDAY_ROUTINE, buildRoutineForHours, buildSundayRoutineForHours, enrichRoutine, removeAutoClassBlock } from './routine.js';
 import { DEFAULT_ADAPTIVE } from './adaptive.js';
 import { shiftLecturesToStartDate, shiftSundayOffDays, getNextStudyDate } from './scheduleDateUtils.js';
 import {
@@ -584,6 +584,7 @@ const useStore = create(
         applyQuickSetup: ({ batchId, wakeTime, studyHours }) => {
           set({
             routine: buildRoutineForHours(wakeTime, studyHours),
+            routineSunday: buildSundayRoutineForHours(wakeTime, studyHours),
             setupDone: true,
           });
           const s = get();

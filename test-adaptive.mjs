@@ -1,4 +1,4 @@
-import { logStatus, buildTimeline, buildRoutineForHours, DEFAULT_ROUTINE, DEFAULT_SUNDAY_ROUTINE, fitBlocksToDay, enrichRoutine, removeAutoClassBlock } from './src/store/routine.js';
+import { logStatus, buildTimeline, buildRoutineForHours, buildSundayRoutineForHours, DEFAULT_ROUTINE, DEFAULT_SUNDAY_ROUTINE, fitBlocksToDay, enrichRoutine, removeAutoClassBlock } from './src/store/routine.js';
 import { analyzeBehavior, practiceMinutes, honestFinishDate, DEFAULT_ADAPTIVE } from './src/store/adaptive.js';
 
 let failures = 0;
@@ -26,11 +26,21 @@ const tlBase = buildTimeline(DEFAULT_ROUTINE);
 check('no override uses wake time', tlBase[0].start === '08:00');
 check('default routine has a practice block', DEFAULT_ROUTINE.blocks.some(b => b.type === 'practice'));
 
-// --- buildRoutineForHours ---
-check('3h -> 1 study block', buildRoutineForHours('09:00', 3).blocks.filter(b => b.type === 'study').length === 1);
-check('6h -> 2 study blocks', buildRoutineForHours('09:00', 6).blocks.filter(b => b.type === 'study').length === 2);
-check('9h -> 3 study blocks', buildRoutineForHours('09:00', 9).blocks.filter(b => b.type === 'study').length === 3);
+// --- buildRoutineForHours / buildSundayRoutineForHours ---
+const studyMin = (r) => r.blocks.filter(b => b.type === 'study').reduce((a, b) => a + b.minutes, 0);
+const dayMin = (r) => r.blocks.reduce((a, b) => a + b.minutes, 0);
+check('3h -> ~3h study', studyMin(buildRoutineForHours('09:00', 3)) === 180, `${studyMin(buildRoutineForHours('09:00', 3))} min`);
+check('6h -> ~6h study', studyMin(buildRoutineForHours('09:00', 6)) === 360, `${studyMin(buildRoutineForHours('09:00', 6))} min`);
+check('8h -> ~8.5h study', studyMin(buildRoutineForHours('09:00', 8)) === 510, `${studyMin(buildRoutineForHours('09:00', 8))} min`);
+check('10h -> 10h study', studyMin(buildRoutineForHours('09:00', 10)) === 600, `${studyMin(buildRoutineForHours('09:00', 10))} min`);
+check('every bucket fits before midnight from 8 AM', [3, 6, 8, 10].every((h) => 480 + dayMin(buildRoutineForHours('08:00', h)) < 1440));
+check('heavier days shrink support blocks', dayMin(buildRoutineForHours('08:00', 10)) - studyMin(buildRoutineForHours('08:00', 10)) < dayMin(buildRoutineForHours('08:00', 3)) - studyMin(buildRoutineForHours('08:00', 3)));
 check('wizard template keeps wake time', buildRoutineForHours('11:15', 6).wakeTime === '11:15');
+const sundayMin = (r) => r.blocks.filter(b => b.type === 'revision' || b.type === 'practice').reduce((a, b) => a + b.minutes, 0);
+check('sunday scales with choice', sundayMin(buildSundayRoutineForHours('08:00', 3)) === 135 && sundayMin(buildSundayRoutineForHours('08:00', 10)) === 390);
+check('sunday has no study blocks', buildSundayRoutineForHours('08:00', 10).blocks.every(b => b.type !== 'study'));
+check('sunday wakes one hour later', buildSundayRoutineForHours('08:00', 6).wakeTime === '09:00');
+check('sunday fits before midnight', [3, 6, 8, 10].every((h) => 540 + dayMin(buildSundayRoutineForHours('08:00', h)) < 1440));
 check('wizard template always has practice', buildRoutineForHours('09:00', 3).blocks.some(b => b.type === 'practice'));
 
 // --- analyzeBehavior: inactive days ---

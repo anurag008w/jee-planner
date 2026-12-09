@@ -111,37 +111,72 @@ export function logStatus(entry) {
   return entry.status || null;
 }
 
-// Build a starter routine for the quick setup: study hours decide how many
-// study blocks the day gets. Everything still reflows from the wake time.
+// Build a starter routine for the quick setup: the chosen study hours decide
+// the study blocks. Each bucket's study blocks actually total its hours
+// (2-4 -> ~3h, 5-7 -> ~6h, 8-9 -> ~8.5h, 10+ -> 10h), support blocks scale
+// down on heavier days, and every bucket fits before midnight from 8 AM.
+const PLAN_BUCKETS = [
+  { max: 4, study: [90, 90], practice: 45, revision: 90, work: 60, free: 60, eveBreak: 45, tea: 0 },
+  { max: 7, study: [180, 180], practice: 45, revision: 90, work: 60, free: 60, eveBreak: 45, tea: 0 },
+  { max: 9, study: [180, 180, 150], practice: 45, revision: 60, work: 30, free: 30, eveBreak: 30, tea: 15 },
+  { max: Infinity, study: [150, 150, 150, 150], practice: 30, revision: 60, work: 15, free: 15, eveBreak: 30, tea: 15 },
+];
+
+const planBucket = (hours) => PLAN_BUCKETS.find((b) => (Number(hours) || 6) <= b.max);
+
 export function buildRoutineForHours(wakeTime, hours) {
-  const h = Number(hours) || 6;
-  const studyBlocks = h <= 4 ? 1 : h <= 7 ? 2 : 3;
-  const study = Array.from({ length: studyBlocks }, (_, i) => ({
+  const t = planBucket(hours);
+  const study = t.study.map((minutes, i) => ({
     id: `study-${i + 1}`,
     label: i === 0 ? 'Study Block 1 — hardest lecture' : `Study Block ${i + 1}`,
     type: 'study',
-    minutes: 150,
+    minutes,
     slot: i + 1,
   }));
+  const afterLunch = [];
+  study.slice(1).forEach((b, i) => {
+    afterLunch.push(b);
+    if (t.tea && i === 0 && study.length > 2) {
+      afterLunch.push({ id: `tea-${i + 1}`, label: 'Tea break', type: 'break', minutes: t.tea });
+    }
+  });
   const blocks = [
     { id: 'wake', label: 'Wake up & freshen up', type: 'morning', minutes: 30 },
     { id: 'breakfast', label: 'Breakfast', type: 'meal', minutes: 30 },
     study[0],
-    ...(study.length > 1
-      ? [
-          { id: 'lunch', label: 'Lunch & rest', type: 'meal', minutes: 60 },
-          ...study.slice(1),
-        ]
-      : []),
-    { id: 'practice-1', label: 'Practice — PYQs & DPP', type: 'practice', minutes: 45 },
-    { id: 'evening-break', label: 'Evening break / walk', type: 'break', minutes: 45 },
-    { id: 'work-1', label: 'Work / pending tasks', type: 'work', minutes: 60 },
-    { id: 'revision', label: 'Revision & backlog catch-up', type: 'revision', minutes: 90 },
+    { id: 'lunch', label: 'Lunch & rest', type: 'meal', minutes: 60 },
+    ...afterLunch,
+    { id: 'practice-1', label: 'Practice — PYQs & DPP', type: 'practice', minutes: t.practice },
+    { id: 'evening-break', label: 'Evening break / walk', type: 'break', minutes: t.eveBreak },
+    { id: 'work-1', label: 'Work / pending tasks', type: 'work', minutes: t.work },
+    { id: 'revision', label: 'Revision & backlog catch-up', type: 'revision', minutes: t.revision },
     { id: 'dinner', label: 'Dinner', type: 'meal', minutes: 45 },
-    { id: 'free', label: 'Free time / chill', type: 'free', minutes: 60 },
+    { id: 'free', label: 'Free time / chill', type: 'free', minutes: t.free },
     { id: 'sleep', label: 'Wind down & plan tomorrow', type: 'sleep', minutes: 20 },
   ];
   return { wakeTime: wakeTime || DEFAULT_ROUTINE.wakeTime, blocks };
+}
+
+// Sunday scales with the same choice but stays the lighter day: revision and
+// practice only, no lecture blocks, one hour later wake.
+const SUNDAY_STUDY = { light: [90, 45], normal: [150, 120], heavy: [180, 150], extreme: [210, 180] };
+
+export function buildSundayRoutineForHours(wakeTime, hours) {
+  const h = Number(hours) || 6;
+  const key = h <= 4 ? 'light' : h <= 7 ? 'normal' : h <= 9 ? 'heavy' : 'extreme';
+  const [revision, practice] = SUNDAY_STUDY[key];
+  const base = timeToMinutes(wakeTime || DEFAULT_ROUTINE.wakeTime) + 60;
+  const blocks = [
+    { id: 'wake', label: 'Wake up & freshen up', type: 'morning', minutes: 30 },
+    { id: 'breakfast', label: 'Breakfast', type: 'meal', minutes: 30 },
+    { id: 'revision', label: 'Revision - this week', type: 'revision', minutes: revision },
+    { id: 'lunch', label: 'Lunch & rest', type: 'meal', minutes: 60 },
+    { id: 'practice-1', label: 'Practice - PYQs & 20-Q test', type: 'practice', minutes: practice },
+    { id: 'evening-break', label: 'Evening break / walk', type: 'break', minutes: 45 },
+    { id: 'free', label: 'Free time / chill', type: 'free', minutes: 90 },
+    { id: 'sleep', label: 'Wind down & plan the week', type: 'sleep', minutes: 20 },
+  ];
+  return { wakeTime: minutesToTime(base), blocks };
 }
 
 // Fit a day into the hours left before midnight. Full-length blocks started
