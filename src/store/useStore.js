@@ -5,7 +5,8 @@ import mission100Dataset from '../data/mission100Dataset.json' with { type: 'jso
 import mhBoardDataset from '../data/mhBoardDataset.json' with { type: 'json' };
 import { computeResolvedSchedule, getSundaysBetween, getSaturdaysBetween, COMMON_HOLIDAYS } from './scheduleEngine.js';
 import { getToday, detectChapterClass } from '../utils/helpers.js';
-import { DEFAULT_ROUTINE } from './routine.js';
+import { DEFAULT_ROUTINE, buildRoutineForHours } from './routine.js';
+import { DEFAULT_ADAPTIVE } from './adaptive.js';
 import { shiftLecturesToStartDate, shiftSundayOffDays, getNextStudyDate } from './scheduleDateUtils.js';
 import {
   buildLecturesWithExtras,
@@ -552,6 +553,39 @@ const useStore = create(
         // Device-local daily routine (adjustable schedule: blocks reflow from wake time)
         routine: DEFAULT_ROUTINE,
         routineLog: {},
+        // Adaptive plan (learns from real behavior; every piece is toggleable)
+        adaptive: DEFAULT_ADAPTIVE,
+        // First-time quick setup: runs once on a fresh install only
+        setupDone: false,
+        // One-day "start my day now" overrides: { 'YYYY-MM-DD': 'HH:MM' }
+        dayStartOverrides: {},
+        setAdaptive: (patch) =>
+          set((s) => ({ adaptive: { ...DEFAULT_ADAPTIVE, ...(s.adaptive || {}), ...patch } })),
+        setSetupDone: (done) => set({ setupDone: !!done }),
+        startDayNow: (date) =>
+          set((s) => {
+            const n = new Date();
+            const hhmm = `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`;
+            return { dayStartOverrides: { ...(s.dayStartOverrides || {}), [date]: hhmm } };
+          }),
+        clearDayStart: (date) =>
+          set((s) => {
+            const next = { ...(s.dayStartOverrides || {}) };
+            delete next[date];
+            return { dayStartOverrides: next };
+          }),
+        // Quick setup: pick the batch and seed the routine from wake time + hours
+        applyQuickSetup: ({ batchId, wakeTime, studyHours }) => {
+          set({
+            routine: buildRoutineForHours(wakeTime, studyHours),
+            setupDone: true,
+          });
+          const s = get();
+          if (batchId && s.batches && s.batches[batchId]) {
+            if (!s.defaultBatchId || !s.batches[s.defaultBatchId]) set({ defaultBatchId: batchId });
+            get().setActiveBatch(batchId);
+          }
+        },
         setRoutineWakeTime: (wakeTime) =>
           set((s) => ({ routine: { ...s.routine, wakeTime } })),
         updateRoutineBlock: (id, patch) =>
@@ -571,6 +605,16 @@ const useStore = create(
               ],
             },
           })),
+        addPracticeBlock: () =>
+          set((s) => ({
+            routine: {
+              ...s.routine,
+              blocks: [
+                ...(s.routine?.blocks || []),
+                { id: `practice-${Date.now()}`, label: 'Practice — PYQs & DPP', type: 'practice', minutes: 45 },
+              ],
+            },
+          })),
         removeRoutineBlock: (id) =>
           set((s) => ({
             routine: { ...s.routine, blocks: (s.routine?.blocks || []).filter((b) => b.id !== id) },
@@ -580,8 +624,10 @@ const useStore = create(
           set((s) => {
             const dayLog = { ...((s.routineLog || {})[date] || {}) };
             const cur = dayLog[blockId];
-            if (!cur) dayLog[blockId] = 'done';
-            else if (cur === 'done') dayLog[blockId] = 'missed';
+            const curStatus = !cur ? null : typeof cur === 'string' ? cur : cur.status;
+            const at = new Date().toISOString();
+            if (!curStatus) dayLog[blockId] = { status: 'done', at };
+            else if (curStatus === 'done') dayLog[blockId] = { status: 'missed', at };
             else delete dayLog[blockId];
             return { routineLog: { ...(s.routineLog || {}), [date]: dayLog } };
           }),
@@ -1425,10 +1471,15 @@ const useStore = create(
         sync: state.sync,
         routine: state.routine,
         routineLog: state.routineLog,
+        adaptive: state.adaptive,
+        setupDone: state.setupDone,
+        dayStartOverrides: state.dayStartOverrides,
       }),
-      version: 9,
+      version: 10,
       migrate: (persisted) => {
         const base = persisted || {};
+        // Anyone with stored data has already used the app: never show setup.
+        if (base.setupDone === undefined) base.setupDone = true;
         // If persisted data already has batches, retain them and ensure inbuilt batches exist
         if (base.batches && typeof base.batches === 'object') {
           if (base.batches[DEFAULT_BATCH_ID]) {

@@ -7,6 +7,7 @@ import SearchModal from './components/SearchModal';
 import LectureModal from './components/LectureModal';
 import SyncModal from './components/SyncModal';
 import BatchModal from './components/BatchModal';
+import SetupWizard from './components/SetupWizard';
 import TodayPage from './pages/TodayPage';
 import RoutinePage from './pages/RoutinePage';
 import CalendarPage from './pages/CalendarPage';
@@ -31,7 +32,7 @@ const pages = {
 };
 
 export default function App() {
-  const { theme, searchOpen, selectedLecture, sidebarOpen, currentPage, syncOpen, batchModalOpen } = useStore();
+  const { theme, searchOpen, selectedLecture, sidebarOpen, currentPage, syncOpen, batchModalOpen, setupDone } = useStore();
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
   const promptedRef = useRef(false);
 
@@ -75,6 +76,7 @@ export default function App() {
       {selectedLecture && <LectureModal />}
       {syncOpen && <SyncModal />}
       {batchModalOpen && <BatchModal />}
+      {!setupDone && <SetupWizard />}
     </div>
   );
 }

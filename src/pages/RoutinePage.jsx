@@ -1,17 +1,19 @@
 import { useMemo, useState } from 'react';
 import useStore from '../store/useStore';
-import { getToday, formatDateFull } from '../utils/helpers';
-import { buildTimeline, formatTime12, ROUTINE_TYPES } from '../store/routine';
+import { getToday, formatDateFull, formatDateShort } from '../utils/helpers';
+import { buildTimeline, formatTime12, ROUTINE_TYPES, logStatus } from '../store/routine';
 import { computePace } from '../store/pace';
+import { analyzeBehavior, practiceMinutes, honestFinishDate, DEFAULT_ADAPTIVE } from '../store/adaptive';
 import {
   Sunrise, BookOpen, Brain, UtensilsCrossed, Coffee, Sparkles, BedDouble, Zap,
-  Check, X, Plus, Trash2, RotateCcw, TrendingUp, Target, Flame,
-  AlertTriangle, CheckCircle2, ChevronRight, Pencil, Gauge,
+  Check, X, Plus, Trash2, RotateCcw, Target, Flame, PenLine,
+  AlertTriangle, CheckCircle2, ChevronRight, Pencil, Gauge, Play, Heart, Lightbulb,
 } from 'lucide-react';
 
 const TYPE_META = {
   morning: { icon: Sunrise, chip: 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300' },
   study: { icon: BookOpen, chip: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300' },
+  practice: { icon: PenLine, chip: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300' },
   revision: { icon: Brain, chip: 'bg-purple-100 text-purple-700 dark:bg-purple-500/15 dark:text-purple-300' },
   meal: { icon: UtensilsCrossed, chip: 'bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300' },
   break: { icon: Coffee, chip: 'bg-teal-100 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300' },
@@ -22,18 +24,65 @@ const TYPE_META = {
 
 const TYPE_LABEL = Object.fromEntries(ROUTINE_TYPES.map(t => [t.id, t.label]));
 
+const addDays = (dateStr, n) => {
+  const d = new Date(`${dateStr}T00:00:00`);
+  d.setDate(d.getDate() + n);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+// Unique "Subject — Chapter" lines from a day's planned lectures.
+function chapterLines(dayLectures) {
+  const seen = new Set();
+  const lines = [];
+  (dayLectures || []).forEach((l) => {
+    const key = `${l.subject}|${l.chapterName || ''}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    lines.push(`${l.subject}${l.chapterName ? ` — ${l.chapterName}` : ''}`);
+  });
+  return lines;
+}
+
 export default function RoutinePage() {
   const {
     routine, routineLog, schedule, settings, lectures, completions,
+    batches, activeBatchId, adaptive, dayStartOverrides,
     setSelectedLecture, setPage,
-    setRoutineWakeTime, updateRoutineBlock, addRoutineBlock, removeRoutineBlock,
-    resetRoutine, cycleRoutineBlockStatus,
+    setRoutineWakeTime, updateRoutineBlock, addRoutineBlock, addPracticeBlock, removeRoutineBlock,
+    resetRoutine, cycleRoutineBlockStatus, startDayNow, clearDayStart,
   } = useStore();
   const [editOpen, setEditOpen] = useState(false);
+  const [showFullDay, setShowFullDay] = useState(false);
+  const [dismissedWakeTip, setDismissedWakeTip] = useState(false);
 
   const today = schedule.today || getToday();
-  const timeline = useMemo(() => buildTimeline(routine), [routine]);
+  const completionDates = batches?.[activeBatchId]?.completionDates || {};
+  const adaptiveCfg = { ...DEFAULT_ADAPTIVE, ...(adaptive || {}) };
+  const adaptiveOn = adaptiveCfg.enabled !== false;
+
+  const behavior = useMemo(
+    () => analyzeBehavior({ routine, routineLog, completionDates, settings, today }),
+    [routine, routineLog, completionDates, settings, today]
+  );
+
+  // Effective routine: practice blocks take the auto-sized length when that
+  // feature is on; the stored template itself is never rewritten.
+  const effectiveRoutine = useMemo(() => {
+    if (!adaptiveOn || !adaptiveCfg.practiceAutoSize) return routine;
+    const mins = practiceMinutes(routine, routineLog, settings.offDays || [], today);
+    return {
+      ...routine,
+      blocks: (routine.blocks || []).map((b) =>
+        b.type === 'practice' ? { ...b, minutes: mins } : b
+      ),
+    };
+  }, [adaptiveOn, adaptiveCfg.practiceAutoSize, routine, routineLog, settings.offDays, today]);
+
+  const dayStart = (dayStartOverrides || {})[today] || '';
+  const timeline = useMemo(() => buildTimeline(effectiveRoutine, dayStart || undefined), [effectiveRoutine, dayStart]);
   const dayLog = (routineLog && routineLog[today]) || {};
+  const statusOf = (id) => logStatus(dayLog[id]);
+
   const todayPlan = (schedule.dayMap && schedule.dayMap[today]) || [];
   const lectureBySlot = useMemo(() => {
     const map = {};
@@ -48,10 +97,58 @@ export default function RoutinePage() {
     [lectures, completions, schedule, settings]
   );
 
+  // Rescue / comeback mode: 2+ fully inactive days and the feature is on.
+  const rescueActive = adaptiveOn && adaptiveCfg.rescueDay && behavior.inactiveDays >= 2;
+
+  // Next up: oldest backlog lecture first, else today's first unfinished one.
+  const nextLecture = useMemo(() => {
+    const backlog = (schedule.backlogList || [])[0];
+    if (backlog) return backlog;
+    return todayPlan.find((l) => completions[l.id] !== 'completed') || null;
+  }, [schedule.backlogList, todayPlan, completions]);
+
+  // Practice content: drill today's chapters. Revision: yesterday + last week.
+  const practiceChapters = useMemo(() => chapterLines(todayPlan), [todayPlan]);
+  const revisionChapters = useMemo(() => {
+    const yesterday = chapterLines((schedule.dayMap || {})[addDays(today, -1)]);
+    const lastWeek = chapterLines((schedule.dayMap || {})[addDays(today, -7)]);
+    return [...new Set([...yesterday, ...lastWeek])];
+  }, [schedule.dayMap, today]);
+
+  // Honest pacing: real pace far below the plan's required pace.
+  const honestFinish = useMemo(() => {
+    if (!adaptiveOn || !adaptiveCfg.honestPacing) return null;
+    if (behavior.avgPerDay <= 0) return null;
+    if (pace.remaining <= 0) return null;
+    if (pace.requiredPace <= behavior.avgPerDay * 1.3) return null;
+    return honestFinishDate(pace.remaining, behavior.avgPerDay, settings.offDays || [], today);
+  }, [adaptiveOn, adaptiveCfg.honestPacing, behavior.avgPerDay, pace.remaining, pace.requiredPace, settings.offDays, today]);
+
+  // Learned start time suggestion (needs 3+ days of marked blocks).
+  const wakeTip = useMemo(() => {
+    if (!adaptiveOn || !adaptiveCfg.timelineLearning || dismissedWakeTip) return null;
+    if (behavior.learnedStartMin == null) return null;
+    const current = (() => {
+      const [h, m] = String(routine.wakeTime || '08:00').split(':').map(Number);
+      return (h || 0) * 60 + (m || 0);
+    })();
+    if (Math.abs(behavior.learnedStartMin - current) < 45) return null;
+    const hh = String(Math.floor(behavior.learnedStartMin / 60)).padStart(2, '0');
+    const mm = String(behavior.learnedStartMin % 60).padStart(2, '0');
+    return `${hh}:${mm}`;
+  }, [adaptiveOn, adaptiveCfg.timelineLearning, dismissedWakeTip, behavior.learnedStartMin, routine.wakeTime]);
+
   const now = new Date();
   const nowMin = now.getHours() * 60 + now.getMinutes();
-  const doneCount = timeline.filter(b => dayLog[b.id] === 'done').length;
-  const missedCount = timeline.filter(b => dayLog[b.id] === 'missed').length;
+
+  const visibleTimeline = useMemo(() => {
+    if (!rescueActive || showFullDay) return timeline;
+    const core = timeline.filter((b) => (b.type === 'study' && Number(b.slot) === 1) || b.type === 'practice');
+    return core.length ? core : timeline;
+  }, [rescueActive, showFullDay, timeline]);
+
+  const doneCount = visibleTimeline.filter(b => statusOf(b.id) === 'done').length;
+  const missedCount = visibleTimeline.filter(b => statusOf(b.id) === 'missed').length;
 
   return (
     <div className="space-y-6 pb-4">
@@ -62,14 +159,76 @@ export default function RoutinePage() {
           <h1 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white truncate">Daily Routine</h1>
         </div>
         <p className="text-[14px] text-gray-500 dark:text-gray-400 ml-[34px]">
-          {formatDateFull(today)} — day starts at {formatTime12(routine.wakeTime)}
+          {formatDateFull(today)} — day starts at {formatTime12(dayStart || routine.wakeTime)}
         </p>
+        <div className="ml-[34px] mt-2 flex items-center gap-2 flex-wrap">
+          {dayStart ? (
+            <>
+              <span className="text-[10.5px] font-bold px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
+                Day started at {formatTime12(dayStart)}
+              </span>
+              <button onClick={() => clearDayStart(today)} className="text-[10.5px] font-semibold text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                Reset to {formatTime12(routine.wakeTime)}
+              </button>
+            </>
+          ) : (
+            <button
+              onClick={() => startDayNow(today)}
+              className="btn btn-secondary px-3 py-1.5 text-[11px] flex items-center gap-1.5"
+            >
+              <Play size={11} /> Start my day now
+            </button>
+          )}
+        </div>
       </div>
+
+      {/* Comeback day: 2+ inactive days -> today shrinks to one small win */}
+      {rescueActive && (
+        <div className="animate-fadeIn rounded-2xl border border-emerald-200 dark:border-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/[.07] p-4">
+          <div className="flex items-start gap-2.5">
+            <Heart size={16} className="text-emerald-500 shrink-0 mt-0.5" />
+            <div className="min-w-0 flex-1">
+              <p className="text-[13px] font-bold text-emerald-800 dark:text-emerald-200">Comeback day</p>
+              <p className="text-[11.5px] text-emerald-700/90 dark:text-emerald-300/90 leading-relaxed mt-1">
+                {behavior.inactiveDays} day{behavior.inactiveDays === 1 ? '' : 's'} paused — that happens. Today is not about catching up, it is about restarting: one lecture and one short practice. That is a full win.
+              </p>
+              {!showFullDay && (
+                <button
+                  onClick={() => setShowFullDay(true)}
+                  className="mt-2 text-[11px] font-semibold text-emerald-600 dark:text-emerald-300 hover:underline"
+                >
+                  Show the full day anyway
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Next up: the one action that matters right now */}
+      {nextLecture && (
+        <button
+          onClick={() => setSelectedLecture(nextLecture)}
+          className="animate-fadeIn stagger-1 w-full text-left card-surface p-4 flex items-center gap-3 hover:shadow-md transition-shadow duration-200 ring-1 ring-indigo-100 dark:ring-indigo-500/20"
+        >
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white grid place-items-center shadow-lg shrink-0">
+            <Play size={16} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-500">Next up</p>
+            <p className="text-[13px] font-semibold text-gray-900 dark:text-white truncate">
+              {nextLecture.subject}{nextLecture.chapterName ? ` — ${nextLecture.chapterName}` : ''}{nextLecture.lectureNumber ? ` · L${nextLecture.lectureNumber}` : ''}
+            </p>
+            <p className="text-[10.5px] text-gray-400 mt-0.5">Backlog first, oldest pending lecture. No deciding needed.</p>
+          </div>
+          <ChevronRight size={16} className="text-indigo-400 shrink-0" />
+        </button>
+      )}
 
       {/* Stat cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 animate-fadeIn stagger-1">
         <StatCard icon={<Sunrise size={18} />} label="Wake up" value={formatTime12(routine.wakeTime)} sub="editable below" color="from-amber-500 to-orange-500" />
-        <StatCard icon={<CheckCircle2 size={18} />} label="Blocks today" value={`${doneCount}/${timeline.length}`} sub={missedCount ? `${missedCount} missed` : 'tap a block to mark it'} color="from-emerald-500 to-teal-500" />
+        <StatCard icon={<CheckCircle2 size={18} />} label="Blocks today" value={`${doneCount}/${visibleTimeline.length}`} sub={missedCount ? `${missedCount} missed` : 'tap a block to mark it'} color="from-emerald-500 to-teal-500" />
         <StatCard icon={<Flame size={18} />} label="Behind" value={pace.backlog} sub={pace.backlog === 1 ? 'lecture pending' : 'lectures pending'} color={pace.backlog > 0 ? 'from-red-500 to-rose-500' : 'from-gray-400 to-gray-500'} />
         <StatCard icon={<Gauge size={18} />} label="Needed pace" value={pace.remaining === 0 ? 'Done' : `${pace.requiredPace.toFixed(1)}/day`} sub={`your pace ${pace.currentPace.toFixed(1)}/day`} color="from-blue-500 to-cyan-500" />
       </div>
@@ -80,19 +239,19 @@ export default function RoutinePage() {
           <Target size={16} className="text-indigo-500" />
           Today's Blocks
           <span className="ml-auto text-[10.5px] font-bold px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-300 whitespace-nowrap">
-            {doneCount + missedCount} of {timeline.length} marked
+            {doneCount + missedCount} of {visibleTimeline.length} marked
           </span>
         </h3>
         <div className="space-y-3">
-          {timeline.map((block, idx) => {
+          {visibleTimeline.map((block, idx) => {
             const meta = TYPE_META[block.type] || TYPE_META.custom;
             const Icon = meta.icon;
-            const status = dayLog[block.id];
+            const status = statusOf(block.id);
             const isNow = nowMin >= block.startMin && nowMin < block.endMin;
             const lecture = block.type === 'study' && block.slot ? lectureBySlot[Number(block.slot)] : null;
             return (
               <div key={block.id} className="relative pl-8">
-                {idx < timeline.length - 1 && (
+                {idx < visibleTimeline.length - 1 && (
                   <div className="absolute left-[11px] top-12 bottom-0 w-0.5 bg-gray-200 dark:bg-white/10" />
                 )}
                 <div className={`absolute left-0 top-4 w-6 h-6 rounded-full border-2 flex items-center justify-center ${
@@ -132,6 +291,22 @@ export default function RoutinePage() {
                       {block.type === 'study' && block.slot && !lecture && (
                         <p className="mt-2 text-[10.5px] text-gray-400 dark:text-gray-500 italic">No lecture in slot {block.slot} today — use this block for revision or backlog.</p>
                       )}
+                      {block.type === 'practice' && practiceChapters.length > 0 && (
+                        <div className="mt-2 px-3 py-2 rounded-xl bg-cyan-50 dark:bg-cyan-500/[.07] border border-cyan-100 dark:border-cyan-500/20">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-300 mb-1">Drill today's chapters</p>
+                          {practiceChapters.slice(0, 3).map((line) => (
+                            <p key={line} className="text-[11px] text-cyan-800 dark:text-cyan-200 truncate">• {line}</p>
+                          ))}
+                        </div>
+                      )}
+                      {block.type === 'revision' && revisionChapters.length > 0 && (
+                        <div className="mt-2 px-3 py-2 rounded-xl bg-purple-50 dark:bg-purple-500/[.07] border border-purple-100 dark:border-purple-500/20">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-300 mb-1">Revise: yesterday + last week</p>
+                          {revisionChapters.slice(0, 3).map((line) => (
+                            <p key={line} className="text-[11px] text-purple-800 dark:text-purple-200 truncate">• {line}</p>
+                          ))}
+                        </div>
+                      )}
                     </div>
                     <button
                       onClick={() => cycleRoutineBlockStatus(today, block.id)}
@@ -155,8 +330,62 @@ export default function RoutinePage() {
         <p className="text-[10.5px] text-gray-400 dark:text-gray-500 mt-3 px-1">Tap the circle to mark a block done, again for missed, once more to clear.</p>
       </div>
 
+      {/* Learned start time: one-tap suggestion, his call */}
+      {wakeTip && (
+        <div className="animate-fadeIn stagger-3 rounded-2xl border border-indigo-200 dark:border-indigo-500/25 bg-indigo-50 dark:bg-indigo-500/[.07] p-4">
+          <div className="flex items-start gap-2.5">
+            <Lightbulb size={15} className="text-indigo-500 shrink-0 mt-0.5" />
+            <div className="min-w-0 flex-1">
+              <p className="text-[12px] text-indigo-800 dark:text-indigo-200 leading-relaxed">
+                Your marks say you usually start around <b>{formatTime12(wakeTip)}</b>. Move the day start there so the timeline matches your real day?
+              </p>
+              <div className="mt-2 flex items-center gap-2">
+                <button
+                  onClick={() => { setRoutineWakeTime(wakeTip); setDismissedWakeTip(true); }}
+                  className="btn btn-primary px-3 py-1.5 text-[11px]"
+                >
+                  Yes, move it
+                </button>
+                <button
+                  onClick={() => setDismissedWakeTip(true)}
+                  className="btn btn-ghost px-3 py-1.5 text-[11px]"
+                >
+                  Not now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Honest pacing: plan vs the pace he actually keeps */}
+      {honestFinish && (
+        <div className="animate-fadeIn stagger-3 rounded-2xl border border-blue-200 dark:border-blue-500/25 bg-blue-50 dark:bg-blue-500/[.07] p-4">
+          <div className="flex items-start gap-2.5">
+            <Gauge size={15} className="text-blue-500 shrink-0 mt-0.5" />
+            <p className="text-[12px] text-blue-800 dark:text-blue-200 leading-relaxed">
+              The plan asks <b>{pace.requiredPace.toFixed(1)} lectures/day</b>, your real pace is <b>{behavior.avgPerDay.toFixed(1)}/day</b>. At your real pace you finish around <b>{formatDateShort(honestFinish)}</b>. A steady one-a-day beats a perfect plan that never starts.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Practice block missing: one-tap add, his call */}
+      {adaptiveOn && !behavior.hasPracticeBlock && (
+        <div className="animate-fadeIn stagger-3 rounded-2xl border border-cyan-200 dark:border-cyan-500/25 bg-cyan-50 dark:bg-cyan-500/[.07] p-4">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-[12px] text-cyan-800 dark:text-cyan-200 leading-relaxed">
+              No practice block in your routine yet. Daily practice is what converts lectures into marks.
+            </p>
+            <button onClick={addPracticeBlock} className="btn btn-primary px-3 py-1.5 text-[11px] shrink-0">
+              <Plus size={12} /> Add practice
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Recovery options: point at the planner's existing catch-up tools */}
-      {pace.backlog > 0 && (
+      {pace.backlog > 0 && !rescueActive && (
         <div className="animate-fadeIn stagger-3 rounded-2xl border border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/[.07] p-4">
           <div className="flex items-start gap-2">
             <AlertTriangle size={14} className="text-amber-500 shrink-0 mt-0.5" />

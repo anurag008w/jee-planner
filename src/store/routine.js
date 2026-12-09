@@ -7,6 +7,7 @@
 export const ROUTINE_TYPES = [
   { id: 'morning', label: 'Morning' },
   { id: 'study', label: 'Study' },
+  { id: 'practice', label: 'Practice' },
   { id: 'revision', label: 'Revision' },
   { id: 'meal', label: 'Meal' },
   { id: 'break', label: 'Break' },
@@ -23,6 +24,7 @@ export const DEFAULT_ROUTINE = {
     { id: 'study-1', label: 'Study Block 1 — hardest lecture', type: 'study', minutes: 150, slot: 1 },
     { id: 'lunch', label: 'Lunch & rest', type: 'meal', minutes: 60 },
     { id: 'study-2', label: 'Study Block 2', type: 'study', minutes: 150, slot: 2 },
+    { id: 'practice-1', label: 'Practice — PYQs & DPP', type: 'practice', minutes: 45 },
     { id: 'evening-break', label: 'Evening break / walk', type: 'break', minutes: 45 },
     { id: 'revision', label: 'Revision & backlog catch-up', type: 'revision', minutes: 90 },
     { id: 'dinner', label: 'Dinner', type: 'meal', minutes: 45 },
@@ -54,13 +56,51 @@ export function formatTime12(t) {
   return `${h}:${String(m).padStart(2, '0')} ${ampm}`;
 }
 
+// Routine log entries are { status: 'done' | 'missed', at: ISO string } so the
+// adaptive plan can learn real start times. Older entries are plain status
+// strings; logStatus reads both shapes.
+export function logStatus(entry) {
+  if (!entry) return null;
+  if (typeof entry === 'string') return entry;
+  return entry.status || null;
+}
+
+// Build a starter routine for the quick setup: study hours decide how many
+// study blocks the day gets. Everything still reflows from the wake time.
+export function buildRoutineForHours(wakeTime, hours) {
+  const h = Number(hours) || 6;
+  const studyBlocks = h <= 4 ? 1 : h <= 7 ? 2 : 3;
+  const study = Array.from({ length: studyBlocks }, (_, i) => ({
+    id: `study-${i + 1}`,
+    label: i === 0 ? 'Study Block 1 — hardest lecture' : `Study Block ${i + 1}`,
+    type: 'study',
+    minutes: 150,
+    slot: i + 1,
+  }));
+  const blocks = [
+    { id: 'wake', label: 'Wake up & freshen up', type: 'morning', minutes: 30 },
+    { id: 'breakfast', label: 'Breakfast', type: 'meal', minutes: 30 },
+    study[0],
+    ...(study.length > 1 ? [{ id: 'lunch', label: 'Lunch & rest', type: 'meal', minutes: 60 }, ...study.slice(1)] : []),
+    { id: 'practice-1', label: 'Practice — PYQs & DPP', type: 'practice', minutes: 45 },
+    { id: 'evening-break', label: 'Evening break / walk', type: 'break', minutes: 45 },
+    { id: 'revision', label: 'Revision & backlog catch-up', type: 'revision', minutes: 90 },
+    { id: 'dinner', label: 'Dinner', type: 'meal', minutes: 45 },
+    { id: 'free', label: 'Free time / chill', type: 'free', minutes: 60 },
+    { id: 'sleep', label: 'Wind down & plan tomorrow', type: 'sleep', minutes: 20 },
+  ];
+  return { wakeTime: wakeTime || DEFAULT_ROUTINE.wakeTime, blocks };
+}
+
 // Resolve each block to a clock range. A pinned block starts at its pinned
-// time; every other block starts where the previous one ended.
-export function buildTimeline(routine) {
+// time; every other block starts where the previous one ended. startOverride
+// (HH:MM) replaces the wake time for one day ("start my day now").
+export function buildTimeline(routine, startOverride) {
   const blocks = routine && routine.blocks && routine.blocks.length
     ? routine.blocks
     : DEFAULT_ROUTINE.blocks;
-  let cursor = timeToMinutes(routine && routine.wakeTime ? routine.wakeTime : DEFAULT_ROUTINE.wakeTime);
+  const base = startOverride || (routine && routine.wakeTime) || DEFAULT_ROUTINE.wakeTime;
+  let cursor = timeToMinutes(base);
   return blocks.map((b) => {
     const start = b.pinned ? timeToMinutes(b.pinned) : cursor;
     const end = start + (Number(b.minutes) || 0);

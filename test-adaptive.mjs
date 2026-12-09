@@ -1,0 +1,149 @@
+import { logStatus, buildTimeline, buildRoutineForHours, DEFAULT_ROUTINE } from './src/store/routine.js';
+import { analyzeBehavior, practiceMinutes, honestFinishDate, DEFAULT_ADAPTIVE } from './src/store/adaptive.js';
+
+let failures = 0;
+const check = (name, ok, extra = '') => {
+  console.log(`${ok ? 'PASS' : 'FAIL'} | ${name}${extra ? ' | ' + extra : ''}`);
+  if (!ok) failures++;
+};
+
+const TODAY = '2026-12-09';
+const day = (n) => { // n days before today
+  const d = new Date(`${TODAY}T00:00:00`);
+  d.setDate(d.getDate() - n);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+// --- logStatus shapes ---
+check('logStatus reads legacy string', logStatus('done') === 'done');
+check('logStatus reads object', logStatus({ status: 'missed', at: '2026-12-08T10:00:00Z' }) === 'missed');
+check('logStatus null-safe', logStatus(undefined) === null && logStatus(null) === null);
+
+// --- buildTimeline override ---
+const tl = buildTimeline(DEFAULT_ROUTINE, '13:30');
+check('day-start override shifts timeline', tl[0].start === '13:30', `first block starts ${tl[0].start}`);
+const tlBase = buildTimeline(DEFAULT_ROUTINE);
+check('no override uses wake time', tlBase[0].start === '08:00');
+check('default routine has a practice block', DEFAULT_ROUTINE.blocks.some(b => b.type === 'practice'));
+
+// --- buildRoutineForHours ---
+check('3h -> 1 study block', buildRoutineForHours('09:00', 3).blocks.filter(b => b.type === 'study').length === 1);
+check('6h -> 2 study blocks', buildRoutineForHours('09:00', 6).blocks.filter(b => b.type === 'study').length === 2);
+check('9h -> 3 study blocks', buildRoutineForHours('09:00', 9).blocks.filter(b => b.type === 'study').length === 3);
+check('wizard template keeps wake time', buildRoutineForHours('11:15', 6).wakeTime === '11:15');
+check('wizard template always has practice', buildRoutineForHours('09:00', 3).blocks.some(b => b.type === 'practice'));
+
+// --- analyzeBehavior: inactive days ---
+const none = analyzeBehavior({ routine: DEFAULT_ROUTINE, routineLog: {}, completionDates: {}, settings: { offDays: [] }, today: TODAY });
+check('empty history -> 30-day inactive streak (capped)', none.inactiveDays === 30, `got ${none.inactiveDays}`);
+
+const activeYesterday = analyzeBehavior({
+  routine: DEFAULT_ROUTINE,
+  routineLog: { [day(1)]: { wake: { status: 'done', at: `${day(1)}T09:00:00` } } },
+  completionDates: {},
+  settings: { offDays: [] },
+  today: TODAY,
+});
+check('block done yesterday breaks inactivity', activeYesterday.inactiveDays === 0);
+
+const lectureDone = analyzeBehavior({
+  routine: DEFAULT_ROUTINE,
+  routineLog: {},
+  completionDates: { L1: day(2) },
+  settings: { offDays: [] },
+  today: TODAY,
+});
+check('lecture completed 2 days ago -> 1 inactive day', lectureDone.inactiveDays === 1, `got ${lectureDone.inactiveDays}`);
+
+const offSkipped = analyzeBehavior({
+  routine: DEFAULT_ROUTINE,
+  routineLog: {},
+  completionDates: { L1: day(4) },
+  settings: { offDays: [day(2)] },
+  today: TODAY,
+});
+check('off days not counted as inactive', offSkipped.inactiveDays === 2, `got ${offSkipped.inactiveDays}`);
+
+// --- practice missed detection ---
+const practiceMissed = analyzeBehavior({
+  routine: DEFAULT_ROUTINE,
+  routineLog: { [day(1)]: { wake: 'done' }, [day(2)]: { 'practice-1': 'done' } },
+  completionDates: {},
+  settings: { offDays: [] },
+  today: TODAY,
+});
+check('practice missed counts consecutive days', practiceMissed.practiceMissedDays === 1, `got ${practiceMissed.practiceMissedDays}`);
+check('practice block detected in default routine', practiceMissed.hasPracticeBlock === true);
+
+const noPractice = analyzeBehavior({
+  routine: { wakeTime: '08:00', blocks: [{ id: 'a', label: 'A', type: 'study', minutes: 60 }] },
+  routineLog: {},
+  completionDates: {},
+  settings: { offDays: [] },
+  today: TODAY,
+});
+check('routine without practice block flags it', noPractice.hasPracticeBlock === false && noPractice.practiceMissedDays === 0);
+
+// --- learned start time (3+ samples) ---
+const mkLog = (days) => {
+  const log = {};
+  days.forEach(([n, hhmm]) => {
+    log[day(n)] = { wake: { status: 'done', at: `${day(n)}T${hhmm}:00` } };
+  });
+  return log;
+};
+const learned = analyzeBehavior({
+  routine: DEFAULT_ROUTINE,
+  routineLog: mkLog([[1, '12:30'], [2, '12:45'], [3, '12:15']]),
+  completionDates: {},
+  settings: { offDays: [] },
+  today: TODAY,
+});
+check('learned start time = median of first marks', learned.learnedStartMin === 12 * 60 + 30, `got ${learned.learnedStartMin}`);
+const tooFew = analyzeBehavior({
+  routine: DEFAULT_ROUTINE,
+  routineLog: mkLog([[1, '12:30'], [2, '12:45']]),
+  completionDates: {},
+  settings: { offDays: [] },
+  today: TODAY,
+});
+check('2 samples not enough to learn start time', tooFew.learnedStartMin === null);
+
+// --- average pace ---
+const pace = analyzeBehavior({
+  routine: DEFAULT_ROUTINE,
+  routineLog: {},
+  completionDates: { a: day(1), b: day(1), c: day(3) },
+  settings: { offDays: [] },
+  today: TODAY,
+});
+check('avg pace = completions per study day (3/14)', Math.abs(pace.avgPerDay - 3 / 14) < 1e-9, `got ${pace.avgPerDay}`);
+
+// --- practiceMinutes ladder ---
+// Unlogged days count as missed, so fixtures fill all 14 lookback days.
+const fullLog = (practiceDoneDays) => {
+  const log = {};
+  for (let n = 1; n <= 14; n++) {
+    log[day(n)] = practiceDoneDays.includes(n) ? { 'practice-1': 'done' } : { wake: 'done' };
+  }
+  return log;
+};
+const allDone = [...Array(14)].map((_, i) => i + 1);
+check('all practice done -> 60 min ceiling', practiceMinutes(DEFAULT_ROUTINE, fullLog(allDone), [], TODAY) === 60, `got ${practiceMinutes(DEFAULT_ROUTINE, fullLog(allDone), [], TODAY)}`);
+check('all practice missed -> 20 min floor', practiceMinutes(DEFAULT_ROUTINE, fullLog([]), [], TODAY) === 20, `got ${practiceMinutes(DEFAULT_ROUTINE, fullLog([]), [], TODAY)}`);
+check('2 recent misses after done history -> one step down (45)', practiceMinutes(DEFAULT_ROUTINE, fullLog(allDone.filter(n => n > 2)), [], TODAY) === 45, `got ${practiceMinutes(DEFAULT_ROUTINE, fullLog(allDone.filter(n => n > 2)), [], TODAY)}`);
+check('2 recent dones after missed history -> one step up (30)', practiceMinutes(DEFAULT_ROUTINE, fullLog([1, 2]), [], TODAY) === 30, `got ${practiceMinutes(DEFAULT_ROUTINE, fullLog([1, 2]), [], TODAY)}`);
+
+// --- honestFinishDate ---
+const fin = honestFinishDate(10, 1, [], TODAY);
+check('10 remaining at 1/day finishes in 10 days', fin === '2026-12-18', `got ${fin}`);
+check('zero pace -> no honest date', honestFinishDate(10, 0, [], TODAY) === null);
+check('nothing remaining -> no honest date', honestFinishDate(0, 1, [], TODAY) === null);
+const finOff = honestFinishDate(2, 1, [day(-1)], TODAY); // tomorrow off
+check('off day skipped in honest finish', finOff === '2026-12-11', `got ${finOff}`);
+
+// --- defaults ---
+check('adaptive defaults: master + all four on', DEFAULT_ADAPTIVE.enabled && DEFAULT_ADAPTIVE.rescueDay && DEFAULT_ADAPTIVE.practiceAutoSize && DEFAULT_ADAPTIVE.honestPacing && DEFAULT_ADAPTIVE.timelineLearning);
+
+console.log(failures ? `\n${failures} FAILURES` : '\nALL PASSED');
+process.exit(failures ? 1 : 0);

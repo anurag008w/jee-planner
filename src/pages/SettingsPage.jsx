@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import useStore from '../store/useStore';
+import InfoSheet from '../components/InfoSheet';
 import { formatDateShort } from '../utils/helpers';
 import {
   Settings2, CalendarDays, RefreshCw, Download, Upload, Palette, RotateCcw,
   Github, CheckCircle2, AlertCircle, ExternalLink, Sparkles, MonitorCog,
-  Layers, Star, Plus,
+  Layers, Star, Plus, BrainCircuit, Info, Wand2,
 } from 'lucide-react';
 
 const APP_VERSION = String(import.meta.env.VITE_APP_VERSION || 'dev').replace(/^v/, '');
@@ -45,7 +46,44 @@ export default function SettingsPage() {
     exportBackup, importBackup,
     batches, activeBatchId, defaultBatchId,
     setActiveBatch, setDefaultBatch, setBatchModalOpen,
+    adaptive, setAdaptive, setSetupDone,
   } = useStore();
+
+  const [info, setInfo] = useState(null);
+  const adaptiveCfg = { enabled: true, rescueDay: true, practiceAutoSize: true, honestPacing: true, timelineLearning: true, ...(adaptive || {}) };
+  const adaptiveOn = adaptiveCfg.enabled !== false;
+
+  const ADAPTIVE_INFO = {
+    enabled: {
+      title: 'Adaptive plan',
+      body: 'The app watches your real pattern - lectures finished, blocks marked, days paused - and adjusts your day to match. Everything it changes is gentle, reversible and listed below. Turn this off and the planner works exactly as before.',
+      note: 'Turning this OFF disables all four options below. Turning it back ON restores them.',
+    },
+    rescueDay: {
+      title: 'Comeback day',
+      body: 'After 2 or more days with no studying, the app stops showing you the full wall of pending work. Today shrinks to one lecture and one short practice - a small win that restarts the streak. No guilt messages, ever.',
+      note: 'Depends on: Adaptive plan (above).',
+    },
+    practiceAutoSize: {
+      title: 'Practice auto-sizing',
+      body: 'Miss practice 2 days in a row and the practice block gets shorter (45 to 30 to 20 minutes) so it is easier to start. Finish it 2 days in a row and it grows back. Your saved routine is never rewritten - the block just flexes.',
+      note: 'Depends on: Adaptive plan. Needs a Practice block in your routine (Routine page can add one).',
+    },
+    honestPacing: {
+      title: 'Honest pacing',
+      body: 'When the plan asks for more lectures per day than you actually manage, the Routine page shows your real pace and the honest finish date alongside it, so you plan around reality instead of guilt.',
+      note: 'Depends on: Adaptive plan.',
+    },
+    timelineLearning: {
+      title: 'Learns your start time',
+      body: 'After a few days of marking blocks, the app notices when you actually start studying and offers to move your day start there with one tap. It never changes the time on its own.',
+      note: 'Depends on: Adaptive plan.',
+    },
+    setup: {
+      title: 'Quick setup',
+      body: 'The first-run setup: pick your batch, usual wake time and rough study hours, and the app seeds your daily routine from it. Running it again replaces your current routine blocks.',
+    },
+  };
 
   const currentBatch = batches?.[activeBatchId] || { name: 'JEE Master 2026' };
   const lectures = currentBatch.lectures || [];
@@ -236,6 +274,62 @@ export default function SettingsPage() {
 
       <section className="card-surface p-5 md:p-6">
         <SectionTitle
+          icon={BrainCircuit}
+          title="Adaptive plan"
+          subtitle="Learns from how you actually study and adjusts your day. Tap any option for what it does."
+        />
+        <div className="mt-4 divide-y divide-gray-100 dark:divide-white/5">
+          <AdaptiveRow
+            title="Adaptive plan"
+            on={adaptiveOn}
+            onToggle={() => setAdaptive({ enabled: !adaptiveOn })}
+            onInfo={() => setInfo(ADAPTIVE_INFO.enabled)}
+          />
+          <AdaptiveRow
+            title="Comeback day"
+            on={adaptiveOn && adaptiveCfg.rescueDay !== false}
+            disabled={!adaptiveOn}
+            onToggle={() => setAdaptive({ rescueDay: !adaptiveCfg.rescueDay })}
+            onInfo={() => setInfo(adaptiveOn ? ADAPTIVE_INFO.rescueDay : { ...ADAPTIVE_INFO.rescueDay, note: 'Turn ON Adaptive plan first - this option depends on it.' })}
+          />
+          <AdaptiveRow
+            title="Practice auto-sizing"
+            on={adaptiveOn && adaptiveCfg.practiceAutoSize !== false}
+            disabled={!adaptiveOn}
+            onToggle={() => setAdaptive({ practiceAutoSize: !adaptiveCfg.practiceAutoSize })}
+            onInfo={() => setInfo(adaptiveOn ? ADAPTIVE_INFO.practiceAutoSize : { ...ADAPTIVE_INFO.practiceAutoSize, note: 'Turn ON Adaptive plan first - this option depends on it.' })}
+          />
+          <AdaptiveRow
+            title="Honest pacing"
+            on={adaptiveOn && adaptiveCfg.honestPacing !== false}
+            disabled={!adaptiveOn}
+            onToggle={() => setAdaptive({ honestPacing: !adaptiveCfg.honestPacing })}
+            onInfo={() => setInfo(adaptiveOn ? ADAPTIVE_INFO.honestPacing : { ...ADAPTIVE_INFO.honestPacing, note: 'Turn ON Adaptive plan first - this option depends on it.' })}
+          />
+          <AdaptiveRow
+            title="Learns your start time"
+            on={adaptiveOn && adaptiveCfg.timelineLearning !== false}
+            disabled={!adaptiveOn}
+            onToggle={() => setAdaptive({ timelineLearning: !adaptiveCfg.timelineLearning })}
+            onInfo={() => setInfo(adaptiveOn ? ADAPTIVE_INFO.timelineLearning : { ...ADAPTIVE_INFO.timelineLearning, note: 'Turn ON Adaptive plan first - this option depends on it.' })}
+          />
+        </div>
+        <div className="mt-3 pt-3 border-t border-gray-100 dark:border-white/5 flex items-center justify-between gap-3">
+          <button
+            onClick={() => setInfo(ADAPTIVE_INFO.setup)}
+            className="flex items-center gap-1.5 text-xs font-semibold text-gray-700 dark:text-gray-200 hover:text-indigo-500 transition-colors"
+          >
+            <Wand2 size={13} className="text-indigo-500" /> First-time quick setup
+            <Info size={12} className="text-gray-400" />
+          </button>
+          <button onClick={() => setSetupDone(false)} className="btn btn-secondary px-3 py-1.5 text-xs">
+            Run again
+          </button>
+        </div>
+      </section>
+
+      <section className="card-surface p-5 md:p-6">
+        <SectionTitle
           icon={CalendarDays}
           title={`Schedule — ${currentBatch.name}`}
           subtitle={`Control how lecture plan is resolved for ${currentBatch.name}.`}
@@ -364,11 +458,27 @@ export default function SettingsPage() {
       <section className="card-surface p-5 md:p-6"><SectionTitle icon={RefreshCw} title="Updates" subtitle="Real release checks against the JEE Planner GitHub Releases feed."/><div className="mt-4 rounded-2xl border border-indigo-100 dark:border-indigo-500/20 bg-indigo-50/60 dark:bg-indigo-500/[.06] p-4"><div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4"><div className="min-w-0"><div className="flex items-center gap-2"><Github size={16}/><span className="text-sm font-bold">JEE Planner {APP_VERSION === 'dev' ? 'Development build' : `v${APP_VERSION}`}</span>{updateAvailable&&<span className="pill bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">Update available</span>}</div><p className="text-[11px] text-gray-500 dark:text-gray-400 mt-1">Version is injected from the release tag at build time.</p>{latest&&<p className="text-[11px] text-gray-500 dark:text-gray-400 mt-2">Latest release: <b>{latest.tag_name}</b>{latest.published_at?` · ${new Date(latest.published_at).toLocaleDateString()}`:''}</p>}{lastChecked&&<p className="text-[10px] text-gray-400 mt-1">Last checked: {new Date(lastChecked).toLocaleString()}</p>}</div><div className="flex flex-wrap items-center gap-2"><button className="btn btn-secondary px-3 py-2 text-xs" disabled={checking} onClick={handleCheck}>{checking?<RefreshCw size={13} className="animate-spin"/>:<RefreshCw size={13}/>} Check now</button><a className="btn btn-secondary px-3 py-2 text-xs" href={latest?.html_url||RELEASES_URL} target="_blank" rel="noreferrer"><ExternalLink size={13}/> Releases</a>{latest?.assets?.find(a=>a.name?.toLowerCase().endsWith('.apk'))&&<a className="btn btn-primary px-3 py-2 text-xs" href={latest.assets.find(a=>a.name.toLowerCase().endsWith('.apk')).browser_download_url}><Download size={13}/> Download APK</a>}</div></div>{checkError&&<div className="mt-3 flex items-center gap-2 text-xs text-red-600 dark:text-red-300"><AlertCircle size={14}/>{checkError}</div>}{updateAvailable&&<div className="mt-3 flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-300"><CheckCircle2 size={14}/> A newer GitHub release is available. Android APK download yahin se start kar sakte ho.</div>}</div><div className="mt-4"><ToggleRow title="Automatic update checks" desc="Background/PWA update checks ko yahin se ON/OFF karo. OFF karne par app periodic GitHub/SW checks nahi karega." on={autoUpdates} onClick={toggleAutoUpdates}/></div></section>
 
       <section className="card-surface p-5 md:p-6"><SectionTitle icon={MonitorCog} title="Data & backup" subtitle="Keep a portable copy of progress and schedule settings."/><div className="flex flex-wrap items-center gap-2 mt-4"><button onClick={handleExport} className="btn btn-primary px-3.5 py-2.5 text-xs"><Download size={14}/> Download backup</button><label className="btn btn-secondary px-3.5 py-2.5 text-xs cursor-pointer"><Upload size={14}/> Restore backup<input type="file" accept="application/json,.json" className="hidden" onChange={handleImport}/></label>{backupMsg&&<span className="text-xs text-emerald-600 dark:text-emerald-400">{backupMsg}</span>}</div></section>
+      <InfoSheet info={info} onClose={() => setInfo(null)} />
     </div>
   );
 }
 
 function SectionTitle({icon: Icon,title,subtitle}){return <div className="flex items-start gap-3"><div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 grid place-items-center"><Icon size={17}/></div><div><h2 className="text-sm font-bold text-gray-900 dark:text-white">{title}</h2><p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">{subtitle}</p></div></div>}
+// Adaptive rows: no inline helper text - tap the row (or info icon) for a
+// popup explaining the option; the switch toggles it directly. A row whose
+// parent setting is OFF is dimmed and its switch disabled.
+function AdaptiveRow({title,on,onToggle,onInfo,disabled}){
+  return (
+    <div className={`flex items-center justify-between gap-4 py-3 ${disabled?'opacity-50':''}`}>
+      <button type="button" onClick={onInfo} className="flex items-center gap-1.5 text-left text-xs font-semibold text-gray-800 dark:text-gray-200 hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors">
+        {title}
+        <Info size={12} className="text-gray-400 shrink-0" />
+        {disabled && <span className="text-[9px] font-bold uppercase tracking-wide text-gray-400">needs Adaptive plan</span>}
+      </button>
+      <MiniSwitch on={disabled?false:on} onClick={disabled?onInfo:onToggle}/>
+    </div>
+  );
+}
 function Row({title,desc,children}){return <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 py-3 border-b border-gray-100 dark:border-white/5 last:border-0"><div><div className="text-xs font-semibold">{title}</div><p className="text-[10.5px] text-gray-400 mt-0.5 max-w-2xl">{desc}</p></div>{children}</div>}
 function ToggleRow({title,desc,on,onClick}){return <div className="flex items-center justify-between gap-4 py-3"><div><div className="text-xs font-semibold">{title}</div><p className="text-[10.5px] text-gray-400 mt-0.5">{desc}</p></div><MiniSwitch on={on} onClick={onClick}/></div>}
 function MiniSwitch({on,onClick}){return <button type="button" aria-pressed={on} onClick={onClick} className={`relative w-11 h-6 rounded-full transition-colors flex-shrink-0 ${on?'bg-indigo-600':'bg-gray-300 dark:bg-gray-600'}`}><span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-all ${on?'left-[22px]':'left-0.5'}`}/></button>}
