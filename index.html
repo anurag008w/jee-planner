@@ -41,6 +41,11 @@
       .sp-crimson-moon .bs-bg { background-image: url('splash/crimson-moon.png'); filter: hue-rotate(-18deg) saturate(1.35) brightness(.78) contrast(1.06); }
       .sp-embers .bs-bg { background-image: url('splash/embers.png'); }
       .sp-grandmaster .bs-bg { background-image: url('splash/grandmaster.png'); filter: brightness(.48) saturate(1.1); }
+      .sp-study-desk .bs-bg { background-image: url('splash/study-desk.png'); }
+      .sp-math-board .bs-bg { background-image: url('splash/math-board.png'); }
+      .sp-mountain-dawn .bs-bg { background-image: url('splash/mountain-dawn.png'); }
+      .sp-mountain-dawn .bs-shade { background: linear-gradient(180deg, rgba(5,5,8,.66) 0%, rgba(5,5,8,.40) 34%, rgba(5,5,8,.58) 62%, rgba(5,5,8,.94) 100%); }
+      .sp-red-moon .bs-bg { background-image: url('splash/red-moon.png'); }
       .sp-aurora .bs-bg {
         background:
           radial-gradient(120% 90% at 15% 10%, rgba(99,102,241,.34) 0%, transparent 55%),
@@ -201,7 +206,7 @@
     <script>
       (function () {
         var SPLASH = 'crimson-moon';
-        var SPLASHES = { 'crimson-moon': 1, embers: 1, grandmaster: 1, aurora: 1, minimal: 1 };
+        var SPLASHES = { 'crimson-moon': 1, embers: 1, grandmaster: 1, aurora: 1, minimal: 1, 'study-desk': 1, 'math-board': 1, 'mountain-dawn': 1, 'red-moon': 1 };
         try {
           var saved = JSON.parse(localStorage.getItem('jee-planner-storage') || '{}');
           var st = (saved && saved.state) || {};
