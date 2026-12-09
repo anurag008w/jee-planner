@@ -7,7 +7,7 @@ import { analyzeBehavior, practiceMinutes, honestFinishDate, DEFAULT_ADAPTIVE } 
 import {
   Sunrise, BookOpen, Brain, UtensilsCrossed, Coffee, Sparkles, BedDouble, Zap,
   Check, X, Plus, Trash2, RotateCcw, Target, Flame, PenLine,
-  AlertTriangle, CheckCircle2, ChevronRight, Pencil, Gauge, Play, Heart, Lightbulb,
+  AlertTriangle, ChevronRight, Pencil, Gauge, Play, Heart, Lightbulb,
   GraduationCap, Briefcase,
 } from 'lucide-react';
 
@@ -241,10 +241,9 @@ export default function RoutinePage() {
         </button>
       )}
 
-      {/* Stat cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 animate-fadeIn stagger-1">
-        <StatCard icon={<Sunrise size={18} />} label="Wake up" value={formatTime12(routine.wakeTime)} sub="editable below" color="from-amber-500 to-orange-500" />
-        <StatCard icon={<CheckCircle2 size={18} />} label="Blocks today" value={`${doneCount}/${visibleTimeline.length}`} sub={missedCount ? `${missedCount} missed` : 'tap a block to mark it'} color="from-emerald-500 to-teal-500" />
+      {/* Stat cards: the two numbers that decide the day. Wake time lives in
+          the header + settings, marked-count lives on the blocks heading. */}
+      <div className="grid grid-cols-2 gap-3 animate-fadeIn stagger-1">
         <StatCard icon={<Flame size={18} />} label="Behind" value={pace.backlog} sub={pace.backlog === 1 ? 'lecture pending' : 'lectures pending'} color={pace.backlog > 0 ? 'from-red-500 to-rose-500' : 'from-gray-400 to-gray-500'} />
         <StatCard icon={<Gauge size={18} />} label="Needed pace" value={pace.remaining === 0 ? 'Done' : `${pace.requiredPace.toFixed(1)}/day`} sub={`your pace ${pace.currentPace.toFixed(1)}/day`} color="from-blue-500 to-cyan-500" />
       </div>
@@ -421,27 +420,13 @@ export default function RoutinePage() {
           <div className="flex items-start gap-2">
             <AlertTriangle size={14} className="text-amber-500 shrink-0 mt-0.5" />
             <p className="text-[11.5px] text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
-              Backlog first: the planner already shifts missed lectures forward, oldest first. Clearing about 1 extra lecture per study day erases {pace.backlog} backlog lecture{pace.backlog === 1 ? '' : 's'} in ~{pace.backlog} study day{pace.backlog === 1 ? '' : 's'}. The app already has the tools for it:
+              Backlog first: the planner already shifts missed lectures forward, oldest first. Clearing about 1 extra lecture per study day erases {pace.backlog} backlog lecture{pace.backlog === 1 ? '' : 's'} in ~{pace.backlog} study day{pace.backlog === 1 ? '' : 's'}.
             </p>
           </div>
-          <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button onClick={() => setPage('today')} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors">
-              <ChevronRight size={12} className="text-amber-500 shrink-0" />
-              <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Backlog pool on Today's Plan - oldest first</span>
-            </button>
-            <button onClick={() => setPage('calendar')} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors">
-              <ChevronRight size={12} className="text-amber-500 shrink-0" />
-              <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Off-day catch-up on Calendar - finish backlog on a free day</span>
-            </button>
-            <button onClick={() => setPage('today')} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors">
-              <ChevronRight size={12} className="text-amber-500 shrink-0" />
-              <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Shift any lecture to the next study day from its card</span>
-            </button>
-            <button onClick={() => setPage('stats')} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors">
-              <ChevronRight size={12} className="text-amber-500 shrink-0" />
-              <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Full pace and progress stats on Statistics</span>
-            </button>
-          </div>
+          <button onClick={() => setPage('today')} className="mt-2.5 flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors w-full sm:w-auto">
+            <ChevronRight size={12} className="text-amber-500 shrink-0" />
+            <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Open the backlog pool on Today's Plan</span>
+          </button>
         </div>
       )}
 
