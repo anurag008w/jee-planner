@@ -432,8 +432,8 @@ export default function RoutinePage() {
 
       {/* Routine settings */}
       <div className="animate-fadeIn stagger-4 card-surface p-5">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white flex items-center gap-2 whitespace-nowrap">
             <Pencil size={15} className="text-indigo-500" /> Routine Settings
           </h3>
           <div className="flex items-center gap-2">
