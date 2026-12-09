@@ -7,7 +7,7 @@ import { analyzeBehavior, practiceMinutes, honestFinishDate, DEFAULT_ADAPTIVE } 
 import {
   Sunrise, BookOpen, Brain, UtensilsCrossed, Coffee, Sparkles, BedDouble, Zap,
   Check, X, Plus, Trash2, RotateCcw, Target, Flame, PenLine,
-  AlertTriangle, ChevronRight, Pencil, Gauge, Play, Heart, Lightbulb,
+  AlertTriangle, ChevronRight, Pencil, Gauge, Play, Lightbulb,
   GraduationCap, Briefcase,
 } from 'lucide-react';
 
@@ -198,31 +198,9 @@ export default function RoutinePage() {
         </div>
       </div>
 
-      {/* Comeback day: 2+ inactive days -> today shrinks to one small win */}
-      {rescueActive && (
-        <div className="animate-fadeIn rounded-2xl border border-emerald-200 dark:border-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/[.07] p-4">
-          <div className="flex items-start gap-2.5">
-            <Heart size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-            <div className="min-w-0 flex-1">
-              <p className="text-[13px] font-bold text-emerald-800 dark:text-emerald-200">Comeback day</p>
-              <p className="text-[11.5px] text-emerald-700/90 dark:text-emerald-300/90 leading-relaxed mt-1">
-                {behavior.inactiveDays} day{behavior.inactiveDays === 1 ? '' : 's'} paused — that happens. Today is not about catching up, it is about restarting: one lecture and one short practice. That is a full win.
-              </p>
-              {!showFullDay && (
-                <button
-                  onClick={() => setShowFullDay(true)}
-                  className="mt-2 text-[11px] font-semibold text-emerald-600 dark:text-emerald-300 hover:underline"
-                >
-                  Show the full day anyway
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Next up: the one action that matters right now */}
-      {nextLecture && (
+      {/* Next up: the one action that matters right now. Hidden when it is
+          the same lecture already shown inside Study Block 1. */}
+      {nextLecture && nextLecture.id !== lectureBySlot[1]?.id && (
         <button
           onClick={() => setSelectedLecture(nextLecture)}
           className="animate-fadeIn stagger-1 w-full text-left card-surface p-4 flex items-center gap-3 hover:shadow-md transition-shadow duration-200 ring-1 ring-indigo-100 dark:ring-indigo-500/20"
