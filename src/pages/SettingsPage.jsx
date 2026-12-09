@@ -532,7 +532,7 @@ export default function SettingsPage() {
                     : 'border-gray-200 dark:border-white/10 hover:border-indigo-300'
                 }`}
               >
-                <img src={splashThumb(sp.id)} alt={sp.label} className="w-14 h-[74px] object-cover rounded-xl shadow-md shadow-black/20" />
+                <img src={splashThumb(sp.id)} alt={sp.label} style={sp.tint ? { filter: sp.tint } : undefined} className="w-14 h-[74px] object-cover rounded-xl shadow-md shadow-black/20" />
                 <span className="text-[11px] font-semibold text-gray-700 dark:text-gray-200">{sp.label}</span>
               </button>
             ))}
