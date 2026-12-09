@@ -3,11 +3,12 @@ import useStore from '../store/useStore';
 import { formatDateShort } from '../utils/helpers';
 import {
   Home, Calendar, BookOpen, GraduationCap, BarChart3, List, Settings2,
-  ChevronRight, Sparkles, Layers,
+  ChevronRight, Sparkles, Layers, Sunrise,
 } from 'lucide-react';
 
 const navItems = [
   { id: 'today', label: "Today's Plan", icon: Home },
+  { id: 'routine', label: 'Daily Routine', icon: Sunrise },
   { id: 'calendar', label: 'Calendar', icon: Calendar },
   { id: 'schedule', label: 'Master Schedule', icon: List },
   { id: 'subjects', label: 'Subjects', icon: GraduationCap },

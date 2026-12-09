@@ -4,6 +4,7 @@ import dataset from '../data/dataset.json' with { type: 'json' };
 import mission100Dataset from '../data/mission100Dataset.json' with { type: 'json' };
 import { computeResolvedSchedule, getSundaysBetween, getSaturdaysBetween, COMMON_HOLIDAYS } from './scheduleEngine.js';
 import { getToday, detectChapterClass } from '../utils/helpers.js';
+import { DEFAULT_ROUTINE } from './routine.js';
 import { shiftLecturesToStartDate, shiftSundayOffDays, getNextStudyDate } from './scheduleDateUtils.js';
 import {
   buildLecturesWithExtras,
@@ -527,6 +528,43 @@ const useStore = create(
 
         completions: {},
         settings: initialDefaultBatch.settings,
+
+        // Device-local daily routine (adjustable schedule: blocks reflow from wake time)
+        routine: DEFAULT_ROUTINE,
+        routineLog: {},
+        setRoutineWakeTime: (wakeTime) =>
+          set((s) => ({ routine: { ...s.routine, wakeTime } })),
+        updateRoutineBlock: (id, patch) =>
+          set((s) => ({
+            routine: {
+              ...s.routine,
+              blocks: (s.routine?.blocks || []).map((b) => (b.id === id ? { ...b, ...patch } : b)),
+            },
+          })),
+        addRoutineBlock: () =>
+          set((s) => ({
+            routine: {
+              ...s.routine,
+              blocks: [
+                ...(s.routine?.blocks || []),
+                { id: `block-${Date.now()}`, label: 'New block', type: 'custom', minutes: 30 },
+              ],
+            },
+          })),
+        removeRoutineBlock: (id) =>
+          set((s) => ({
+            routine: { ...s.routine, blocks: (s.routine?.blocks || []).filter((b) => b.id !== id) },
+          })),
+        resetRoutine: () => set({ routine: DEFAULT_ROUTINE }),
+        cycleRoutineBlockStatus: (date, blockId) =>
+          set((s) => {
+            const dayLog = { ...((s.routineLog || {})[date] || {}) };
+            const cur = dayLog[blockId];
+            if (!cur) dayLog[blockId] = 'done';
+            else if (cur === 'done') dayLog[blockId] = 'missed';
+            else delete dayLog[blockId];
+            return { routineLog: { ...(s.routineLog || {}), [date]: dayLog } };
+          }),
         schedule: { ...initialSchedule, today: getToday() },
 
         // UI & Navigation
@@ -1365,6 +1403,8 @@ const useStore = create(
         theme: state.theme,
         currentPage: state.currentPage,
         sync: state.sync,
+        routine: state.routine,
+        routineLog: state.routineLog,
       }),
       version: 9,
       migrate: (persisted) => {

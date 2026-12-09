@@ -8,6 +8,7 @@ import LectureModal from './components/LectureModal';
 import SyncModal from './components/SyncModal';
 import BatchModal from './components/BatchModal';
 import TodayPage from './pages/TodayPage';
+import RoutinePage from './pages/RoutinePage';
 import CalendarPage from './pages/CalendarPage';
 import MasterSchedulePage from './pages/MasterSchedulePage';
 import SubjectsPage from './pages/SubjectsPage';
@@ -18,6 +19,7 @@ import SettingsPage from './pages/SettingsPage';
 
 const pages = {
   today: TodayPage,
+  routine: RoutinePage,
   calendar: CalendarPage,
   schedule: MasterSchedulePage,
   subjects: SubjectsPage,
