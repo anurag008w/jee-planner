@@ -92,15 +92,60 @@ export function buildRoutineForHours(wakeTime, hours) {
   return { wakeTime: wakeTime || DEFAULT_ROUTINE.wakeTime, blocks };
 }
 
+// Fit a day into the hours left before midnight. Full-length blocks started
+// late in the day would otherwise flow past midnight (dinner at 2 AM).
+// Compression order: drop free time, shrink low-priority blocks toward
+// sensible floors, and only then shrink study/practice. Wind down and
+// dinner keep their place at the end of the day.
+const FIT_FLOORS = { morning: 15, study: 30, practice: 15, revision: 30, meal: 20, break: 15, free: 0, sleep: 15, custom: 10 };
+const DROP_RANK = { morning: 0, break: 1, meal: 2, custom: 3, revision: 4, sleep: 5, practice: 6, study: 7 };
+
+export function fitBlocksToDay(blocks, startMin) {
+  const available = 1440 - startMin;
+  let list = (blocks || []).map((b) => ({ ...b }));
+  const total = () => list.reduce((a, b) => a + (Number(b.minutes) || 0), 0);
+  if (total() <= available) return list;
+
+  // 1. Free time goes first on a short day.
+  list = list.filter((b) => b.type !== 'free');
+
+  // 2. Shrink toward floors, lowest priority first; study and practice last.
+  const shrinkOrder = ['break', 'revision', 'meal', 'morning', 'custom', 'sleep', 'practice', 'study'];
+  for (const type of shrinkOrder) {
+    if (total() <= available) break;
+    for (const b of list) {
+      if (b.type !== type) continue;
+      const over = total() - available;
+      if (over <= 0) break;
+      const floor = FIT_FLOORS[b.type] ?? 10;
+      const cut = Math.min((Number(b.minutes) || 0) - floor, over);
+      if (cut > 0) b.minutes -= cut;
+    }
+  }
+
+  // 3. Extreme late start: drop whole blocks, lowest priority first, but
+  // always keep at least one study/practice block when the routine has one.
+  while (total() > available && list.length > 1) {
+    const ranked = list
+      .map((b, i) => ({ b, i, rank: DROP_RANK[b.type] ?? 3 }))
+      .sort((x, y) => (x.rank - y.rank) || (y.i - x.i));
+    const victim = ranked.find((r) => list.length > 1 && !(r.rank >= 6 && list.filter((b) => (DROP_RANK[b.type] ?? 3) >= 6).length === 1));
+    if (!victim) break;
+    list = list.filter((b) => b.id !== victim.b.id);
+  }
+  return list;
+}
+
 // Resolve each block to a clock range. A pinned block starts at its pinned
 // time; every other block starts where the previous one ended. startOverride
 // (HH:MM) replaces the wake time for one day ("start my day now").
-export function buildTimeline(routine, startOverride) {
-  const blocks = routine && routine.blocks && routine.blocks.length
+export function buildTimeline(routine, startOverride, fitToDay) {
+  let blocks = routine && routine.blocks && routine.blocks.length
     ? routine.blocks
     : DEFAULT_ROUTINE.blocks;
   const base = startOverride || (routine && routine.wakeTime) || DEFAULT_ROUTINE.wakeTime;
   let cursor = timeToMinutes(base);
+  if (fitToDay) blocks = fitBlocksToDay(blocks, cursor);
   return blocks.map((b) => {
     const start = b.pinned ? timeToMinutes(b.pinned) : cursor;
     const end = start + (Number(b.minutes) || 0);

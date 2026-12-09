@@ -76,7 +76,7 @@ export default function SettingsPage() {
     },
     timelineLearning: {
       title: 'Learns your start time',
-      body: 'After a few days of marking blocks, the app notices when you actually start studying and offers to move your day start there with one tap. It never changes the time on its own.',
+      body: 'After a few days of marking blocks, the app notices when you actually start studying and offers to move your day start there with one tap. It never changes the time on its own. This also keeps late starts sane: if you begin at 5 PM, the day compresses so every block still fits before midnight instead of dinner landing at 2 AM.',
       note: 'Depends on: Adaptive plan.',
     },
     setup: {

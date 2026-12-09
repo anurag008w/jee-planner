@@ -79,7 +79,20 @@ export default function RoutinePage() {
   }, [adaptiveOn, adaptiveCfg.practiceAutoSize, routine, routineLog, settings.offDays, today]);
 
   const dayStart = (dayStartOverrides || {})[today] || '';
-  const timeline = useMemo(() => buildTimeline(effectiveRoutine, dayStart || undefined), [effectiveRoutine, dayStart]);
+  // Day fitting (part of "Learns your start time"): whenever the remaining
+  // hours are shorter than the plan, blocks compress or drop so nothing
+  // flows past midnight.
+  const fitToDay = adaptiveOn && adaptiveCfg.timelineLearning;
+  const startMin = (() => {
+    const [h, m] = String(dayStart || routine.wakeTime || '08:00').split(':').map(Number);
+    return (h || 0) * 60 + (m || 0);
+  })();
+  const plannedMinutes = (effectiveRoutine.blocks || []).reduce((a, b) => a + (Number(b.minutes) || 0), 0);
+  const dayCompressed = fitToDay && plannedMinutes > 1440 - startMin;
+  const timeline = useMemo(
+    () => buildTimeline(effectiveRoutine, dayStart || undefined, fitToDay),
+    [effectiveRoutine, dayStart, fitToDay]
+  );
   const dayLog = (routineLog && routineLog[today]) || {};
   const statusOf = (id) => logStatus(dayLog[id]);
 
@@ -328,6 +341,11 @@ export default function RoutinePage() {
           })}
         </div>
         <p className="text-[10.5px] text-gray-400 dark:text-gray-500 mt-3 px-1">Tap the circle to mark a block done, again for missed, once more to clear.</p>
+        {dayCompressed && (
+          <p className="text-[10.5px] text-indigo-400 dark:text-indigo-300 mt-1 px-1">
+            Late start: the day was compressed so everything fits before midnight. Free time dropped, breaks and meals shortened, study kept.
+          </p>
+        )}
       </div>
 
       {/* Learned start time: one-tap suggestion, his call */}

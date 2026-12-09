@@ -1,4 +1,4 @@
-import { logStatus, buildTimeline, buildRoutineForHours, DEFAULT_ROUTINE } from './src/store/routine.js';
+import { logStatus, buildTimeline, buildRoutineForHours, DEFAULT_ROUTINE, fitBlocksToDay } from './src/store/routine.js';
 import { analyzeBehavior, practiceMinutes, honestFinishDate, DEFAULT_ADAPTIVE } from './src/store/adaptive.js';
 
 let failures = 0;
@@ -141,6 +141,27 @@ check('zero pace -> no honest date', honestFinishDate(10, 0, [], TODAY) === null
 check('nothing remaining -> no honest date', honestFinishDate(0, 1, [], TODAY) === null);
 const finOff = honestFinishDate(2, 1, [day(-1)], TODAY); // tomorrow off
 check('off day skipped in honest finish', finOff === '2026-12-11', `got ${finOff}`);
+
+// --- fitBlocksToDay: late starts never wrap past midnight ---
+const endOf = (tl) => Math.max(...tl.map(b => b.endMin));
+const totalOf = (blocks) => blocks.reduce((a, b) => a + (Number(b.minutes) || 0), 0);
+
+const normal = buildTimeline(DEFAULT_ROUTINE, undefined, true);
+check('8 AM start unchanged by fitting', endOf(normal) === 8 * 60 + totalOf(DEFAULT_ROUTINE.blocks), `ends ${endOf(normal)}`);
+
+const late = buildTimeline(DEFAULT_ROUTINE, '17:00', true);
+check('5 PM start fits before midnight', endOf(late) <= 1440, `ends ${endOf(late)}`);
+check('5 PM start drops free time', !late.some(b => b.type === 'free'));
+check('5 PM start keeps study blocks', late.filter(b => b.type === 'study').length >= 1);
+check('5 PM start keeps wind down last', late[late.length - 1].type === 'sleep');
+check('5 PM start dinner before wind down', late.findIndex(b => b.id === 'dinner') < late.findIndex(b => b.type === 'sleep'));
+
+const veryLate = buildTimeline(DEFAULT_ROUTINE, '23:00', true);
+check('11 PM start still fits in 60 min', endOf(veryLate) <= 1440, `ends ${endOf(veryLate)}`);
+check('11 PM start keeps at least one study/practice', veryLate.some(b => b.type === 'study' || b.type === 'practice'));
+
+const noFit = buildTimeline(DEFAULT_ROUTINE, '17:00', false);
+check('without fitting flag, 5 PM start still wraps (feature is opt-in)', endOf(noFit) > 1440, `ends ${endOf(noFit)}`);
 
 // --- defaults ---
 check('adaptive defaults: master + all four on', DEFAULT_ADAPTIVE.enabled && DEFAULT_ADAPTIVE.rescueDay && DEFAULT_ADAPTIVE.practiceAutoSize && DEFAULT_ADAPTIVE.honestPacing && DEFAULT_ADAPTIVE.timelineLearning);

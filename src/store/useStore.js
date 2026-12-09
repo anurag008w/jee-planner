@@ -606,15 +606,16 @@ const useStore = create(
             },
           })),
         addPracticeBlock: () =>
-          set((s) => ({
-            routine: {
-              ...s.routine,
-              blocks: [
-                ...(s.routine?.blocks || []),
-                { id: `practice-${Date.now()}`, label: 'Practice — PYQs & DPP', type: 'practice', minutes: 45 },
-              ],
-            },
-          })),
+          set((s) => {
+            const blocks = [...(s.routine?.blocks || [])];
+            const block = { id: `practice-${Date.now()}`, label: 'Practice — PYQs & DPP', type: 'practice', minutes: 45 };
+            // Insert right after the last study block, not at the end of the day.
+            let idx = -1;
+            blocks.forEach((b, i) => { if (b.type === 'study') idx = i; });
+            if (idx >= 0) blocks.splice(idx + 1, 0, block);
+            else blocks.push(block);
+            return { routine: { ...s.routine, blocks } };
+          }),
         removeRoutineBlock: (id) =>
           set((s) => ({
             routine: { ...s.routine, blocks: (s.routine?.blocks || []).filter((b) => b.id !== id) },
