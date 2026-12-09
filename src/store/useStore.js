@@ -5,7 +5,7 @@ import mission100Dataset from '../data/mission100Dataset.json' with { type: 'jso
 import mhBoardDataset from '../data/mhBoardDataset.json' with { type: 'json' };
 import { computeResolvedSchedule, getSundaysBetween, getSaturdaysBetween, COMMON_HOLIDAYS } from './scheduleEngine.js';
 import { getToday, detectChapterClass } from '../utils/helpers.js';
-import { DEFAULT_ROUTINE, buildRoutineForHours, enrichRoutine } from './routine.js';
+import { DEFAULT_ROUTINE, buildRoutineForHours, enrichRoutine, removeAutoClassBlock } from './routine.js';
 import { DEFAULT_ADAPTIVE } from './adaptive.js';
 import { shiftLecturesToStartDate, shiftSundayOffDays, getNextStudyDate } from './scheduleDateUtils.js';
 import {
@@ -559,8 +559,10 @@ const useStore = create(
         setupDone: false,
         // One-day "start my day now" overrides: { 'YYYY-MM-DD': 'HH:MM' }
         dayStartOverrides: {},
-        // One-time upgrade flag: saved routines gain Class and Work slots once
+        // One-time upgrade flag: saved routines gain a Work slot once
         routineEnriched: false,
+        // One-time cleanup flag: auto-inserted Class / Coaching block removed once
+        routineClassRemoved: false,
         setAdaptive: (patch) =>
           set((s) => ({ adaptive: { ...DEFAULT_ADAPTIVE, ...(s.adaptive || {}), ...patch } })),
         setSetupDone: (done) => set({ setupDone: !!done }),
@@ -1475,6 +1477,7 @@ const useStore = create(
         routine: state.routine,
         routineLog: state.routineLog,
         routineEnriched: state.routineEnriched,
+        routineClassRemoved: state.routineClassRemoved,
         adaptive: state.adaptive,
         setupDone: state.setupDone,
         dayStartOverrides: state.dayStartOverrides,
@@ -1580,11 +1583,18 @@ const useStore = create(
       },
       onRehydrateStorage: () => (state) => {
         if (state) {
-          // One-time: older saved routines get Class and Work slots inserted.
-          // Only missing types are added; his blocks, order and wake time stay.
+          // One-time: older saved routines get a Work slot inserted.
+          // Only the missing type is added; his blocks, order and wake time stay.
           if (!state.routineEnriched && state.routine && Array.isArray(state.routine.blocks)) {
             state.routine = enrichRoutine(state.routine);
             state.routineEnriched = true;
+          }
+          // One-time: the auto-inserted Class / Coaching block is removed (he
+          // already has coaching in his own setup). Only the enrichment's own
+          // block is touched, never one he made himself.
+          if (!state.routineClassRemoved && state.routine && Array.isArray(state.routine.blocks)) {
+            state.routine = removeAutoClassBlock(state.routine);
+            state.routineClassRemoved = true;
           }
           if (!state.batches) state.batches = {};
           if (!state.batches[DEFAULT_BATCH_ID]) {

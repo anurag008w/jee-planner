@@ -258,6 +258,16 @@ export default function RoutinePage() {
             {doneCount + missedCount} of {visibleTimeline.length} marked
           </span>
         </h3>
+        {rescueActive && !showFullDay && (
+          <div className="mb-3 rounded-xl border border-emerald-200 dark:border-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/[.07] px-3 py-2.5 flex items-center gap-2 flex-wrap">
+            <p className="text-[11px] text-emerald-700 dark:text-emerald-300 leading-relaxed flex-1 min-w-[180px]">
+              Comeback day: only your first study block and a short practice are shown. The rest of the day is hidden, not deleted.
+            </p>
+            <button onClick={() => setShowFullDay(true)} className="btn btn-secondary px-3 py-1.5 text-[11px] whitespace-nowrap">
+              Show the full day
+            </button>
+          </div>
+        )}
         <div className="space-y-3">
           {visibleTimeline.map((block, idx) => {
             const meta = TYPE_META[block.type] || TYPE_META.custom;
@@ -344,7 +354,7 @@ export default function RoutinePage() {
           })}
         </div>
         <p className="text-[10.5px] text-gray-400 dark:text-gray-500 mt-3 px-1">Tap the circle to mark a block done, again for missed, once more to clear.</p>
-        {dayCompressed && (
+        {dayCompressed && !(rescueActive && !showFullDay) && (
           <p className="text-[10.5px] text-indigo-400 dark:text-indigo-300 mt-1 px-1">
             Late start: the day was compressed so everything fits before midnight. Free time dropped, breaks and meals shortened, study kept.
           </p>

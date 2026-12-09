@@ -8,7 +8,6 @@ export const ROUTINE_TYPES = [
   { id: 'morning', label: 'Morning' },
   { id: 'study', label: 'Study' },
   { id: 'practice', label: 'Practice' },
-  { id: 'class', label: 'Class / Coaching' },
   { id: 'work', label: 'Work / Tasks' },
   { id: 'revision', label: 'Revision' },
   { id: 'meal', label: 'Meal' },
@@ -25,7 +24,6 @@ export const DEFAULT_ROUTINE = {
     { id: 'breakfast', label: 'Breakfast', type: 'meal', minutes: 30 },
     { id: 'study-1', label: 'Study Block 1 — hardest lecture', type: 'study', minutes: 150, slot: 1 },
     { id: 'lunch', label: 'Lunch & rest', type: 'meal', minutes: 60 },
-    { id: 'class-1', label: 'Class / Coaching', type: 'class', minutes: 120 },
     { id: 'study-2', label: 'Study Block 2', type: 'study', minutes: 150, slot: 2 },
     { id: 'practice-1', label: 'Practice — PYQs & DPP', type: 'practice', minutes: 45 },
     { id: 'evening-break', label: 'Evening break / walk', type: 'break', minutes: 45 },
@@ -37,8 +35,8 @@ export const DEFAULT_ROUTINE = {
   ],
 };
 
-// One-time upgrade for routines saved before class/work slots existed:
-// insert only the missing slot types at sensible positions. Existing
+// One-time upgrade for routines saved before the work slot existed:
+// insert only the missing slot type at a sensible position. Existing
 // blocks, order, minutes and wake time are kept as they are.
 export function enrichRoutine(routine) {
   const blocks = [...(routine?.blocks || [])];
@@ -50,14 +48,17 @@ export function enrichRoutine(routine) {
     if (idx >= 0) blocks.splice(idx + 1, 0, block);
     else blocks.push(block);
   };
-  if (!has('class')) {
-    const classBlock = { id: 'class-1', label: 'Class / Coaching', type: 'class', minutes: 120 };
-    if (blocks.some((b) => /lunch/i.test(b.label || ''))) insertAfterLast((b) => /lunch/i.test(b.label || ''), classBlock);
-    else insertAfterLast((b) => b.type === 'study', classBlock);
-  }
   if (!has('work')) {
     insertAfterLast((b) => b.type === 'break', { id: 'work-1', label: 'Work / pending tasks', type: 'work', minutes: 60 });
   }
+  return { ...(routine || {}), blocks };
+}
+
+// One-time cleanup: remove the auto-inserted "Class / Coaching" block (he
+// already has coaching in his own setup). Only the exact block the
+// enrichment added is touched; a block he made himself stays.
+export function removeAutoClassBlock(routine) {
+  const blocks = (routine?.blocks || []).filter((b) => !(b.id === 'class-1' && b.type === 'class' && b.label === 'Class / Coaching'));
   return { ...(routine || {}), blocks };
 }
 
@@ -112,10 +113,9 @@ export function buildRoutineForHours(wakeTime, hours) {
     ...(study.length > 1
       ? [
           { id: 'lunch', label: 'Lunch & rest', type: 'meal', minutes: 60 },
-          { id: 'class-1', label: 'Class / Coaching', type: 'class', minutes: 120 },
           ...study.slice(1),
         ]
-      : [{ id: 'class-1', label: 'Class / Coaching', type: 'class', minutes: 120 }]),
+      : []),
     { id: 'practice-1', label: 'Practice — PYQs & DPP', type: 'practice', minutes: 45 },
     { id: 'evening-break', label: 'Evening break / walk', type: 'break', minutes: 45 },
     { id: 'work-1', label: 'Work / pending tasks', type: 'work', minutes: 60 },

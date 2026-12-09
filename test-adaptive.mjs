@@ -1,4 +1,4 @@
-import { logStatus, buildTimeline, buildRoutineForHours, DEFAULT_ROUTINE, fitBlocksToDay, enrichRoutine } from './src/store/routine.js';
+import { logStatus, buildTimeline, buildRoutineForHours, DEFAULT_ROUTINE, fitBlocksToDay, enrichRoutine, removeAutoClassBlock } from './src/store/routine.js';
 import { analyzeBehavior, practiceMinutes, honestFinishDate, DEFAULT_ADAPTIVE } from './src/store/adaptive.js';
 
 let failures = 0;
@@ -142,11 +142,10 @@ check('nothing remaining -> no honest date', honestFinishDate(0, 1, [], TODAY) =
 const finOff = honestFinishDate(2, 1, [day(-1)], TODAY); // tomorrow off
 check('off day skipped in honest finish', finOff === '2026-12-11', `got ${finOff}`);
 
-// --- whole-day slots: class + work ---
-check('default template has a class/coaching slot', DEFAULT_ROUTINE.blocks.some(b => b.type === 'class'));
+// --- whole-day slots: work slot, no class/coaching slot (he has coaching elsewhere) ---
+check('default template has no class/coaching slot', !DEFAULT_ROUTINE.blocks.some(b => b.type === 'class'));
 check('default template has a work slot', DEFAULT_ROUTINE.blocks.some(b => b.type === 'work'));
-check('default template class sits after lunch', DEFAULT_ROUTINE.blocks.findIndex(b => b.type === 'class') > DEFAULT_ROUTINE.blocks.findIndex(b => /lunch/i.test(b.label)));
-check('wizard template has class and work', ['3', '6', '9'].every(h => { const r = buildRoutineForHours('09:00', Number(h)); return r.blocks.some(b => b.type === 'class') && r.blocks.some(b => b.type === 'work'); }));
+check('wizard template has work and no class', ['3', '6', '9'].every(h => { const r = buildRoutineForHours('09:00', Number(h)); return !r.blocks.some(b => b.type === 'class') && r.blocks.some(b => b.type === 'work'); }));
 
 const oldRoutine = {
   wakeTime: '09:30',
@@ -160,11 +159,26 @@ const oldRoutine = {
   ],
 };
 const enriched = enrichRoutine(oldRoutine);
-check('enrich adds class and work', enriched.blocks.some(b => b.type === 'class') && enriched.blocks.some(b => b.type === 'work'));
+check('enrich adds work and no class', !enriched.blocks.some(b => b.type === 'class') && enriched.blocks.some(b => b.type === 'work'));
 check('enrich keeps wake time', enriched.wakeTime === '09:30');
 check('enrich keeps existing blocks in order', enriched.blocks.filter(b => ['wake','study-1','lunch','study-2','evening-break','sleep'].includes(b.id)).map(b=>b.id).join(',') === 'wake,study-1,lunch,study-2,evening-break,sleep');
-check('enrich puts class after lunch', enriched.blocks.findIndex(b => b.type === 'class') === enriched.blocks.findIndex(b => b.id === 'lunch') + 1);
+check('enrich puts work after the break', enriched.blocks.findIndex(b => b.type === 'work') === enriched.blocks.findIndex(b => b.id === 'evening-break') + 1);
 check('enrich is idempotent', enrichRoutine(enriched).blocks.length === enriched.blocks.length);
+
+// One-time cleanup: only the enrichment's own class block goes, his stays.
+const withAutoClass = {
+  ...oldRoutine,
+  blocks: [
+    ...oldRoutine.blocks.slice(0, 3),
+    { id: 'class-1', label: 'Class / Coaching', type: 'class', minutes: 120 },
+    { id: 'my-coaching', label: 'Allen coaching', type: 'class', minutes: 180 },
+    ...oldRoutine.blocks.slice(3),
+  ],
+};
+const cleaned = removeAutoClassBlock(withAutoClass);
+check('cleanup removes the auto class block', !cleaned.blocks.some(b => b.id === 'class-1'));
+check('cleanup keeps his own class block', cleaned.blocks.some(b => b.id === 'my-coaching'));
+check('cleanup keeps block count otherwise', cleaned.blocks.length === withAutoClass.blocks.length - 1);
 
 const enrichedLate = buildTimeline(enriched, '17:00', true);
 check('enriched 5 PM start still fits before midnight', Math.max(...enrichedLate.map(b => b.endMin)) <= 1440);
