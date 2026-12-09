@@ -603,7 +603,7 @@ export default function BatchModal() {
                   <input
                     ref={fileInputRef}
                     type="file"
-                    accept=".json,application/json"
+                    accept=".json,.txt,application/json,application/octet-stream,text/plain"
                     onChange={handleFileUpload}
                     className="hidden"
                   />
