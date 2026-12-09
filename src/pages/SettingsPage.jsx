@@ -50,7 +50,7 @@ export default function SettingsPage() {
   } = useStore();
 
   const [info, setInfo] = useState(null);
-  const adaptiveCfg = { enabled: true, rescueDay: true, practiceAutoSize: true, honestPacing: true, timelineLearning: true, ...(adaptive || {}) };
+  const adaptiveCfg = { enabled: true, rescueDay: true, practiceAutoSize: true, honestPacing: true, timelineLearning: true, sundayRoutine: true, ...(adaptive || {}) };
   const adaptiveOn = adaptiveCfg.enabled !== false;
 
   const ADAPTIVE_INFO = {
@@ -78,6 +78,11 @@ export default function SettingsPage() {
       title: 'Learns your start time',
       body: 'After a few days of marking blocks, the app notices when you actually start studying and offers to move your day start there with one tap. It never changes the time on its own. This also keeps late starts sane: if you begin at 5 PM, the day compresses so every block still fits before midnight instead of dinner landing at 2 AM.',
       note: 'Depends on: Adaptive plan.',
+    },
+    sundayRoutine: {
+      title: 'Sunday revision day',
+      body: 'Sunday stops looking like a weekday. It gets its own routine: revision and practice only, no lectures, and a shorter day. Edit it any time on the Routine page under Routine Settings (Weekday / Sunday tabs). Lectures were never scheduled on Sundays anyway - this changes what the day looks like, not the plan.',
+      note: 'Depends on: Adaptive plan. Turn this off and Sunday uses the same blocks as every other day.',
     },
     setup: {
       title: 'Quick setup',
@@ -323,6 +328,13 @@ export default function SettingsPage() {
             disabled={!adaptiveOn}
             onToggle={() => setAdaptive({ timelineLearning: !adaptiveCfg.timelineLearning })}
             onInfo={() => setInfo(adaptiveOn ? ADAPTIVE_INFO.timelineLearning : { ...ADAPTIVE_INFO.timelineLearning, note: 'Turn ON Adaptive plan first - this option depends on it.' })}
+          />
+          <AdaptiveRow
+            title="Sunday revision day"
+            on={adaptiveOn && adaptiveCfg.sundayRoutine !== false}
+            disabled={!adaptiveOn}
+            onToggle={() => setAdaptive({ sundayRoutine: !adaptiveCfg.sundayRoutine })}
+            onInfo={() => setInfo(adaptiveOn ? ADAPTIVE_INFO.sundayRoutine : { ...ADAPTIVE_INFO.sundayRoutine, note: 'Turn ON Adaptive plan first - this option depends on it.' })}
           />
         </div>
         <div className="mt-3 pt-3 border-t border-gray-100 dark:border-white/5 flex items-center justify-between gap-3">

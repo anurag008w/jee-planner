@@ -5,7 +5,7 @@ import mission100Dataset from '../data/mission100Dataset.json' with { type: 'jso
 import mhBoardDataset from '../data/mhBoardDataset.json' with { type: 'json' };
 import { computeResolvedSchedule, getSundaysBetween, getSaturdaysBetween, COMMON_HOLIDAYS } from './scheduleEngine.js';
 import { getToday, detectChapterClass } from '../utils/helpers.js';
-import { DEFAULT_ROUTINE, buildRoutineForHours, enrichRoutine, removeAutoClassBlock } from './routine.js';
+import { DEFAULT_ROUTINE, DEFAULT_SUNDAY_ROUTINE, buildRoutineForHours, enrichRoutine, removeAutoClassBlock } from './routine.js';
 import { DEFAULT_ADAPTIVE } from './adaptive.js';
 import { shiftLecturesToStartDate, shiftSundayOffDays, getNextStudyDate } from './scheduleDateUtils.js';
 import {
@@ -552,6 +552,8 @@ const useStore = create(
 
         // Device-local daily routine (adjustable schedule: blocks reflow from wake time)
         routine: DEFAULT_ROUTINE,
+        // Sunday's own template (revision + practice only, shorter day)
+        routineSunday: DEFAULT_SUNDAY_ROUTINE,
         routineLog: {},
         // Adaptive plan (learns from real behavior; every piece is toggleable)
         adaptive: DEFAULT_ADAPTIVE,
@@ -625,6 +627,35 @@ const useStore = create(
             routine: { ...s.routine, blocks: (s.routine?.blocks || []).filter((b) => b.id !== id) },
           })),
         resetRoutine: () => set({ routine: DEFAULT_ROUTINE }),
+        // Sunday template editing (same shape, separate state)
+        setSundayWakeTime: (wakeTime) =>
+          set((s) => ({ routineSunday: { ...(s.routineSunday || DEFAULT_SUNDAY_ROUTINE), wakeTime } })),
+        updateSundayBlock: (id, patch) =>
+          set((s) => {
+            const cur = s.routineSunday || DEFAULT_SUNDAY_ROUTINE;
+            return {
+              routineSunday: {
+                ...cur,
+                blocks: (cur.blocks || []).map((b) => (b.id === id ? { ...b, ...patch } : b)),
+              },
+            };
+          }),
+        addSundayBlock: () =>
+          set((s) => {
+            const cur = s.routineSunday || DEFAULT_SUNDAY_ROUTINE;
+            return {
+              routineSunday: {
+                ...cur,
+                blocks: [...(cur.blocks || []), { id: `block-${Date.now()}`, label: 'New block', type: 'custom', minutes: 30 }],
+              },
+            };
+          }),
+        removeSundayBlock: (id) =>
+          set((s) => {
+            const cur = s.routineSunday || DEFAULT_SUNDAY_ROUTINE;
+            return { routineSunday: { ...cur, blocks: (cur.blocks || []).filter((b) => b.id !== id) } };
+          }),
+        resetSundayRoutine: () => set({ routineSunday: DEFAULT_SUNDAY_ROUTINE }),
         cycleRoutineBlockStatus: (date, blockId) =>
           set((s) => {
             const dayLog = { ...((s.routineLog || {})[date] || {}) };
@@ -1383,6 +1414,7 @@ const useStore = create(
             extraLectureCounts: s.extraLectureCounts,
             // Adaptive plan state: routine template, marks, toggles, setup.
             routine: s.routine,
+            routineSunday: s.routineSunday,
             routineLog: s.routineLog,
             adaptive: s.adaptive,
             setupDone: s.setupDone,
@@ -1437,6 +1469,7 @@ const useStore = create(
               // Adaptive plan state rides along when the backup has it;
               // older backups simply leave the current values in place.
               ...(parsed.routine ? { routine: parsed.routine } : {}),
+              ...(parsed.routineSunday ? { routineSunday: parsed.routineSunday } : {}),
               ...(parsed.routineLog ? { routineLog: parsed.routineLog } : {}),
               ...(parsed.adaptive ? { adaptive: parsed.adaptive } : {}),
               ...(parsed.setupDone !== undefined ? { setupDone: !!parsed.setupDone } : {}),
@@ -1492,6 +1525,7 @@ const useStore = create(
         currentPage: state.currentPage,
         sync: state.sync,
         routine: state.routine,
+        routineSunday: state.routineSunday,
         routineLog: state.routineLog,
         routineEnriched: state.routineEnriched,
         routineClassRemoved: state.routineClassRemoved,

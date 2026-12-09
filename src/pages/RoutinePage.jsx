@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import useStore from '../store/useStore';
 import { getToday, formatDateFull, formatDateShort } from '../utils/helpers';
-import { buildTimeline, formatTime12, ROUTINE_TYPES, logStatus } from '../store/routine';
+import { buildTimeline, formatTime12, ROUTINE_TYPES, logStatus, DEFAULT_SUNDAY_ROUTINE } from '../store/routine';
 import { computePace } from '../store/pace';
 import { analyzeBehavior, practiceMinutes, honestFinishDate, DEFAULT_ADAPTIVE } from '../store/adaptive';
 import {
@@ -49,12 +49,14 @@ function chapterLines(dayLectures) {
 export default function RoutinePage() {
   const {
     routine, routineLog, schedule, settings, lectures, completions,
-    batches, activeBatchId, adaptive, dayStartOverrides,
+    batches, activeBatchId, adaptive, dayStartOverrides, routineSunday,
     setSelectedLecture, setPage,
     setRoutineWakeTime, updateRoutineBlock, addRoutineBlock, addPracticeBlock, removeRoutineBlock,
     resetRoutine, cycleRoutineBlockStatus, startDayNow, clearDayStart,
+    setSundayWakeTime, updateSundayBlock, addSundayBlock, removeSundayBlock, resetSundayRoutine,
   } = useStore();
   const [editOpen, setEditOpen] = useState(false);
+  const [editTarget, setEditTarget] = useState('weekday');
   const [showFullDay, setShowFullDay] = useState(false);
   const [dismissedWakeTip, setDismissedWakeTip] = useState(false);
 
@@ -68,18 +70,25 @@ export default function RoutinePage() {
     [routine, routineLog, completionDates, settings, today]
   );
 
+  // Sunday's own template: revision + practice only, no lecture blocks.
+  const isSunday = new Date(`${today}T00:00:00`).getDay() === 0;
+  const sundayMode = adaptiveOn && adaptiveCfg.sundayRoutine !== false && isSunday;
+  const baseRoutine = sundayMode
+    ? (routineSunday && routineSunday.blocks && routineSunday.blocks.length ? routineSunday : DEFAULT_SUNDAY_ROUTINE)
+    : routine;
+
   // Effective routine: practice blocks take the auto-sized length when that
   // feature is on; the stored template itself is never rewritten.
   const effectiveRoutine = useMemo(() => {
-    if (!adaptiveOn || !adaptiveCfg.practiceAutoSize) return routine;
-    const mins = practiceMinutes(routine, routineLog, settings.offDays || [], today);
+    if (!adaptiveOn || !adaptiveCfg.practiceAutoSize) return baseRoutine;
+    const mins = practiceMinutes(baseRoutine, routineLog, settings.offDays || [], today);
     return {
-      ...routine,
-      blocks: (routine.blocks || []).map((b) =>
+      ...baseRoutine,
+      blocks: (baseRoutine.blocks || []).map((b) =>
         b.type === 'practice' ? { ...b, minutes: mins } : b
       ),
     };
-  }, [adaptiveOn, adaptiveCfg.practiceAutoSize, routine, routineLog, settings.offDays, today]);
+  }, [adaptiveOn, adaptiveCfg.practiceAutoSize, baseRoutine, routineLog, settings.offDays, today]);
 
   const dayStart = (dayStartOverrides || {})[today] || '';
   // Day fitting (part of "Learns your start time"): whenever the remaining
@@ -87,7 +96,7 @@ export default function RoutinePage() {
   // flows past midnight.
   const fitToDay = adaptiveOn && adaptiveCfg.timelineLearning;
   const startMin = (() => {
-    const [h, m] = String(dayStart || routine.wakeTime || '08:00').split(':').map(Number);
+    const [h, m] = String(dayStart || baseRoutine.wakeTime || '08:00').split(':').map(Number);
     return (h || 0) * 60 + (m || 0);
   })();
   const plannedMinutes = (effectiveRoutine.blocks || []).reduce((a, b) => a + (Number(b.minutes) || 0), 0);
@@ -142,7 +151,7 @@ export default function RoutinePage() {
 
   // Learned start time suggestion (needs 3+ days of marked blocks).
   const wakeTip = useMemo(() => {
-    if (!adaptiveOn || !adaptiveCfg.timelineLearning || dismissedWakeTip) return null;
+    if (!adaptiveOn || !adaptiveCfg.timelineLearning || dismissedWakeTip || sundayMode) return null;
     if (behavior.learnedStartMin == null) return null;
     const current = (() => {
       const [h, m] = String(routine.wakeTime || '08:00').split(':').map(Number);
@@ -152,7 +161,7 @@ export default function RoutinePage() {
     const hh = String(Math.floor(behavior.learnedStartMin / 60)).padStart(2, '0');
     const mm = String(behavior.learnedStartMin % 60).padStart(2, '0');
     return `${hh}:${mm}`;
-  }, [adaptiveOn, adaptiveCfg.timelineLearning, dismissedWakeTip, behavior.learnedStartMin, routine.wakeTime]);
+  }, [adaptiveOn, adaptiveCfg.timelineLearning, dismissedWakeTip, sundayMode, behavior.learnedStartMin, routine.wakeTime]);
 
   const now = new Date();
   const nowMin = now.getHours() * 60 + now.getMinutes();
@@ -170,6 +179,16 @@ export default function RoutinePage() {
   const doneCount = visibleTimeline.filter(b => statusOf(b.id) === 'done').length;
   const missedCount = visibleTimeline.filter(b => statusOf(b.id) === 'missed').length;
 
+  // Routine Settings: edit either the weekday or the Sunday template.
+  const sundayTemplateOn = adaptiveOn && adaptiveCfg.sundayRoutine !== false;
+  const editingSunday = sundayTemplateOn && editTarget === 'sunday';
+  const editRoutine = editingSunday
+    ? (routineSunday && routineSunday.blocks && routineSunday.blocks.length ? routineSunday : DEFAULT_SUNDAY_ROUTINE)
+    : routine;
+  const editActions = editingSunday
+    ? { setWake: setSundayWakeTime, update: updateSundayBlock, add: addSundayBlock, remove: removeSundayBlock, reset: resetSundayRoutine }
+    : { setWake: setRoutineWakeTime, update: updateRoutineBlock, add: addRoutineBlock, remove: removeRoutineBlock, reset: resetRoutine };
+
   return (
     <div className="space-y-6 pb-4">
       {/* Header */}
@@ -179,7 +198,7 @@ export default function RoutinePage() {
           <h1 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white truncate">Daily Routine</h1>
         </div>
         <p className="text-[14px] text-gray-500 dark:text-gray-400 ml-[34px]">
-          {formatDateFull(today)} — day starts at {formatTime12(dayStart || routine.wakeTime)}
+          {formatDateFull(today)} — day starts at {formatTime12(dayStart || baseRoutine.wakeTime)}
         </p>
         <div className="ml-[34px] mt-2 flex items-center gap-2 flex-wrap">
           {dayStart ? (
@@ -188,7 +207,7 @@ export default function RoutinePage() {
                 Day started at {formatTime12(dayStart)}
               </span>
               <button onClick={() => clearDayStart(today)} className="text-[10.5px] font-semibold text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
-                Reset to {formatTime12(routine.wakeTime)}
+                Reset to {formatTime12(baseRoutine.wakeTime)}
               </button>
             </>
           ) : (
@@ -242,7 +261,9 @@ export default function RoutinePage() {
         {adaptiveOn && isOffDay ? (
           <div className="mb-3 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[.04] px-3 py-2.5 flex items-center gap-2 flex-wrap">
             <p className="text-[11px] text-gray-600 dark:text-gray-300 leading-relaxed flex-1 min-w-[180px]">
-              Planned off day in your schedule. Nothing counts as missed today — the blocks are here only if you feel like them.
+              {sundayMode
+                ? 'Sunday is your lighter day: revision and practice only, no lectures. Nothing counts as missed today.'
+                : 'Planned off day in your schedule. Nothing counts as missed today — the blocks are here only if you feel like them.'}
             </p>
             {rescueActive && !showFullDay && (
               <button onClick={() => setShowFullDay(true)} className="btn btn-secondary px-3 py-1.5 text-[11px] whitespace-nowrap">
@@ -429,8 +450,24 @@ export default function RoutinePage() {
           <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white flex items-center gap-2 whitespace-nowrap">
             <Pencil size={15} className="text-indigo-500" /> Routine Settings
           </h3>
-          <div className="flex items-center gap-2">
-            <button onClick={resetRoutine} className="btn btn-secondary px-3 py-1.5 text-[11px]"><RotateCcw size={12} /> Reset</button>
+          <div className="flex items-center gap-2 flex-wrap">
+            {sundayTemplateOn && (
+              <div className="flex items-center p-0.5 rounded-lg bg-gray-100 dark:bg-white/5 text-[10.5px] font-bold">
+                <button
+                  onClick={() => setEditTarget('weekday')}
+                  className={`px-2.5 py-1 rounded-md transition-colors ${!editingSunday ? 'bg-white dark:bg-white/10 text-indigo-600 dark:text-indigo-300 shadow-sm' : 'text-gray-400'}`}
+                >
+                  Weekday
+                </button>
+                <button
+                  onClick={() => setEditTarget('sunday')}
+                  className={`px-2.5 py-1 rounded-md transition-colors ${editingSunday ? 'bg-white dark:bg-white/10 text-indigo-600 dark:text-indigo-300 shadow-sm' : 'text-gray-400'}`}
+                >
+                  Sunday
+                </button>
+              </div>
+            )}
+            <button onClick={editActions.reset} className="btn btn-secondary px-3 py-1.5 text-[11px]"><RotateCcw size={12} /> Reset</button>
             <button onClick={() => setEditOpen(o => !o)} className="btn btn-primary px-3 py-1.5 text-[11px]">
               {editOpen ? 'Done editing' : 'Edit blocks'}
             </button>
@@ -443,26 +480,26 @@ export default function RoutinePage() {
           </div>
           <input
             type="time"
-            value={routine.wakeTime}
-            onChange={(e) => setRoutineWakeTime(e.target.value || '08:00')}
+            value={editRoutine.wakeTime}
+            onChange={(e) => editActions.setWake(e.target.value || '08:00')}
             className="field text-xs"
           />
         </div>
 
         {editOpen && (
           <div className="mt-4 space-y-2">
-            {routine.blocks.map((b) => (
+            {editRoutine.blocks.map((b) => (
               <div key={b.id} className="p-3 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/[.03] space-y-2">
                 <div className="flex items-center gap-2">
                   <input
                     type="text"
                     value={b.label}
-                    onChange={(e) => updateRoutineBlock(b.id, { label: e.target.value })}
+                    onChange={(e) => editActions.update(b.id, { label: e.target.value })}
                     className="field text-xs flex-1 min-w-0"
                     aria-label="Block name"
                   />
                   <button
-                    onClick={() => removeRoutineBlock(b.id)}
+                    onClick={() => editActions.remove(b.id)}
                     aria-label={`Delete ${b.label}`}
                     className="shrink-0 w-8 h-8 rounded-lg border border-red-200 dark:border-red-500/30 text-red-500 flex items-center justify-center hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
                   >
@@ -477,7 +514,7 @@ export default function RoutinePage() {
                       min="5"
                       step="5"
                       value={b.minutes}
-                      onChange={(e) => updateRoutineBlock(b.id, { minutes: Math.max(5, Number(e.target.value) || 5) })}
+                      onChange={(e) => editActions.update(b.id, { minutes: Math.max(5, Number(e.target.value) || 5) })}
                       className="field text-xs mt-1 w-full"
                     />
                   </label>
@@ -485,7 +522,7 @@ export default function RoutinePage() {
                     Type
                     <select
                       value={b.type}
-                      onChange={(e) => updateRoutineBlock(b.id, { type: e.target.value })}
+                      onChange={(e) => editActions.update(b.id, { type: e.target.value })}
                       className="field text-xs mt-1 w-full"
                     >
                       {ROUTINE_TYPES.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
@@ -498,7 +535,7 @@ export default function RoutinePage() {
                       min="0"
                       value={b.slot || ''}
                       placeholder="—"
-                      onChange={(e) => updateRoutineBlock(b.id, { slot: e.target.value ? Number(e.target.value) : undefined })}
+                      onChange={(e) => editActions.update(b.id, { slot: e.target.value ? Number(e.target.value) : undefined })}
                       className="field text-xs mt-1 w-full"
                     />
                   </label>
@@ -507,19 +544,19 @@ export default function RoutinePage() {
                     <input
                       type="time"
                       value={b.pinned || ''}
-                      onChange={(e) => updateRoutineBlock(b.id, { pinned: e.target.value || undefined })}
+                      onChange={(e) => editActions.update(b.id, { pinned: e.target.value || undefined })}
                       className="field text-xs mt-1 w-full"
                     />
                   </label>
                 </div>
               </div>
             ))}
-            <button onClick={addRoutineBlock} className="btn btn-secondary px-3 py-2 text-xs w-full justify-center"><Plus size={13} /> Add a block</button>
+            <button onClick={editActions.add} className="btn btn-secondary px-3 py-2 text-xs w-full justify-center"><Plus size={13} /> Add a block</button>
           </div>
         )}
         {!editOpen && (
           <p className="text-[10.5px] text-gray-400 mt-3">
-            {routine.blocks.length} blocks · {Math.round(routine.blocks.reduce((a, b) => a + (Number(b.minutes) || 0), 0) / 60)}h planned per day. Tap Edit blocks to rename, retime or re-order your day.
+            {editRoutine.blocks.length} blocks · {Math.round(editRoutine.blocks.reduce((a, b) => a + (Number(b.minutes) || 0), 0) / 60)}h planned per {editingSunday ? 'Sunday' : 'day'}. Tap Edit blocks to rename, retime or re-order your day.
           </p>
         )}
       </div>

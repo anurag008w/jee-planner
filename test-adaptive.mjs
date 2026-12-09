@@ -1,4 +1,4 @@
-import { logStatus, buildTimeline, buildRoutineForHours, DEFAULT_ROUTINE, fitBlocksToDay, enrichRoutine, removeAutoClassBlock } from './src/store/routine.js';
+import { logStatus, buildTimeline, buildRoutineForHours, DEFAULT_ROUTINE, DEFAULT_SUNDAY_ROUTINE, fitBlocksToDay, enrichRoutine, removeAutoClassBlock } from './src/store/routine.js';
 import { analyzeBehavior, practiceMinutes, honestFinishDate, DEFAULT_ADAPTIVE } from './src/store/adaptive.js';
 
 let failures = 0;
@@ -205,7 +205,14 @@ const noFit = buildTimeline(DEFAULT_ROUTINE, '17:00', false);
 check('without fitting flag, 5 PM start still wraps (feature is opt-in)', endOf(noFit) > 1440, `ends ${endOf(noFit)}`);
 
 // --- defaults ---
-check('adaptive defaults: master + all four on', DEFAULT_ADAPTIVE.enabled && DEFAULT_ADAPTIVE.rescueDay && DEFAULT_ADAPTIVE.practiceAutoSize && DEFAULT_ADAPTIVE.honestPacing && DEFAULT_ADAPTIVE.timelineLearning);
+check('adaptive defaults: master + all five on', DEFAULT_ADAPTIVE.enabled && DEFAULT_ADAPTIVE.rescueDay && DEFAULT_ADAPTIVE.practiceAutoSize && DEFAULT_ADAPTIVE.honestPacing && DEFAULT_ADAPTIVE.timelineLearning && DEFAULT_ADAPTIVE.sundayRoutine);
+
+// --- Sunday template: revision + practice only, no lecture slots ---
+check('Sunday template has no study blocks', !DEFAULT_SUNDAY_ROUTINE.blocks.some(b => b.type === 'study'));
+check('Sunday template has revision and practice', DEFAULT_SUNDAY_ROUTINE.blocks.some(b => b.type === 'revision') && DEFAULT_SUNDAY_ROUTINE.blocks.some(b => b.type === 'practice'));
+check('Sunday template is shorter than weekday', DEFAULT_SUNDAY_ROUTINE.blocks.reduce((a, b) => a + b.minutes, 0) < DEFAULT_ROUTINE.blocks.reduce((a, b) => a + b.minutes, 0));
+const sunTl = buildTimeline(DEFAULT_SUNDAY_ROUTINE, undefined, false);
+check('Sunday template builds a valid timeline', sunTl.length === DEFAULT_SUNDAY_ROUTINE.blocks.length && sunTl[0].start === '09:00');
 
 
 // --- backup round-trip covers adaptive state ---
@@ -215,13 +222,17 @@ check(
   'backup includes routine, log, adaptive toggles and setup flags',
   !!bk.routine && bk.routineLog !== undefined && !!bk.adaptive &&
     bk.setupDone !== undefined && bk.dayStartOverrides !== undefined &&
-    bk.routineEnriched !== undefined && bk.routineClassRemoved !== undefined
+    bk.routineEnriched !== undefined && bk.routineClassRemoved !== undefined &&
+    !!bk.routineSunday
 );
 const before = useStore.getState().routine;
-useStore.getState().importBackup(JSON.stringify({ ...bk, routine: { ...bk.routine, wakeTime: '07:15' } }));
+const beforeSunday = useStore.getState().routineSunday;
+useStore.getState().importBackup(JSON.stringify({ ...bk, routine: { ...bk.routine, wakeTime: '07:15' }, routineSunday: { ...bk.routineSunday, wakeTime: '10:30' } }));
 check('restore applies the backup routine', useStore.getState().routine.wakeTime === '07:15');
+check('restore applies the backup Sunday routine', useStore.getState().routineSunday.wakeTime === '10:30');
 useStore.getState().importBackup(JSON.stringify(bk));
 check('restore round-trips back', useStore.getState().routine.wakeTime === before.wakeTime);
+check('Sunday routine round-trips back', useStore.getState().routineSunday.wakeTime === beforeSunday.wakeTime);
 
 console.log(failures ? `\n${failures} FAILURES` : '\nALL PASSED');
 process.exit(failures ? 1 : 0);

@@ -35,6 +35,23 @@ export const DEFAULT_ROUTINE = {
   ],
 };
 
+// Sunday's own template (his rule, 7 Dec: "Sunday sirf revision aur
+// practice, lecture Mon-Sat"). No study/lecture slots, a shorter day,
+// revision and practice at the centre. Editable like the weekday one.
+export const DEFAULT_SUNDAY_ROUTINE = {
+  wakeTime: '09:00',
+  blocks: [
+    { id: 'wake', label: 'Wake up & freshen up', type: 'morning', minutes: 30 },
+    { id: 'breakfast', label: 'Breakfast', type: 'meal', minutes: 30 },
+    { id: 'revision', label: 'Revision - this week', type: 'revision', minutes: 150 },
+    { id: 'lunch', label: 'Lunch & rest', type: 'meal', minutes: 60 },
+    { id: 'practice-1', label: 'Practice - PYQs & 20-Q test', type: 'practice', minutes: 120 },
+    { id: 'evening-break', label: 'Evening break / walk', type: 'break', minutes: 45 },
+    { id: 'free', label: 'Free time / chill', type: 'free', minutes: 90 },
+    { id: 'sleep', label: 'Wind down & plan the week', type: 'sleep', minutes: 20 },
+  ],
+};
+
 // One-time upgrade for routines saved before the work slot existed:
 // insert only the missing slot type at a sensible position. Existing
 // blocks, order, minutes and wake time are kept as they are.

@@ -12,6 +12,7 @@ export const DEFAULT_ADAPTIVE = {
   practiceAutoSize: true, // practice block shrinks after missed days, grows back
   honestPacing: true,     // day view shows the pace he actually manages
   timelineLearning: true, // learns his real start time and suggests it
+  sundayRoutine: true,    // Sunday gets its own shorter revision+practice template
 };
 
 const toDateStr = (d) =>
