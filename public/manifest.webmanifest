@@ -1,49 +1,28 @@
 {
-  "name": "RankUp — Study OS",
+  "name": "RankUp",
   "short_name": "RankUp",
-  "description": "RankUp: your premium study planner for JEE, boards and beyond.",
-  "id": "/",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": ".",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#07070B",
-  "theme_color": "#07070B",
-  "lang": "en",
-  "dir": "ltr",
-  "categories": [
-    "education",
-    "productivity"
-  ],
+  "background_color": "#050508",
+  "theme_color": "#050508",
   "icons": [
     {
-      "src": "/icon.svg",
-      "sizes": "1024x1024",
-      "type": "image/svg+xml",
+      "src": "icons/monogram-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-maskable.svg",
-      "sizes": "1024x1024",
-      "type": "image/svg+xml",
+      "src": "icons/monogram-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/monogram-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Today",
-      "url": "/?page=today",
-      "description": "Aaj ka plan dekho"
-    },
-    {
-      "name": "Calendar",
-      "url": "/?page=calendar",
-      "description": "Month view + off days"
-    },
-    {
-      "name": "Schedule",
-      "url": "/?page=schedule",
-      "description": "Master schedule"
     }
   ]
 }

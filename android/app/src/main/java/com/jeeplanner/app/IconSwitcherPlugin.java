@@ -10,11 +10,11 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 
 @CapacitorPlugin(name = "IconSwitcher")
 public class IconSwitcherPlugin extends Plugin {
-    private static final String[] IDS = {"classic", "orbit", "target", "flame", "crown", "scholar"};
+    private static final String[] IDS = {"monogram", "climber", "chess", "crown", "hourglass", "target"};
 
     @PluginMethod
     public void setIcon(PluginCall call) {
-        String id = call.getString("id", "classic");
+        String id = call.getString("id", "monogram");
         String pkg = getContext().getPackageName();
         PackageManager pm = getContext().getPackageManager();
         boolean known = false;

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import useStore from '../store/useStore';
-import { APP_ICONS } from '../lib/appIcons';
+import { APP_ICONS, iconUrl } from '../lib/appIcons';
+import { APP_SPLASHES, splashThumb } from '../lib/appSplashes';
 import InfoSheet from '../components/InfoSheet';
 import { formatDateShort } from '../utils/helpers';
 import {
@@ -13,7 +14,11 @@ const APP_VERSION = String(import.meta.env.VITE_APP_VERSION || 'dev').replace(/^
 
 const ICON_INFO = {
   title: 'App icon',
-  body: 'Pick a premium icon. It updates the logo inside the app, the browser tab icon and the install icon right away. On the Android app the home-screen icon also switches after a moment.',
+  body: 'Pick a cinematic icon. It updates the logo inside the app, the browser tab icon and the install icon right away. On the Android app the home-screen icon also switches after a moment.',
+};
+const SPLASH_INFO = {
+  title: 'Splash screen',
+  body: 'Pick the cinematic opening screen: the animated intro, wordmark and background you see while the app loads. It shows the next time the app opens.',
 };
 const RELEASE_API = 'https://api.github.com/repos/anurag008w/jee-planner/releases/latest';
 const RELEASES_URL = 'https://github.com/anurag008w/jee-planner/releases';
@@ -46,7 +51,7 @@ const ALL_INDIAN_HOLIDAYS = [
 
 export default function SettingsPage() {
   const {
-    theme, toggleTheme, settings, appIcon, setAppIcon,
+    theme, toggleTheme, settings, appIcon, setAppIcon, appSplash, setAppSplash,
     setPreviewDate, setStartDate, setAutoShift, setSundaysOff, setSaturdaysOff, setAdaptivePhases,
     toggleOffDay, setPhaseRanges, resetPhaseRanges,
     exportBackup, importBackup,
@@ -497,16 +502,42 @@ export default function SettingsPage() {
                 key={icon.id}
                 onClick={() => setAppIcon(icon.id)}
                 className={`flex flex-col items-center gap-1.5 rounded-2xl border p-3 transition-colors ${
-                  (appIcon || 'classic') === icon.id
+                  (appIcon || 'monogram') === icon.id
                     ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20'
                     : 'border-gray-200 dark:border-white/10 hover:border-indigo-300'
                 }`}
               >
-                <img src={icon.src} alt={icon.label} className="w-14 h-14 rounded-2xl shadow-md shadow-black/20" />
+                <img src={iconUrl(icon.id, 192)} alt={icon.label} className="w-14 h-14 rounded-2xl shadow-md shadow-black/20" />
                 <span className="text-[11px] font-semibold text-gray-700 dark:text-gray-200">{icon.label}</span>
               </button>
             ))}
           </div>
+        </div>
+        <div className="mt-4 pt-4 border-t border-gray-100 dark:border-white/5">
+          <button
+            onClick={() => setInfo(SPLASH_INFO)}
+            className="flex items-center gap-1.5 text-xs font-semibold text-gray-700 dark:text-gray-200 hover:text-indigo-500 transition-colors"
+          >
+            <Sparkles size={13} className="text-indigo-500" /> Splash screen
+            <Info size={12} className="text-gray-400" />
+          </button>
+          <div className="mt-3 grid grid-cols-3 gap-3">
+            {APP_SPLASHES.map((sp) => (
+              <button
+                key={sp.id}
+                onClick={() => setAppSplash(sp.id)}
+                className={`flex flex-col items-center gap-1.5 rounded-2xl border p-3 transition-colors ${
+                  (appSplash || 'crimson-moon') === sp.id
+                    ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20'
+                    : 'border-gray-200 dark:border-white/10 hover:border-indigo-300'
+                }`}
+              >
+                <img src={splashThumb(sp.id)} alt={sp.label} className="w-14 h-[74px] object-cover rounded-xl shadow-md shadow-black/20" />
+                <span className="text-[11px] font-semibold text-gray-700 dark:text-gray-200">{sp.label}</span>
+              </button>
+            ))}
+          </div>
+          <p className="text-[10.5px] text-gray-400 mt-3">Shows the next time the app opens.</p>
         </div>
       </section>
 

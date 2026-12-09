@@ -557,8 +557,10 @@ const useStore = create(
         routineLog: {},
         // Adaptive plan (learns from real behavior; every piece is toggleable)
         adaptive: DEFAULT_ADAPTIVE,
-        // Chosen premium app icon (see Settings -> App icon)
-        appIcon: 'classic',
+        // Chosen cinematic app icon (see Settings -> App icon)
+        appIcon: 'monogram',
+        // Chosen cinematic splash screen (see Settings -> Splash screen)
+        appSplash: 'crimson-moon',
         // First-time quick setup: runs once on a fresh install only
         setupDone: false,
         // One-day "start my day now" overrides: { 'YYYY-MM-DD': 'HH:MM' }
@@ -570,6 +572,7 @@ const useStore = create(
         setAdaptive: (patch) =>
           set((s) => ({ adaptive: { ...DEFAULT_ADAPTIVE, ...(s.adaptive || {}), ...patch } })),
         setAppIcon: (id) => set({ appIcon: id }),
+        setAppSplash: (id) => set({ appSplash: id }),
         setSetupDone: (done) => set({ setupDone: !!done }),
         startDayNow: (date) =>
           set((s) => {
@@ -1535,12 +1538,15 @@ const useStore = create(
         routineClassRemoved: state.routineClassRemoved,
         adaptive: state.adaptive,
         appIcon: state.appIcon,
+        appSplash: state.appSplash,
         setupDone: state.setupDone,
         dayStartOverrides: state.dayStartOverrides,
       }),
-      version: 10,
+      version: 11,
       migrate: (persisted) => {
         const base = persisted || {};
+        // v11: flat icon ids replaced by the cinematic set
+        if (!['monogram', 'climber', 'chess', 'crown', 'hourglass', 'target'].includes(base.appIcon)) base.appIcon = 'monogram';
         // Anyone with stored data has already used the app: never show setup.
         if (base.setupDone === undefined) base.setupDone = true;
         // If persisted data already has batches, retain them and ensure inbuilt batches exist

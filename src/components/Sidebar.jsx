@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import useStore from '../store/useStore';
-import { getAppIcon } from '../lib/appIcons';
+import { iconUrl } from '../lib/appIcons';
 import { formatDateShort } from '../utils/helpers';
 import {
   Home, Calendar, BookOpen, GraduationCap, BarChart3, List, Settings2,
@@ -40,7 +40,7 @@ export default function Sidebar({ mobile }) {
       <div className="p-4 border-b border-[var(--color-border)] dark:border-[#2c2f40]">
         <div className="flex items-center gap-3">
           <img
-            src={getAppIcon(appIcon).src}
+            src={iconUrl(appIcon, 192)}
             alt="RankUp"
             className="w-10 h-10 rounded-xl shadow-lg shadow-black/25 shrink-0"
           />
