@@ -1,0 +1,199 @@
+/* ============================================================================
+   Phone layer.
+   Below 768px the app is a phone app first: its own type scale, its own
+   spacing rhythm, one column of stacked cards, 46px touch targets and a
+   thumb-reachable primary action per screen. Everything here is inside a
+   max-width media query, so the desktop dashboard above 768px is untouched.
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  /* ---------- shell ---------- */
+  main {
+    padding: 10px 16px calc(112px + env(safe-area-inset-bottom)) !important;
+    max-width: 100% !important;
+  }
+
+  /* page rhythm: one column of stacked cards */
+  main > div > * + * { margin-top: 16px !important; }
+  main .space-y-5 > * + * { margin-top: 16px !important; }
+  main .space-y-4 > * + * { margin-top: 14px !important; }
+
+  /* ---------- type scale ---------- */
+  .ui-title {
+    font-size: 26px !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.025em !important;
+    font-weight: 800 !important;
+  }
+  .ui-meta { font-size: 12px !important; gap: 7px !important; margin-top: 7px !important; line-height: 1.4; }
+
+  main h2,
+  main .ui-section-title {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+  }
+  main h3 { font-size: 14.5px !important; font-weight: 650 !important; }
+
+  /* section headers: kicker on the left, action on the right, never squeezed */
+  main section > div:first-child { flex-wrap: wrap; row-gap: 6px; }
+
+  /* ---------- page heads ---------- */
+  .ui-head {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    padding: 18px 16px !important;
+  }
+  .ui-head > * { width: 100%; min-width: 0; }
+  .ui-head .ui-title { white-space: normal !important; }
+  .ms-head > * { width: 100%; }
+
+  /* ---------- today hero ---------- */
+  .ui-hero { padding: 18px 16px !important; }
+  .ui-hero .ui-ring { width: 78px !important; height: 78px !important; }
+  .ui-hero .hero-ring-pct { font-size: 15px !important; }
+  .ui-hero-bar { display: flex !important; margin-top: 14px; }
+  .ui-hero-icon { width: 24px !important; height: 24px !important; }
+
+  /* ---------- metric strip: 2 x 2 ---------- */
+  .ui-metrics {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+  }
+  .ui-metric { padding: 14px 14px 13px !important; border-radius: 16px !important; }
+  .ui-metric .v { font-size: 27px !important; line-height: 1.05; }
+  .ui-metric .k { font-size: 10.5px !important; }
+  .ui-metric .s { font-size: 11px !important; }
+
+  /* ---------- cards ---------- */
+  .card-surface { border-radius: 18px !important; }
+  main .card-surface.p-5,
+  main .card-surface.p-4 { padding: 16px !important; }
+
+  /* ---------- dense grids become single column ---------- */
+  main .grid-cols-2:not(.ui-metrics):not(.cal-grid):not(.heat),
+  main .grid-cols-3:not(.ui-metrics):not(.cal-grid):not(.heat),
+  main .grid-cols-4:not(.ui-metrics):not(.cal-grid):not(.heat) {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ---------- touch targets ---------- */
+  main .btn {
+    min-height: 46px;
+    font-size: 14px !important;
+    border-radius: 14px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  main .field,
+  main input:not([type='checkbox']):not([type='radio']),
+  main select {
+    min-height: 46px !important;
+    font-size: 14px !important;
+    border-radius: 13px !important;
+  }
+  main button[role='button'],
+  main [role='button'].ui-row { min-height: 0; }
+
+  /* ---------- lecture rows: roomier, readable ---------- */
+  .ui-row { padding-top: 14px !important; padding-bottom: 14px !important; }
+  .ui-row .ui-row-title,
+  .ui-row p,
+  .ui-row span { font-size: 14px; }
+  .ui-row .text-\[13px\] { font-size: 14.5px !important; }
+
+  /* ---------- pills and chips ---------- */
+  .pill { font-size: 11px !important; padding: 4px 9px !important; }
+
+  /* ---------- segmented controls scroll instead of squeezing ---------- */
+  main .segmented,
+  main [role='tablist'] {
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex-wrap: nowrap !important;
+  }
+  main .segmented::-webkit-scrollbar,
+  main [role='tablist']::-webkit-scrollbar { display: none; }
+
+  /* ---------- routine timeline ---------- */
+  .tl { padding-left: 0 !important; }
+  .tl-item { padding-left: 34px !important; }
+  .tl-node { left: 8px !important; }
+
+  /* ---------- subjects: one full-width card per subject ---------- */
+  .subj-card { min-height: 0 !important; padding: 16px !important; }
+  .subj-ring { width: 72px !important; height: 72px !important; }
+
+  /* ---------- statistics ---------- */
+  .heat { grid-template-columns: repeat(10, 1fr) !important; gap: 4px !important; }
+
+  /* ---------- calendar ---------- */
+  .cal-grid > * { min-height: 46px !important; }
+
+  /* ---------- schedule day header ---------- */
+  .ms-head + div button,
+  .ms-day-head { min-height: 48px; }
+
+  /* ---------- settings rows ---------- */
+  main .card-surface > div > button { min-height: 44px; }
+}
+
+/* very small phones: keep the type scale, tighten only the gutters */
+@media (max-width: 374px) {
+  main { padding-left: 13px !important; padding-right: 13px !important; }
+  .ui-title { font-size: 24px !important; }
+  .ui-metric .v { font-size: 24px !important; }
+}
+
+/* ---------- phone composition details ---------- */
+@media (max-width: 767px) {
+  /* Today hero: ring sits at the right of the greeting, progress rail underneath */
+  .hero-ring-row {
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, .07);
+  }
+  .hero-done { display: block !important; }
+
+  /* Schedule: search owns the row, Open all sits under it */
+  .ms-search-row { flex-direction: column; align-items: stretch; gap: 8px; }
+  .ms-search-row > div { height: 46px; }
+  .ms-search-row > button { width: 100%; height: 44px !important; }
+
+  /* Calendar day header may wrap to two lines instead of truncating */
+  .cal-day-title { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.25; }
+}
+
+/* ---------- calendar on a phone ---------- */
+@media (max-width: 767px) {
+  .cal-month-title { font-size: 26px !important; }
+  .cal-head { padding: 16px !important; }
+  .cal-nav button { min-width: 40px; }
+  .cal-cell { min-height: 52px; padding: 5px 5px 15px; }
+  .cal-num { font-size: 12px; min-width: 22px; height: 22px; }
+  .cal-count { display: none; }
+  .cal-dots { left: 6px; bottom: 5px; gap: 2.5px; }
+  .cal-day-card { padding: 15px 14px 13px; }
+  .cal-day-title { font-size: 16.5px; }
+}
+
+@media (max-width: 767px) {
+  /* month header: title and month stats stack, controls sit under them, right-aligned */
+  .cal-head { flex-direction: column !important; align-items: stretch !important; padding: 14px 15px !important; gap: 10px !important; }
+  .cal-head .ui-meta { flex-wrap: wrap; }
+  .cal-nav { justify-content: flex-end; }
+  .cal-nav { gap: 6px !important; }
+  .cal-nav .btn-icon { width: 38px !important; height: 38px !important; }
+  .cal-nav button[title='Jump to today'] { height: 38px !important; padding: 0 11px !important; font-size: 12px !important; }
+
+  /* cells: one tidy row of dots, no overflow */
+  .cal-cell { min-height: 58px; padding: 5px 5px 17px; }
+  .cal-dots { left: 6px; right: 4px; bottom: 5px; flex-wrap: nowrap; overflow: hidden; gap: 2px; }
+  .cal-dot[data-i='3'] { display: none; }
+  .cal-more { display: none; }
+  .cal-done-dot { top: 7px; right: 6px; width: 5px; height: 5px; }
+}

@@ -200,7 +200,7 @@ export default function MasterSchedulePage() {
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="ms-search-row flex items-center gap-2">
         <div className="flex-1 flex items-center gap-2 h-9 px-3 rounded-[var(--r-sm)] border border-[var(--line)] bg-[var(--surface)] focus-within:border-[var(--accent)] transition-colors">
           <Search size={15} className="text-[var(--text-3)] shrink-0" />
           <input

@@ -69,11 +69,24 @@ export default function CalendarPage() {
   const monthDone = (lectures || []).filter((l) => (l.newStudyDate || '').startsWith(monthKey) && completions[l.id] === 'completed').length;
   const monthOff = (settings.offDays || []).filter((d) => d.startsWith(monthKey)).length;
 
+  const todayLectures = today ? (dayMap[today] || []) : [];
+  const todayDone = todayLectures.filter((l) => completions[l.id] === 'completed').length;
+  const goToday = () => {
+    const t = today || settings.startDate;
+    if (!t) return;
+    const [y, m] = t.split('-').map(Number);
+    setViewDate(new Date(y, m - 1, 1));
+    setSelectedDate(t);
+  };
+
   return (
-    <div className="animate-fadeIn space-y-4">
-      <div className="ui-head !mb-0">
+    <div className="animate-fadeIn space-y-4 cal-page">
+      {/* ---------- month header ---------- */}
+      <div className="ui-head cal-head !mb-0">
         <div className="min-w-0">
-          <h1 className="ui-title !text-[21px] sm:!text-[var(--fs-display)] whitespace-nowrap">{MONTHS[month]} {year}</h1>
+          <h1 className="ui-title cal-month-title">
+            {MONTHS[month]} <span className="cal-year tnum">{year}</span>
+          </h1>
           <div className="ui-meta">
             <span className="tnum">{monthLectures.length} lectures</span>
             <span className="w-1 h-1 rounded-full bg-[var(--text-3)]" />
@@ -82,23 +95,43 @@ export default function CalendarPage() {
             <span className="tnum">{monthOff} off</span>
           </div>
         </div>
-        <div className="flex items-center gap-1 shrink-0">
-          <button onClick={() => setViewDate(new Date(year, month - 1))} className="btn-icon" aria-label="Previous month">
+        <div className="cal-nav flex items-center gap-1.5 shrink-0">
+          <button onClick={() => setViewDate(new Date(year, month - 1))} className="btn-icon !w-10 !h-10" aria-label="Previous month">
             <ChevronLeft size={18} />
           </button>
           <button
-            onClick={() => setViewDate(new Date(2026, 8, 1))}
-            className="h-8 px-2.5 rounded-[9px] text-[11.5px] font-semibold text-[var(--text-2)] hover:bg-[var(--surface-3)] hover:text-[var(--text)] transition-colors"
-            title="Jump to the batch start"
+            onClick={goToday}
+            className="h-10 px-3 rounded-[11px] text-[12.5px] font-bold text-[var(--text-2)] border border-[var(--line)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+            title="Jump to today"
           >
-            Sep 2026
+            Today
           </button>
-          <button onClick={() => setViewDate(new Date(year, month + 1))} className="btn-icon" aria-label="Next month">
+          <button onClick={() => setViewDate(new Date(year, month + 1))} className="btn-icon !w-10 !h-10" aria-label="Next month">
             <ChevronRight size={18} />
           </button>
         </div>
       </div>
 
+      {/* ---------- jump back to today when you have wandered off ---------- */}
+      {selectedDate !== today && (
+      <button
+        onClick={goToday}
+        className={`cal-today-strip card-surface w-full text-left ${selectedDate === today ? 'is-active' : ''}`}
+      >
+        <span className="cal-today-edge" aria-hidden="true" />
+        <span className="min-w-0 flex-1">
+          <span className="cal-today-kicker">Today</span>
+          <span className="cal-today-date">{today ? formatDateFull(today) : 'No date set'}</span>
+        </span>
+        <span className="cal-today-count tnum">
+          {offSet.has(today) ? 'Off' : `${todayDone}/${todayLectures.length}`}
+          <span className="cal-today-unit">{offSet.has(today) ? 'day' : 'done'}</span>
+        </span>
+        <ChevronRight size={16} className="cal-today-chev" />
+      </button>
+      )}
+
+      {/* ---------- toggles + legend ---------- */}
       <div className="flex items-center gap-1.5 flex-wrap">
         <Toggle active={sundaysOff} onClick={() => setSundaysOff(!sundaysOff)} label={sundaysOff ? 'Sundays off' : 'Sundays study'} title={sundaysOff ? 'Sundays ko study day banao' : 'Sundays ko off day banao'} />
         <Toggle active={saturdaysOff} onClick={() => setSaturdaysOff(!saturdaysOff)} label={saturdaysOff ? 'Saturdays off' : 'Saturdays study'} title={saturdaysOff ? 'Saturdays ko study day banao' : 'Saturdays ko off day banao'} />
@@ -106,7 +139,7 @@ export default function CalendarPage() {
         <button
           onClick={() => setLegendOpen((v) => !v)}
           aria-expanded={legendOpen}
-          className="ml-auto inline-flex items-center gap-1 h-7 px-2 rounded-[8px] text-[11px] font-medium text-[var(--text-3)] hover:text-[var(--text)] hover:bg-[var(--surface-3)] transition-colors"
+          className="ml-auto inline-flex items-center gap-1 h-9 px-2.5 rounded-[10px] text-[11.5px] font-semibold text-[var(--text-3)] hover:text-[var(--text)] hover:bg-[var(--surface-3)] transition-colors"
         >
           <Info size={12} /> Legend
         </button>
@@ -125,20 +158,19 @@ export default function CalendarPage() {
         </div>
       )}
 
-      <div className="flex flex-col xl:flex-row gap-4 items-start">
-        <div className="flex-1 w-full card-surface overflow-hidden">
-          <div className="grid grid-cols-7 border-b border-[var(--line)]">
+      <div className="cal-layout">
+        {/* ---------- the month ---------- */}
+        <div className="card-surface overflow-hidden cal-month-card">
+          <div className="grid grid-cols-7 cal-weekhead">
             {DAYS.map((d, i) => (
-              <div key={i} className="py-2 text-center text-[10px] font-semibold uppercase tracking-[.06em] text-[var(--text-3)]">
-                {d}
-              </div>
+              <div key={i} className="cal-weekday">{d}</div>
             ))}
           </div>
 
           <div className="grid grid-cols-7 cal-grid">
             {cells.map((cell, i) => {
               if (cell.type === 'empty') {
-                return <div key={`e-${i}`} className="min-h-[58px] sm:min-h-[72px] border-b border-r border-[var(--line)]/60 bg-[var(--surface-2)]/40" />;
+                return <div key={`e-${i}`} className="cal-cell is-empty" />;
               }
               const isSelected = selectedDate === cell.dateStr;
               return (
@@ -147,78 +179,60 @@ export default function CalendarPage() {
                   onClick={() => setSelectedDate(isSelected ? null : cell.dateStr)}
                   aria-label={`${cell.dateStr}: ${cell.isOff ? 'off day' : cell.lectures.length + ' lectures, ' + cell.completedCount + ' completed'}`}
                   aria-pressed={isSelected}
-                  className={`relative min-h-[58px] sm:min-h-[72px] p-1 border-b border-r border-[var(--line)]/60 text-left overflow-hidden transition-colors ${
-                    isSelected
-                      ? 'bg-[var(--accent-soft)]'
-                      : cell.isToday
-                      ? 'bg-[var(--accent-soft)]/60'
-                      : cell.isOff
-                      ? 'bg-[var(--warn-soft)]/40'
-                      : 'hover:bg-[var(--surface-2)]'
-                  }`}
+                  data-today={cell.isToday ? 'true' : undefined}
+                  data-selected={isSelected ? 'true' : undefined}
+                  data-off={cell.isOff ? 'true' : undefined}
+                  className="cal-cell"
                 >
-                  <div className="flex items-center justify-between gap-0.5">
-                    <span
-                      className={`text-[11.5px] font-semibold w-[20px] h-[20px] rounded-full grid place-items-center leading-none shrink-0 tnum ${
-                        cell.isToday
-                          ? 'bg-[var(--accent)] text-white'
-                          : cell.isMissed
-                          ? 'text-[var(--bad)]'
-                          : cell.isOff
-                          ? 'text-[var(--warn)]'
-                          : cell.lectures.length
-                          ? 'text-[var(--text)]'
-                          : 'text-[var(--text-3)]'
-                      }`}
-                    >
-                      {cell.date}
-                    </span>
-                    {cell.allCompleted && <span className="w-1.5 h-1.5 rounded-full bg-[var(--ok)] shrink-0" />}
-                  </div>
-
-                  <div className="absolute left-1 right-1 bottom-1 flex items-center gap-[3px] flex-wrap">
+                  <span className={`cal-num tnum ${cell.isToday ? 'is-today' : cell.isMissed ? 'is-missed' : cell.isOff ? 'is-off' : cell.lectures.length ? 'has-work' : 'is-idle'}`}>
+                    {cell.date}
+                  </span>
+                  {cell.allCompleted && <span className="cal-done-dot" title="All lectures done" />}
+                  <span className="cal-dots">
                     {cell.isOff ? (
-                      <span className="text-[8.5px] font-bold uppercase tracking-wide text-[var(--warn)]">off</span>
+                      <span className="cal-off-label">off</span>
                     ) : cell.lectures.length > 0 ? (
                       <>
-                        {cell.lectures.slice(0, 4).map((l) => (
+                        {cell.lectures.slice(0, 4).map((l, di) => (
                           <span
                             key={l.id}
-                            className={`w-[5px] h-[5px] rounded-full shrink-0 ${l.isBacklog ? 'ring-1 ring-[var(--bad)]' : ''}`}
+                            className={`cal-dot ${l.isBacklog ? 'is-backlog' : ''}`}
+                            data-i={di}
                             style={{ background: dotColor(l) }}
                             title={`${dotTitle(l)}${l.isBacklog ? ' (backlog)' : ''}`}
                           />
                         ))}
-                        {cell.lectures.length > 4 && <span className="text-[8px] font-bold text-[var(--text-3)]">+{cell.lectures.length - 4}</span>}
-                        {cell.completedCount > 0 && (
-                          <span className="ml-auto text-[8px] font-bold tnum text-[var(--ok)]">{cell.completedCount}/{cell.lectures.length}</span>
-                        )}
+                        {cell.lectures.length > 4 && <span className="cal-more tnum">+{cell.lectures.length - 4}</span>}
                       </>
                     ) : cell.isMissed ? (
-                      <span className="w-[5px] h-[5px] rounded-full bg-[var(--bad)]" title="Missed day" />
+                      <span className="cal-dot is-missed" title="Missed day" />
                     ) : null}
-                  </div>
-                  {isSelected && <span className="pointer-events-none absolute inset-0 ring-2 ring-inset ring-[var(--accent)]" />}
+                  </span>
+                  {cell.lectures.length > 0 && !cell.isOff && (
+                    <span className={`cal-count tnum ${cell.completedCount > 0 ? 'is-done' : ''}`}>{cell.completedCount}/{cell.lectures.length}</span>
+                  )}
                 </button>
               );
             })}
           </div>
         </div>
 
-        <div className="xl:w-[380px] w-full flex-shrink-0">
+        {/* ---------- the day ---------- */}
+        <div className="cal-day-panel">
           {selectedDate ? (
-            <div className="card-surface p-4 animate-scaleIn">
-              <div className="flex items-start justify-between gap-3 mb-3">
+            <div className="card-surface cal-day-card animate-scaleIn">
+              <div className="cal-day-top">
                 <div className="min-w-0">
-                  <h3 className="text-[14px] font-semibold text-[var(--text)] truncate">{formatDateFull(selectedDate)}</h3>
-                  <div className="flex items-center gap-2 mt-0.5 text-[11.5px] text-[var(--text-3)]">
+                  <p className="cal-day-kicker">{selectedDate === today ? 'Today' : 'Selected day'}</p>
+                  <h3 className="cal-day-title">{formatDateFull(selectedDate)}</h3>
+                  <div className="cal-day-meta">
                     {selectedIsOff ? (
-                      <span className="text-[var(--warn)] font-medium">Off day</span>
+                      <span className="text-[var(--warn)] font-semibold">Off day</span>
                     ) : (
-                      <span>{selectedDayLectures.length} lecture{selectedDayLectures.length !== 1 ? 's' : ''}</span>
+                      <span className="tnum">{selectedDayLectures.length} lecture{selectedDayLectures.length !== 1 ? 's' : ''}</span>
                     )}
                     {selectedIsMissed && !selectedIsOff && (
-                      <span className="text-[var(--bad)] font-medium flex items-center gap-1"><AlertTriangle size={10} /> missed</span>
+                      <span className="text-[var(--bad)] font-semibold flex items-center gap-1"><AlertTriangle size={11} /> missed</span>
                     )}
                   </div>
                 </div>
@@ -226,49 +240,45 @@ export default function CalendarPage() {
                   <button
                     onClick={() => toggleOffDay(selectedDate)}
                     aria-pressed={selectedIsOff}
-                    className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-[9px] text-[11px] font-semibold border transition-colors ${
-                      selectedIsOff
-                        ? 'border-[var(--line)] text-[var(--text-2)] hover:border-[var(--line-strong)]'
-                        : 'border-[var(--line)] text-[var(--text-2)] hover:border-[var(--line-strong)]'
-                    }`}
+                    className="cal-off-btn"
                     title={selectedIsOff ? 'Make it a study day again' : 'Mark this day as OFF'}
                   >
-                    {selectedIsOff ? <CalendarCheck2 size={12} /> : <CalendarOff size={12} />}
+                    {selectedIsOff ? <CalendarCheck2 size={13} /> : <CalendarOff size={13} />}
                     {selectedIsOff ? 'Study day' : 'Mark off'}
                   </button>
-                  <button onClick={() => setSelectedDate(null)} aria-label="Close day details" className="btn-icon !w-8 !h-8">
+                  <button onClick={() => setSelectedDate(null)} aria-label="Close day details" className="btn-icon !w-9 !h-9">
                     <X size={15} />
                   </button>
                 </div>
               </div>
 
               {selectedIsOff ? (
-                <div className="border-t border-[var(--line)] pt-3">
+                <div className="cal-day-body">
                   <OffDayCatchUp date={selectedDate} compact />
                 </div>
               ) : selectedDayLectures.length === 0 ? (
-                <div className="border-t border-[var(--line)] pt-6 pb-4 text-center">
+                <div className="cal-day-empty">
                   {selectedIsSunday && selectedIsOff ? (
                     <>
-                      <PartyPopper size={20} className="mx-auto mb-2 text-[var(--warn)]" />
-                      <p className="text-[12.5px] font-medium text-[var(--text-2)]">Sunday</p>
+                      <PartyPopper size={22} className="mx-auto mb-2 text-[var(--warn)]" />
+                      <p className="text-[13px] font-semibold text-[var(--text-2)]">Sunday</p>
                     </>
                   ) : (
                     <>
-                      <Calendar size={20} className="mx-auto mb-2 text-[var(--text-3)]" />
-                      <p className="text-[12.5px] font-medium text-[var(--text-2)]">No lectures</p>
-                      <p className="text-[11px] text-[var(--text-3)] mt-0.5">{selectedDate < today ? 'Sab clear' : 'Plan khali hai'}</p>
+                      <Calendar size={22} className="mx-auto mb-2 text-[var(--text-3)]" />
+                      <p className="text-[13px] font-semibold text-[var(--text-2)]">No lectures</p>
+                      <p className="text-[11.5px] text-[var(--text-3)] mt-1">{selectedDate < today ? 'Sab clear' : 'Plan khali hai'}</p>
                     </>
                   )}
                 </div>
               ) : (
-                <div className="border-t border-[var(--line)] pt-3 space-y-1.5">
+                <div className="cal-day-body space-y-1.5">
                   {selectedDayLectures.map((l) => (
                     <LectureCard key={l.id} lecture={l} compact showTimeline showOriginal onAdjust={(lec) => setAdjustingLecture(lec)} />
                   ))}
                   {selectedDayLectures.some((l) => l.isBacklog) && (
-                    <p className="text-[10.5px] text-[var(--bad)]/80 flex items-center gap-1 pt-1">
-                      <AlertTriangle size={10} />
+                    <p className="text-[11px] text-[var(--bad)]/85 flex items-center gap-1 pt-1">
+                      <AlertTriangle size={11} />
                       Backlog shifted to this day
                     </p>
                   )}
@@ -276,10 +286,10 @@ export default function CalendarPage() {
               )}
             </div>
           ) : (
-            <div className="card-surface ui-empty !py-6">
+            <div className="card-surface ui-empty !py-8 cal-day-empty-card">
               <div className="ic"><Calendar size={18} /></div>
-              <p className="text-[12.5px] font-medium text-[var(--text-2)]">No day selected</p>
-              <p className="text-[11px] mt-0.5">Tap a date to see its lectures</p>
+              <p className="text-[13px] font-semibold text-[var(--text-2)]">No day selected</p>
+              <p className="text-[11.5px] mt-1">Tap a date to see its lectures</p>
             </div>
           )}
         </div>

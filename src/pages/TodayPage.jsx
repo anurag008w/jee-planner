@@ -66,10 +66,13 @@ export default function TodayPage() {
           </div>
         </div>
         {todayPlan.length > 0 && (
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="hero-ring-row flex items-center gap-3 shrink-0">
             <div className="text-right hidden sm:block">
               <p className="text-[10.5px] text-[var(--text-3)] tnum leading-none">{todayCompleted}/{todayPlan.length} done</p>
             </div>
+            <p className="hero-done sm:hidden text-[12px] font-semibold text-[var(--text-2)] tnum leading-none">
+              {todayCompleted}<span className="text-[var(--text-3)] font-medium">/{todayPlan.length} done</span>
+            </p>
             <span className="relative grid place-items-center">
             <svg viewBox="0 0 36 36" className="w-12 h-12 -rotate-90 ui-ring">
               <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--surface-3)" strokeWidth="3" />
