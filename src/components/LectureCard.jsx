@@ -32,7 +32,7 @@ function CheckDot({ done, onClick, label }) {
 }
 
 export default function LectureCard({ lecture, compact = false, showDate = false, showTimeline = false, showOriginal = false, onAdjust }) {
-  const { toggleComplete, completions, setSelectedLecture } = useStore();
+  const { toggleComplete, markAttended, completions, setSelectedLecture } = useStore();
   const [open, setOpen] = useState(false);
   const status = completions[lecture.id] || 'not_started';
   const isCompleted = status === 'completed';
@@ -75,7 +75,11 @@ export default function LectureCard({ lecture, compact = false, showDate = false
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedLecture(lecture); } }}
       >
         <span className="ui-spine" style={{ background: tone, color: tone }} />
-        <CheckDot done={isCompleted} onClick={() => toggleComplete(lecture.id)} label={isCompleted ? 'Mark incomplete' : 'Mark complete'} />
+        <CheckDot
+        done={isCompleted}
+        onClick={() => (isCompleted ? toggleComplete(lecture.id) : markAttended([lecture.id], 'Lecture marked attended'))}
+        label={isCompleted ? 'Mark incomplete' : 'Mark attended'}
+      />
         <div className="ui-row-main">
           <p className="ui-row-title !text-[12.5px]">{lecture.topic}</p>
           <p className="ui-row-sub">
@@ -105,7 +109,11 @@ export default function LectureCard({ lecture, compact = false, showDate = false
     >
       {showTimeline && <span className="ui-spine" style={{ background: isCompleted ? 'var(--ok)' : tone, color: isCompleted ? 'var(--ok)' : tone }} />}
       <div className="pt-[3px]">
-        <CheckDot done={isCompleted} onClick={() => toggleComplete(lecture.id)} label={isCompleted ? 'Mark incomplete' : 'Mark complete'} />
+        <CheckDot
+        done={isCompleted}
+        onClick={() => (isCompleted ? toggleComplete(lecture.id) : markAttended([lecture.id], 'Lecture marked attended'))}
+        label={isCompleted ? 'Mark incomplete' : 'Mark attended'}
+      />
       </div>
       <div className="ui-row-main">
         <div className="flex items-center gap-1.5 flex-wrap">

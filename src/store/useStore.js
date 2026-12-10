@@ -509,6 +509,8 @@ const useStore = create(
         currentPage: 'today',
         theme: 'light',
         designDefault: 'studio',
+        toast: null,
+        undoState: null,
         designByPage: {},
         searchOpen: false,
         selectedDate: null,
@@ -1066,6 +1068,52 @@ const useStore = create(
             };
           }, true);
         },
+        // One tap for one lecture, one call for a whole day. Always undoable.
+        markAttended: (ids, label) => {
+          const list = (ids || []).filter(Boolean);
+          if (!list.length) return;
+          const s = get();
+          const today = s.schedule?.today || getToday();
+          const prev = {};
+          s.updateActiveBatchState((batch) => {
+            const completions = { ...batch.completions };
+            const completionDates = { ...(batch.completionDates || {}) };
+            list.forEach((id) => {
+              prev[id] = completions[id] || 'not_started';
+              completions[id] = 'completed';
+              completionDates[id] = today;
+            });
+            let todayAssignments = batch.todayAssignments;
+            if (todayAssignments && todayAssignments.date === today) {
+              const merged = [...new Set([...todayAssignments.lectureIds, ...list])];
+              todayAssignments = { date: today, lectureIds: merged };
+            } else {
+              const currentTodayIds = (s.schedule?.dayMap?.[today] || []).map((l) => l.id);
+              todayAssignments = { date: today, lectureIds: [...new Set([...currentTodayIds, ...list])] };
+            }
+            return { ...batch, completions, completionDates, todayAssignments };
+          }, true);
+          set({ undoState: { prev, label: label || (list.length === 1 ? 'Lecture marked attended' : `${list.length} lectures marked attended`) } });
+        },
+        undoMark: () => {
+          const undo = get().undoState;
+          if (!undo) return;
+          get().updateActiveBatchState((batch) => {
+            const completions = { ...batch.completions };
+            const completionDates = { ...(batch.completionDates || {}) };
+            Object.entries(undo.prev).forEach(([id, status]) => {
+              if (status === 'not_started') {
+                delete completions[id];
+                delete completionDates[id];
+              } else {
+                completions[id] = status;
+              }
+            });
+            return { ...batch, completions, completionDates };
+          }, true);
+          set({ undoState: null });
+        },
+        dismissUndo: () => set({ undoState: null }),
         toggleComplete: (id) => {
           const s = get();
           const today = s.schedule?.today || getToday();

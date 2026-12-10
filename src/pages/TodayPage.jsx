@@ -10,7 +10,7 @@ import { resolveDesign } from '../theme/designs';
 import { ChevronRight, CheckCircle2, Sun, Moon, Sunset, PartyPopper } from 'lucide-react';
 
 export default function TodayPage() {
-  const { lectures, completions, schedule, settings, setPage } = useStore();
+  const { lectures, completions, schedule, settings, setPage, markAttended } = useStore();
   const [backlogOpen, setBacklogOpen] = useState(false);
   const [adjustLecture, setAdjustLecture] = useState(null);
 
@@ -191,6 +191,18 @@ export default function TodayPage() {
           <div className="td-panel-head">
             <h2 className="td-panel-title"><span className="pt-plain">Today</span><span className="pt-cine">Tonight</span></h2>
             <span className="td-panel-meta tnum">{todayPlan.length} lectures{backlogInToday > 0 ? ` · ${backlogInToday} overdue` : ''}</span>
+            {todayPlan.some((l) => completions[l.id] !== 'completed') && (
+              <button
+                onClick={() => markAttended(
+                  todayPlan.filter((l) => completions[l.id] !== 'completed').map((l) => l.id),
+                  `Marked ${todayPlan.filter((l) => completions[l.id] !== 'completed').length} lectures attended`,
+                )}
+                className="td-mark-all"
+                title="Mark every lecture today as attended"
+              >
+                Mark all
+              </button>
+            )}
             <button onClick={() => setPage('routine')} className="td-panel-link">
               Day plan
               <ChevronRight size={12} />

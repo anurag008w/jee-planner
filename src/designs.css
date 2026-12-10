@@ -575,3 +575,69 @@ html[data-design='aurora'] .check-dot.is-done {
   background: linear-gradient(160deg, #A7EEDC, #34E0C8) !important;
   color: #06231B !important;
 }
+
+/* ═══ Marking: one tap, obvious feedback, always undoable ══════════════ */
+.td-mark-all {
+  margin-left: auto;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.td-mark-all:active { transform: scale(.97); }
+.td-panel-link { margin-left: 0 !important; }
+.check-dot.is-done { animation: dotPop .28s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes dotPop {
+  0% { transform: scale(.82); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.undo-toast {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: var(--surface-3);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 22px 44px -24px rgba(0, 0, 0, .8);
+  animation: toastIn .22s ease-out;
+}
+@media (min-width: 1024px) {
+  .undo-toast { left: auto; right: 24px; bottom: 24px; width: 320px; }
+}
+.undo-toast-check {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--ok); color: #fff;
+  font-size: 12px; font-weight: 800;
+  flex-shrink: 0;
+}
+.undo-toast-msg { font-size: 12px; font-weight: 600; color: var(--text); flex: 1; min-width: 0; }
+.undo-toast-btn {
+  flex-shrink: 0;
+  height: 28px; padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 11.5px; font-weight: 700;
+}
+@keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+html[data-design='cinematic'] .undo-toast { border-radius: 3px; }
+html[data-design='editorial'] .undo-toast { border-radius: 0; border: 0; border-top: 2px solid var(--line-strong); border-bottom: 2px solid var(--line-strong); background: var(--bg-elev); }
+html[data-design='aurora'] .undo-toast { border-radius: 18px; background: rgba(255, 255, 255, .10); backdrop-filter: blur(18px); }
+
+.td-panel-head { flex-wrap: nowrap !important; gap: 8px; }
+.td-panel-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.td-mark-all { flex-shrink: 0; }
