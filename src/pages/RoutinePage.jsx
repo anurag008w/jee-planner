@@ -644,7 +644,7 @@ export default function RoutinePage() {
         )}
         {!editOpen && (
           <p className="text-[10.5px] text-gray-400 mt-3">
-            {editRoutine.blocks.length} blocks · {Math.round(editRoutine.blocks.reduce((a, b) => a + (Number(b.minutes) || 0), 0) / 60)}h planned per {editingSunday ? 'Sunday' : 'day'}. Tap Edit blocks to rename, retime or re-order your day.
+            {editingSunday ? editRoutine.blocks.length : dayRoutine.blocks.length} blocks · {Math.round((editingSunday ? editRoutine.blocks.reduce((a, b) => a + (Number(b.minutes) || 0), 0) : plannedMinutes) / 60)}h planned per {editingSunday ? 'Sunday' : 'day'}. Tap Edit blocks to rename, retime or re-order your day.
           </p>
         )}
       </div>
