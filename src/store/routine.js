@@ -59,17 +59,21 @@ const sumMinutes = (list) => list.reduce((a, b) => a + blockMinutes(b), 0);
 // and nothing study-shaped sits in it (he cannot study at home after the
 // morning, and his study happens from 12:00).
 function morningBlocks(wakeMin, lectureStart = LIB_START) {
+  const window = timeToMinutes(lectureStart) - wakeMin;
   const blocks = [
     { id: 'wake', label: 'Wake up & freshen up', type: 'morning', minutes: 30 },
     { id: 'breakfast', label: 'Breakfast', type: 'meal', minutes: 30 },
   ];
-  const gap = timeToMinutes(lectureStart) - (wakeMin + 60);
-  if (gap - MORNING_READY_MIN >= 30) {
-    blocks.push({ id: 'morning-free', label: 'Morning — free / light revision', type: 'free', minutes: gap - MORNING_READY_MIN });
-  }
-  if (gap > 0) {
-    blocks.push({ id: 'get-ready', label: 'Get ready & leave for the library', type: 'custom', minutes: Math.min(MORNING_READY_MIN, gap) });
-  }
+  const left = window - 60;
+  if (left <= 0) return blocks.slice(0, window > 30 ? 2 : 1);
+  // Lunch belongs to the morning, before the lectures start (his rule, 10 Dec).
+  // The library session after the start runs study blocks with short breaks.
+  const lunch = Math.min(LUNCH_MIN, Math.max(0, left - MORNING_READY_MIN));
+  const ready = Math.min(MORNING_READY_MIN, Math.max(0, left - lunch));
+  const free = Math.max(0, left - lunch - ready);
+  if (free >= 20) blocks.push({ id: 'morning-free', label: 'Morning — free / light revision', type: 'free', minutes: free });
+  if (lunch >= 15) blocks.push({ id: 'lunch', label: 'Lunch & rest', type: 'meal', minutes: lunch });
+  if (ready > 0) blocks.push({ id: 'get-ready', label: 'Get ready & leave for the library', type: 'custom', minutes: ready });
   return blocks;
 }
 
@@ -90,7 +94,6 @@ function studySplit(totalMinutes, slots = DEFAULT_SLOTS) {
 // session starts on the hour however the morning went.
 function librarySession(study, lectureStart = LIB_START, lectureEnd = LIB_END) {
   const blocks = [];
-  let lunchDone = false;
   study.forEach((piece, i) => {
     blocks.push({
       id: `study-${i + 1}`,
@@ -102,11 +105,6 @@ function librarySession(study, lectureStart = LIB_START, lectureEnd = LIB_END) {
     });
     if (i < study.length - 1) {
       blocks.push({ id: `break-${i + 1}`, label: 'Short break', type: 'break', minutes: LIB_BREAK_MIN });
-    }
-    // Lunch inside the session, at the first block that reaches ~1 PM.
-    if (!lunchDone && timeToMinutes(lectureStart) + sumMinutes(blocks) >= 13 * 60) {
-      blocks.push({ id: 'lunch', label: 'Lunch & rest', type: 'meal', minutes: LUNCH_MIN });
-      lunchDone = true;
     }
   });
   const fill = (timeToMinutes(lectureEnd) - timeToMinutes(lectureStart)) - sumMinutes(blocks);
