@@ -121,10 +121,9 @@ export default function LectureCard({ lecture, compact = false, showDate = false
           {isOneShot && <span className="pill !h-[17px] !text-[9px]">One shot</span>}
         </div>
         <p className="ui-row-title mt-0.5">{lecture.topic}</p>
-        <p className="ui-row-sub">
-          <span className="truncate">{lecture.chapterName}</span>
-          <span className="text-[var(--text-3)]">·</span>
-          <span className="truncate">{lecture.facultyName}</span>
+        <p className="ui-row-sub ui-row-sub-stacked">
+          <span className="ui-row-chapter">{lecture.chapterName}</span>
+          <span className="ui-row-faculty">{lecture.facultyName}</span>
         </p>
         <button
           onClick={(e) => { e.stopPropagation(); setOpen((v) => !v); }}

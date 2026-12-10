@@ -1451,16 +1451,16 @@ nav button:active { transform: scale(.94); }
   border-radius: 24px;
   color: var(--text);
   background:
-    radial-gradient(120% 130% at 88% -10%, color-mix(in srgb, var(--tone) 30%, transparent) 0%, transparent 62%),
-    linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
-  border: 1px solid color-mix(in srgb, var(--tone) 34%, var(--line));
-  box-shadow: 0 26px 60px -34px color-mix(in srgb, var(--tone) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, .07);
+    radial-gradient(130% 140% at 88% -14%, rgba(138, 138, 255, .34) 0%, transparent 62%),
+    linear-gradient(180deg, #1B1E2E 0%, #12141C 100%);
+  border: 1px solid rgba(138, 138, 255, .34);
+  box-shadow: 0 26px 60px -34px rgba(138, 138, 255, .75), inset 0 1px 0 rgba(255, 255, 255, .08);
 }
 .td-next-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .td-kicker { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); }
 .td-next-lecture { font-size: 11px; font-weight: 700; color: var(--text-3); }
 .td-next-subject { display: flex; align-items: center; gap: 7px; margin-top: 14px; font-size: 12px; font-weight: 700; color: var(--text-2); }
-.td-next-subjdot { width: 7px; height: 7px; border-radius: 999px; background: var(--tone); box-shadow: 0 0 10px color-mix(in srgb, var(--tone) 80%, transparent); }
+.td-next-subjdot { width: 7px; height: 7px; border-radius: 999px; background: var(--subj, var(--accent)); box-shadow: 0 0 10px color-mix(in srgb, var(--subj, var(--accent)) 75%, transparent); }
 .td-next-branch { color: var(--text-3); font-weight: 600; }
 .td-next-title { margin-top: 6px; font-size: 23px; line-height: 1.18; font-weight: 800; letter-spacing: -.03em; color: var(--text); }
 .td-next-meta { margin-top: 7px; font-size: 12px; color: var(--text-3); display: flex; align-items: center; gap: 8px; }
@@ -1528,3 +1528,12 @@ nav button:active { transform: scale(.94); }
 .td-list .ui-row .ui-row-title { font-size: 14.5px; font-weight: 700; letter-spacing: -.01em; }
 .td-list .ui-row .max-w-\[180px\] { max-width: none !important; }
 .backlog-chip { background: var(--surface-3); color: var(--text-2); font-weight: 700; }
+
+/* lecture rows: chapter and faculty each get a full line, so a name never
+   breaks mid-word and the list stops looking ragged */
+.ui-row-sub-stacked { display: flex; flex-direction: column; gap: 1px; }
+.ui-row-chapter { color: var(--text-2); font-weight: 600; }
+.ui-row-faculty { color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-row-sub-stacked { align-items: flex-start !important; text-align: left !important; justify-content: flex-start !important; }
+.ui-row-sub-stacked .ui-row-chapter,
+.ui-row-sub-stacked .ui-row-faculty { text-align: left; }

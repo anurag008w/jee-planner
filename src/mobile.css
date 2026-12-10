@@ -197,3 +197,21 @@
   .cal-more { display: none; }
   .cal-done-dot { top: 7px; right: 6px; width: 5px; height: 5px; }
 }
+
+@media (max-width: 767px) {
+  /* tighter rows: the list should not take a screen and a half */
+  .ui-row { padding-top: 11px !important; padding-bottom: 11px !important; }
+  .ui-row .ui-row-title { font-size: 14px !important; }
+  .ui-row-sub { font-size: 11.5px !important; }
+  .td-list { gap: 4px; }
+  .td-panel { padding: 13px 14px; }
+}
+
+@media (max-width: 767px) {
+  .ui-row { padding-top: 10px !important; padding-bottom: 10px !important; }
+  .ui-row-sub-stacked { gap: 0; line-height: 1.3; }
+  .ui-row-sub-stacked .ui-row-chapter { font-size: 11.5px; }
+  .ui-row-sub-stacked .ui-row-faculty { font-size: 11px; }
+  .td-next { padding: 16px; border-radius: 22px; }
+  .td-next-title { font-size: 22px; }
+}

@@ -74,10 +74,10 @@ export default function TodayPage() {
       </header>
 
       {!isOffDay && nextLecture && (
-        <section className="td-next" style={{ '--tone': getSubjectColor(nextLecture.subject).hex || 'var(--accent)' }}>
+        <section className="td-next" style={{ '--subj': getSubjectColor(nextLecture.subject).hex || 'var(--accent)' }}>
           <div className="td-next-top">
             <span className="td-kicker">Next up</span>
-            <span className="td-next-lecture tnum">Lec {nextLecture.lectureNumber}</span>
+            <span className="td-next-lecture tnum">Lecture {nextLecture.lectureNumber}</span>
           </div>
           <p className="td-next-subject">
             <span className="td-next-subjdot" />
@@ -87,7 +87,7 @@ export default function TodayPage() {
           <h2 className="td-next-title">{nextLecture.topic || nextLecture.chapter}</h2>
           <p className="td-next-meta">
             {nextLecture.facultyName}
-            {nextLecture.isBacklog && <span className="td-next-late">backlog</span>}
+            {nextLecture.isBacklog && <span className="td-next-late">Overdue</span>}
           </p>
           <div className="td-next-actions">
             <button onClick={() => useStore.getState().setSelectedLecture(nextLecture)} className="td-next-open">
