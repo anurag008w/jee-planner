@@ -1238,13 +1238,11 @@ html[data-design='aurora'] .cal-dot:nth-child(3) { background: rgba(150, 140, 24
 /* The Routine rail node sat on top of the block's start time on a phone.
    Give it its own column at the card's edge and start the row after it. */
 @media (max-width: 767px) {
-  .tl-node {
-    left: 11px !important;
-    top: 50% !important;
-    transform: translateY(-50%);
-  }
-  .tl > .card-surface > .flex { padding-left: 34px !important; }
-  .tl > .card-surface { padding-left: 0 !important; }
+  /* On a phone the blocks are separate cards with no visible rail, so a
+     lone node is a stray dot. The rail belongs to the laptop layout. */
+  .tl-node { display: none !important; }
+  .tl::before { display: none !important; }
+  .tl > .card-surface > .flex { padding-left: 12px !important; }
 }
 
 /* In the narrow Today panel the faculty name pushed the chapter into an
