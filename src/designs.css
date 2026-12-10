@@ -2390,3 +2390,93 @@ html[data-design='editorial'] .ui-setup [class*="rounded-full"] { border-radius:
 html[data-design='aurora'] .ui-settings.space-y-6 > * + * { margin-top: 14px !important; }
 html[data-design='cinematic'] .ui-settings.space-y-6 > * + *,
 html[data-design='editorial'] .ui-settings.space-y-6 > * + * { margin-top: 16px !important; }
+
+/* --- lecture adjust editor follows the drawn designs --- */
+html[data-design='cinematic'] .ui-adjust-modal,
+html[data-design='editorial'] .ui-adjust-modal {
+  border-radius: 3px !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 30px 70px -40px rgba(0, 0, 0, .95) !important;
+}
+html[data-design='aurora'] .ui-adjust-modal {
+  border-radius: 24px !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+}
+html[data-design='cinematic'] .ui-adjust-modal [class*="bg-violet-5"],
+html[data-design='cinematic'] .ui-adjust-modal [class*="bg-indigo-5"],
+html[data-design='editorial'] .ui-adjust-modal [class*="bg-violet-5"],
+html[data-design='editorial'] .ui-adjust-modal [class*="bg-indigo-5"],
+html[data-design='aurora'] .ui-adjust-modal [class*="bg-violet-5"],
+html[data-design='aurora'] .ui-adjust-modal [class*="bg-indigo-5"] {
+  background: transparent !important;
+  border: 1px solid var(--accent-line) !important;
+  color: var(--accent-ink) !important;
+}
+html[data-design='cinematic'] .ui-adjust-modal [class*="text-violet-"],
+html[data-design='cinematic'] .ui-adjust-modal [class*="text-indigo-"],
+html[data-design='editorial'] .ui-adjust-modal [class*="text-violet-"],
+html[data-design='editorial'] .ui-adjust-modal [class*="text-indigo-"],
+html[data-design='aurora'] .ui-adjust-modal [class*="text-violet-"],
+html[data-design='aurora'] .ui-adjust-modal [class*="text-indigo-"] { color: var(--accent-ink) !important; }
+html[data-design='cinematic'] .ui-adjust-modal [class*="from-orange-5"],
+html[data-design='cinematic'] .ui-adjust-modal [class*="bg-orange-5"],
+html[data-design='editorial'] .ui-adjust-modal [class*="from-orange-5"],
+html[data-design='editorial'] .ui-adjust-modal [class*="bg-orange-5"],
+html[data-design='aurora'] .ui-adjust-modal [class*="from-orange-5"],
+html[data-design='aurora'] .ui-adjust-modal [class*="bg-orange-5"] {
+  background: var(--accent-ink) !important;
+  background-image: none !important;
+  color: var(--surface) !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+html[data-design='cinematic'] .ui-adjust-modal [class*="bg-amber-5"],
+html[data-design='editorial'] .ui-adjust-modal [class*="bg-amber-5"],
+html[data-design='aurora'] .ui-adjust-modal [class*="bg-amber-5"] {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+}
+html[data-design='cinematic'] .ui-adjust-modal [class*="rounded-xl"],
+html[data-design='cinematic'] .ui-adjust-modal [class*="rounded-2xl"],
+html[data-design='editorial'] .ui-adjust-modal [class*="rounded-xl"],
+html[data-design='editorial'] .ui-adjust-modal [class*="rounded-2xl"] { border-radius: 2px !important; }
+html[data-design='cinematic'] .ui-adjust-modal [class*="text-gray-9"],
+html[data-design='editorial'] .ui-adjust-modal [class*="text-gray-9"],
+html[data-design='aurora'] .ui-adjust-modal [class*="text-gray-9"] { color: var(--text) !important; }
+html[data-design='cinematic'] .ui-adjust-modal [class*="text-gray-5"],
+html[data-design='editorial'] .ui-adjust-modal [class*="text-gray-5"],
+html[data-design='aurora'] .ui-adjust-modal [class*="text-gray-5"] { color: var(--text-2) !important; }
+html[data-design='cinematic'] .ui-adjust-modal [class*="from-amber-5"],
+html[data-design='editorial'] .ui-adjust-modal [class*="from-amber-5"],
+html[data-design='aurora'] .ui-adjust-modal [class*="from-amber-5"] {
+  background: var(--accent-ink) !important;
+  background-image: none !important;
+  color: var(--surface) !important;
+  box-shadow: none !important;
+}
+html[data-design='cinematic'] .ui-adjust-modal [class*="bg-indigo-6"],
+html[data-design='cinematic'] .ui-adjust-modal [class*="bg-violet-6"],
+html[data-design='editorial'] .ui-adjust-modal [class*="bg-indigo-6"],
+html[data-design='editorial'] .ui-adjust-modal [class*="bg-violet-6"],
+html[data-design='aurora'] .ui-adjust-modal [class*="bg-indigo-6"],
+html[data-design='aurora'] .ui-adjust-modal [class*="bg-violet-6"] {
+  background: var(--accent-ink) !important;
+  border: 1px solid var(--accent-ink) !important;
+  color: var(--surface) !important;
+}
+html[data-design='cinematic'] .ui-adjust-modal [class*="bg-white/"],
+html[data-design='editorial'] .ui-adjust-modal [class*="bg-white/"] {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text-2) !important;
+}
+html[data-design='cinematic'] .ui-adjust-modal button[class*="bg-amber-5"],
+html[data-design='editorial'] .ui-adjust-modal button[class*="bg-amber-5"],
+html[data-design='aurora'] .ui-adjust-modal button[class*="bg-amber-5"] {
+  background: var(--accent-ink) !important;
+  border: 1px solid var(--accent-ink) !important;
+  color: var(--surface) !important;
+  box-shadow: none !important;
+}

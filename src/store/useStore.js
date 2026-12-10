@@ -515,6 +515,7 @@ const useStore = create(
         searchOpen: false,
         selectedDate: null,
         selectedLecture: null,
+        adjustLecture: null,
         sidebarOpen: false,
         syncOpen: false,
 
@@ -780,6 +781,7 @@ const useStore = create(
         setSearchOpen: (open) => set({ searchOpen: open }),
         setSelectedDate: (date) => set({ selectedDate: date }),
         setSelectedLecture: (lecture) => set({ selectedLecture: lecture }),
+        setAdjustLecture: (lecture) => set({ adjustLecture: lecture }),
         setSidebarOpen: (open) => set({ sidebarOpen: open }),
         setBatchModalOpen: (open) => set({ batchModalOpen: open }),
         setFilters: (filters) => set((s) => ({ filters: { ...s.filters, ...filters } })),

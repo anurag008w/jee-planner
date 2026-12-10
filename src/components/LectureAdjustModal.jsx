@@ -93,7 +93,7 @@ export default function LectureAdjustModal({ lecture, onClose }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-white dark:bg-[#1a1c2b] rounded-t-3xl sm:rounded-2xl border border-gray-100 dark:border-white/10 shadow-2xl overflow-hidden flex flex-col h-[82vh] max-h-[640px] animate-slideUp"
+        className="ui-adjust-modal w-full max-w-lg bg-white dark:bg-[#1a1c2b] rounded-t-3xl sm:rounded-2xl border border-gray-100 dark:border-white/10 shadow-2xl overflow-hidden flex flex-col h-[82vh] max-h-[640px] animate-slideUp"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mobile drag handle */}

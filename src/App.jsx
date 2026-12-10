@@ -5,6 +5,7 @@ import Header from './components/Header';
 import MobileNav from './components/MobileNav';
 import SearchModal from './components/SearchModal';
 import LectureModal from './components/LectureModal';
+import LectureAdjustModal from './components/LectureAdjustModal';
 import SyncModal from './components/SyncModal';
 import BatchModal from './components/BatchModal';
 import SetupWizard from './components/SetupWizard';
@@ -36,7 +37,7 @@ const pages = {
 };
 
 export default function App() {
-  const { theme, searchOpen, selectedLecture, sidebarOpen, currentPage, syncOpen, batchModalOpen, setupDone, appIcon, designDefault, designByPage } = useStore();
+  const { theme, searchOpen, selectedLecture, adjustLecture, setAdjustLecture, sidebarOpen, currentPage, syncOpen, batchModalOpen, setupDone, appIcon, designDefault, designByPage } = useStore();
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
   const promptedRef = useRef(false);
 
@@ -87,6 +88,7 @@ export default function App() {
       <MobileNav />
       {searchOpen && <SearchModal />}
       {selectedLecture && <LectureModal />}
+      {adjustLecture && <LectureAdjustModal lecture={adjustLecture} onClose={() => setAdjustLecture(null)} />}
       {syncOpen && <SyncModal />}
       {batchModalOpen && <BatchModal />}
       {!setupDone && <SetupWizard />}

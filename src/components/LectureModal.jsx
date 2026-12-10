@@ -1,9 +1,9 @@
 import useStore from '../store/useStore';
-import { X, Check, Clock, BookOpen, User, Calendar, Hash, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
+import { X, Check, Clock, BookOpen, User, Calendar, Hash, ChevronLeft, ChevronRight, RotateCcw, ArrowLeftRight } from 'lucide-react';
 import { formatDateFull, getSubjectColor, getBranchColor, getPhaseColor } from '../utils/helpers';
 
 export default function LectureModal() {
-  const { selectedLecture, setSelectedLecture, toggleComplete, completions, lectures } = useStore();
+  const { selectedLecture, setSelectedLecture, toggleComplete, completions, lectures, setAdjustLecture } = useStore();
   if (!selectedLecture) return null;
 
   const lecture = selectedLecture;
@@ -108,6 +108,15 @@ export default function LectureModal() {
             ) : (
               <><Check size={15} /> Mark Complete</>
             )}
+          </button>
+
+          <button
+            onClick={() => { setAdjustLecture(lecture); setSelectedLecture(null); }}
+            aria-label="Adjust lecture"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12.5px] font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors"
+          >
+            <ArrowLeftRight size={14} />
+            <span className="hidden sm:inline">Adjust</span>
           </button>
 
           {next && (
