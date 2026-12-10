@@ -2560,3 +2560,33 @@ html.dark[data-design] { --text-3: #97909F; }
 html.dark[data-design][data-design] { --text-3: #9AA3B8; }
 html.dark { --text-3: #9AA3B8 !important; }
 html.dark .ui-metric .s, html.dark .ui-metric .k, html.dark .ui-metric .v { color: #A9B1C4 !important; }
+
+/* Cinematic light: the next-up card is warm paper with amber, not a dark screen.
+   The dark card stays for dark mode only. */
+html[data-design='cinematic']:not(.dark) .td-next {
+  background: linear-gradient(168deg, #FDF6EB 0%, #F8ECDA 100%) !important;
+  border: 1px solid rgba(160, 96, 20, .24) !important;
+  box-shadow: 0 26px 60px -42px rgba(120, 70, 20, .50) !important;
+}
+html[data-design='cinematic']:not(.dark) .td-next::after { box-shadow: none !important; }
+html[data-design='cinematic']:not(.dark) .td-next .td-next-title {
+  color: #1B1410 !important;
+  text-shadow: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-design='cinematic']:not(.dark) .td-next .td-kicker,
+html[data-design='cinematic']:not(.dark) .td-next .td-next-eyebrow,
+html[data-design='cinematic']:not(.dark) .td-next .td-next-tag {
+  color: #8A5A12 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-design='cinematic']:not(.dark) .td-next .td-next-tag {
+  border-color: rgba(138, 90, 18, .38) !important;
+  background: rgba(138, 90, 18, .06) !important;
+}
+html[data-design='cinematic']:not(.dark) .td-next .td-next-lecture { color: #6B5A49 !important; }
+html[data-design='cinematic']:not(.dark) .td-next .td-next-fac,
+html[data-design='cinematic']:not(.dark) .td-next .td-next-meta { color: #4A3F35 !important; }
+html.dark[data-design='cinematic'], html.dark[data-design='editorial'], html.dark[data-design='aurora'], html.dark[data-design='studio'] { --text-3: #A6AFC2 !important; }
+html.dark .ui-chip, html.dark .ui-chip-reorder, html.dark .ui-chip * { color: #A6AFC2 !important; }
+.dark { --text-3: #A6AFC2 !important; }
