@@ -764,6 +764,28 @@ html[data-design='cinematic'] .ui-metric .v { font-size: 30px; letter-spacing: -
 html[data-design='cinematic'] .ui-metric .k { font-size: 8.5px; letter-spacing: .2em; }
 html[data-design='cinematic'] .cal-cell { border-radius: 2px !important; border-color: rgba(255, 255, 255, .07) !important; }
 html[data-design='cinematic'] .pill { border-radius: 2px !important; }
+html[data-design='cinematic'] .btn-primary,
+html[data-design='cinematic'] .td-next-open {
+  background: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--accent) !important;
+  border-radius: 0 !important;
+  color: var(--accent-ink) !important;
+  box-shadow: none !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase;
+  height: 32px !important;
+  padding: 0 2px !important;
+}
+html[data-design='cinematic'] .btn-secondary {
+  background: none !important;
+  border: 1px solid rgba(255, 255, 255, .16) !important;
+  border-radius: 2px !important;
+  color: var(--text-2) !important;
+  box-shadow: none !important;
+}
 
 /* Editorial */
 html[data-design='editorial'] h1, html[data-design='editorial'] h2,
@@ -788,6 +810,37 @@ html[data-design='editorial'] .ui-metric .k { font-family: var(--fb); letter-spa
 html[data-design='editorial'] .cal-cell { border-radius: 0 !important; border: 0 !important; border-bottom: 1px solid rgba(243, 237, 225, .12) !important; }
 html[data-design='editorial'] .pill { border-radius: 0 !important; background: none !important; border: 1px solid var(--line-strong) !important; color: var(--text-2) !important; }
 html[data-design='editorial'] .ui-seg, html[data-design='editorial'] .btn { border-radius: 0 !important; }
+/* The ruled CTA: no fill, a hairline box, small caps. */
+html[data-design='editorial'] .btn-primary {
+  background: none !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase;
+  height: 34px !important;
+  padding: 0 16px !important;
+}
+html[data-design='editorial'] .btn-primary:hover { background: var(--surface-2) !important; }
+html[data-design='editorial'] .btn-secondary {
+  background: none !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text-2) !important;
+  box-shadow: none !important;
+}
+html[data-design='editorial'] .td-next-open {
+  background: none !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 0 !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase;
+}
 
 /* Aurora */
 html[data-design='aurora'] .card-surface,
@@ -799,6 +852,20 @@ html[data-design='aurora'] .ui-row {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12) !important;
 }
 html[data-design='aurora'] .ui-metric { border-radius: 16px !important; }
+html[data-design='aurora'] .btn-primary,
+html[data-design='aurora'] .td-next-open {
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.08)) !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(120, 110, 255, .28), inset 0 1px 0 rgba(255,255,255,.35) !important;
+}
+html[data-design='aurora'] .btn-secondary {
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.07) !important;
+  border: 1px solid rgba(255,255,255,.16) !important;
+  color: var(--text-2) !important;
+}
 html[data-design='aurora'] .ui-metric .v { font-size: 26px; }
 html[data-design='aurora'] .cal-cell { border-radius: 12px !important; background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .10) !important; }
 html[data-design='aurora'] .ui-title, html[data-design='aurora'] .page-title {
