@@ -1127,3 +1127,41 @@ html[data-design='aurora'] .cal-cell[data-selected='true'] {
   background: rgba(126, 114, 255, .16) !important;
   box-shadow: inset 0 0 0 1px rgba(160, 150, 255, .55) !important;
 }
+
+/* Aurora row order, as the mockup sets it: subject above the title,
+   chapter underneath. The compact row puts both in one sub line, so the
+   sub line dissolves and its two spans take their places in the column. */
+html[data-design='aurora'] .ui-row .ui-row-main {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+html[data-design='aurora'] .ui-row .ui-row-sub { display: contents !important; }
+html[data-design='aurora'] .ui-row .ui-row-sub > span:first-child {
+  order: -1;
+  font-size: 9px !important;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  font-weight: 700 !important;
+  line-height: 1.6;
+}
+html[data-design='aurora'] .ui-row .ui-row-title {
+  order: 0;
+  font-size: 15.5px !important;
+  font-weight: 650 !important;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+}
+html[data-design='aurora'] .ui-row .ui-row-sub > span:nth-child(2) {
+  order: 1;
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, .55);
+}
+html[data-design='aurora'] .ui-row::before { color: rgba(255, 255, 255, .46); }
