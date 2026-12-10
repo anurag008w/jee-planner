@@ -2039,3 +2039,23 @@ html[data-design='aurora']:not(.dark) .st-hero .td-next-lecture {
   color: var(--text-2) !important;
   -webkit-text-fill-color: currentColor !important;
 }
+/* Next-up card on a light ground: title and eyebrows take the palette ink */
+html[data-design='cinematic']:not(.dark) .td-next .td-next-title,
+html[data-design='editorial']:not(.dark) .td-next .td-next-title,
+html[data-design='aurora']:not(.dark) .td-next .td-next-title {
+  color: var(--text) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-design='cinematic']:not(.dark) .td-next .td-kicker,
+html[data-design='editorial']:not(.dark) .td-next .td-kicker,
+html[data-design='aurora']:not(.dark) .td-next .td-kicker,
+html[data-design='cinematic']:not(.dark) .td-next .td-next-lecture,
+html[data-design='editorial']:not(.dark) .td-next .td-next-lecture,
+html[data-design='aurora']:not(.dark) .td-next .td-next-lecture {
+  color: var(--text-3) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-design='cinematic']:not(.dark) .td-next .td-next-fac,
+html[data-design='editorial']:not(.dark) .td-next .td-next-fac {
+  color: var(--text-2) !important;
+}
