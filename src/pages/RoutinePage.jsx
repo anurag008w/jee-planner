@@ -354,9 +354,9 @@ export default function RoutinePage() {
             <Play size={14} />
           </span>
           <span className="ui-row-main">
-            <span className="block text-[9.5px] font-bold uppercase tracking-[.08em] text-[var(--accent)]">Next up</span>
+            <span className="block text-[9.5px] font-bold uppercase tracking-[.08em] text-[#C4C4FF]">Next up</span>
             <span className="ui-row-title">
-              {nextLecture.subject}{nextLecture.chapterName ? ` — ${nextLecture.chapterName}` : ''}{nextLecture.lectureNumber ? ` · L${nextLecture.lectureNumber}` : ''}
+              {nextLecture.subject}{nextLecture.chapterName ? ` — ${nextLecture.chapterName}` : ''}{nextLecture.lectureNumber ? ` · Lecture ${nextLecture.lectureNumber}` : ''}
             </span>
           </span>
           <ChevronRight size={15} className="text-[var(--text-3)] shrink-0" />

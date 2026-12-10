@@ -1429,7 +1429,15 @@ nav button:active { transform: scale(.94); }
    except the single overdue moment.
    ========================================================================== */
 .td-page { display: flex; flex-direction: column; gap: 18px; max-width: 560px; }
-@media (min-width: 1024px) { .td-page { max-width: 100%; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 20px; align-items: start; } }
+@media (min-width: 1024px) {
+  .td-page { max-width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, 400px); gap: 20px; align-items: start; }
+  .td-greet { grid-column: 1 / -1; grid-row: 1; }
+  .td-next, .td-offday { grid-column: 2; grid-row: 2; }
+  .td-today { grid-column: 1; grid-row: 2 / span 2; }
+  .td-backlog { grid-column: 2; grid-row: 3; }
+  .td-pace { grid-column: 2; grid-row: 4; }
+  .td-tomorrow { grid-column: 1; grid-row: 4; }
+}
 
 /* quiet greeting: text on the page, not another card */
 .td-greet { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 2px 2px 0; }
@@ -1556,7 +1564,10 @@ nav button:active { transform: scale(.94); }
 
 /* Statistics under the locked language */
 .st-page { display: flex; flex-direction: column; gap: 16px; max-width: 560px; }
-@media (min-width: 1024px) { .st-page { max-width: 860px; } }
+@media (min-width: 1024px) {
+  .st-page { max-width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 20px; align-items: start; }
+  .st-page > .td-greet, .st-page > .st-hero { grid-column: 1 / -1; }
+}
 .st-hero-pct { font-size: 54px; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--text); margin-top: 12px; }
 .st-hero-pct span { font-size: 22px; font-weight: 700; color: var(--text-3); margin-left: 2px; }
 .st-hero-line { margin-top: 8px; font-size: 13px; line-height: 1.45; color: var(--text-2); }
@@ -1586,3 +1597,141 @@ nav button:active { transform: scale(.94); }
 .st-phase-n { font-size: 11px; color: var(--text-3); width: 34px; text-align: right; }
 .st-phase-pct { font-size: 11px; font-weight: 700; color: var(--text-2); width: 32px; text-align: right; }
 .st-faculty { display: flex; flex-direction: column; gap: 10px; }
+
+/* ── Loud cards keep their brand fill in both themes ───────────────────
+   The card is the same deep violet in dark and light, so its ink must be
+   light in both. In light mode the inherited dark ink was unreadable. */
+.td-next, .routine-next { color: #FFFFFF; }
+.td-next .td-kicker { color: #C4C4FF; }
+.td-next .td-next-lecture { color: rgba(255, 255, 255, .58); }
+.td-next .td-next-subject { color: rgba(255, 255, 255, .82); }
+.td-next .td-next-branch { color: rgba(255, 255, 255, .55); }
+.td-next .td-next-title { color: #FFFFFF; }
+.td-next .td-next-meta { color: rgba(255, 255, 255, .62); }
+.td-next .td-next-late { background: rgba(255, 255, 255, .14); color: #FFFFFF; }
+.td-next .td-next-done { background: rgba(255, 255, 255, .12); color: #FFFFFF; border-color: rgba(255, 255, 255, .22); }
+.st-hero .st-hero-pct { color: #FFFFFF; }
+.st-hero .st-hero-pct span { color: rgba(255, 255, 255, .62); }
+.st-hero .st-hero-line { color: rgba(255, 255, 255, .74); }
+.st-hero .st-hero-n { color: #FFFFFF; }
+.st-hero .td-pace-k { color: rgba(255, 255, 255, .62); }
+.routine-next .ui-row-title { color: #FFFFFF !important; }
+.routine-next > svg { color: rgba(255, 255, 255, .6) !important; }
+
+/* ── Light theme gets its own surface scale ────────────────────────────
+   Page one tone below white, cards at white, a soft shadow lifting each
+   panel instead of a hairline border, and a clearly darker heading ink.
+   Deliberate light, not dark with the colours flipped. */
+html:not(.dark) {
+  --bg: #E9ECF5;
+  --bg-elev: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F4F6FC;
+  --surface-3: #EDF0F8;
+  --line: rgba(16, 20, 40, .07);
+  --line-strong: rgba(16, 20, 40, .13);
+  --text: #080B14;
+  --text-2: #495068;
+  --text-3: #7A8299;
+  --sh-panel: 0 1px 2px rgba(16, 20, 40, .05), 0 14px 30px -22px rgba(16, 20, 40, .40);
+}
+html:not(.dark) .td-panel,
+html:not(.dark) .card-surface,
+html:not(.dark) .ui-row,
+html:not(.dark) .subj-card,
+html:not(.dark) .cal-cell,
+html:not(.dark) .st-branch {
+  border-color: rgba(16, 20, 40, .06);
+  box-shadow: var(--sh-panel);
+}
+html:not(.dark) .td-hello,
+html:not(.dark) .td-panel-title,
+html:not(.dark) .st-fact,
+html:not(.dark) .td-pace-v { color: #080B14; }
+html:not(.dark) .app-sidebar, html:not(.dark) aside { background: #FFFFFF; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Identity layer. One display face for titles and every number that
+   matters, one UI face for body and meta, a real jump between them; a
+   quieter subject palette that sits together under violet; and three
+   radii that mean three different things instead of one radius everywhere.
+   ═══════════════════════════════════════════════════════════════════════ */
+@font-face {
+  font-family: 'RankUp Display';
+  src: url('./assets/fonts/space-grotesk.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: 'RankUp Display', 'SF Pro Display', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --r-row: 12px;
+  --r-panel: 18px;
+  --r-hero: 28px;
+
+  /* Three subjects that belong to the same family as the violet accent:
+     a cool blue, a warm ochre, a muted jade. Nothing primary. */
+  --subj-physics: #5B7CFA;
+  --subj-math: #D9A24A;
+  --subj-chem: #4FAE93;
+  --subj-organic: #9A7BE0;
+  --subj-inorganic: #4E9BB5;
+}
+.dark {
+  --subj-physics: #6E8BFF;
+  --subj-math: #E0AE5C;
+  --subj-chem: #57BFA2;
+  --subj-organic: #A98BE8;
+  --subj-inorganic: #58A8C2;
+}
+
+body, .ui-row-sub, .td-panel-meta, .td-sub { font-family: var(--font-ui); }
+
+/* Display face: screen titles, hero numbers, the loud card, row titles. */
+.td-hello, .st-hero-pct, .td-next-title, .td-today-num, .td-pace-v,
+.td-backlog-num, .td-next-lecture, .st-hero-n, .st-fact, .ui-row-title,
+.ui-hero h1, .cal-month-label, .cal-day-panel h3 {
+  font-family: var(--font-display);
+  font-feature-settings: 'tnum' 0;
+}
+
+.td-hello { font-size: 27px; font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
+.td-next-title { font-size: 26px; font-weight: 600; letter-spacing: -.032em; line-height: 1.1; }
+.st-hero-pct { font-size: 68px; font-weight: 600; letter-spacing: -.055em; line-height: .92; }
+.st-hero-pct span { font-size: 25px; font-weight: 500; letter-spacing: -.02em; }
+.st-hero-n { font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+.st-fact { font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.td-today-num { font-size: 23px; font-weight: 600; letter-spacing: -.025em; }
+.td-pace-v { font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
+.td-backlog-num { font-size: 24px; font-weight: 600; letter-spacing: -.03em; }
+.td-next-lecture { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+.ui-row-title { font-size: 15px; font-weight: 550; letter-spacing: -.012em; }
+
+/* Meta stays quiet and small, in the UI face. */
+.td-kicker, .td-pace-k, .td-today-label, .td-panel-meta, .td-next-meta,
+.td-pace-s, .st-row-left, .st-row-n, .td-backlog-sub {
+  font-family: var(--font-ui);
+  letter-spacing: .005em;
+}
+.td-kicker { font-size: 9.5px; letter-spacing: .18em; font-weight: 700; }
+
+/* Three radii, three jobs: rows tight, panels medium, the loud card large. */
+.ui-row, .td-list .ui-row { border-radius: var(--r-row) !important; }
+.td-panel, .st-branch { border-radius: var(--r-panel) !important; }
+.td-next, .routine-next { border-radius: var(--r-hero) !important; }
+
+/* Some panels are flat: no fill, no border, just a hairline rule. */
+.td-pace {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 14px 0 0 !important;
+}
+.td-pace-track { background: var(--surface-3); }
+
+/* Subject colour appears as a dot and a rail, never as a fill or a label. */
+.td-next-subjdot, .st-row-dot, .st-branch-dot { box-shadow: none; }

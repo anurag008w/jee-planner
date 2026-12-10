@@ -142,7 +142,7 @@ export default function StatisticsPage() {
             <span className="st-hero-n tnum">{pace.currentPace.toFixed(1)}/day</span>
           </div>
           <div>
-            <span className="td-pace-k">Study days left</span>
+            <span className="td-pace-k">Study days</span>
             <span className="st-hero-n tnum">{pace.daysLeft}</span>
           </div>
         </div>

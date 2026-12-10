@@ -106,7 +106,7 @@ export default function TodayPage() {
       )}
 
       {isOffDay && (
-        <section className="td-panel">
+        <section className="td-panel td-offday">
           <div className="td-panel-head">
             <h2 className="td-panel-title">{isSunday ? 'Sunday off' : 'Off day'}</h2>
             <span className="td-panel-meta">Backlog clear karna ho toh</span>
@@ -116,7 +116,7 @@ export default function TodayPage() {
       )}
 
       {!isOffDay && todayPlan.length > 0 && (
-        <section className="td-panel">
+        <section className="td-panel td-today">
           <div className="td-panel-head">
             <h2 className="td-panel-title">Today</h2>
             <span className="td-panel-meta tnum">{todayPlan.length} lectures{backlogInToday > 0 ? ` · ${backlogInToday} overdue` : ''}</span>
@@ -197,7 +197,7 @@ export default function TodayPage() {
       </section>
 
       {tomorrowLectures.length > 0 && (
-        <section className="td-panel">
+        <section className="td-panel td-tomorrow">
           <div className="td-panel-head">
             <h2 className="td-panel-title">Tomorrow</h2>
             <span className="td-panel-meta">{formatDateShort(tomorrow)}</span>
