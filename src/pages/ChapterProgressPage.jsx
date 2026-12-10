@@ -191,11 +191,11 @@ export default function ChapterProgressPage() {
       </div>
 
       <div className="flex items-center gap-2 flex-wrap text-[10.5px] font-semibold">
-        <span className="px-2.5 py-1 rounded-md bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300">FULL · {planSummary.fullLec} L</span>
-        <span className="px-2.5 py-1 rounded-md bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">ONE SHOT · {planSummary.oneLec} L</span>
-        <span className="px-2.5 py-1 rounded-md bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">ONE SHOT + PYQ · {planSummary.pyqLec} L</span>
+        <span className="ui-badge px-2.5 py-1 rounded-md bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300">FULL · {planSummary.fullLec} L</span>
+        <span className="ui-badge px-2.5 py-1 rounded-md bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">ONE SHOT · {planSummary.oneLec} L</span>
+        <span className="ui-badge px-2.5 py-1 rounded-md bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">ONE SHOT + PYQ · {planSummary.pyqLec} L</span>
         <span className="ml-auto flex items-center gap-1.5">
-          <span className={`px-2.5 py-1 rounded-md border ${Object.keys(settings.chapterPhases || {}).length ? 'bg-indigo-50 dark:bg-indigo-900/20 border-indigo-200 dark:border-indigo-800/40 text-indigo-600 dark:text-indigo-300' : 'bg-white dark:bg-[#1a1c2b] border-gray-100 dark:border-white/10 text-gray-400 dark:text-gray-500'}`}>
+          <span className={`ui-badge px-2.5 py-1 rounded-md border ${Object.keys(settings.chapterPhases || {}).length ? 'bg-indigo-50 dark:bg-indigo-900/20 border-indigo-200 dark:border-indigo-800/40 text-indigo-600 dark:text-indigo-300' : 'bg-white dark:bg-[#1a1c2b] border-gray-100 dark:border-white/10 text-gray-400 dark:text-gray-500'}`}>
             Phase overrides: {Object.keys(settings.chapterPhases || {}).length}
           </span>
           {Object.keys(settings.chapterPhases || {}).length > 0 && (
@@ -209,12 +209,12 @@ export default function ChapterProgressPage() {
         </span>
       </div>
 
-      <div className="bg-white dark:bg-[#1a1c2b] rounded-2xl border border-gray-100 dark:border-white/5 overflow-hidden">
+      <div className="ui-plan-card bg-white dark:bg-[#1a1c2b] rounded-2xl border border-gray-100 dark:border-white/5 overflow-hidden">
         <button
           onClick={() => setFoundationOpen(o => !o)}
           className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
         >
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-white flex-shrink-0">
+          <div className="ui-plan-icon w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-white flex-shrink-0">
             <GraduationCap size={16} />
           </div>
           <div className="flex-1 min-w-0">
@@ -231,7 +231,7 @@ export default function ChapterProgressPage() {
         {foundationOpen && (
           <div className="px-4 pb-4 space-y-3 animate-fadeIn">
             {classCounts.hasBoth && (
-              <div className="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/40 text-[11.5px] text-indigo-900 dark:text-indigo-200 flex items-start gap-2">
+              <div className="ui-plan-note p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/40 text-[11.5px] text-indigo-900 dark:text-indigo-200 flex items-start gap-2">
                 <span className="text-sm">💡</span>
                 <p className="leading-relaxed">
                   <strong>11th & 12th Dono Included:</strong> Is batch me 11th ke <strong>{classCounts.c11} chapters</strong> aur 12th ke <strong>{classCounts.c12} chapters</strong> dono shamil hain. 11th ke chapters aapke regular batch schedule me study honge, aur neeche diya gaya plan batata hai ki 12th ke advanced topics shuru karne se pehle kin 11th core chapters par command zaroori hai.
@@ -241,7 +241,7 @@ export default function ChapterProgressPage() {
             {Object.entries(activeFoundations)
               .filter(([subj]) => filterSubject === 'All' || filterSubject === subj)
               .map(([subj, f]) => (
-                <div key={subj} className="rounded-xl bg-gray-50 dark:bg-white/5 p-3">
+                <div key={subj} className="ui-plan-row rounded-xl bg-gray-50 dark:bg-white/5 p-3">
                   <div className="flex items-center gap-2 mb-1.5">
                     <span className={`text-[10.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${getSubjectColor(subj).badge} ${getSubjectColor(subj).dark}`}>
                       {subj}
@@ -251,7 +251,7 @@ export default function ChapterProgressPage() {
                   <div className="space-y-1.5">
                     {f.lists.map((list, i) => (
                       <div key={i} className="flex items-start gap-2 text-[11px]">
-                        <span className={`flex-shrink-0 mt-px px-1.5 py-0.5 rounded font-bold ${
+                        <span className={`ui-badge flex-shrink-0 mt-px px-1.5 py-0.5 rounded font-bold ${
                           list.tone === 'red'
                             ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300'
                             : list.tone === 'amber'

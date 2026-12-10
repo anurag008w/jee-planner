@@ -1764,3 +1764,85 @@ html[data-design='aurora'] .ui-ministat > div span:last-child {
   font-size: 8.5px !important;
   letter-spacing: .06em !important;
 }
+
+/* ============ BADGES (strategy + subject) ============ */
+html[data-design='cinematic'] .ui-badge,
+html[data-design='editorial'] .ui-badge,
+html[data-design='aurora'] .ui-badge {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-design='cinematic'] .ui-badge {
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
+  color: var(--text-2) !important;
+  font-size: 9px !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  padding: 2px 5px !important;
+}
+html[data-design='editorial'] .ui-badge {
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--text-2) !important;
+  font-family: var(--font-display);
+  font-size: 10.5px !important;
+  font-weight: 400 !important;
+  letter-spacing: .04em !important;
+  padding: 2px 6px !important;
+}
+html[data-design='aurora'] .ui-badge {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 7px !important;
+  color: var(--text-2) !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+}
+
+/* Plan row (11th base plan blocks) */
+html[data-design='cinematic'] .ui-plan-row,
+html[data-design='editorial'] .ui-plan-row {
+  background: transparent !important;
+  border-radius: 0 !important;
+  border-left: 1px solid var(--line) !important;
+  padding-left: 12px !important;
+}
+html[data-design='aurora'] .ui-plan-row {
+  background: var(--surface-2) !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--line) !important;
+}
+
+/* 11th Foundation Plan card */
+html[data-design='cinematic'] .ui-plan-card,
+html[data-design='editorial'] .ui-plan-card {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
+}
+html[data-design='cinematic'] .ui-plan-icon,
+html[data-design='editorial'] .ui-plan-icon,
+html[data-design='aurora'] .ui-plan-icon {
+  background: transparent !important;
+  border: 1px solid var(--accent-line) !important;
+  color: var(--accent-ink) !important;
+  border-radius: 2px !important;
+}
+html[data-design='aurora'] .ui-plan-icon { border-radius: 9px !important; }
+html[data-design='editorial'] .ui-plan-icon { border-radius: 0 !important; }
+html[data-design='cinematic'] .ui-plan-note,
+html[data-design='editorial'] .ui-plan-note {
+  background: transparent !important;
+  border: 0 !important;
+  border-left: 1px solid var(--accent-line) !important;
+  border-radius: 0 !important;
+  color: var(--text-2) !important;
+  padding: 0 0 0 10px !important;
+}
+html[data-design='aurora'] .ui-plan-card {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 18px !important;
+}

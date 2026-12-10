@@ -68,25 +68,25 @@ export const CHAPTER_STRATEGY = {
 export const STRATEGY_STYLES = {
   full: {
     label: 'FULL',
-    badge: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
+    badge: 'ui-badge bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
     dot: '#ef4444',
     hint: 'Saare lectures karo — ye core chapter hai',
   },
   oneShot: {
     label: 'ONE SHOT',
-    badge: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
+    badge: 'ui-badge bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
     dot: '#22c55e',
     hint: 'Lectures chhodo — one-shot se concept pakka karo',
   },
   oneShotPyq: {
     label: 'ONE SHOT + PYQ',
-    badge: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
+    badge: 'ui-badge bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
     dot: '#f59e0b',
     hint: 'One-shot + previous-year questions zaroor karo',
   },
   oneShotNcertPyq: {
     label: 'ONE SHOT + NCERT + PYQ',
-    badge: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
+    badge: 'ui-badge bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
     dot: '#f59e0b',
     hint: 'One-shot + NCERT padho + PYQs karo',
   },
