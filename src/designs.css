@@ -2205,3 +2205,10 @@ html[data-design='aurora'] [class*="bg-teal-1"] {
   color: var(--text-2) !important;
   box-shadow: none !important;
 }
+/* Subject ring: a data mark, not a button. The glow read as tappable. */
+html[data-design='cinematic'] .subj-ring,
+html[data-design='editorial'] .subj-ring,
+html[data-design='aurora'] .subj-ring {
+  filter: none !important;
+  box-shadow: none !important;
+}
