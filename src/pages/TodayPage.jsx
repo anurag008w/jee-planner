@@ -5,6 +5,7 @@ import LectureAdjustModal from '../components/LectureAdjustModal';
 import OffDayCatchUp from '../components/OffDayCatchUp';
 import ProgressBar from '../components/ProgressBar';
 import { getToday, formatDateFull, getGreeting, formatDateShort, getSubjectColor } from '../utils/helpers';
+import { computePace } from '../store/pace';
 import { ChevronRight, CheckCircle2, Sun, Moon, Sunset, PartyPopper } from 'lucide-react';
 
 export default function TodayPage() {
@@ -44,10 +45,9 @@ export default function TodayPage() {
   const backlogInToday = todayPlan.filter((l) => l.isBacklog).length;
 
   const nextLecture = todayPlan.find((l) => (completions[l.id] || 'not_started') !== 'completed') || null;
-  const daysLeft = schedule.estimatedEndDate
-    ? Math.max(1, Math.round((new Date(schedule.estimatedEndDate) - new Date(today)) / 86400000))
-    : 0;
-  const paceNeeded = daysLeft ? (remaining / daysLeft).toFixed(1) : null;
+  const pace = computePace(lectures, completions, schedule, settings);
+  const daysLeft = pace.daysLeft;
+  const paceNeeded = remaining === 0 ? '0.0' : pace.requiredPace.toFixed(1);
 
   return (
     <div className="td-page animate-fadeIn">
@@ -119,7 +119,7 @@ export default function TodayPage() {
         <section className="td-panel">
           <div className="td-panel-head">
             <h2 className="td-panel-title">Today</h2>
-            <span className="td-panel-meta tnum">{todayPlan.length} lectures{backlogInToday > 0 ? ` · ${backlogInToday} backlog` : ''}</span>
+            <span className="td-panel-meta tnum">{todayPlan.length} lectures{backlogInToday > 0 ? ` · ${backlogInToday} overdue` : ''}</span>
             <button onClick={() => setPage('routine')} className="td-panel-link">
               Day plan
               <ChevronRight size={12} />
@@ -149,7 +149,7 @@ export default function TodayPage() {
               <span className="td-backlog-title">overdue lectures</span>
               <span className="td-backlog-sub tnum">
                 {schedule.missedDates?.length || 0} missed day{(schedule.missedDates?.length || 0) === 1 ? '' : 's'}
-                {paceNeeded ? ` · need ${paceNeeded}/day to finish by ${formatDateShort(schedule.estimatedEndDate)}` : ''}
+                {` · need ${paceNeeded}/day over ${daysLeft} study days`}
               </span>
             </span>
             <ChevronRight size={16} className={`td-backlog-chev ${backlogOpen ? 'is-open' : ''}`} />
@@ -173,13 +173,13 @@ export default function TodayPage() {
           </div>
           <div className="td-pace-cell">
             <span className="td-pace-k">Pace needed</span>
-            <span className="td-pace-v tnum">{paceNeeded || '—'}</span>
-            <span className="td-pace-s">{paceNeeded ? 'lectures a day' : 'set a start date'}</span>
+            <span className="td-pace-v tnum">{paceNeeded}</span>
+            <span className="td-pace-s">lectures a day</span>
           </div>
           <div className="td-pace-cell">
             <span className="td-pace-k">Finish by</span>
             <span className="td-pace-v tnum">{schedule.estimatedEndDate ? formatDateShort(schedule.estimatedEndDate) : '—'}</span>
-            <span className="td-pace-s">{daysLeft ? `${daysLeft} days left` : 'at current pace'}</span>
+            <span className="td-pace-s">{daysLeft} study days left</span>
           </div>
         </div>
         <div className="td-pace-track">

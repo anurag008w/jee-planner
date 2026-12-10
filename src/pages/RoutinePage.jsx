@@ -348,7 +348,7 @@ export default function RoutinePage() {
       {nextLecture && !(adaptiveOn && isOffDay) && nextLecture.id !== lectureBySlot[1]?.id && (
         <button
           onClick={() => setSelectedLecture(nextLecture)}
-          className="ui-row w-full text-left animate-fadeIn"
+          className="ui-row routine-next w-full text-left animate-fadeIn"
         >
           <span className="w-8 h-8 rounded-[9px] grid place-items-center bg-[var(--accent-soft)] text-[var(--accent)] shrink-0">
             <Play size={14} />

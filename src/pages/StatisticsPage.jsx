@@ -1,5 +1,5 @@
 import useStore from '../store/useStore';
-import { getSubjectColor, getBranchColor, getPhaseColor, formatDateFull } from '../utils/helpers';
+import { getSubjectColor, getBranchColor, getPhaseColor, formatDateFull, formatDateShort } from '../utils/helpers';
 import { computePace } from '../store/pace';
 import { differenceInDays, parseISO, subDays, format } from 'date-fns';
 import ProgressBar from '../components/ProgressBar';
@@ -106,161 +106,160 @@ export default function StatisticsPage() {
   const activeDays = heat.filter((h) => h.n > 0).length;
 
   return (
-    <div className="animate-fadeIn space-y-6">
-      <div>
-        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-1">Statistics</h2>
-        <p className="text-[12.5px] text-gray-500 dark:text-gray-400">Your JEE 2027 study analytics</p>
-      </div>
-
-      <div className="card-surface px-4 py-4">
-        <div className="flex items-baseline justify-between mb-3">
-          <p className="text-[9.5px] font-bold uppercase tracking-[.07em] text-[var(--text-3)]">Consistency · last 70 days</p>
-          <p className="text-[10.5px] text-[var(--text-3)] tnum">{activeDays} active day{activeDays === 1 ? '' : 's'}</p>
-        </div>
-        <div className="heat">
-          {heat.map((h) => (
-            <span
-              key={h.date}
-              className="heat-cell"
-              data-blank={h.blank ? '1' : undefined}
-              data-l={h.blank ? undefined : h.n === 0 ? 0 : h.n <= 2 ? 1 : h.n <= 4 ? 2 : 3}
-              title={h.blank ? undefined : `${h.date} · ${h.n} lecture${h.n === 1 ? '' : 's'}`}
-            />
-          ))}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-        <StatCard icon={<BarChart3 size={18} />} label="Total Lectures" value={totalLectures} sub={`${totalCompleted} done, ${totalRemaining} left`} gradient="from-indigo-500 to-purple-500" />
-        <StatCard icon={<Target size={18} />} label="Completion" value={`${overallPct}%`} sub={`${totalCompleted} of ${totalLectures}`} gradient="from-emerald-500 to-teal-500" />
-        <StatCard icon={<Calendar size={18} />} label="Study Days" value={totalStudyDays} sub={`${daysUntilFinal} days to finish`} gradient="from-amber-500 to-orange-500" />
-        <StatCard icon={<BookOpen size={18} />} label="Chapters" value={`${completedChapters}/${totalChapters}`} sub="Done" gradient="from-blue-500 to-cyan-500" />
-        <StatCard
-          icon={backlogCount > 0 ? <AlertTriangle size={18} /> : <PartyPopper size={18} />}
-          label="Backlog"
-          value={backlogCount}
-          sub={`${missedDays} red-zone day${missedDays !== 1 ? 's' : ''}`}
-          gradient={backlogCount > 0 ? 'from-red-500 to-rose-500' : 'from-gray-400 to-gray-500'}
-        />
-        <StatCard icon={<Clock size={18} />} label="Off Days Taken" value={offDaysCount} sub="holidays in plan" gradient="from-fuchsia-500 to-pink-500" />
-        <StatCard
-          icon={<TrendingUp size={18} />}
-          label="Needed Pace"
-          value={totalRemaining === 0 ? 'Done' : `${pace.requiredPace.toFixed(1)}/day`}
-          sub={`${pace.daysLeft} study days left`}
-          gradient="from-blue-500 to-cyan-500"
-        />
-        <StatCard
-          icon={<CheckCircle2 size={18} />}
-          label="Your Pace"
-          value={`${pace.currentPace.toFixed(1)}/day`}
-          sub={pace.onTrack ? 'on track' : 'below needed pace'}
-          gradient={pace.onTrack ? 'from-emerald-500 to-teal-500' : 'from-red-500 to-rose-500'}
-        />
-      </div>
-
-      <div className="card-surface px-4 py-3.5 flex items-center justify-between gap-3">
+    <div className="animate-fadeIn st-page">
+      <header className="td-greet">
         <div className="min-w-0">
-          <p className="text-[9.5px] font-bold uppercase tracking-[.07em] text-[var(--text-3)]">Estimated finish</p>
-          <p className="text-[15px] font-semibold text-[var(--text)] mt-0.5 truncate">
-            {schedule.estimatedEndDate ? formatDateFull(schedule.estimatedEndDate) : '—'}
+          <h1 className="td-hello">Statistics</h1>
+          <p className="td-sub">
+            <span className="tnum">{totalLectures} lectures</span>
+            <span className="td-dot" />
+            <span className="tnum">{totalChapters} chapters</span>
+            <span className="td-dot" />
+            <span>{totalStudyDays} study days</span>
           </p>
-          {backlogCount > 0 && (
-            <p className="text-[10.5px] text-[var(--text-3)] mt-0.5">Backlog shifts this date</p>
-          )}
         </div>
-        <div className="text-right shrink-0">
-          <p className="text-[9.5px] font-bold uppercase tracking-[.07em] text-[var(--text-3)]">Days left</p>
-          <p className="text-[22px] font-bold text-[var(--text)] tnum leading-none mt-0.5">{daysUntilFinal}</p>
-        </div>
-      </div>
+      </header>
 
-      <div className="bg-white dark:bg-[#1a1c2b] rounded-2xl border border-gray-100 dark:border-white/5 p-5">
-        <h3 className="text-[13px] font-semibold text-[var(--text)] mb-4 flex items-center gap-2">
-          <Zap size={15} className="text-[var(--text-3)]" />
-          Lectures by Subject
-        </h3>
-        <div className="space-y-4">
-          {subjects.map(s => (
-            <div key={s.name}>
-              <div className="flex items-center justify-between mb-1.5">
-                <div className="flex items-center gap-2">
-                  <span className={`text-[12px] font-semibold px-2 py-0.5 rounded-md ${s.color.badge} ${s.color.dark}`}>{s.name}</span>
-                </div>
-                <div className="flex items-center gap-3 text-[12px]">
-                  <span className="text-gray-500 dark:text-gray-400">{s.completed}/{s.total}</span>
-                  <span className="font-bold text-gray-700 dark:text-gray-300">{s.pct}%</span>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="flex-1 h-3 bg-gray-100 dark:bg-white/10 rounded-full overflow-hidden">
-                  <div className="h-full rounded-full transition-all duration-700" style={{ width: `${s.pct}%`, backgroundColor: s.color.hex }} />
-                </div>
-                <span className="text-[11px] text-gray-400 dark:text-gray-500 w-12 text-right">{s.remaining} left</span>
-              </div>
+      {/* the one loud element: where he actually stands and what it takes */}
+      <section className="td-next st-hero">
+        <div className="td-next-top">
+          <span className="td-kicker">Where you stand</span>
+          <span className="td-next-lecture tnum">{totalCompleted}/{totalLectures}</span>
+        </div>
+        <p className="st-hero-pct tnum">{overallPct}<span>%</span></p>
+        <p className="st-hero-line">
+          {totalRemaining === 0
+            ? 'Every lecture done.'
+            : `${totalRemaining} lectures left${pace.daysLeft ? ` · ${pace.requiredPace.toFixed(1)} a day clears them by ${schedule.estimatedEndDate ? formatDateShort(schedule.estimatedEndDate) : 'the plan date'}` : ''}`}
+        </p>
+        <div className="st-hero-split">
+          <div>
+            <span className="td-pace-k">Needed pace</span>
+            <span className="st-hero-n tnum">{totalRemaining === 0 ? 'Done' : `${pace.requiredPace.toFixed(1)}/day`}</span>
+          </div>
+          <div>
+            <span className="td-pace-k">Your pace</span>
+            <span className="st-hero-n tnum">{pace.currentPace.toFixed(1)}/day</span>
+          </div>
+          <div>
+            <span className="td-pace-k">Study days left</span>
+            <span className="st-hero-n tnum">{pace.daysLeft}</span>
+          </div>
+        </div>
+      </section>
+
+      {/* the single alarm moment, only when there is something overdue */}
+      {backlogCount > 0 && (
+        <section className="td-panel td-backlog">
+          <div className="td-backlog-head">
+            <span className="td-backlog-num tnum">{backlogCount}</span>
+            <span className="td-backlog-text">
+              <span className="td-backlog-title">overdue lectures</span>
+              <span className="td-backlog-sub tnum">
+                {missedDays} missed day{missedDays === 1 ? '' : 's'} · {offDaysCount} off days taken
+              </span>
+            </span>
+          </div>
+        </section>
+      )}
+
+      {/* consistency: a sentence and one number until there is real history */}
+      <section className="td-panel">
+        <div className="td-panel-head">
+          <h2 className="td-panel-title">Consistency</h2>
+          <span className="td-panel-meta tnum">{activeDays} active day{activeDays === 1 ? '' : 's'} in 70</span>
+        </div>
+        {activeDays === 0 ? (
+          <p className="st-note">
+            No completed lectures yet in the last 70 days, so there is nothing to plot. Mark a lecture done and this
+            becomes a 70-day strip of what you actually did.
+          </p>
+        ) : (
+          <div className="heat">
+            {heat.map((h) => (
+              <span
+                key={h.date}
+                className="heat-cell"
+                data-blank={h.blank ? '1' : undefined}
+                data-l={h.blank ? undefined : h.n === 0 ? 0 : h.n <= 2 ? 1 : h.n <= 4 ? 2 : 3}
+                title={h.blank ? undefined : `${h.date} · ${h.n} lecture${h.n === 1 ? '' : 's'}`}
+              />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* quiet facts: words, not empty dials */}
+      <section className="td-panel">
+        <div className="td-panel-head">
+          <h2 className="td-panel-title">The plan</h2>
+        </div>
+        <div className="st-facts">
+          <div><span className="td-pace-k">Chapters done</span><span className="st-fact tnum">{completedChapters}/{totalChapters}</span></div>
+          <div><span className="td-pace-k">Estimated finish</span><span className="st-fact tnum">{schedule.estimatedEndDate ? formatDateShort(schedule.estimatedEndDate) : '—'}</span></div>
+          <div><span className="td-pace-k">Days to final</span><span className="st-fact tnum">{daysUntilFinal}</span></div>
+          <div><span className="td-pace-k">Off days</span><span className="st-fact tnum">{offDaysCount}</span></div>
+        </div>
+      </section>
+
+      <section className="td-panel">
+        <div className="td-panel-head">
+          <h2 className="td-panel-title">Lectures by subject</h2>
+        </div>
+        <div className="st-rows">
+          {subjects.map((s2) => (
+            <div key={s2.name} className="st-row">
+              <span className="st-row-dot" style={{ background: s2.color.hex }} />
+              <span className="st-row-name">{s2.name}</span>
+              <span className="st-row-n tnum">{s2.completed}/{s2.total}</span>
+              <span className="st-row-left tnum">{s2.remaining} left</span>
             </div>
           ))}
         </div>
-      </div>
+      </section>
 
       {branches.length > 0 && (
-        <div className="bg-white dark:bg-[#1a1c2b] rounded-2xl border border-gray-100 dark:border-white/5 p-5">
-          <h3 className="text-[13px] font-semibold text-[var(--text)] mb-4 flex items-center gap-2">
-            <TrendingUp size={15} className="text-[var(--text-3)]" />
-            {branches.some(b => b.name.includes('Chemistry')) ? 'Chemistry Branches' : 'Subject Branches'}
-          </h3>
-          <div className={`grid grid-cols-${Math.min(branches.length, 3)} gap-3`}>
-            {branches.map(b => (
-              <div key={b.name} className="text-center">
-                <div className="relative w-16 h-16 mx-auto mb-2">
-                  <svg className="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
-                    <circle cx="32" cy="32" r="26" fill="none" stroke="#e5e7eb" strokeWidth="5" className="dark:stroke-white/5" />
-                    <circle cx="32" cy="32" r="26" fill="none" stroke={b.color.hex} strokeWidth="5" strokeLinecap="round"
-                      strokeDasharray={`${2 * Math.PI * 26}`}
-                      strokeDashoffset={`${2 * Math.PI * 26 * (1 - b.pct / 100)}`}
-                      className="transition-all duration-700"
-                    />
-                  </svg>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-[13px] font-bold text-gray-900 dark:text-white">{b.pct}%</span>
-                  </div>
-                </div>
-                <p className="text-[11px] font-semibold text-gray-700 dark:text-gray-300">{b.shortName}</p>
-                <p className="text-[10.5px] text-gray-400 dark:text-gray-500">{b.completed}/{b.total}</p>
+        <section className="td-panel">
+          <div className="td-panel-head">
+            <h2 className="td-panel-title">{branches.some((b) => b.name.includes('Chemistry')) ? 'Chemistry branches' : 'Subject branches'}</h2>
+          </div>
+          <div className="st-branches">
+            {branches.map((b) => (
+              <div key={b.name} className="st-branch">
+                <span className="st-branch-dot" style={{ background: b.color.hex }} />
+                <span className="st-branch-name">{b.shortName}</span>
+                <span className="st-branch-n tnum">{b.completed}/{b.total}</span>
+                <span className="st-branch-pct tnum">{b.pct}%</span>
               </div>
             ))}
           </div>
-        </div>
+        </section>
       )}
 
-      <div className="bg-white dark:bg-[#1a1c2b] rounded-2xl border border-gray-100 dark:border-white/5 p-5">
-        <h3 className="text-[13px] font-semibold text-[var(--text)] mb-4 flex items-center gap-2">
-          <Clock size={15} className="text-[var(--text-3)]" />
-          Phase Distribution
-        </h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {phaseStats.map(p => (
-            <div key={p.name} className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 text-center">
-              <div className={`w-10 h-10 rounded-xl mx-auto mb-2 flex items-center justify-center text-white text-[12px] font-bold`} style={{ backgroundColor: p.color.hex }}>
-                {p.name.replace('Phase ', 'P')}
+      <section className="td-panel">
+        <div className="td-panel-head">
+          <h2 className="td-panel-title">Phases</h2>
+          <span className="td-panel-meta tnum">{phaseStats.reduce((a, p2) => a + p2.total, 0)} lectures</span>
+        </div>
+        <div className="st-phases">
+          {phaseStats.map((p2) => (
+            <div key={p2.name} className="st-phase">
+              <div className="st-phase-bar">
+                <div className="st-phase-fill" style={{ width: `${Math.max(p2.pct, 2)}%`, background: p2.color.hex }} />
               </div>
-              <p className="text-[13px] font-bold text-gray-900 dark:text-white">{p.pct}%</p>
-              <p className="text-[10.5px] text-gray-400 dark:text-gray-500">{p.total} lectures</p>
-              <p className="text-[10.5px] text-gray-400 dark:text-gray-500">{p.studyDays} days</p>
-              <div className="w-full h-1.5 bg-gray-200 dark:bg-white/10 rounded-full overflow-hidden mt-2">
-                <div className="h-full rounded-full transition-all duration-700" style={{ width: `${p.pct}%`, backgroundColor: p.color.hex }} />
-              </div>
+              <span className="st-phase-name">{p2.name.replace('Phase ', 'P')}</span>
+              <span className="st-phase-n tnum">{p2.total}</span>
+              <span className="st-phase-pct tnum">{p2.pct}%</span>
             </div>
           ))}
         </div>
-      </div>
+      </section>
 
-      <div className="bg-white dark:bg-[#1a1c2b] rounded-2xl border border-gray-100 dark:border-white/5 p-5">
-        <h3 className="text-[13px] font-semibold text-[var(--text)] mb-4 flex items-center gap-2">
-          <CheckCircle2 size={15} className="text-[var(--text-3)]" />
-          Faculty Overview
-        </h3>
-        <div className="space-y-3">
+      <section className="td-panel">
+        <div className="td-panel-head">
+          <h2 className="td-panel-title">Faculty</h2>
+        </div>
+        <div className="st-faculty">
           {facultyList.map(f => (
             <div key={f.name} className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-gray-100 dark:bg-white/5 flex items-center justify-center text-[11px] font-bold text-gray-500 dark:text-gray-400 flex-shrink-0">
@@ -278,7 +277,7 @@ export default function StatisticsPage() {
             </div>
           ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 }
