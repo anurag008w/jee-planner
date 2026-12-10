@@ -616,16 +616,17 @@ const useStore = create(
               blocks: (s.routine?.blocks || []).map((b) => (b.id === id ? { ...b, ...patch } : b)),
             },
           })),
-        addRoutineBlock: () =>
-          set((s) => ({
-            routine: {
-              ...s.routine,
-              blocks: [
-                ...(s.routine?.blocks || []),
-                { id: `block-${Date.now()}`, label: 'New block', type: 'custom', minutes: 30 },
-              ],
-            },
-          })),
+        // afterId: insert the new block right after that block, so it lands
+        // where he is working instead of at the end of the day.
+        addRoutineBlock: (afterId) =>
+          set((s) => {
+            const blocks = [...(s.routine?.blocks || [])];
+            const block = { id: `block-${Date.now()}`, label: 'New block', type: 'custom', minutes: 30 };
+            const idx = blocks.findIndex((b) => b.id === afterId);
+            if (idx >= 0) blocks.splice(idx + 1, 0, block);
+            else blocks.push(block);
+            return { routine: { ...s.routine, blocks } };
+          }),
         addPracticeBlock: () =>
           set((s) => {
             const blocks = [...(s.routine?.blocks || [])];
@@ -641,6 +642,20 @@ const useStore = create(
           set((s) => ({
             routine: { ...s.routine, blocks: (s.routine?.blocks || []).filter((b) => b.id !== id) },
           })),
+        // Undo for delete: put the exact block back where it was.
+        restoreRoutineBlock: (block, index) =>
+          set((s) => {
+            const blocks = [...(s.routine?.blocks || [])];
+            blocks.splice(Math.max(0, Math.min(Number(index) || 0, blocks.length)), 0, block);
+            return { routine: { ...s.routine, blocks } };
+          }),
+        restoreSundayBlock: (block, index) =>
+          set((s) => {
+            const cur = s.routineSunday || DEFAULT_SUNDAY_ROUTINE;
+            const blocks = [...(cur.blocks || [])];
+            blocks.splice(Math.max(0, Math.min(Number(index) || 0, blocks.length)), 0, block);
+            return { routineSunday: { ...cur, blocks } };
+          }),
         // Reorder: move a block one place up or down in his own order.
         moveRoutineBlock: (id, dir) =>
           set((s) => {
@@ -665,15 +680,15 @@ const useStore = create(
               },
             };
           }),
-        addSundayBlock: () =>
+        addSundayBlock: (afterId) =>
           set((s) => {
             const cur = s.routineSunday || DEFAULT_SUNDAY_ROUTINE;
-            return {
-              routineSunday: {
-                ...cur,
-                blocks: [...(cur.blocks || []), { id: `block-${Date.now()}`, label: 'New block', type: 'custom', minutes: 30 }],
-              },
-            };
+            const blocks = [...(cur.blocks || [])];
+            const block = { id: `block-${Date.now()}`, label: 'New block', type: 'custom', minutes: 30 };
+            const idx = blocks.findIndex((b) => b.id === afterId);
+            if (idx >= 0) blocks.splice(idx + 1, 0, block);
+            else blocks.push(block);
+            return { routineSunday: { ...cur, blocks } };
           }),
         removeSundayBlock: (id) =>
           set((s) => {

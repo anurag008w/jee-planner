@@ -7,7 +7,7 @@ import { analyzeBehavior, practiceMinutes, honestFinishDate, DEFAULT_ADAPTIVE } 
 import {
   Sunrise, BookOpen, Brain, UtensilsCrossed, Coffee, Sparkles, BedDouble, Zap,
   Check, X, Plus, Trash2, RotateCcw, Target, Flame, PenLine,
-  AlertTriangle, ChevronRight, ChevronUp, ChevronDown, Pencil, Gauge, Play, Lightbulb,
+  AlertTriangle, ChevronRight, ChevronUp, ChevronDown, GripVertical, Pencil, Gauge, Play, Lightbulb,
   GraduationCap, Briefcase,
 } from 'lucide-react';
 
@@ -51,11 +51,13 @@ export default function RoutinePage() {
     routine, routineLog, schedule, settings, lectures, completions,
     batches, activeBatchId, adaptive, dayStartOverrides, routineSunday,
     setSelectedLecture, setPage,
-    setRoutineWakeTime, setRoutineTimes, updateRoutineBlock, addRoutineBlock, addPracticeBlock, removeRoutineBlock, moveRoutineBlock,
+    setRoutineWakeTime, setRoutineTimes, updateRoutineBlock, addRoutineBlock, addPracticeBlock, removeRoutineBlock, moveRoutineBlock, restoreRoutineBlock,
     resetRoutine, cycleRoutineBlockStatus, startDayNow, clearDayStart,
-    setSundayWakeTime, updateSundayBlock, addSundayBlock, removeSundayBlock, moveSundayBlock, resetSundayRoutine,
+    setSundayWakeTime, updateSundayBlock, addSundayBlock, removeSundayBlock, moveSundayBlock, restoreSundayBlock, resetSundayRoutine,
   } = useStore();
   const [editOpen, setEditOpen] = useState(false);
+  const [openGroups, setOpenGroups] = useState({ morning: true, study: true, evening: false });
+  const [lastDeleted, setLastDeleted] = useState(null);
   const [editTarget, setEditTarget] = useState('weekday');
   const [showFullDay, setShowFullDay] = useState(false);
   const [extraReveals, setExtraReveals] = useState(0);
@@ -211,6 +213,14 @@ export default function RoutinePage() {
     return allHandled ? hidden[0] : null;
   }, [rescueActive, showFullDay, timeline, visibleTimeline, dayLog]);
 
+  // The editor shows the same clock times the day view does, so the shape of
+  // the day stays visible while he edits it.
+  const rowById = useMemo(() => {
+    const map = {};
+    (timeline || []).forEach((row) => { map[row.id] = row; });
+    return map;
+  }, [timeline]);
+
   const doneCount = visibleTimeline.filter(b => statusOf(b.id) === 'done').length;
   const missedCount = visibleTimeline.filter(b => statusOf(b.id) === 'missed').length;
 
@@ -221,8 +231,8 @@ export default function RoutinePage() {
     ? (routineSunday && routineSunday.blocks && routineSunday.blocks.length ? routineSunday : DEFAULT_SUNDAY_ROUTINE)
     : routine;
   const editActions = editingSunday
-    ? { setWake: setSundayWakeTime, setTimes: null, update: updateSundayBlock, add: addSundayBlock, remove: removeSundayBlock, move: moveSundayBlock, reset: resetSundayRoutine }
-    : { setWake: setRoutineWakeTime, setTimes: setRoutineTimes, update: updateRoutineBlock, add: addRoutineBlock, remove: removeRoutineBlock, move: moveRoutineBlock, reset: resetRoutine };
+    ? { setWake: setSundayWakeTime, setTimes: null, update: updateSundayBlock, add: addSundayBlock, remove: removeSundayBlock, move: moveSundayBlock, restore: restoreSundayBlock, reset: resetSundayRoutine }
+    : { setWake: setRoutineWakeTime, setTimes: setRoutineTimes, update: updateRoutineBlock, add: addRoutineBlock, remove: removeRoutineBlock, move: moveRoutineBlock, restore: restoreRoutineBlock, reset: resetRoutine };
 
   return (
     <div className="space-y-6 pb-4">
@@ -594,101 +604,169 @@ export default function RoutinePage() {
         )}
 
         {editOpen && (
-          <div className="mt-4 space-y-2">
-            {editRoutine.blocks.map((b, i) => (
-              <div key={b.id} className="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[.03] p-3">
-                <div className="flex items-start gap-2">
-                  <div className="shrink-0 flex flex-col rounded-lg border border-gray-200 dark:border-white/10 overflow-hidden">
-                    <button
-                      onClick={() => editActions.move(b.id, -1)}
-                      disabled={i === 0}
-                      aria-label={`Move ${b.label} up`}
-                      className="w-7 h-6 grid place-items-center text-gray-500 dark:text-gray-400 disabled:opacity-25 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
-                    >
-                      <ChevronUp size={12} />
-                    </button>
-                    <button
-                      onClick={() => editActions.move(b.id, 1)}
-                      disabled={i === editRoutine.blocks.length - 1}
-                      aria-label={`Move ${b.label} down`}
-                      className="w-7 h-6 grid place-items-center text-gray-500 dark:text-gray-400 disabled:opacity-25 hover:bg-gray-50 dark:hover:bg-white/5 border-t border-gray-200 dark:border-white/10 transition-colors"
-                    >
-                      <ChevronDown size={12} />
-                    </button>
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <input
-                      type="text"
-                      value={b.label}
-                      onChange={(e) => editActions.update(b.id, { label: e.target.value })}
-                      className="field text-[12.5px] font-semibold w-full"
-                      aria-label="Block name"
-                    />
-                    <p className="text-[10.5px] text-gray-400 mt-1">
-                      {TYPE_LABEL[b.type] || 'Custom'} · {b.minutes} min{b.pinned ? ` · starts ${b.pinned}` : ''}{b.type === 'study' && b.slot ? ` · slot ${b.slot}` : ''}
-                    </p>
-                  </div>
+          <div className="mt-4 space-y-3">
+            {(() => {
+              const blocks = editRoutine.blocks;
+              const firstStudy = blocks.findIndex((b) => b.type === 'study');
+              const lastStudy = blocks.reduce((acc, b, i) => (b.type === 'study' ? i : acc), -1);
+              const idxs = blocks.map((b, i) => ({ b, i }));
+              const groups = [
+                { key: 'morning', title: 'Morning', items: firstStudy === -1 ? idxs : idxs.filter(({ i }) => i < firstStudy) },
+                { key: 'study', title: 'Lectures & study', items: firstStudy === -1 ? [] : idxs.filter(({ i }) => i >= firstStudy && i <= lastStudy) },
+                { key: 'evening', title: 'Evening', items: lastStudy === -1 ? [] : idxs.filter(({ i }) => i > lastStudy) },
+              ].filter((g) => g.items.length);
+              return groups.map((g) => (
+                <div key={g.key} className="space-y-2">
                   <button
-                    onClick={() => editActions.remove(b.id)}
-                    aria-label={`Delete ${b.label}`}
-                    className="shrink-0 w-7 h-7 rounded-md text-gray-300 dark:text-gray-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 grid place-items-center transition-colors"
+                    onClick={() => setOpenGroups((prev) => ({ ...prev, [g.key]: !prev[g.key] }))}
+                    aria-expanded={!!openGroups[g.key]}
+                    className="w-full flex items-center gap-2 pt-1 text-left"
                   >
-                    <Trash2 size={12} />
+                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">{g.title}</span>
+                    <span className="text-[10px] font-medium text-gray-400 dark:text-gray-500">{g.items.length}</span>
+                    <ChevronDown size={14} className={`ml-auto text-gray-400 transition-transform ${openGroups[g.key] ? 'rotate-180' : ''}`} />
                   </button>
+                  {openGroups[g.key] && g.items.map(({ b, i }) => (
+                    <div key={b.id} className="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[.03] p-3">
+                      <div className="flex items-start gap-2">
+                        <div className="shrink-0 flex flex-col items-center gap-0.5 pt-0.5">
+                          <GripVertical size={13} className="text-gray-300 dark:text-gray-600" />
+                          <div className="flex flex-col rounded-lg border border-gray-200 dark:border-white/10 overflow-hidden">
+                            <button
+                              onClick={() => editActions.move(b.id, -1)}
+                              disabled={i === 0}
+                              aria-label={`Move ${b.label} up`}
+                              className="w-7 h-6 grid place-items-center text-gray-500 dark:text-gray-400 disabled:opacity-25 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
+                            >
+                              <ChevronUp size={12} />
+                            </button>
+                            <button
+                              onClick={() => editActions.move(b.id, 1)}
+                              disabled={i === editRoutine.blocks.length - 1}
+                              aria-label={`Move ${b.label} down`}
+                              className="w-7 h-6 grid place-items-center text-gray-500 dark:text-gray-400 disabled:opacity-25 hover:bg-gray-50 dark:hover:bg-white/5 border-t border-gray-200 dark:border-white/10 transition-colors"
+                            >
+                              <ChevronDown size={12} />
+                            </button>
+                          </div>
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <input
+                            type="text"
+                            value={b.label}
+                            onChange={(e) => editActions.update(b.id, { label: e.target.value })}
+                            className="field text-[12.5px] font-semibold w-full"
+                            aria-label="Block name"
+                          />
+                          <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-1 tabular-nums">
+                            {rowById[b.id]
+                              ? `${formatTime12(rowById[b.id].start)} – ${formatTime12(rowById[b.id].end)} · ${b.minutes} min`
+                              : `${b.minutes} min`}
+                          </p>
+                          <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-0.5">
+                            {TYPE_LABEL[b.type] || 'Custom'}{b.type === 'study' && b.slot ? ` · lecture slot ${b.slot}` : ''}{b.pinned ? ' · pinned' : ''}
+                          </p>
+                        </div>
+                        <div className="shrink-0 flex flex-col items-center gap-1">
+                          <button
+                            onClick={() => {
+                              const idx = editRoutine.blocks.findIndex((x) => x.id === b.id);
+                              editActions.remove(b.id);
+                              setLastDeleted({ block: b, index: idx });
+                              window.setTimeout(() => setLastDeleted(null), 7000);
+                            }}
+                            aria-label={`Delete ${b.label}`}
+                            className="w-7 h-7 rounded-md text-gray-300 dark:text-gray-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 grid place-items-center transition-colors"
+                          >
+                            <Trash2 size={12} />
+                          </button>
+                          <button
+                            onClick={() => editActions.add(b.id)}
+                            aria-label={`Add a block after ${b.label}`}
+                            className="w-7 h-7 rounded-md text-gray-300 dark:text-gray-500 hover:text-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 grid place-items-center transition-colors"
+                          >
+                            <Plus size={12} />
+                          </button>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 mt-2.5">
+                        <label className="text-[10px] font-medium text-gray-400">
+                          Minutes
+                          <input
+                            type="number"
+                            min="5"
+                            step="5"
+                            value={b.minutes}
+                            onChange={(e) => editActions.update(b.id, { minutes: Math.max(5, Number(e.target.value) || 5) })}
+                            className="field text-xs mt-1 w-full"
+                          />
+                        </label>
+                        <label className="text-[10px] font-medium text-gray-400">
+                          Type
+                          <select
+                            value={b.type}
+                            onChange={(e) => editActions.update(b.id, { type: e.target.value })}
+                            className="field text-xs mt-1 w-full"
+                          >
+                            {ROUTINE_TYPES.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
+                          </select>
+                        </label>
+                        {b.type === 'study' && (
+                          <label className="text-[10px] font-medium text-gray-400">
+                            Lecture slot
+                            <input
+                              type="number"
+                              min="1"
+                              max="8"
+                              value={b.slot || ''}
+                              placeholder="1"
+                              onChange={(e) => editActions.update(b.id, { slot: e.target.value ? Number(e.target.value) : undefined })}
+                              className="field text-xs mt-1 w-full"
+                            />
+                          </label>
+                        )}
+                        <div className="text-[10px] font-medium text-gray-400">
+                          Starts at
+                          <div className="flex items-center gap-1 mt-1">
+                            <input
+                              type="time"
+                              value={b.pinned || ''}
+                              onChange={(e) => editActions.update(b.id, { pinned: e.target.value || undefined })}
+                              className="field text-xs flex-1 min-w-0"
+                              aria-label={`Start time for ${b.label}`}
+                            />
+                            {b.pinned && (
+                              <button
+                                onClick={() => editActions.update(b.id, { pinned: undefined })}
+                                aria-label={`Clear start time for ${b.label}`}
+                                className="shrink-0 w-7 h-8 grid place-items-center rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                              >
+                                <X size={12} />
+                              </button>
+                            )}
+                          </div>
+                          <span className="block text-[9.5px] text-gray-400 dark:text-gray-500 mt-0.5">
+                            {b.pinned ? 'Pinned to this time' : `Follows the day: ${rowById[b.id] ? formatTime12(rowById[b.id].start) : 'auto'}`}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <div className="grid grid-cols-2 gap-2 mt-2.5">
-                  <label className="text-[10px] font-medium text-gray-400">
-                    Minutes
-                    <input
-                      type="number"
-                      min="5"
-                      step="5"
-                      value={b.minutes}
-                      onChange={(e) => editActions.update(b.id, { minutes: Math.max(5, Number(e.target.value) || 5) })}
-                      className="field text-xs mt-1 w-full"
-                    />
-                  </label>
-                  <label className="text-[10px] font-medium text-gray-400">
-                    Type
-                    <select
-                      value={b.type}
-                      onChange={(e) => editActions.update(b.id, { type: e.target.value })}
-                      className="field text-xs mt-1 w-full"
-                    >
-                      {ROUTINE_TYPES.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
-                    </select>
-                  </label>
-                  {b.type === 'study' && (
-                    <label className="text-[10px] font-medium text-gray-400">
-                      Lecture slot
-                      <input
-                        type="number"
-                        min="1"
-                        max="8"
-                        value={b.slot || ''}
-                        placeholder="1"
-                        onChange={(e) => editActions.update(b.id, { slot: e.target.value ? Number(e.target.value) : undefined })}
-                        className="field text-xs mt-1 w-full"
-                      />
-                    </label>
-                  )}
-                  <label className="text-[10px] font-medium text-gray-400">
-                    Starts at
-                    <input
-                      type="time"
-                      value={b.pinned || ''}
-                      placeholder={(() => {
-                        const row = timeline.find((x) => x.id === b.id);
-                        return row ? formatTime12(row.start) : 'auto';
-                      })()}
-                      onChange={(e) => editActions.update(b.id, { pinned: e.target.value || undefined })}
-                      className="field text-xs mt-1 w-full"
-                    />
-                  </label>
-                </div>
+              ));
+            })()}
+            {lastDeleted && (
+              <div className="flex items-center gap-2 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[.05] px-3 py-2">
+                <span className="text-[11px] text-gray-600 dark:text-gray-300 flex-1 min-w-0 truncate">Deleted “{lastDeleted.block.label}”</span>
+                <button
+                  onClick={() => { editActions.restore(lastDeleted.block, lastDeleted.index); setLastDeleted(null); }}
+                  className="text-[11px] font-bold text-indigo-600 dark:text-indigo-300 shrink-0"
+                >
+                  Undo
+                </button>
               </div>
-            ))}
-            <button onClick={editActions.add} className="btn btn-secondary px-3 py-2 text-xs w-full justify-center"><Plus size={13} /> Add a block</button>
+            )}
+            <button onClick={() => editActions.add()} className="btn btn-secondary px-3 py-2 text-xs w-full justify-center"><Plus size={13} /> Add a block at the end</button>
           </div>
         )}
         {!editOpen && (
