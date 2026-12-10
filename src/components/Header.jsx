@@ -3,6 +3,14 @@ import useStore from '../store/useStore';
 import { Search, Menu, Moon, Sun, Layers, ArrowDownUp, MoreHorizontal, Settings2, BarChart3, BookOpen, Sparkles } from 'lucide-react';
 import { getToday, formatDateFull } from '../utils/helpers';
 
+const shortTitles = {
+  today: 'Today',
+  routine: 'Routine',
+  schedule: 'Schedule',
+  arena: 'Arena',
+  chapters: 'Chapters',
+};
+
 const pageTitles = {
   today: "Today's Plan",
   routine: 'Daily Routine',
@@ -52,7 +60,10 @@ export default function Header() {
         </button>
 
         <div className="min-w-0 flex items-baseline gap-2.5">
-          <h2 className="text-[14px] font-semibold text-[var(--text)] truncate">{pageTitles[currentPage] || 'RankUp'}</h2>
+          <h2 className="text-[13.5px] sm:text-[14px] font-semibold text-[var(--text)] whitespace-nowrap">
+            <span className="sm:hidden">{shortTitles[currentPage] || pageTitles[currentPage] || 'RankUp'}</span>
+            <span className="hidden sm:inline">{pageTitles[currentPage] || 'RankUp'}</span>
+          </h2>
           <span className="hidden md:block text-[11.5px] text-[var(--text-3)] truncate">{formatDateFull(today)}</span>
         </div>
 

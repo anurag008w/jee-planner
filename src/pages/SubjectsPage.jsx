@@ -75,7 +75,7 @@ export default function SubjectsPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
         {distinctSubjectNames.map((subjName) => {
           const meta = getSubjectMeta(subjName);
           const Icon = getSubjectIcon(subjName);
@@ -98,28 +98,46 @@ export default function SubjectsPage() {
               key={subjName}
               type="button"
               onClick={() => openSubject(subjName)}
-              className="text-left card-surface overflow-hidden hover:border-[var(--line-strong)] transition-colors group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="subj-card text-left card-surface overflow-hidden hover:border-[var(--line-strong)] transition-colors group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
-              <div className="flex items-center gap-2.5 px-3.5 pt-3.5">
-                <span className="w-8 h-8 rounded-[9px] grid place-items-center shrink-0" style={{ background: 'var(--surface-3)', color: meta.hex || 'var(--accent)' }}>
-                  <Icon size={16} />
+              <div className="flex items-start gap-4 px-4 pt-4">
+                <span className="subj-ring shrink-0" style={{ '--p': pct, '--c': meta.hex || 'var(--accent)' }}>
+                  <b>{pct}%</b>
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-[13.5px] font-semibold text-[var(--text)] truncate">{subjName}</h3>
-                  <p className="text-[10.5px] text-[var(--text-3)] tnum">{total} lectures · {chapters.length} chapters</p>
+                  <div className="flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-[7px] grid place-items-center shrink-0" style={{ background: 'var(--surface-3)', color: meta.hex || 'var(--accent)' }}>
+                      <Icon size={13} />
+                    </span>
+                    <h3 className="text-[15px] font-semibold text-[var(--text)] truncate">{subjName}</h3>
+                  </div>
+                  <p className="text-[10.5px] text-[var(--text-3)] tnum mt-1">{total} lectures · {chapters.length} chapters</p>
+                  <div className="flex items-center gap-3.5 mt-2 text-[11px] tnum text-[var(--text-3)]">
+                    <span><b className="text-[var(--text)] font-bold">{completed}</b> done</span>
+                    <span><b className="text-[var(--text)] font-bold">{remaining}</b> left</span>
+                    <span><b className="text-[var(--text)] font-bold">{completedChapters}</b>/{chapters.length} chapters</span>
+                  </div>
                 </div>
-                <span className="text-[13px] font-bold tnum" style={{ color: meta.hex || 'var(--accent)' }}>{pct}%</span>
               </div>
-              <div className="px-3.5 mt-2.5">
-                <div className="w-full h-1.5 rounded-full overflow-hidden bg-[var(--surface-3)]">
-                  <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: meta.hex || 'var(--accent)' }} />
-                </div>
-                <div className="flex items-center justify-between mt-1.5 text-[10.5px] text-[var(--text-3)] tnum">
-                  <span>{completed}/{total} done</span>
-                  <span>{remaining} left</span>
+              <div className="px-4 mt-3.5">
+                <div className="subj-spine">
+                  {chapters.map((ch) => {
+                    const chList = list.filter((l) => l.chapterName === ch);
+                    const chDone = chList.filter((l) => completions[l.id] === 'completed').length;
+                    const f = chDone / Math.max(1, chList.length);
+                    return (
+                      <span
+                        key={ch}
+                        className="subj-spine-seg"
+                        data-f={f === 1 ? 'full' : f > 0 ? 'part' : 'none'}
+                        style={{ '--c': meta.hex || 'var(--accent)' }}
+                        title={`${ch} · ${chDone}/${chList.length}`}
+                      />
+                    );
+                  })}
                 </div>
               </div>
-              <div className="mt-3 px-3.5 py-2.5 border-t border-[var(--line)] flex items-center gap-2">
+              <div className="mt-3 px-4 py-3 border-t border-[var(--line)] flex items-center gap-2">
                 <span className="text-[10px] font-bold uppercase tracking-[.06em] text-[var(--text-3)] shrink-0">Now</span>
                 <span className="text-[11.5px] text-[var(--text-2)] truncate flex-1">{next?.chapterName || 'All done'}</span>
                 {next && (() => {

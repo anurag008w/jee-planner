@@ -71,13 +71,14 @@ export default function LectureCard({ lecture, compact = false, showDate = false
     return (
       <div
         className="ui-row !py-2.5"
+        style={{ '--tone': isBacklog ? 'var(--bad)' : tone }}
         data-state={isCompleted ? 'done' : undefined}
         onClick={() => setSelectedLecture(lecture)}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedLecture(lecture); } }}
       >
-        <span className="ui-spine" style={{ background: isBacklog ? 'var(--bad)' : tone }} />
+        <span className="ui-spine" style={{ background: isBacklog ? 'var(--bad)' : tone, color: isBacklog ? 'var(--bad)' : tone }} />
         <CheckDot done={isCompleted} onClick={() => toggleComplete(lecture.id)} label={isCompleted ? 'Mark incomplete' : 'Mark complete'} />
         <div className="ui-row-main">
           <p className="ui-row-title !text-[12.5px]">{lecture.topic}</p>
@@ -99,13 +100,14 @@ export default function LectureCard({ lecture, compact = false, showDate = false
   return (
     <div
       className={`ui-row items-start !px-3.5 !py-3 ${isCompleted ? 'opacity-90' : ''}`}
+      style={{ '--tone': isCompleted ? 'var(--ok)' : isBacklog ? 'var(--bad)' : tone }}
       data-state={isCompleted ? 'done' : undefined}
       onClick={() => setSelectedLecture(lecture)}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedLecture(lecture); } }}
     >
-      {showTimeline && <span className="ui-spine" style={{ background: isCompleted ? 'var(--ok)' : isBacklog ? 'var(--bad)' : tone }} />}
+      {showTimeline && <span className="ui-spine" style={{ background: isCompleted ? 'var(--ok)' : isBacklog ? 'var(--bad)' : tone, color: isCompleted ? 'var(--ok)' : isBacklog ? 'var(--bad)' : tone }} />}
       <div className="pt-[3px]">
         <CheckDot done={isCompleted} onClick={() => toggleComplete(lecture.id)} label={isCompleted ? 'Mark incomplete' : 'Mark complete'} />
       </div>

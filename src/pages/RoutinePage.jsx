@@ -386,7 +386,7 @@ export default function RoutinePage() {
           </div>
         )}
 
-        <div className="space-y-1.5">
+        <div className="tl space-y-2">
           {visibleTimeline.map((block) => {
             const meta = TYPE_META[block.type] || TYPE_META.custom;
             const status = statusOf(block.id);
@@ -406,14 +406,17 @@ export default function RoutinePage() {
               <div
                 key={block.id}
                 className={`card-surface transition-colors ${isNow ? 'border-[var(--accent-line)]' : ''}`}
-                data-state={status === 'done' ? 'done' : undefined}
+                data-state={status === 'done' ? 'done' : status === 'missed' ? 'missed' : isNow ? 'now' : 'idle'}
               >
                 <div className="flex items-center gap-3 px-3 py-2.5">
                   <div className="w-[64px] shrink-0 text-right">
                     <p className="text-[11.5px] font-semibold tnum text-[var(--text)] leading-tight whitespace-nowrap">{formatTime12(block.start)}</p>
                     <p className="text-[10px] tnum text-[var(--text-3)] leading-tight whitespace-nowrap">{formatTime12(block.end)}</p>
                   </div>
-                  <span className={`w-[2px] self-stretch rounded-full ${isNow ? 'bg-[var(--accent)]' : 'bg-[var(--line-strong)]'}`} />
+                  <span
+                    className="tl-node"
+                    data-state={status === 'done' ? 'done' : status === 'missed' ? 'missed' : isNow ? 'now' : 'idle'}
+                  />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 min-w-0">
                       <p className={`text-[13px] font-semibold truncate ${status === 'done' ? 'text-[var(--text-3)] line-through' : 'text-[var(--text)]'}`}>{block.label}</p>

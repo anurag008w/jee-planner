@@ -133,7 +133,7 @@ export default function MasterSchedulePage() {
         <button
           onClick={() => toggleDate(date)}
           aria-expanded={open}
-          className="w-full flex items-center gap-2.5 px-3 h-10 text-left hover:bg-[var(--surface-2)] transition-colors"
+          className="w-full flex flex-wrap items-center gap-x-2.5 gap-y-1 px-3 py-2 min-h-10 text-left hover:bg-[var(--surface-2)] transition-colors"
         >
           <span className={`w-[3px] self-stretch my-2 rounded-full ${isToday ? 'bg-[var(--accent)]' : missed ? 'bg-[var(--bad)]' : 'bg-transparent'}`} />
           <span className="text-[12.5px] font-semibold text-[var(--text)] tnum shrink-0">{formatDate(date)}</span>
@@ -141,7 +141,7 @@ export default function MasterSchedulePage() {
           {isToday && <span className="pill !bg-[var(--accent-soft)] !text-[var(--accent-ink)]">Today</span>}
           {dayBacklog > 0 && <span className="pill !bg-[var(--bad-soft)] !text-[var(--bad)] tnum">{dayBacklog} backlog</span>}
           {doneAll && rows.length > 0 && <span className="w-1.5 h-1.5 rounded-full bg-[var(--ok)] shrink-0" />}
-          <span className="ml-auto flex items-center gap-2 shrink-0">
+          <span className="ml-auto flex items-center gap-2 shrink-0 whitespace-nowrap">
             <span className="text-[10.5px] text-[var(--text-3)] tnum">
               {rows.length} lecture{rows.length > 1 ? 's' : ''}{doneCount > 0 ? ` · ${doneCount} done` : ''}
             </span>
@@ -171,7 +171,7 @@ export default function MasterSchedulePage() {
 
   return (
     <div className="animate-fadeIn space-y-4">
-      <div className="ui-head !mb-0">
+      <div className="ui-head ms-head !mb-0">
         <div className="min-w-0">
           <h1 className="ui-title">Master Schedule</h1>
           <div className="ui-meta">

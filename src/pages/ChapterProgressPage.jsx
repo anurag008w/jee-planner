@@ -288,6 +288,33 @@ export default function ChapterProgressPage() {
         </div>
       </div>
 
+      <div className="card-surface px-4 py-3.5">
+        <div className="flex items-center justify-between mb-2.5">
+          <p className="text-[9.5px] font-bold uppercase tracking-[.07em] text-[var(--text-3)]">Chapter spine</p>
+          <p className="text-[10.5px] text-[var(--text-3)] tnum">{completedChapters} of {totalChapters} complete</p>
+        </div>
+        <div className="chapter-spine">
+          {sorted.map((c) => {
+            const f = c.total ? c.completed / c.total : 0;
+            return (
+              <span
+                key={`${c.subject}-${c.chapter}`}
+                className="chapter-spine-seg"
+                data-f={c.isAllDone ? 'full' : f > 0 ? 'part' : 'none'}
+                title={`${c.chapter} · ${c.completed}/${c.total}`}
+              >
+                <i style={{ height: `${Math.max(6, Math.round(f * 100))}%` }} data-f={c.isAllDone ? 'full' : f > 0 ? 'part' : 'none'} />
+              </span>
+            );
+          })}
+        </div>
+        <div className="flex items-center gap-3 mt-2.5 text-[10px] text-[var(--text-3)]">
+          <span className="flex items-center gap-1.5"><i className="spine-dot" data-f="full" /> complete</span>
+          <span className="flex items-center gap-1.5"><i className="spine-dot" data-f="part" /> in progress</span>
+          <span className="flex items-center gap-1.5"><i className="spine-dot" data-f="none" /> not started</span>
+        </div>
+      </div>
+
       <div className="flex items-center gap-2 flex-wrap">
         <span className="text-[11px] font-medium text-gray-400 dark:text-gray-500 uppercase">Sort:</span>
         {['current', 'completion', 'name', 'subject'].map(f => (

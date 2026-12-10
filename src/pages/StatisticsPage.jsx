@@ -1,12 +1,12 @@
 import useStore from '../store/useStore';
 import { getSubjectColor, getBranchColor, getPhaseColor, formatDateFull } from '../utils/helpers';
 import { computePace } from '../store/pace';
-import { differenceInDays, parseISO } from 'date-fns';
+import { differenceInDays, parseISO, subDays, format } from 'date-fns';
 import ProgressBar from '../components/ProgressBar';
 import { BarChart3, Target, Calendar, BookOpen, Zap, TrendingUp, Clock, CheckCircle2, AlertTriangle, PartyPopper } from 'lucide-react';
 
 export default function StatisticsPage() {
-  const { lectures, completions, chapterProgress, schedule, settings } = useStore();
+  const { lectures, completions, chapterProgress, schedule, settings, batches, activeBatchId } = useStore();
 
   const totalLectures = lectures.length;
   const totalCompleted = Object.values(completions).filter(v => v === 'completed').length;
@@ -86,11 +86,48 @@ export default function StatisticsPage() {
     return cl.every(l => completions[l.id] === 'completed');
   }).length;
 
+  const completionDates = (batches && activeBatchId && batches[activeBatchId] && batches[activeBatchId].completionDates) || {};
+
+  const heat = (() => {
+    const counts = {};
+    Object.values(completionDates).forEach((d) => { if (d) counts[d] = (counts[d] || 0) + 1; });
+    const todayStr = schedule.today || new Date().toISOString().slice(0, 10);
+    let base;
+    try { base = parseISO(todayStr); } catch (e) { base = new Date(); }
+    const startDay = subDays(base, 69);
+    const out = [];
+    for (let i = 0; i < startDay.getDay(); i++) out.push({ date: `pad-${i}`, n: 0, blank: true });
+    for (let i = 69; i >= 0; i--) {
+      const key = format(subDays(base, i), 'yyyy-MM-dd');
+      out.push({ date: key, n: counts[key] || 0 });
+    }
+    return out;
+  })();
+  const activeDays = heat.filter((h) => h.n > 0).length;
+
   return (
     <div className="animate-fadeIn space-y-6">
       <div>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-1">Statistics</h2>
         <p className="text-[12.5px] text-gray-500 dark:text-gray-400">Your JEE 2027 study analytics</p>
+      </div>
+
+      <div className="card-surface px-4 py-4">
+        <div className="flex items-baseline justify-between mb-3">
+          <p className="text-[9.5px] font-bold uppercase tracking-[.07em] text-[var(--text-3)]">Consistency · last 70 days</p>
+          <p className="text-[10.5px] text-[var(--text-3)] tnum">{activeDays} active day{activeDays === 1 ? '' : 's'}</p>
+        </div>
+        <div className="heat">
+          {heat.map((h) => (
+            <span
+              key={h.date}
+              className="heat-cell"
+              data-blank={h.blank ? '1' : undefined}
+              data-l={h.blank ? undefined : h.n === 0 ? 0 : h.n <= 2 ? 1 : h.n <= 4 ? 2 : 3}
+              title={h.blank ? undefined : `${h.date} · ${h.n} lecture${h.n === 1 ? '' : 's'}`}
+            />
+          ))}
+        </div>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">

@@ -45,10 +45,10 @@ export default function TodayPage() {
 
   return (
     <div className="space-y-5 pb-4">
-      <div className="ui-head animate-fadeIn">
+      <div className="ui-head ui-hero animate-fadeIn">
         <div className="min-w-0">
           <h1 className="ui-title flex items-center gap-2">
-            <GreetingIcon size={19} className="text-[var(--warn)] shrink-0" />
+            <GreetingIcon size={22} className="ui-hero-icon shrink-0" />
             <span className="truncate">{getGreeting()}</span>
           </h1>
           <div className="ui-meta">
@@ -66,12 +66,12 @@ export default function TodayPage() {
           </div>
         </div>
         {todayPlan.length > 0 && (
-          <div className="hidden sm:flex items-center gap-2 shrink-0">
-            <div className="text-right">
-              <p className="text-[19px] font-bold leading-none tnum text-[var(--text)]">{todayPercent}%</p>
-              <p className="text-[10.5px] text-[var(--text-3)] mt-1 tnum">{todayCompleted}/{todayPlan.length} done</p>
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="text-right hidden sm:block">
+              <p className="text-[10.5px] text-[var(--text-3)] tnum leading-none">{todayCompleted}/{todayPlan.length} done</p>
             </div>
-            <svg viewBox="0 0 36 36" className="w-9 h-9 -rotate-90">
+            <span className="relative grid place-items-center">
+            <svg viewBox="0 0 36 36" className="w-12 h-12 -rotate-90 ui-ring">
               <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--surface-3)" strokeWidth="3" />
               <circle
                 cx="18" cy="18" r="15.5" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round"
@@ -80,6 +80,15 @@ export default function TodayPage() {
                 className="transition-all duration-500"
               />
             </svg>
+              <span className="hero-ring-pct tnum">{todayPercent}%</span>
+            </span>
+          </div>
+        )}
+        {todayPlan.length > 0 && (
+          <div className="ui-hero-bar">
+            <div className="ui-hero-track">
+              <div className="ui-hero-fill" style={{ width: `${todayPercent}%` }} />
+            </div>
           </div>
         )}
       </div>

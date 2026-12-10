@@ -37,7 +37,7 @@ export default function CalendarPage() {
     if (parts.length === 3 && !isNaN(parts[0]) && !isNaN(parts[1])) return new Date(parts[0], parts[1] - 1, 1);
     return new Date(2026, 8, 1);
   });
-  const [selectedDate, setSelectedDate] = useState(null);
+  const [selectedDate, setSelectedDate] = useState(today || null);
 
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();
@@ -135,7 +135,7 @@ export default function CalendarPage() {
             ))}
           </div>
 
-          <div className="grid grid-cols-7">
+          <div className="grid grid-cols-7 cal-grid">
             {cells.map((cell, i) => {
               if (cell.type === 'empty') {
                 return <div key={`e-${i}`} className="min-h-[58px] sm:min-h-[72px] border-b border-r border-[var(--line)]/60 bg-[var(--surface-2)]/40" />;
