@@ -127,7 +127,7 @@ export default function SyncModal() {
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-label="GitHub Sync">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => !busyAny && setSyncOpen(false)} />
-      <div className="relative w-full sm:max-w-[480px] max-h-[92vh] overflow-y-auto bg-white dark:bg-[#1a1c2b] rounded-t-2xl sm:rounded-2xl border border-gray-100 dark:border-white/10 shadow-2xl animate-slideIn">
+      <div className="relative w-full sm:max-w-[480px] max-h-[92vh] overflow-y-auto bg-white dark:bg-[#1a1c2b] rounded-t-2xl sm:rounded-2xl border border-gray-100 dark:border-white/10 shadow-2xl animate-slideIn ui-sync-modal">
         <div className="sticky top-0 flex items-center justify-between px-4 py-3.5 border-b border-gray-100 dark:border-white/5 bg-white dark:bg-[#1a1c2b]">
           <div>
             <h3 className="text-[15px] font-bold text-gray-900 dark:text-white">GitHub Sync</h3>

@@ -2277,3 +2277,62 @@ html[data-design='aurora'] .ui-batch-modal [class*="bg-green-1"] {
   border: 1px solid var(--line) !important;
   color: var(--text-2) !important;
 }
+
+/* --- GitHub Sync dialog follows the drawn designs --- */
+html[data-design='cinematic'] .ui-sync-modal,
+html[data-design='editorial'] .ui-sync-modal {
+  border-radius: 3px !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 30px 70px -40px rgba(0, 0, 0, .95) !important;
+}
+html[data-design='aurora'] .ui-sync-modal {
+  border-radius: 24px !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+}
+html[data-design='cinematic'] .ui-sync-modal > div:first-child,
+html[data-design='editorial'] .ui-sync-modal > div:first-child {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+html[data-design='cinematic'] .ui-sync-modal [class*="text-gray-9"],
+html[data-design='editorial'] .ui-sync-modal [class*="text-gray-9"],
+html[data-design='aurora'] .ui-sync-modal [class*="text-gray-9"] { color: var(--text) !important; }
+html[data-design='cinematic'] .ui-sync-modal [class*="text-gray-5"],
+html[data-design='cinematic'] .ui-sync-modal [class*="text-gray-4"],
+html[data-design='editorial'] .ui-sync-modal [class*="text-gray-5"],
+html[data-design='editorial'] .ui-sync-modal [class*="text-gray-4"],
+html[data-design='aurora'] .ui-sync-modal [class*="text-gray-5"],
+html[data-design='aurora'] .ui-sync-modal [class*="text-gray-4"] { color: var(--text-2) !important; }
+html[data-design='cinematic'] .ui-sync-modal [class*="text-blue-"],
+html[data-design='cinematic'] .ui-sync-modal [class*="text-indigo-"],
+html[data-design='cinematic'] .ui-sync-modal [class*="text-violet-"],
+html[data-design='editorial'] .ui-sync-modal [class*="text-blue-"],
+html[data-design='editorial'] .ui-sync-modal [class*="text-indigo-"],
+html[data-design='editorial'] .ui-sync-modal [class*="text-violet-"],
+html[data-design='aurora'] .ui-sync-modal [class*="text-blue-"],
+html[data-design='aurora'] .ui-sync-modal [class*="text-indigo-"],
+html[data-design='aurora'] .ui-sync-modal [class*="text-violet-"] { color: var(--accent-ink) !important; }
+html[data-design='cinematic'] .ui-sync-modal [class*="bg-blue-5"],
+html[data-design='cinematic'] .ui-sync-modal [class*="bg-indigo-5"],
+html[data-design='cinematic'] .ui-sync-modal [class*="bg-violet-5"],
+html[data-design='editorial'] .ui-sync-modal [class*="bg-blue-5"],
+html[data-design='editorial'] .ui-sync-modal [class*="bg-indigo-5"],
+html[data-design='editorial'] .ui-sync-modal [class*="bg-violet-5"],
+html[data-design='aurora'] .ui-sync-modal [class*="bg-blue-5"],
+html[data-design='aurora'] .ui-sync-modal [class*="bg-indigo-5"],
+html[data-design='aurora'] .ui-sync-modal [class*="bg-violet-5"] {
+  background: transparent !important;
+  border: 1px solid var(--accent-line) !important;
+  color: var(--accent-ink) !important;
+}
+html[data-design='cinematic'] .ui-sync-modal input,
+html[data-design='editorial'] .ui-sync-modal input,
+html[data-design='aurora'] .ui-sync-modal input {
+  background: var(--surface-2) !important;
+  border-color: var(--line) !important;
+  color: var(--text) !important;
+  border-radius: 2px !important;
+}
+html[data-design='aurora'] .ui-sync-modal input { border-radius: 12px !important; }
