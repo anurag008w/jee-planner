@@ -642,6 +642,28 @@ const useStore = create(
           set((s) => ({
             routine: { ...s.routine, blocks: (s.routine?.blocks || []).filter((b) => b.id !== id) },
           })),
+        // Drag and drop: move one block to another block's place.
+        moveRoutineBlockTo: (id, targetId) =>
+          set((s) => {
+            const blocks = [...(s.routine?.blocks || [])];
+            const from = blocks.findIndex((b) => b.id === id);
+            const to = blocks.findIndex((b) => b.id === targetId);
+            if (from < 0 || to < 0 || from === to) return {};
+            const [moved] = blocks.splice(from, 1);
+            blocks.splice(to, 0, moved);
+            return { routine: { ...s.routine, blocks } };
+          }),
+        moveSundayBlockTo: (id, targetId) =>
+          set((s) => {
+            const cur = s.routineSunday || DEFAULT_SUNDAY_ROUTINE;
+            const blocks = [...(cur.blocks || [])];
+            const from = blocks.findIndex((b) => b.id === id);
+            const to = blocks.findIndex((b) => b.id === targetId);
+            if (from < 0 || to < 0 || from === to) return {};
+            const [moved] = blocks.splice(from, 1);
+            blocks.splice(to, 0, moved);
+            return { routineSunday: { ...cur, blocks } };
+          }),
         // Undo for delete: put the exact block back where it was.
         restoreRoutineBlock: (block, index) =>
           set((s) => {

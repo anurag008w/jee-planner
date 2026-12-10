@@ -217,14 +217,12 @@ export function buildDayForLectures(routine, slots) {
   const hisStudy = (studies.length ? studies : DEFAULT_ROUTINE.blocks.filter(isStudyBlock))
     .map((b, i) => ({ ...b, slot: Number(b.slot) || i + 1 }));
   const perLecture = Math.max(15, Number((routine && routine.lectureMinutes) || DEFAULT_LECTURE_MINUTES));
-  const requested = Math.max(0, Math.min(Number(slots) || 0, 8));
-  // How many lecture blocks actually fit the day. Practice, dinner and the
-  // wind-down come after the last lecture, so the day ends by 23:30; the
-  // lectures that do not fit stay in the plan and roll to the next day, and
-  // the page says so instead of drawing a day past midnight.
-  const tail = PRACTICE_MIN + 45 + 20;
-  const capacity = Math.max(1, Math.floor((DAY_END_MIN - timeToMinutes(times.lectureStart) - tail + LIB_BREAK_MIN) / (perLecture + LIB_BREAK_MIN)));
-  const count = Math.min(requested, capacity);
+  // Every lecture on today's plan gets a block today (his rule, 10 Dec): a
+  // lecture is never pushed to the next day and never dropped. If that runs
+  // the day past dinner or past midnight, the day simply ends later and the
+  // page shows the real end time.
+  const requested = Math.max(0, Math.min(Number(slots) || 0, 12));
+  const count = requested;
   const study = Array.from({ length: count }, (_, i) => ({
     id: `study-${i + 1}`,
     label: hisStudy[i] ? hisStudy[i].label : (i === 0 ? 'Study Block 1 — hardest lecture' : `Study Block ${i + 1}`),
@@ -248,7 +246,6 @@ export function buildDayForLectures(routine, slots) {
     ...routine,
     wakeTime: wake,
     ...times,
-    spilledLectures: Math.max(0, requested - count),
     blocks: assembleDay(timeToMinutes(wake), study, times, opts),
   };
 }
