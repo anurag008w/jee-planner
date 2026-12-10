@@ -24,13 +24,9 @@ function CheckDot({ done, onClick, label }) {
       onClick={(e) => { e.stopPropagation(); onClick(); }}
       aria-label={label}
       aria-pressed={done}
-      className={`shrink-0 grid place-items-center w-[22px] h-[22px] rounded-full border transition-all duration-150 active:scale-90 ${
-        done
-          ? 'bg-[var(--ok)] border-[var(--ok)] text-white'
-          : 'border-[var(--line-strong)] text-transparent hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]'
-      }`}
+      className={`check-dot shrink-0 grid place-items-center ${done ? 'is-done' : ''}`}
     >
-      <Check size={12} strokeWidth={3.4} />
+      <Check size={15} strokeWidth={3.6} />
     </button>
   );
 }
@@ -71,14 +67,14 @@ export default function LectureCard({ lecture, compact = false, showDate = false
     return (
       <div
         className="ui-row !py-2.5"
-        style={{ '--tone': isBacklog ? 'var(--bad)' : tone }}
+        style={{ '--tone': tone }}
         data-state={isCompleted ? 'done' : undefined}
         onClick={() => setSelectedLecture(lecture)}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedLecture(lecture); } }}
       >
-        <span className="ui-spine" style={{ background: isBacklog ? 'var(--bad)' : tone, color: isBacklog ? 'var(--bad)' : tone }} />
+        <span className="ui-spine" style={{ background: tone, color: tone }} />
         <CheckDot done={isCompleted} onClick={() => toggleComplete(lecture.id)} label={isCompleted ? 'Mark incomplete' : 'Mark complete'} />
         <div className="ui-row-main">
           <p className="ui-row-title !text-[12.5px]">{lecture.topic}</p>
@@ -92,7 +88,7 @@ export default function LectureCard({ lecture, compact = false, showDate = false
             {formatDate(displayDate)}
           </span>
         )}
-        <ChevronRight size={14} className="text-[var(--text-3)] shrink-0" />
+        <ChevronRight size={14} className="row-chev shrink-0" />
       </div>
     );
   }
@@ -125,24 +121,22 @@ export default function LectureCard({ lecture, compact = false, showDate = false
           <span className="ui-row-chapter">{lecture.chapterName}</span>
           <span className="ui-row-faculty">{lecture.facultyName}</span>
         </p>
-        <button
-          onClick={(e) => { e.stopPropagation(); setOpen((v) => !v); }}
-          aria-expanded={open}
-          className="mt-1.5 inline-flex items-center gap-1 text-[10.5px] font-semibold text-[var(--text-3)] hover:text-[var(--text)] transition-colors"
-        >
-          {open ? 'Less' : 'Details'}
-          <ChevronRight size={11} className={`transition-transform ${open ? 'rotate-90' : ''}`} />
-        </button>
-        <div className="ui-detail" data-open={open}>
-          <div>{detail}</div>
-        </div>
       </div>
       {showDate && (
         <span className={`text-[10.5px] tnum shrink-0 pt-1 ${isBacklog ? 'text-[var(--bad)] font-semibold' : 'text-[var(--text-3)]'}`}>
           {formatDate(displayDate)}
         </span>
       )}
-      <ChevronRight size={14} className="text-[var(--text-3)] shrink-0 mt-1.5" />
+      {onAdjust && showDate && (
+        <button
+          onClick={(e) => { e.stopPropagation(); onAdjust(lecture); }}
+          aria-label="Adjust this lecture"
+          className="row-act shrink-0"
+        >
+          <ArrowLeftRight size={13} />
+        </button>
+      )}
+      <ChevronRight size={14} className="row-chev shrink-0 mt-1.5" />
     </div>
   );
 }

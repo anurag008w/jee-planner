@@ -139,7 +139,7 @@ export default function MasterSchedulePage() {
           <span className="text-[12.5px] font-semibold text-[var(--text)] tnum shrink-0">{formatDate(date)}</span>
           <span className="text-[10.5px] text-[var(--text-3)] shrink-0">{weekdayOf(date)}</span>
           {isToday && <span className="pill !bg-[var(--accent-soft)] !text-[var(--accent-ink)]">Today</span>}
-          {dayBacklog > 0 && <span className="pill !bg-[var(--bad-soft)] !text-[var(--bad)] tnum">{dayBacklog} backlog</span>}
+          {dayBacklog > 0 && <span className="text-[10.5px] font-semibold text-[var(--bad)] tnum">{dayBacklog} overdue</span>}
           {doneAll && rows.length > 0 && <span className="w-1.5 h-1.5 rounded-full bg-[var(--ok)] shrink-0" />}
           <span className="ml-auto flex items-center gap-2 shrink-0 whitespace-nowrap">
             <span className="text-[10.5px] text-[var(--text-3)] tnum">
@@ -178,7 +178,7 @@ export default function MasterSchedulePage() {
             <span className="tnum">{filteredLectures.length} lectures</span>
             {activeFilterCount > 0 && <span className="tnum">of {lectures.length}</span>}
             {backlogItems > 0 && view === 'resolved' && (
-              <span className="pill !bg-[var(--bad-soft)] !text-[var(--bad)] tnum">{backlogItems} backlog</span>
+              <span className="tnum font-semibold text-[var(--bad)]">{backlogItems} overdue</span>
             )}
             {overdueCount > 0 && view === 'resolved' && <span className="tnum">{overdueCount} missed days</span>}
           </div>
@@ -197,6 +197,14 @@ export default function MasterSchedulePage() {
             Filters
             {activeFilterCount > 0 && <span className="tnum">{activeFilterCount}</span>}
           </button>
+          {!searching && sortedDates.length > 1 && (
+            <button
+              onClick={() => { setAllOpen((v) => !v); setOpenDates(null); }}
+              className="btn btn-secondary !h-8 !px-2.5 !text-[11.5px] shrink-0"
+            >
+              {allOpen ? 'Fold all' : 'Open all'}
+            </button>
+          )}
         </div>
       </div>
 
@@ -216,14 +224,6 @@ export default function MasterSchedulePage() {
             </button>
           )}
         </div>
-        {!searching && sortedDates.length > 1 && (
-          <button
-            onClick={() => { setAllOpen((v) => !v); setOpenDates(null); }}
-            className="btn btn-secondary !h-9 !px-2.5 !text-[11.5px] shrink-0"
-          >
-            {allOpen ? 'Fold all' : 'Open all'}
-          </button>
-        )}
       </div>
 
       {showFilters && (

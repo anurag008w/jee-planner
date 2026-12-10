@@ -73,7 +73,8 @@ export default function TodayPage() {
         )}
       </header>
 
-      {!isOffDay && nextLecture && (
+            <div className="td-col-rail">
+{!isOffDay && nextLecture && (
         <section className="td-next" style={{ '--subj': getSubjectColor(nextLecture.subject).hex || 'var(--accent)' }}>
           <div className="td-next-top">
             <span className="td-kicker">Next up</span>
@@ -112,32 +113,6 @@ export default function TodayPage() {
             <span className="td-panel-meta">Backlog clear karna ho toh</span>
           </div>
           <OffDayCatchUp date={today} compact />
-        </section>
-      )}
-
-      {!isOffDay && todayPlan.length > 0 && (
-        <section className="td-panel td-today">
-          <div className="td-panel-head">
-            <h2 className="td-panel-title">Today</h2>
-            <span className="td-panel-meta tnum">{todayPlan.length} lectures{backlogInToday > 0 ? ` · ${backlogInToday} overdue` : ''}</span>
-            <button onClick={() => setPage('routine')} className="td-panel-link">
-              Day plan
-              <ChevronRight size={12} />
-            </button>
-          </div>
-          <div className="td-list">
-            {todayPlan.map((lecture) => (
-              <LectureCard key={lecture.id} lecture={lecture} showTimeline onAdjust={(l) => setAdjustLecture(l)} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {!isOffDay && todayPlan.length === 0 && (
-        <section className="td-panel td-panel-empty">
-          <CheckCircle2 size={18} className="td-empty-ic" />
-          <p className="td-empty-title">Nothing scheduled today</p>
-          <p className="td-empty-body">{backlog.length > 0 ? `${backlog.length} backlog lectures pending` : 'Plan ke hisaab se on-track'}</p>
         </section>
       )}
 
@@ -196,6 +171,35 @@ export default function TodayPage() {
         </div>
       </section>
 
+            </div>
+
+      <div className="td-col-main">
+{!isOffDay && todayPlan.length > 0 && (
+        <section className="td-panel td-today">
+          <div className="td-panel-head">
+            <h2 className="td-panel-title">Today</h2>
+            <span className="td-panel-meta tnum">{todayPlan.length} lectures{backlogInToday > 0 ? ` · ${backlogInToday} overdue` : ''}</span>
+            <button onClick={() => setPage('routine')} className="td-panel-link">
+              Day plan
+              <ChevronRight size={12} />
+            </button>
+          </div>
+          <div className="td-list">
+            {todayPlan.map((lecture) => (
+              <LectureCard key={lecture.id} lecture={lecture} showTimeline onAdjust={(l) => setAdjustLecture(l)} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {!isOffDay && todayPlan.length === 0 && (
+        <section className="td-panel td-panel-empty">
+          <CheckCircle2 size={18} className="td-empty-ic" />
+          <p className="td-empty-title">Nothing scheduled today</p>
+          <p className="td-empty-body">{backlog.length > 0 ? `${backlog.length} backlog lectures pending` : 'Plan ke hisaab se on-track'}</p>
+        </section>
+      )}
+
       {tomorrowLectures.length > 0 && (
         <section className="td-panel td-tomorrow">
           <div className="td-panel-head">
@@ -213,6 +217,8 @@ export default function TodayPage() {
           </div>
         </section>
       )}
+
+      </div>
 
       {adjustLecture && (
         <LectureAdjustModal lecture={adjustLecture} onClose={() => setAdjustLecture(null)} />

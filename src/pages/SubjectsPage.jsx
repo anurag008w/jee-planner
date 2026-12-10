@@ -119,6 +119,7 @@ export default function SubjectsPage() {
                   </div>
                 </div>
               </div>
+              {chapters.some((ch) => list.some((l) => l.chapterName === ch && completions[l.id] === 'completed')) && (
               <div className="px-4 mt-3.5">
                 <div className="subj-spine">
                   {chapters.map((ch) => {
@@ -137,12 +138,15 @@ export default function SubjectsPage() {
                   })}
                 </div>
               </div>
+              )}
               <div className="mt-3 px-4 py-3 border-t border-[var(--line)] flex items-center gap-2">
                 <span className="text-[10px] font-bold uppercase tracking-[.06em] text-[var(--text-3)] shrink-0">Now</span>
                 <span className="text-[11.5px] text-[var(--text-2)] truncate flex-1">{next?.chapterName || 'All done'}</span>
                 {next && (() => {
                   const st = getChapterStrategy(next.chapterName);
-                  return st ? <span className="pill shrink-0">{st.label}</span> : null;
+                  if (!st) return null;
+                  const words = st.label === 'FULL' ? 'Full lectures' : st.label === 'ONE SHOT' ? 'One shot' : st.label;
+                  return <span className="text-[10.5px] font-semibold text-[var(--text-3)] shrink-0">{words}</span>;
                 })()}
                 <ChevronRight size={13} className="text-[var(--text-3)] shrink-0 group-hover:translate-x-0.5 transition-transform" />
               </div>
