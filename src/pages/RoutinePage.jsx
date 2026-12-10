@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import useStore from '../store/useStore';
 import { getToday, formatDateFull, formatDateShort } from '../utils/helpers';
-import { buildTimeline, formatTime12, ROUTINE_TYPES, logStatus, DEFAULT_SUNDAY_ROUTINE } from '../store/routine';
+import { buildTimeline, buildDayForLectures, formatTime12, ROUTINE_TYPES, logStatus, DEFAULT_SUNDAY_ROUTINE, ROUTINE_TIMES } from '../store/routine';
 import { computePace } from '../store/pace';
 import { analyzeBehavior, practiceMinutes, honestFinishDate, DEFAULT_ADAPTIVE } from '../store/adaptive';
 import {
@@ -51,7 +51,7 @@ export default function RoutinePage() {
     routine, routineLog, schedule, settings, lectures, completions,
     batches, activeBatchId, adaptive, dayStartOverrides, routineSunday,
     setSelectedLecture, setPage,
-    setRoutineWakeTime, updateRoutineBlock, addRoutineBlock, addPracticeBlock, removeRoutineBlock,
+    setRoutineWakeTime, setRoutineTimes, updateRoutineBlock, addRoutineBlock, addPracticeBlock, removeRoutineBlock,
     resetRoutine, cycleRoutineBlockStatus, startDayNow, clearDayStart,
     setSundayWakeTime, updateSundayBlock, addSundayBlock, removeSundayBlock, resetSundayRoutine,
   } = useStore();
@@ -100,22 +100,30 @@ export default function RoutinePage() {
     const [h, m] = String(dayStart || baseRoutine.wakeTime || '08:00').split(':').map(Number);
     return (h || 0) * 60 + (m || 0);
   })();
-  const plannedMinutes = (effectiveRoutine.blocks || []).reduce((a, b) => a + (Number(b.minutes) || 0), 0);
+  const todayPlan = (schedule.dayMap && schedule.dayMap[today]) || [];
+  // The day follows the plan: one study block per lecture today, each as long
+  // as a lecture really runs. A 3- or 5-lecture day therefore always has a
+  // block for every lecture, and the study time grows with the plan.
+  const dayRoutine = useMemo(() => {
+    if (!adaptiveOn || sundayMode) return effectiveRoutine;
+    return buildDayForLectures(effectiveRoutine, todayPlan.length);
+  }, [effectiveRoutine, todayPlan.length, adaptiveOn, sundayMode]);
+  const plannedMinutes = (dayRoutine.blocks || []).reduce((a, b) => a + (Number(b.minutes) || 0), 0);
   const dayCompressed = fitToDay && plannedMinutes > 1440 - startMin;
   const timeline = useMemo(
-    () => buildTimeline(effectiveRoutine, dayStart || undefined, fitToDay),
-    [effectiveRoutine, dayStart, fitToDay]
+    () => buildTimeline(dayRoutine, dayStart || undefined, fitToDay),
+    [dayRoutine, dayStart, fitToDay]
   );
   const dayLog = (routineLog && routineLog[today]) || {};
   const statusOf = (id) => logStatus(dayLog[id]);
+  const timelineOverrun = timeline.length > 0 && timeline[timeline.length - 1].endMin > 1440;
 
-  const todayPlan = (schedule.dayMap && schedule.dayMap[today]) || [];
+  // The day's lectures are taken in plan order: the first lecture of the day
+  // fills slot 1, the second fills slot 2, and so on. The lecture's own slot
+  // field repeats across chapters, so it cannot be used as the block key.
   const lectureBySlot = useMemo(() => {
     const map = {};
-    todayPlan.forEach((l) => {
-      const slot = Number(l.slot) || 0;
-      if (!map[slot]) map[slot] = l;
-    });
+    todayPlan.forEach((l, i) => { map[i + 1] = l; });
     return map;
   }, [todayPlan]);
   const pace = useMemo(
@@ -176,7 +184,7 @@ export default function RoutinePage() {
     // Comeback starts small: first study block + short practice. Only
     // meaningful work blocks (study, revision, practice, work) can join the
     // view - rest, meals, breaks and free time never appear as reveal steps.
-    const isMeaningful = (b) => ['study', 'practice', 'revision', 'work'].includes(b.type);
+    const isMeaningful = (b) => ['study', 'practice', 'revision', 'work', 'class'].includes(b.type);
     const chain = timeline.filter(isMeaningful);
     const base = timeline.filter((b) => (b.type === 'study' && Number(b.slot) === 1) || b.type === 'practice');
     const extras = chain.filter((b) => !base.includes(b)).slice(0, extraReveals);
@@ -188,7 +196,7 @@ export default function RoutinePage() {
   // once everything visible is handled (done or missed) - never auto-popped.
   const nextComebackBlock = useMemo(() => {
     if (!rescueActive || showFullDay) return null;
-    const isMeaningful = (b) => ['study', 'practice', 'revision', 'work'].includes(b.type);
+    const isMeaningful = (b) => ['study', 'practice', 'revision', 'work', 'class'].includes(b.type);
     const chain = timeline.filter(isMeaningful);
     const hidden = chain.filter((b) => !visibleTimeline.includes(b));
     if (!hidden.length) return null;
@@ -208,8 +216,8 @@ export default function RoutinePage() {
     ? (routineSunday && routineSunday.blocks && routineSunday.blocks.length ? routineSunday : DEFAULT_SUNDAY_ROUTINE)
     : routine;
   const editActions = editingSunday
-    ? { setWake: setSundayWakeTime, update: updateSundayBlock, add: addSundayBlock, remove: removeSundayBlock, reset: resetSundayRoutine }
-    : { setWake: setRoutineWakeTime, update: updateRoutineBlock, add: addRoutineBlock, remove: removeRoutineBlock, reset: resetRoutine };
+    ? { setWake: setSundayWakeTime, setTimes: null, update: updateSundayBlock, add: addSundayBlock, remove: removeSundayBlock, reset: resetSundayRoutine }
+    : { setWake: setRoutineWakeTime, setTimes: setRoutineTimes, update: updateRoutineBlock, add: addRoutineBlock, remove: removeRoutineBlock, reset: resetRoutine };
 
   return (
     <div className="space-y-6 pb-4">
@@ -297,6 +305,13 @@ export default function RoutinePage() {
               </button>
             )}
           </div>
+        ) : timelineOverrun ? (
+          <div className="mb-3 rounded-xl border border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/[.07] px-3 py-2.5 flex items-start gap-2">
+            <AlertTriangle size={14} className="text-amber-500 shrink-0 mt-0.5" />
+            <p className="text-[11px] text-amber-800 dark:text-amber-300 leading-relaxed">
+              {timeline.filter((b) => b.type === 'study').length} lectures at {Math.round((dayRoutine.lectureMinutes || 120))} min is {(Math.round(timeline.filter((b) => b.type === 'study').reduce((a, b) => a + b.minutes, 0) / 60 * 10) / 10)}h of lecture time, so the day runs past midnight. Shorten the lecture length or move the lecture start in Routine Settings.
+            </p>
+          </div>
         ) : rescueActive && !showFullDay && (
           <div className="mb-3 rounded-xl border border-emerald-200 dark:border-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/[.07] px-3 py-2.5 flex items-center gap-2 flex-wrap">
             <p className="text-[11px] text-emerald-700 dark:text-emerald-300 leading-relaxed flex-1 min-w-[180px]">
@@ -348,7 +363,7 @@ export default function RoutinePage() {
                         >
                           <BookOpen size={13} className="text-indigo-500 shrink-0" />
                           <span className="flex-1 min-w-0 text-[11.5px] font-medium text-indigo-700 dark:text-indigo-300 truncate">
-                            Slot {lecture.slot}: {lecture.subject}{lecture.chapterName ? ` — ${lecture.chapterName}` : ''}{lecture.lectureNumber ? ` · L${lecture.lectureNumber}` : ''}
+                            Slot {block.slot}: {lecture.subject}{lecture.chapterName ? ` — ${lecture.chapterName}` : ''}{lecture.lectureNumber ? ` · L${lecture.lectureNumber}` : ''}
                           </span>
                           <ChevronRight size={13} className="text-indigo-400 shrink-0" />
                         </button>
@@ -519,6 +534,45 @@ export default function RoutinePage() {
             className="field text-xs"
           />
         </div>
+        {editActions.setTimes && (
+          <>
+            {[
+              { key: 'lectureStart', title: 'Lectures start', hint: 'Fixed anchor: study and practice always come after this.' },
+              { key: 'lectureEnd', title: 'Lectures end', hint: 'The library session. Study blocks fill the time in between.' },
+              { key: 'dinnerTime', title: 'Dinner', hint: 'The evening fills up to this, then revision follows.' },
+            ].map((row) => (
+              <div key={row.key} className="flex items-center justify-between gap-4 py-3 border-b border-gray-100 dark:border-white/5">
+                <div>
+                  <div className="text-xs font-semibold">{row.title}</div>
+                  <p className="text-[10.5px] text-gray-400 mt-0.5">{row.hint}</p>
+                </div>
+                <input
+                  type="time"
+                  value={editRoutine[row.key] || ROUTINE_TIMES[row.key]}
+                  onChange={(e) => e.target.value && editActions.setTimes({ [row.key]: e.target.value })}
+                  className="field text-xs"
+                />
+              </div>
+            ))}
+            <div className="flex items-center justify-between gap-4 py-3 border-b border-gray-100 dark:border-white/5">
+              <div>
+                <div className="text-xs font-semibold">One lecture is</div>
+                <p className="text-[10.5px] text-gray-400 mt-0.5">Minutes per lecture. Each lecture on the plan gets a block this long.</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <input
+                  type="number"
+                  min="15"
+                  step="5"
+                  value={editRoutine.lectureMinutes || 120}
+                  onChange={(e) => editActions.setTimes({ lectureMinutes: Math.max(15, Number(e.target.value) || 120) })}
+                  className="field text-xs w-20"
+                />
+                <span className="text-[11px] text-gray-400">min</span>
+              </div>
+            </div>
+          </>
+        )}
 
         {editOpen && (
           <div className="mt-4 space-y-2">

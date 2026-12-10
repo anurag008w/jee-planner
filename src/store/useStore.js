@@ -5,7 +5,7 @@ import mission100Dataset from '../data/mission100Dataset.json' with { type: 'jso
 import mhBoardDataset from '../data/mhBoardDataset.json' with { type: 'json' };
 import { computeResolvedSchedule, getSundaysBetween, getSaturdaysBetween, COMMON_HOLIDAYS } from './scheduleEngine.js';
 import { getToday, detectChapterClass } from '../utils/helpers.js';
-import { DEFAULT_ROUTINE, DEFAULT_SUNDAY_ROUTINE, buildRoutineForHours, buildSundayRoutineForHours, enrichRoutine, removeAutoClassBlock } from './routine.js';
+import { DEFAULT_ROUTINE, DEFAULT_SUNDAY_ROUTINE, buildRoutineForHours, buildSundayRoutineForHours, enrichRoutine, removeAutoClassBlock, rebuildAroundLectures } from './routine.js';
 import { DEFAULT_ADAPTIVE } from './adaptive.js';
 import { shiftLecturesToStartDate, shiftSundayOffDays, getNextStudyDate } from './scheduleDateUtils.js';
 import {
@@ -569,6 +569,8 @@ const useStore = create(
         routineEnriched: false,
         // One-time cleanup flag: auto-inserted Class / Coaching block removed once
         routineClassRemoved: false,
+        // One-time upgrade flag: the day rebuilt around the 12:00 library session
+        routineAnchoredTwelve: false,
         setAdaptive: (patch) =>
           set((s) => ({ adaptive: { ...DEFAULT_ADAPTIVE, ...(s.adaptive || {}), ...patch } })),
         setAppIcon: (id) => set({ appIcon: id }),
@@ -600,7 +602,11 @@ const useStore = create(
           }
         },
         setRoutineWakeTime: (wakeTime) =>
-          set((s) => ({ routine: { ...s.routine, wakeTime } })),
+          set((s) => ({ routine: rebuildAroundLectures({ ...s.routine, wakeTime }) })),
+        // Lecture window and dinner are his to change; the day rebuilds
+        // around whatever he sets (study and practice stay after the start).
+        setRoutineTimes: (patch) =>
+          set((s) => ({ routine: rebuildAroundLectures({ ...s.routine, ...patch }) })),
         updateRoutineBlock: (id, patch) =>
           set((s) => ({
             routine: {
@@ -1541,6 +1547,7 @@ const useStore = create(
         appSplash: state.appSplash,
         setupDone: state.setupDone,
         dayStartOverrides: state.dayStartOverrides,
+        routineAnchoredTwelve: state.routineAnchoredTwelve,
       }),
       version: 11,
       migrate: (persisted) => {
@@ -1657,6 +1664,13 @@ const useStore = create(
           if (!state.routineClassRemoved && state.routine && Array.isArray(state.routine.blocks)) {
             state.routine = removeAutoClassBlock(state.routine);
             state.routineClassRemoved = true;
+          }
+          // One-time: his lectures run 12:00-19:30 at the library, so the day
+          // is rebuilt around that - study and practice from 12:00 onward, no
+          // class slot, his own blocks, minutes and wake time kept.
+          if (!state.routineAnchoredTwelve && state.routine && Array.isArray(state.routine.blocks)) {
+            state.routine = rebuildAroundLectures(state.routine);
+            state.routineAnchoredTwelve = true;
           }
           if (!state.batches) state.batches = {};
           if (!state.batches[DEFAULT_BATCH_ID]) {
