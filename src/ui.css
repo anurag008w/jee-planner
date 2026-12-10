@@ -1,0 +1,563 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   RankUp UI v3 — one design language for the whole app.
+
+   Loaded last, so it is the single source of truth for colour, type,
+   spacing, surfaces and motion. Pages keep their logic and their options;
+   this file decides how everything looks and how it responds to touch.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Neutrals — light */
+  --bg: #F3F4F8;
+  --bg-elev: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F8F9FC;
+  --surface-3: #F1F3F8;
+  --line: #E5E7EE;
+  --line-strong: #D5D9E3;
+  --text: #101320;
+  --text-2: #59607A;
+  --text-3: #8A91A6;
+
+  /* One accent. Everything else is a signal colour, used small. */
+  --accent: #5B5BD6;
+  --accent-ink: #4646BE;
+  --accent-soft: #EDEDFB;
+  --accent-line: #D9D9F6;
+
+  --ok: #0E9F6E;
+  --ok-soft: #E6F6EF;
+  --warn: #C97A16;
+  --warn-soft: #FDF3E3;
+  --bad: #D2453F;
+  --bad-soft: #FCEDEC;
+
+  /* Subjects — thin accents only, never full fills */
+  --subj-physics: #3D82F6;
+  --subj-math: #D98A1F;
+  --subj-chem: #149E7B;
+
+  /* Type */
+  --fs-display: 25px;
+  --fs-h1: 19px;
+  --fs-h2: 15.5px;
+  --fs-body: 13.5px;
+  --fs-sm: 12.5px;
+  --fs-xs: 11px;
+  --fs-micro: 10px;
+
+  /* Shape */
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r: 14px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+
+  --sh-1: 0 1px 2px rgba(16, 24, 40, .05);
+  --sh-2: 0 1px 2px rgba(16, 24, 40, .05), 0 8px 20px -12px rgba(16, 24, 40, .18);
+  --sh-3: 0 12px 32px -10px rgba(16, 24, 40, .22);
+
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --dur: 170ms;
+
+  --header-h: 60px;
+  --sidebar-width: 248px;
+}
+
+.dark {
+  --bg: #0A0B10;
+  --bg-elev: #101218;
+  --surface: #14161D;
+  --surface-2: #191C25;
+  --surface-3: #1F232E;
+  --line: rgba(255, 255, 255, .075);
+  --line-strong: rgba(255, 255, 255, .13);
+  --text: #ECEFF6;
+  --text-2: #9BA3B6;
+  --text-3: #6C7488;
+
+  --accent: #7B7BF7;
+  --accent-ink: #A0A0FF;
+  --accent-soft: rgba(123, 123, 247, .14);
+  --accent-line: rgba(123, 123, 247, .28);
+
+  --ok: #2CC08A;
+  --ok-soft: rgba(44, 192, 138, .12);
+  --warn: #E0A24A;
+  --warn-soft: rgba(224, 162, 74, .12);
+  --bad: #F0716A;
+  --bad-soft: rgba(240, 113, 106, .12);
+
+  --subj-physics: #6AA2FF;
+  --subj-math: #E9AE5C;
+  --subj-chem: #3ECF9E;
+
+  --sh-1: 0 1px 2px rgba(0, 0, 0, .5);
+  --sh-2: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 24px -14px rgba(0, 0, 0, .8);
+  --sh-3: 0 18px 40px -16px rgba(0, 0, 0, .8);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+html { background: var(--bg); }
+
+body,
+#root {
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--fs-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.dark body,
+.dark #root {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* The old radial glow made dark mode look washed. One flat base instead. */
+.dark body,
+.dark {
+  background-image: none;
+}
+
+::selection { background: var(--accent-soft); color: var(--text); }
+
+h1, h2, h3, h4 { letter-spacing: -.015em; }
+
+/* Numbers should never jump around when they change. */
+.tnum,
+[data-num] { font-variant-numeric: tabular-nums; }
+
+/* ── Layout rhythm ────────────────────────────────────────────────────── */
+main { padding-top: 18px !important; }
+
+@media (max-width: 1023px) {
+  main { padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
+}
+
+/* ── Surfaces ─────────────────────────────────────────────────────────── */
+.card-surface {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: none;
+}
+
+.dark .card-surface {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.card-surface .card-surface,
+.card-surface .card-surface .card-surface {
+  box-shadow: none;
+  border-color: var(--line);
+  background: var(--surface-2);
+}
+
+.card-surface.card-surface-interactive,
+.card-hover {
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.card-surface.card-surface-interactive:hover,
+.card-hover:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+
+@media (hover: none) {
+  .card-surface.card-surface-interactive:hover,
+  .card-hover:hover { transform: none; }
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 14px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease), transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.btn:active { transform: scale(.975); }
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .12), 0 8px 18px -12px var(--accent);
+}
+
+.btn-primary:hover { background: var(--accent-ink); }
+
+.btn-secondary {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.btn-secondary:hover { border-color: var(--line-strong); background: var(--surface-2); }
+
+.btn-ghost { background: transparent; color: var(--text-2); }
+.btn-ghost:hover { background: var(--surface-3); color: var(--text); }
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  color: var(--text-2);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-icon:hover { background: var(--surface-3); color: var(--text); }
+.btn-icon:active { transform: scale(.94); }
+
+@media (hover: none) {
+  .btn-icon { width: 40px; height: 40px; }
+}
+
+/* ── Chips & pills ────────────────────────────────────────────────────── */
+.pill,
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: var(--fs-micro);
+  font-weight: 650;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  background: var(--surface-3);
+  color: var(--text-2);
+}
+
+.pill-lg { height: 24px; padding: 0 9px; font-size: var(--fs-xs); border-radius: 7px; }
+
+/* ── Inputs ───────────────────────────────────────────────────────────── */
+.field {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 11px;
+  font-size: var(--fs-sm);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  outline: none;
+}
+
+.dark .field { background: var(--surface-2); border-color: var(--line); color: var(--text); }
+.field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+/* ── Titles ───────────────────────────────────────────────────────────── */
+.page-title {
+  font-size: var(--fs-display);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.dark .page-title { color: var(--text); }
+.page-sub { font-size: var(--fs-sm); color: var(--text-2); }
+
+.section-title {
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ═══ v3 primitives ═══════════════════════════════════════════════════════ */
+
+/* Page header: title + one meta line, actions right. */
+.ui-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ui-head h1,
+.ui-head .ui-title {
+  font-size: var(--fs-display);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.ui-head .ui-meta {
+  margin-top: 3px;
+  font-size: var(--fs-sm);
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Metric strip: the numbers that matter, one line, no decoration. */
+.ui-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .ui-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.ui-metric {
+  background: var(--surface);
+  padding: 13px 15px;
+  min-width: 0;
+}
+
+.ui-metric .k {
+  font-size: var(--fs-micro);
+  font-weight: 650;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ui-metric .v {
+  margin-top: 5px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-metric .s {
+  margin-top: 2px;
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ui-metric[data-tone="bad"] .v { color: var(--bad); }
+.ui-metric[data-tone="ok"] .v { color: var(--ok); }
+
+/* Rows: one idea per row, detail behind the tap. */
+.ui-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.ui-row:hover { border-color: var(--line-strong); }
+.ui-row:active { transform: scale(.995); }
+
+.ui-row[data-state="done"] { background: var(--surface-2); }
+.ui-row[data-state="done"] .ui-row-title { color: var(--text-3); text-decoration: line-through; }
+
+.ui-row-main { flex: 1; min-width: 0; }
+
+.ui-row-title {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.ui-row-sub {
+  margin-top: 2px;
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Subject accent: a 2px spine, not a wall of colour. */
+.ui-spine {
+  width: 3px;
+  align-self: stretch;
+  border-radius: 999px;
+  background: var(--accent);
+  flex-shrink: 0;
+  opacity: .85;
+}
+
+/* Expandable detail block inside a row. */
+.ui-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--ease);
+}
+
+.ui-detail[data-open="true"] { grid-template-rows: 1fr; }
+.ui-detail > div { overflow: hidden; }
+
+/* Segmented control. */
+.ui-seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  background: var(--surface-3);
+  border-radius: var(--r-sm);
+}
+
+.ui-seg button {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-2);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.ui-seg button[aria-pressed="true"],
+.ui-seg button[data-active="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--sh-1);
+}
+
+/* Progress */
+.progress-track { background: var(--surface-3); border-radius: 999px; overflow: hidden; }
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 420ms var(--ease);
+}
+
+/* Sheet / dialog scrim + panel */
+.ui-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 16, .48);
+  backdrop-filter: blur(3px);
+  z-index: 60;
+}
+
+.ui-sheet {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-3);
+}
+
+/* Empty state */
+.ui-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-3);
+}
+
+.ui-empty .ic {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-3);
+  color: var(--text-2);
+}
+
+/* ── Kill the legacy gradient language ────────────────────────────────── */
+/* Full-bleed brand gradients were the loudest thing on every screen.
+   Any hero that still carries one becomes a calm accent panel. */
+[class*="bg-gradient-to-br"][class*="from-indigo-6"],
+[class*="bg-gradient-to-br"][class*="from-purple-6"],
+[class*="bg-gradient-to-r"][class*="from-indigo-6"],
+[class*="bg-gradient-to-br"][class*="from-violet-6"] {
+  background-image: none !important;
+  background-color: var(--accent) !important;
+  box-shadow: none !important;
+}
+
+[class*="bg-gradient-to-br"][class*="from-amber-5"],
+[class*="bg-gradient-to-br"][class*="from-orange-5"],
+[class*="bg-gradient-to-br"][class*="from-emerald-5"],
+[class*="bg-gradient-to-br"][class*="from-blue-5"],
+[class*="bg-gradient-to-br"][class*="from-green-5"],
+[class*="bg-gradient-to-br"][class*="from-teal-5"],
+[class*="bg-gradient-to-br"][class*="from-rose-5"],
+[class*="bg-gradient-to-br"][class*="from-cyan-5"] {
+  background-image: none !important;
+  background-color: var(--surface-3) !important;
+  box-shadow: none !important;
+}
+
+/* Icon tiles that used a gradient keep a soft tint instead. */
+[class*="from-indigo-5"][class*="to-purple-5"] { background-image: none !important; background-color: var(--accent-soft) !important; color: var(--accent) !important; }
+
+/* Legacy heavy shadows */
+.shadow-2xl, .shadow-xl, .shadow-lg { box-shadow: var(--sh-1) !important; }
+
+/* Legacy chunky radii on cards */
+.rounded-2xl { border-radius: var(--r) !important; }
+.rounded-3xl { border-radius: var(--r-lg) !important; }
+
+/* Focus: visible, consistent, never a browser default ring. */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Motion — everything interactive answers the touch. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+/* Keep long lists honest: no horizontal drift, no clipped chips. */
+.no-hscroll { overflow-x: hidden; }

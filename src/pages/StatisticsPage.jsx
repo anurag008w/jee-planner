@@ -122,21 +122,19 @@ export default function StatisticsPage() {
         />
       </div>
 
-      <div className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-5 text-white flex items-center justify-between">
-        <div>
-          <p className="text-white/60 text-[11px] font-semibold uppercase tracking-wider">Estimated Final Completion</p>
-          <p className="text-xl font-bold mt-1">
+      <div className="card-surface px-4 py-3.5 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[9.5px] font-bold uppercase tracking-[.07em] text-[var(--text-3)]">Estimated finish</p>
+          <p className="text-[15px] font-semibold text-[var(--text)] mt-0.5 truncate">
             {schedule.estimatedEndDate ? formatDateFull(schedule.estimatedEndDate) : '—'}
           </p>
           {backlogCount > 0 && (
-            <p className="text-white/70 text-[11px] mt-1">
-              Backlog shift hone ki wajah se date aage badh sakti hai
-            </p>
+            <p className="text-[10.5px] text-[var(--text-3)] mt-0.5">Backlog shifts this date</p>
           )}
         </div>
-        <div className="text-right">
-          <p className="text-white/60 text-[11px] font-semibold uppercase tracking-wider">Days Remaining</p>
-          <p className="text-3xl font-bold mt-1">{daysUntilFinal}</p>
+        <div className="text-right shrink-0">
+          <p className="text-[9.5px] font-bold uppercase tracking-[.07em] text-[var(--text-3)]">Days left</p>
+          <p className="text-[22px] font-bold text-[var(--text)] tnum leading-none mt-0.5">{daysUntilFinal}</p>
         </div>
       </div>
 
@@ -248,15 +246,15 @@ export default function StatisticsPage() {
   );
 }
 
-function StatCard({ icon, label, value, sub, gradient }) {
+function StatCard({ icon, label, value, sub }) {
   return (
-    <div className="card-surface rounded-xl p-4 card-hover transition-shadow">
-      <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center text-white mb-3 shadow-lg`}>
-        {icon}
-      </div>
-      <p className="text-[10.5px] font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wider">{label}</p>
-      <p className="text-xl font-bold text-gray-900 dark:text-white mt-0.5">{value}</p>
-      <p className="text-[10.5px] text-gray-500 dark:text-gray-400 mt-0.5">{sub}</p>
+    <div className="card-surface px-3.5 py-3">
+      <p className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[.07em] text-[var(--text-3)]">
+        <span className="[&>svg]:w-[12px] [&>svg]:h-[12px]">{icon}</span>
+        {label}
+      </p>
+      <p className="text-[19px] font-bold text-[var(--text)] mt-1 tnum leading-none">{value}</p>
+      <p className="text-[10.5px] text-[var(--text-3)] mt-1 truncate">{sub}</p>
     </div>
   );
 }

@@ -294,281 +294,235 @@ export default function RoutinePage() {
   }, [dragId, editActions]);
 
   return (
-    <div className="space-y-6 pb-4">
-      {/* Header */}
-      <div className="animate-fadeIn">
-        <div className="flex items-center gap-2 mb-1">
-          <Sunrise size={22} className="text-amber-500 shrink-0" />
-          <h1 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white truncate">Daily Routine</h1>
+    <div className="space-y-5 pb-4">
+      <div className="ui-head animate-fadeIn">
+        <div className="min-w-0">
+          <h1 className="ui-title">Daily Routine</h1>
+          <div className="ui-meta">
+            <span>{formatDateFull(today)}</span>
+            <span className="w-1 h-1 rounded-full bg-[var(--text-3)]" />
+            <span className="tnum">
+              {formatTime12(dayStart || baseRoutine.wakeTime)}
+              {timeline.length > 0 ? ` – ${formatTime12(timeline[timeline.length - 1].end)}` : ''}
+            </span>
+            {dayStart && <span className="pill !bg-[var(--ok-soft)] !text-[var(--ok)]">Started {formatTime12(dayStart)}</span>}
+          </div>
         </div>
-        <p className="text-[14px] text-gray-500 dark:text-gray-400 ml-[34px]">
-          {formatDateFull(today)} — day starts at {formatTime12(dayStart || baseRoutine.wakeTime)}
-          {timeline.length > 0 ? ` · ends ${formatTime12(timeline[timeline.length - 1].end)}` : ''}
-        </p>
-        <div className="ml-[34px] mt-2 flex items-center gap-2 flex-wrap">
-          {/* Batch chip: the pace numbers below belong to this batch. */}
-          <span className="text-[10.5px] font-bold px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">
-            {batches?.[activeBatchId]?.name || 'Schedule'}
-          </span>
+        <div className="flex items-center gap-2 shrink-0">
           {dayStart ? (
-            <>
-              <span className="text-[10.5px] font-bold px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
-                Day started at {formatTime12(dayStart)}
-              </span>
-              <button onClick={() => clearDayStart(today)} className="text-[10.5px] font-semibold text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
-                Reset to {formatTime12(baseRoutine.wakeTime)}
-              </button>
-            </>
+            <button onClick={() => clearDayStart(today)} className="btn btn-secondary" title={`Reset to ${formatTime12(baseRoutine.wakeTime)}`}>
+              <RotateCcw size={13} /> Reset start
+            </button>
           ) : (
-            <button
-              onClick={() => startDayNow(today)}
-              className="btn btn-secondary px-3 py-1.5 text-[11px] flex items-center gap-1.5"
-            >
-              <Play size={11} /> Start my day now
+            <button onClick={() => startDayNow(today)} className="btn btn-primary">
+              <Play size={13} /> Start now
             </button>
           )}
         </div>
       </div>
 
-      {/* Next up: the one action that matters right now. Hidden when it is
-          the same lecture already shown inside Study Block 1. */}
+      <div className="ui-metrics animate-fadeIn">
+        <div className="ui-metric" data-tone={pace.backlog > 0 ? 'bad' : undefined}>
+          <p className="k">Behind</p>
+          <p className="v">{pace.backlog}</p>
+          <p className="s">lectures pending</p>
+        </div>
+        <div className="ui-metric">
+          <p className="k">Needed</p>
+          <p className="v">{pace.remaining === 0 ? 'Done' : pace.requiredPace.toFixed(1)}</p>
+          <p className="s">per day</p>
+        </div>
+        <div className="ui-metric">
+          <p className="k">Your pace</p>
+          <p className="v">{pace.currentPace.toFixed(1)}</p>
+          <p className="s">per day</p>
+        </div>
+        <div className="ui-metric">
+          <p className="k">Blocks</p>
+          <p className="v">{doneCount}<span className="text-[13px] font-semibold text-[var(--text-3)]">/{visibleTimeline.length}</span></p>
+          <p className="s">{missedCount ? `${missedCount} missed` : 'marked today'}</p>
+        </div>
+      </div>
+
+      {/* Next up: the one action that matters right now. */}
       {nextLecture && !(adaptiveOn && isOffDay) && nextLecture.id !== lectureBySlot[1]?.id && (
         <button
           onClick={() => setSelectedLecture(nextLecture)}
-          className="animate-fadeIn stagger-1 w-full text-left card-surface p-4 flex items-center gap-3 hover:shadow-md transition-shadow duration-200 ring-1 ring-indigo-100 dark:ring-indigo-500/20"
+          className="ui-row w-full text-left animate-fadeIn"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white grid place-items-center shadow-lg shrink-0">
-            <Play size={16} />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-500">Next up</p>
-            <p className="text-[13px] font-semibold text-gray-900 dark:text-white truncate">
+          <span className="w-8 h-8 rounded-[9px] grid place-items-center bg-[var(--accent-soft)] text-[var(--accent)] shrink-0">
+            <Play size={14} />
+          </span>
+          <span className="ui-row-main">
+            <span className="block text-[9.5px] font-bold uppercase tracking-[.08em] text-[var(--accent)]">Next up</span>
+            <span className="ui-row-title">
               {nextLecture.subject}{nextLecture.chapterName ? ` — ${nextLecture.chapterName}` : ''}{nextLecture.lectureNumber ? ` · L${nextLecture.lectureNumber}` : ''}
-            </p>
-            <p className="text-[10.5px] text-gray-400 mt-0.5">Backlog first, oldest pending lecture. No deciding needed.</p>
-          </div>
-          <ChevronRight size={16} className="text-indigo-400 shrink-0" />
+            </span>
+          </span>
+          <ChevronRight size={15} className="text-[var(--text-3)] shrink-0" />
         </button>
       )}
 
-      {/* Stat cards: the two numbers that decide the day. Wake time lives in
-          the header + settings, marked-count lives on the blocks heading. */}
-      <div className="grid grid-cols-2 gap-3 animate-fadeIn stagger-1">
-        <StatCard icon={<Flame size={18} />} label="Behind" value={pace.backlog} sub={pace.backlog === 1 ? 'lecture pending' : 'lectures pending'} color={pace.backlog > 0 ? 'from-red-500 to-rose-500' : 'from-gray-400 to-gray-500'} />
-        <StatCard icon={<Gauge size={18} />} label="Needed pace" value={pace.remaining === 0 ? 'Done' : `${pace.requiredPace.toFixed(1)}/day`} sub={`your pace ${pace.currentPace.toFixed(1)}/day`} color="from-blue-500 to-cyan-500" />
-      </div>
+      <section className="animate-fadeIn">
+        <div className="flex items-center gap-2 mb-2.5">
+          <h2 className="text-[13.5px] font-semibold text-[var(--text)]">Today's blocks</h2>
+          {rescueActive && !showFullDay && <span className="pill !bg-[var(--ok-soft)] !text-[var(--ok)]">Comeback day</span>}
+          <span className="ml-auto hidden sm:block text-[11px] text-[var(--text-3)]">Tap the circle: done → missed → clear</span>
+        </div>
 
-      {/* Today's blocks */}
-      <div className="animate-fadeIn stagger-2">
-        <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-          <Target size={16} className="text-indigo-500" />
-          Today's Blocks
-          <span className="ml-auto text-[10.5px] font-bold px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-300 whitespace-nowrap">
-            {doneCount + missedCount} of {visibleTimeline.length} marked{rescueActive && !showFullDay ? ' · comeback day' : ''}
-          </span>
-        </h3>
         {adaptiveOn && isOffDay ? (
-          <div className="mb-3 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[.04] px-3 py-2.5 flex items-center gap-2 flex-wrap">
-            <p className="text-[11px] text-gray-600 dark:text-gray-300 leading-relaxed flex-1 min-w-[180px]">
-              {sundayMode
-                ? 'Sunday is your lighter day: revision and practice only, no lectures. Nothing counts as missed today.'
-                : 'Planned off day in your schedule. Nothing counts as missed today — the blocks are here only if you feel like them.'}
+          <div className="mb-2 flex items-center gap-2 rounded-[var(--r)] border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2">
+            <p className="text-[11.5px] text-[var(--text-2)] leading-snug flex-1 min-w-0">
+              {sundayMode ? 'Sunday: revision and practice only.' : 'Off day. Nothing counts as missed.'}
             </p>
             {rescueActive && !showFullDay && (
-              <button onClick={() => setShowFullDay(true)} className="btn btn-secondary px-3 py-1.5 text-[11px] whitespace-nowrap">
-                Show the full day
-              </button>
+              <button onClick={() => setShowFullDay(true)} className="btn btn-secondary !h-7 !text-[11px]">Full day</button>
             )}
           </div>
         ) : rescueActive && !showFullDay && (
-          <div className="mb-3 rounded-xl border border-emerald-200 dark:border-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/[.07] px-3 py-2.5 flex items-center gap-2 flex-wrap">
-            <p className="text-[11px] text-emerald-700 dark:text-emerald-300 leading-relaxed flex-1 min-w-[180px]">
-              Comeback day: only your first study block and a short practice are shown. The rest of the day is hidden, not deleted.
-            </p>
-            <button onClick={() => setShowFullDay(true)} className="btn btn-secondary px-3 py-1.5 text-[11px] whitespace-nowrap">
-              Show the full day
-            </button>
+          <div className="mb-2 flex items-center gap-2 rounded-[var(--r)] border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2">
+            <p className="text-[11.5px] text-[var(--text-2)] leading-snug flex-1 min-w-0">Only your first study block and a short practice. The rest is hidden, not deleted.</p>
+            <button onClick={() => setShowFullDay(true)} className="btn btn-secondary !h-7 !text-[11px]">Full day</button>
           </div>
         )}
-        <div className="space-y-3">
-          {visibleTimeline.map((block, idx) => {
+
+        <div className="space-y-1.5">
+          {visibleTimeline.map((block) => {
             const meta = TYPE_META[block.type] || TYPE_META.custom;
-            const Icon = meta.icon;
             const status = statusOf(block.id);
             const isNow = !isPreview && nowMin >= block.startMin && nowMin < block.endMin;
             const lecture = block.type === 'study' && block.slot ? lectureBySlot[Number(block.slot)] : null;
+            const hints = [];
+            if (block.type === 'practice' && practiceChapters.length > 0) {
+              hints.push({ label: "Drill today's chapters", items: practiceChapters.slice(0, 3), tone: 'var(--subj-chem)' });
+            }
+            if (block.id === 'library-free' && backlogChapters.length > 0) {
+              hints.push({ label: 'Clear backlog here', items: backlogChapters, tone: 'var(--warn)' });
+            }
+            if (block.type === 'revision' && revisionChapters.length > 0) {
+              hints.push({ label: 'Revise: yesterday + last week', items: revisionChapters.slice(0, 3), tone: 'var(--accent)' });
+            }
             return (
-              <div key={block.id} className="relative pl-8">
-                {idx < visibleTimeline.length - 1 && (
-                  <div className="absolute left-[11px] top-12 bottom-0 w-0.5 bg-gray-200 dark:bg-white/10" />
-                )}
-                <div className={`absolute left-0 top-4 w-6 h-6 rounded-full border-2 flex items-center justify-center ${
-                  status === 'done'
-                    ? 'bg-green-500 border-green-500 text-white'
-                    : status === 'missed'
-                    ? 'bg-red-500 border-red-500 text-white'
-                    : isNow
-                    ? 'bg-indigo-500 border-indigo-500 text-white'
-                    : 'bg-white dark:bg-[#1a1c2b] border-indigo-300 dark:border-indigo-600 text-indigo-600 dark:text-indigo-400'
-                }`}>
-                  {status === 'done' ? <Check size={13} /> : status === 'missed' ? <X size={13} /> : <Icon size={12} />}
-                </div>
-                <div className={`card-surface p-4 transition-shadow duration-200 ${isNow ? 'ring-2 ring-indigo-500/60' : ''}`}>
-                  <div className="flex items-start gap-3">
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-[13.5px] font-bold text-gray-900 dark:text-white">{block.label}</span>
-                        <span className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded-md uppercase tracking-wide ${meta.chip}`}>{TYPE_LABEL[block.type] || 'Custom'}</span>
-                        {isNow && <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-md bg-indigo-600 text-white uppercase tracking-wide">Now</span>}
-                      </div>
-                      <p className="text-[11.5px] text-gray-500 dark:text-gray-400 mt-1">
-                        {formatTime12(block.start)} – {formatTime12(block.end)} · {block.minutes} min
-                      </p>
-                      {lecture && (
-                        <button
-                          onClick={() => setSelectedLecture(lecture)}
-                          className="mt-2 w-full text-left flex items-center gap-2 px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-500/20 hover:border-indigo-300 dark:hover:border-indigo-400/40 transition-colors"
-                        >
-                          <BookOpen size={13} className="text-indigo-500 shrink-0" />
-                          <span className="flex-1 min-w-0 text-[11.5px] font-medium text-indigo-700 dark:text-indigo-300 truncate">
-                            Slot {block.slot}: {lecture.subject}{lecture.chapterName ? ` — ${lecture.chapterName}` : ''}{lecture.lectureNumber ? ` · L${lecture.lectureNumber}` : ''}
-                          </span>
-                          <ChevronRight size={13} className="text-indigo-400 shrink-0" />
-                        </button>
-                      )}
-                      {block.type === 'study' && block.slot && !lecture && (
-                        <p className="mt-2 text-[10.5px] text-gray-400 dark:text-gray-500 italic">No lecture in slot {block.slot} today — use this block for revision or backlog.</p>
-                      )}
-                      {block.type === 'practice' && practiceChapters.length > 0 && (
-                        <div className="mt-2 px-3 py-2 rounded-xl bg-cyan-50 dark:bg-cyan-500/[.07] border border-cyan-100 dark:border-cyan-500/20">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-300 mb-1">Drill today's chapters</p>
-                          {practiceChapters.slice(0, 3).map((line) => (
-                            <p key={line} className="text-[11px] text-cyan-800 dark:text-cyan-200 truncate">• {line}</p>
-                          ))}
-                        </div>
-                      )}
-                      {block.id === 'library-free' && backlogChapters.length > 0 && (
-                        <div className="mt-2 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-500/[.07] border border-amber-100 dark:border-amber-500/20">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-300 mb-1">Clear the backlog here</p>
-                          {backlogChapters.map((line) => (
-                            <p key={line} className="text-[11px] text-amber-800 dark:text-amber-200 truncate">• {line}</p>
-                          ))}
-                        </div>
-                      )}
-                      {block.type === 'revision' && revisionChapters.length > 0 && (
-                        <div className="mt-2 px-3 py-2 rounded-xl bg-purple-50 dark:bg-purple-500/[.07] border border-purple-100 dark:border-purple-500/20">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-300 mb-1">Revise: yesterday + last week</p>
-                          {revisionChapters.slice(0, 3).map((line) => (
-                            <p key={line} className="text-[11px] text-purple-800 dark:text-purple-200 truncate">• {line}</p>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                    <button
-                      onClick={() => cycleRoutineBlockStatus(today, block.id)}
-                      aria-label={`Mark ${block.label}`}
-                      className={`shrink-0 w-10 h-10 rounded-xl border-2 flex items-center justify-center transition-all duration-150 ${
-                        status === 'done'
-                          ? 'bg-green-500 border-green-500 text-white'
-                          : status === 'missed'
-                          ? 'bg-red-500 border-red-500 text-white'
-                          : 'border-gray-200 dark:border-white/10 text-gray-300 dark:text-gray-600 hover:border-green-400 hover:text-green-500'
-                      }`}
-                    >
-                      {status === 'done' ? <Check size={18} /> : status === 'missed' ? <X size={18} /> : <Check size={18} />}
-                    </button>
+              <div
+                key={block.id}
+                className={`card-surface transition-colors ${isNow ? 'border-[var(--accent-line)]' : ''}`}
+                data-state={status === 'done' ? 'done' : undefined}
+              >
+                <div className="flex items-center gap-3 px-3 py-2.5">
+                  <div className="w-[64px] shrink-0 text-right">
+                    <p className="text-[11.5px] font-semibold tnum text-[var(--text)] leading-tight whitespace-nowrap">{formatTime12(block.start)}</p>
+                    <p className="text-[10px] tnum text-[var(--text-3)] leading-tight whitespace-nowrap">{formatTime12(block.end)}</p>
                   </div>
+                  <span className={`w-[2px] self-stretch rounded-full ${isNow ? 'bg-[var(--accent)]' : 'bg-[var(--line-strong)]'}`} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <p className={`text-[13px] font-semibold truncate ${status === 'done' ? 'text-[var(--text-3)] line-through' : 'text-[var(--text)]'}`}>{block.label}</p>
+                      {isNow && <span className="pill !bg-[var(--accent)] !text-white shrink-0">Now</span>}
+                    </div>
+                    <p className="text-[10.5px] text-[var(--text-3)] tnum truncate">
+                      {TYPE_LABEL[block.type] || 'Custom'} · {block.minutes} min
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => cycleRoutineBlockStatus(today, block.id)}
+                    aria-label={`Mark ${block.label}`}
+                    className={`shrink-0 grid place-items-center w-8 h-8 rounded-full border transition-all active:scale-90 ${
+                      status === 'done'
+                        ? 'bg-[var(--ok)] border-[var(--ok)] text-white'
+                        : status === 'missed'
+                        ? 'bg-[var(--bad)] border-[var(--bad)] text-white'
+                        : 'border-[var(--line-strong)] text-[var(--text-3)] hover:border-[var(--ok)] hover:text-[var(--ok)]'
+                    }`}
+                  >
+                    {status === 'missed' ? <X size={14} /> : <Check size={14} strokeWidth={3} />}
+                  </button>
                 </div>
+                {(lecture || hints.length > 0) && (
+                  <div className="px-3 pb-2.5 pl-[81px] space-y-1.5">
+                    {lecture && (
+                      <button
+                        onClick={() => setSelectedLecture(lecture)}
+                        className="w-full flex items-center gap-2 h-8 px-2.5 rounded-[8px] bg-[var(--accent-soft)] text-[11.5px] font-medium text-[var(--accent-ink)] hover:brightness-[.98] transition"
+                      >
+                        <BookOpen size={12} className="shrink-0" />
+                        <span className="flex-1 min-w-0 truncate text-left">
+                          Slot {block.slot}: {lecture.subject}{lecture.chapterName ? ` — ${lecture.chapterName}` : ''}{lecture.lectureNumber ? ` · L${lecture.lectureNumber}` : ''}
+                        </span>
+                        <ChevronRight size={12} className="shrink-0 opacity-60" />
+                      </button>
+                    )}
+                    {block.type === 'study' && block.slot && !lecture && (
+                      <p className="text-[10.5px] text-[var(--text-3)]">No lecture in slot {block.slot} today — revision or backlog.</p>
+                    )}
+                    {hints.map((h) => (
+                      <div key={h.label}>
+                        <p className="text-[9.5px] font-bold uppercase tracking-[.07em]" style={{ color: h.tone }}>{h.label}</p>
+                        {h.items.map((line) => (
+                          <p key={line} className="text-[11px] text-[var(--text-2)] truncate">• {line}</p>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             );
           })}
         </div>
         {nextComebackBlock && (
-          <button
-            onClick={() => setExtraReveals((n) => n + 1)}
-            className="mt-3 w-full btn btn-secondary justify-center px-3 py-2 text-[12px]"
-          >
+          <button onClick={() => setExtraReveals((n) => n + 1)} className="btn btn-secondary w-full justify-center mt-2">
             Next block: {nextComebackBlock.label}
           </button>
         )}
-        <p className="text-[10.5px] text-gray-400 dark:text-gray-500 mt-3 px-1">Tap the circle to mark a block done, again for missed, once more to clear.</p>
-      </div>
+      </section>
 
-      {/* Learned start time: one-tap suggestion, his call */}
-      {wakeTip && (
-        <div className="animate-fadeIn stagger-3 rounded-2xl border border-indigo-200 dark:border-indigo-500/25 bg-indigo-50 dark:bg-indigo-500/[.07] p-4">
-          <div className="flex items-start gap-2.5">
-            <Lightbulb size={15} className="text-indigo-500 shrink-0 mt-0.5" />
-            <div className="min-w-0 flex-1">
-              <p className="text-[12px] text-indigo-800 dark:text-indigo-200 leading-relaxed">
-                Your marks say you usually start around <b>{formatTime12(wakeTip)}</b>. Move the day start there so the timeline matches your real day?
-              </p>
-              <div className="mt-2 flex items-center gap-2">
-                <button
-                  onClick={() => { setRoutineWakeTime(wakeTip); setDismissedWakeTip(true); }}
-                  className="btn btn-primary px-3 py-1.5 text-[11px]"
-                >
-                  Yes, move it
-                </button>
-                <button
-                  onClick={() => setDismissedWakeTip(true)}
-                  className="btn btn-ghost px-3 py-1.5 text-[11px]"
-                >
-                  Not now
-                </button>
-              </div>
-            </div>
+      {/* Suggestions: one line each, the reasoning behind a tap. */}
+      {(wakeTip || honestFinish || (adaptiveOn && !behavior.hasPracticeBlock) || (pace.backlog > 0 && !rescueActive)) && (
+        <section className="animate-fadeIn">
+          <h2 className="text-[13.5px] font-semibold text-[var(--text)] mb-2.5">Suggestions</h2>
+          <div className="card-surface divide-y divide-[var(--line)] overflow-hidden">
+            {wakeTip && (
+              <Notice
+                icon={Lightbulb}
+                title={`Start around ${formatTime12(wakeTip)}`}
+                body="Your marks say you usually start later than the routine does. Move the day start there so the timeline matches your real day?"
+                actions={[
+                  { label: 'Move it', primary: true, onClick: () => { setRoutineWakeTime(wakeTip); setDismissedWakeTip(true); } },
+                  { label: 'Not now', onClick: () => setDismissedWakeTip(true) },
+                ]}
+              />
+            )}
+            {honestFinish && (
+              <Notice
+                icon={Gauge}
+                title={`At your real pace you finish ${formatDateShort(honestFinish)}`}
+                body={`The plan asks ${pace.requiredPace.toFixed(1)}/day, you keep ${behavior.avgPerDay.toFixed(1)}/day. A steady one-a-day beats a perfect plan that never starts.`}
+              />
+            )}
+            {adaptiveOn && !behavior.hasPracticeBlock && (
+              <Notice
+                icon={PenLine}
+                title="No practice block yet"
+                body="Daily practice is what converts lectures into marks."
+                actions={[{ label: 'Add practice', primary: true, onClick: addPracticeBlock }]}
+              />
+            )}
+            {pace.backlog > 0 && !rescueActive && (
+              <Notice
+                icon={AlertTriangle}
+                title={`${pace.backlog} backlog lectures`}
+                body={`One extra lecture per study day clears them in about ${pace.backlog} days. The planner already shifts missed lectures forward, oldest first.`}
+                actions={[{ label: "Backlog pool", onClick: () => setPage('today') }]}
+              />
+            )}
           </div>
-        </div>
-      )}
-
-      {/* Honest pacing: plan vs the pace he actually keeps */}
-      {honestFinish && (
-        <div className="animate-fadeIn stagger-3 rounded-2xl border border-blue-200 dark:border-blue-500/25 bg-blue-50 dark:bg-blue-500/[.07] p-4">
-          <div className="flex items-start gap-2.5">
-            <Gauge size={15} className="text-blue-500 shrink-0 mt-0.5" />
-            <p className="text-[12px] text-blue-800 dark:text-blue-200 leading-relaxed">
-              The plan asks <b>{pace.requiredPace.toFixed(1)} lectures/day</b>, your real pace is <b>{behavior.avgPerDay.toFixed(1)}/day</b>. At your real pace you finish around <b>{formatDateShort(honestFinish)}</b>. A steady one-a-day beats a perfect plan that never starts.
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* Practice block missing: one-tap add, his call */}
-      {adaptiveOn && !behavior.hasPracticeBlock && (
-        <div className="animate-fadeIn stagger-3 rounded-2xl border border-cyan-200 dark:border-cyan-500/25 bg-cyan-50 dark:bg-cyan-500/[.07] p-4">
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-[12px] text-cyan-800 dark:text-cyan-200 leading-relaxed">
-              No practice block in your routine yet. Daily practice is what converts lectures into marks.
-            </p>
-            <button onClick={addPracticeBlock} className="btn btn-primary px-3 py-1.5 text-[11px] shrink-0">
-              <Plus size={12} /> Add practice
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Recovery options: point at the planner's existing catch-up tools */}
-      {pace.backlog > 0 && !rescueActive && (
-        <div className="animate-fadeIn stagger-3 rounded-2xl border border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/[.07] p-4">
-          <div className="flex items-start gap-2">
-            <AlertTriangle size={14} className="text-amber-500 shrink-0 mt-0.5" />
-            <p className="text-[11.5px] text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
-              Backlog first: the planner already shifts missed lectures forward, oldest first. Clearing about 1 extra lecture per study day erases {pace.backlog} backlog lecture{pace.backlog === 1 ? '' : 's'} in ~{pace.backlog} study day{pace.backlog === 1 ? '' : 's'}.
-            </p>
-          </div>
-          <button onClick={() => setPage('today')} className="mt-2.5 flex items-center gap-2 px-3 py-2 rounded-lg bg-white/70 dark:bg-white/5 border border-amber-200 dark:border-amber-500/20 text-left hover:border-amber-400 transition-colors w-full sm:w-auto">
-            <ChevronRight size={12} className="text-amber-500 shrink-0" />
-            <span className="text-[11px] font-medium text-amber-800 dark:text-amber-200">Open the backlog pool on Today's Plan</span>
-          </button>
-        </div>
+        </section>
       )}
 
       {/* Routine settings */}
-      <div className="animate-fadeIn stagger-4 card-surface p-5">
+      <div className="animate-fadeIn card-surface p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white flex items-center gap-2 whitespace-nowrap">
-            <Pencil size={15} className="text-indigo-500" /> Routine Settings
+          <h3 className="text-[13.5px] font-semibold text-[var(--text)] flex items-center gap-2 whitespace-nowrap">
+            <Pencil size={14} className="text-[var(--text-3)]" /> Routine settings
           </h3>
           <div className="flex items-center gap-2 flex-wrap">
             {sundayTemplateOn && (
@@ -594,41 +548,38 @@ export default function RoutinePage() {
           </div>
         </div>
         <div className="flex items-center justify-between gap-4 py-3 border-b border-gray-100 dark:border-white/5">
-          <div>
+          <div className="min-w-0">
             <div className="text-xs font-semibold">Wake-up time</div>
-            <p className="text-[10.5px] text-gray-400 mt-0.5">Every block is timed from here. Saved on this device.</p>
           </div>
           <input
             type="time"
             value={editRoutine.wakeTime}
             onChange={(e) => editActions.setWake(e.target.value || '08:00')}
-            className="field text-xs"
+            className="field text-xs !w-[108px] shrink-0"
           />
         </div>
         {editActions.setTimes && (
           <>
             {[
-              { key: 'lectureStart', title: 'Lectures start', hint: 'Fixed anchor: study and practice always come after this.' },
-              { key: 'lectureEnd', title: 'Lectures end', hint: 'The library session. Study blocks fill the time in between.' },
-              { key: 'dinnerTime', title: 'Dinner', hint: 'The evening fills up to this, then revision follows.' },
+              { key: 'lectureStart', title: 'Lectures start' },
+              { key: 'lectureEnd', title: 'Lectures end' },
+              { key: 'dinnerTime', title: 'Dinner' },
             ].map((row) => (
               <div key={row.key} className="flex items-center justify-between gap-4 py-3 border-b border-gray-100 dark:border-white/5">
-                <div>
+                <div className="min-w-0">
                   <div className="text-xs font-semibold">{row.title}</div>
-                  <p className="text-[10.5px] text-gray-400 mt-0.5">{row.hint}</p>
                 </div>
                 <input
                   type="time"
                   value={editRoutine[row.key] || ROUTINE_TIMES[row.key]}
                   onChange={(e) => e.target.value && editActions.setTimes({ [row.key]: e.target.value })}
-                  className="field text-xs"
+                  className="field text-xs !w-[108px] shrink-0"
                 />
               </div>
             ))}
             <div className="flex items-center justify-between gap-4 py-3 border-b border-gray-100 dark:border-white/5">
-              <div>
+              <div className="min-w-0">
                 <div className="text-xs font-semibold">One lecture is</div>
-                <p className="text-[10.5px] text-gray-400 mt-0.5">Minutes per lecture. Each lecture on the plan gets a block this long.</p>
               </div>
               <div className="flex items-center gap-2">
                 <input
@@ -849,8 +800,8 @@ export default function RoutinePage() {
           );
         })()}
         {!editOpen && (
-          <p className="text-[10.5px] text-gray-400 mt-3">
-            {editingSunday ? editRoutine.blocks.length : dayRoutine.blocks.length} blocks · {Math.round((editingSunday ? editRoutine.blocks.reduce((a, b) => a + (Number(b.minutes) || 0), 0) : plannedMinutes) / 60)}h planned per {editingSunday ? 'Sunday' : 'day'}. Tap Edit blocks to rename, retime or re-order your day.
+          <p className="text-[10.5px] text-[var(--text-3)] mt-3 tnum">
+            {editingSunday ? editRoutine.blocks.length : dayRoutine.blocks.length} blocks · {Math.round((editingSunday ? editRoutine.blocks.reduce((a, b) => a + (Number(b.minutes) || 0), 0) : plannedMinutes) / 60)}h per {editingSunday ? 'Sunday' : 'day'}
           </p>
         )}
       </div>
@@ -858,13 +809,39 @@ export default function RoutinePage() {
   );
 }
 
-function StatCard({ icon, label, value, sub, color }) {
+function Notice({ icon: Icon, title, body, actions = [] }) {
+  const [open, setOpen] = useState(false);
   return (
-    <div className="card-surface rounded-xl p-4 card-hover transition-shadow duration-200">
-      <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center text-white mb-3 shadow-lg`}>{icon}</div>
-      <p className="text-[11px] font-medium text-gray-400 uppercase tracking-wider mb-0.5">{label}</p>
-      <p className="text-xl font-bold text-gray-900 dark:text-white">{value}</p>
-      <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">{sub}</p>
+    <div>
+      <button
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="w-full flex items-center gap-2.5 px-3.5 h-11 text-left hover:bg-[var(--surface-2)] transition-colors"
+      >
+        <Icon size={14} className="text-[var(--text-3)] shrink-0" />
+        <span className="flex-1 min-w-0 text-[12.5px] font-medium text-[var(--text)] truncate">{title}</span>
+        <ChevronRight size={14} className={`text-[var(--text-3)] shrink-0 transition-transform ${open ? 'rotate-90' : ''}`} />
+      </button>
+      <div className="ui-detail" data-open={open}>
+        <div>
+          <div className="px-3.5 pb-3 -mt-0.5 pl-[38px]">
+            <p className="text-[11.5px] text-[var(--text-2)] leading-relaxed">{body}</p>
+            {actions.length > 0 && (
+              <div className="mt-2 flex items-center gap-2">
+                {actions.map((a) => (
+                  <button
+                    key={a.label}
+                    onClick={a.onClick}
+                    className={`${a.primary ? 'btn btn-primary' : 'btn btn-secondary'} !h-7 !text-[11px]`}
+                  >
+                    {a.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

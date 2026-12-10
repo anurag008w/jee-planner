@@ -59,18 +59,18 @@ export default function App() {
   const desktopOffset = desktopSidebarOpen ? 'lg:ml-[var(--sidebar-width)]' : 'lg:ml-0';
 
   return (
-    <div className={`no-hscroll min-h-screen bg-[var(--color-bg)] dark:bg-bg-dark transition-colors duration-300 ${theme === 'dark' ? 'dark' : ''}`}>
+    <div className={`no-hscroll min-h-screen bg-[var(--bg)] transition-colors duration-300 ${theme === 'dark' ? 'dark' : ''}`}>
       <div className="flex min-h-screen">
         <Sidebar />
         {sidebarOpen && (
           <div className="fixed inset-0 z-40 lg:hidden" onClick={() => useStore.getState().setSidebarOpen(false)}>
-            <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
-            <div className="absolute left-0 top-0 h-full w-[280px] bg-white dark:bg-surface-dark shadow-2xl animate-slideIn z-50"><Sidebar mobile /></div>
+            <div className="absolute inset-0 bg-black/45 backdrop-blur-[2px] animate-fadeIn" />
+            <div className="absolute left-0 top-0 h-full w-[264px] bg-[var(--bg-elev)] shadow-[var(--sh-3)] animate-slideIn z-50"><Sidebar mobile /></div>
           </div>
         )}
         <div className={`flex-1 flex flex-col min-w-0 min-h-screen transition-[margin] duration-200 ${desktopOffset}`}>
           <Header />
-          <main className="flex-1 px-4 pb-28 md:px-6 lg:px-8 xl:px-10 pt-4 max-w-[1600px] w-full mx-auto"><PageComponent /></main>
+          <main className="flex-1 px-4 pb-28 md:px-6 lg:px-8 pt-4 max-w-[1280px] w-full mx-auto"><PageComponent /></main>
         </div>
       </div>
       <MobileNav />

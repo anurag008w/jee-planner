@@ -1,205 +1,147 @@
+import { useState } from 'react';
 import useStore from '../store/useStore';
-import { getSubjectColor, getBranchColor, getPhaseColor, formatDate } from '../utils/helpers';
+import { getSubjectColor, formatDate } from '../utils/helpers';
 import { getLectureLoad } from '../data/chapterStrategy';
-import { Check, Clock, ChevronRight, BookOpen, ArrowLeftRight } from 'lucide-react';
+import { Check, ChevronRight, ArrowLeftRight, Clock } from 'lucide-react';
+
+const SUBJECT_TONE = {
+  Physics: 'var(--subj-physics)',
+  Mathematics: 'var(--subj-math)',
+  Chemistry: 'var(--subj-chem)',
+  Biology: 'var(--subj-chem)',
+};
+
+const toneFor = (lecture) => {
+  if (lecture.chemistryBranch === 'Physical Chemistry') return '#3D82F6';
+  if (lecture.chemistryBranch === 'Organic Chemistry') return '#B06BD8';
+  if (lecture.chemistryBranch === 'Inorganic Chemistry') return '#2FA8A0';
+  return SUBJECT_TONE[lecture.subject] || 'var(--accent)';
+};
+
+function CheckDot({ done, onClick, label }) {
+  return (
+    <button
+      onClick={(e) => { e.stopPropagation(); onClick(); }}
+      aria-label={label}
+      aria-pressed={done}
+      className={`shrink-0 grid place-items-center w-[22px] h-[22px] rounded-full border transition-all duration-150 active:scale-90 ${
+        done
+          ? 'bg-[var(--ok)] border-[var(--ok)] text-white'
+          : 'border-[var(--line-strong)] text-transparent hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]'
+      }`}
+    >
+      <Check size={12} strokeWidth={3.4} />
+    </button>
+  );
+}
 
 export default function LectureCard({ lecture, compact = false, showDate = false, showTimeline = false, showOriginal = false, onAdjust }) {
   const { toggleComplete, completions, setSelectedLecture } = useStore();
+  const [open, setOpen] = useState(false);
   const status = completions[lecture.id] || 'not_started';
   const isCompleted = status === 'completed';
   const isBacklog = !!lecture.isBacklog && !isCompleted;
   const isOneShot = !isCompleted && getLectureLoad(lecture) < 1;
   const subjectColor = getSubjectColor(lecture.subject);
-  const branchColor = lecture.chemistryBranch ? getBranchColor(lecture.chemistryBranch) : null;
-  const phaseColor = getPhaseColor(lecture.phase);
   const displayDate = lecture.resolvedDate || lecture.newStudyDate;
   const shiftedFromOriginal = lecture.resolvedDate && lecture.resolvedDate !== lecture.newStudyDate;
+  const tone = toneFor(lecture);
+
+  const detail = (
+    <div className="mt-2 pt-2 border-t border-[var(--line)] flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-[var(--text-3)]">
+      <span className="inline-flex items-center gap-1"><Clock size={11} />{formatDate(displayDate)}</span>
+      <span>{lecture.phase}</span>
+      <span>Lec {lecture.lectureNumber}</span>
+      <span className="truncate max-w-[180px]">{lecture.facultyName}</span>
+      {isOneShot && <span className="text-[var(--ok)] font-semibold">0.5x effort</span>}
+      {shiftedFromOriginal && <span className="text-[var(--warn)]">moved from {formatDate(lecture.newStudyDate)}</span>}
+      {onAdjust && (
+        <button
+          onClick={(e) => { e.stopPropagation(); onAdjust(lecture); }}
+          className="ml-auto inline-flex items-center gap-1 h-6 px-2 rounded-md border border-[var(--line)] text-[11px] font-semibold text-[var(--text-2)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+        >
+          <ArrowLeftRight size={11} />
+          Adjust
+        </button>
+      )}
+    </div>
+  );
 
   if (compact) {
     return (
       <div
-        className={`
-          group flex items-center gap-3 p-3 rounded-xl border transition-all duration-200 cursor-pointer
-          hover:-translate-y-px hover:shadow-md active:scale-[0.99]
-          ${isBacklog ? 'border-red-200 dark:border-red-800/40 bg-red-50/50 dark:bg-red-900/10' : ''}
-          ${isCompleted
-            ? 'bg-green-50/50 dark:bg-green-900/10 border-green-200 dark:border-green-800/30'
-            : 'bg-white dark:bg-[#1a1c2b] border-gray-100 dark:border-white/5 hover:border-gray-200 dark:hover:border-white/10 hover:shadow-sm'
-          }
-        `}
+        className="ui-row !py-2.5"
+        data-state={isCompleted ? 'done' : undefined}
         onClick={() => setSelectedLecture(lecture)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedLecture(lecture); } }}
       >
-        {isBacklog && <div className="w-1 self-stretch rounded-full bg-red-500 flex-shrink-0" />}
-        <button
-          onClick={(e) => { e.stopPropagation(); toggleComplete(lecture.id); }}
-          className={`
-            flex-shrink-0 w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all duration-200
-            ${isCompleted
-              ? 'bg-green-500 border-green-500 text-white scale-110'
-              : 'border-gray-300 dark:border-gray-600 hover:border-indigo-400'
-            }
-          `}
-          aria-label={isCompleted ? 'Mark incomplete' : 'Mark complete'}
-        >
-          {isCompleted && <Check size={14} strokeWidth={3} />}
-        </button>
-
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-0.5">
-            <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-md ${branchColor ? `${branchColor.badge} ${branchColor.dark}` : `${subjectColor.badge} ${subjectColor.dark}`}`}>
-              {lecture.chemistryBranch || lecture.subject}
-            </span>
-            <span className="text-[11px] text-gray-400 dark:text-gray-500">
-              Lec {lecture.lectureNumber}
-            </span>
-            {isOneShot && (
-              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400" title="ONE SHOT chapter — aadha effort">
-                0.5×
-              </span>
-            )}
-            {isBacklog && (
-              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-red-500 text-white">
-                BACKLOG
-              </span>
-            )}
-          </div>
-          <p className={`text-[13px] font-medium truncate ${isCompleted ? 'text-gray-500 dark:text-gray-400 line-through' : 'text-gray-900 dark:text-white'}`}>
-            {lecture.topic}
+        <span className="ui-spine" style={{ background: isBacklog ? 'var(--bad)' : tone }} />
+        <CheckDot done={isCompleted} onClick={() => toggleComplete(lecture.id)} label={isCompleted ? 'Mark incomplete' : 'Mark complete'} />
+        <div className="ui-row-main">
+          <p className="ui-row-title !text-[12.5px]">{lecture.topic}</p>
+          <p className="ui-row-sub">
+            <span style={{ color: tone }} className="font-semibold">{lecture.subject}</span>
+            <span className="truncate">{lecture.chapterName}</span>
           </p>
-          <p className="text-[11.5px] text-gray-500 dark:text-gray-400 truncate">
-            {lecture.chapterName} • {lecture.facultyName}
-          </p>
-          {showOriginal && shiftedFromOriginal && (
-            <p className="text-[10px] text-red-400 dark:text-red-500/80 truncate mt-0.5">
-              Orig {formatDate(lecture.newStudyDate)} → shifted
-            </p>
-          )}
         </div>
-
         {showDate && (
-          <div className="text-right flex-shrink-0 hidden sm:block">
-            <span className={`block text-[11px] ${isBacklog ? 'text-red-500 font-semibold' : 'text-gray-400 dark:text-gray-500'}`}>
-              {formatDate(displayDate)}
-            </span>
-            {shiftedFromOriginal && (
-              <span className="block text-[9.5px] text-gray-400 dark:text-gray-600 mt-0.5">
-                orig {formatDate(lecture.newStudyDate)}
-              </span>
-            )}
-          </div>
+          <span className={`text-[10.5px] tnum shrink-0 ${isBacklog ? 'text-[var(--bad)] font-semibold' : 'text-[var(--text-3)]'}`}>
+            {formatDate(displayDate)}
+          </span>
         )}
-
-        <ChevronRight size={14} className="text-gray-300 dark:text-gray-600 flex-shrink-0 group-hover:text-gray-500 transition-colors" />
+        <ChevronRight size={14} className="text-[var(--text-3)] shrink-0" />
       </div>
     );
   }
 
   return (
     <div
-      className={`
-        group relative overflow-hidden rounded-2xl border transition-all duration-300 cursor-pointer
-        ${isCompleted
-          ? 'bg-gradient-to-br from-green-50 to-emerald-50/50 dark:from-green-900/10 dark:to-emerald-900/5 border-green-200/60 dark:border-green-800/30'
-          : 'bg-white dark:bg-[#1a1c2b] border-gray-100 dark:border-white/5 hover:border-gray-200 dark:hover:border-white/10 hover:shadow-lg hover:shadow-gray-200/60 dark:hover:shadow-black/25 hover:-translate-y-0.5'
-        }
-      `}
+      className={`ui-row items-start !px-3.5 !py-3 ${isCompleted ? 'opacity-90' : ''}`}
+      data-state={isCompleted ? 'done' : undefined}
       onClick={() => setSelectedLecture(lecture)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedLecture(lecture); } }}
     >
-      {showTimeline && (
-        <div className="absolute top-0 left-0 w-1 h-full" style={{ backgroundColor: isCompleted ? '#4ade80' : isBacklog ? '#ef4444' : phaseColor.hex }} />
-      )}
-
-      <div className="p-5">
-        <div className="flex items-start justify-between mb-3">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg ${subjectColor.badge} ${subjectColor.dark}`}>
-              {lecture.subject}
-            </span>
-            {lecture.chemistryBranch && (
-              <span className={`text-[11px] font-semibold px-2 py-1 rounded-lg ${branchColor.badge} ${branchColor.dark}`}>
-                {lecture.chemistryBranch}
-              </span>
-            )}
-            <span className={`text-[11px] font-medium px-2 py-1 rounded-lg ${phaseColor.bg} ${phaseColor.text} ${phaseColor.dark}`}>
-              {lecture.phase}
-            </span>
-            {isOneShot && (
-              <span className="text-[9px] font-bold px-2 py-1 rounded-lg bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400" title="ONE SHOT chapter — aadha effort (0.5×)">
-                ONE SHOT • 0.5×
-              </span>
-            )}
-            {isBacklog && (
-              <span className="text-[9px] font-bold px-2 py-1 rounded-lg bg-red-500 text-white">
-                BACKLOG
-              </span>
-            )}
-          </div>
-
-          <button
-            onClick={(e) => { e.stopPropagation(); toggleComplete(lecture.id); }}
-            className={`
-              flex-shrink-0 w-8 h-8 rounded-xl border-2 flex items-center justify-center transition-all duration-200
-              ${isCompleted
-                ? 'bg-green-500 border-green-500 text-white scale-110 shadow-lg shadow-green-500/25'
-                : 'border-gray-200 dark:border-gray-600 hover:border-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20'
-              }
-            `}
-            aria-label={isCompleted ? 'Mark incomplete' : 'Mark complete'}
-          >
-            {isCompleted && <Check size={16} strokeWidth={3} />}
-          </button>
+      {showTimeline && <span className="ui-spine" style={{ background: isCompleted ? 'var(--ok)' : isBacklog ? 'var(--bad)' : tone }} />}
+      <div className="pt-[3px]">
+        <CheckDot done={isCompleted} onClick={() => toggleComplete(lecture.id)} label={isCompleted ? 'Mark incomplete' : 'Mark complete'} />
+      </div>
+      <div className="ui-row-main">
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[.05em]" style={{ color: tone }}>
+            <span className="w-1.5 h-1.5 rounded-full" style={{ background: tone }} />
+            {lecture.chemistryBranch || lecture.subject}
+          </span>
+          {isBacklog && <span className="pill !h-[17px] !text-[9px] !bg-[var(--bad-soft)] !text-[var(--bad)]">Backlog</span>}
+          {isOneShot && <span className="pill !h-[17px] !text-[9px]">One shot</span>}
         </div>
-
-        <h3 className={`text-[15px] font-semibold mb-1 leading-snug ${isCompleted ? 'text-gray-500 dark:text-gray-400 line-through' : 'text-gray-900 dark:text-white'}`}>
-          {lecture.topic}
-        </h3>
-
-        <div className="flex items-center gap-1.5 mb-3">
-          <BookOpen size={13} className="text-gray-400 dark:text-gray-500" />
-          <p className="text-[12.5px] text-gray-500 dark:text-gray-400">
-            {lecture.chapterName}
-          </p>
-        </div>
-
-        <div className="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-white/5 gap-2 flex-wrap">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5">
-              <div className="w-5 h-5 rounded-md bg-gray-100 dark:bg-white/5 flex items-center justify-center text-[10px] font-bold text-gray-500 dark:text-gray-400">
-                L{lecture.lectureNumber}
-              </div>
-              <span className="text-[11.5px] text-gray-500 dark:text-gray-400">
-                {lecture.facultyName}
-              </span>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 ml-auto">
-            {showDate && (
-              <span className={`text-[11px] flex items-center gap-1 ${isBacklog ? 'text-red-500 font-semibold' : 'text-gray-400 dark:text-gray-500'}`}>
-                <Clock size={11} />
-                {formatDate(displayDate)}
-                {shiftedFromOriginal && (
-                  <span className="text-[9.5px] text-gray-400 dark:text-gray-600 font-normal">
-                    (orig {formatDate(lecture.newStudyDate)})
-                  </span>
-                )}
-              </span>
-            )}
-            {onAdjust && (
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onAdjust(lecture);
-                }}
-                className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/40 flex items-center justify-center transition-all active:scale-90 shadow-sm"
-                title="Adjust / Switch lecture"
-                aria-label="Adjust or switch lecture"
-              >
-                <ArrowLeftRight size={14} />
-              </button>
-            )}
-          </div>
+        <p className="ui-row-title mt-0.5">{lecture.topic}</p>
+        <p className="ui-row-sub">
+          <span className="truncate">{lecture.chapterName}</span>
+          <span className="text-[var(--text-3)]">·</span>
+          <span className="truncate">{lecture.facultyName}</span>
+        </p>
+        <button
+          onClick={(e) => { e.stopPropagation(); setOpen((v) => !v); }}
+          aria-expanded={open}
+          className="mt-1.5 inline-flex items-center gap-1 text-[10.5px] font-semibold text-[var(--text-3)] hover:text-[var(--text)] transition-colors"
+        >
+          {open ? 'Less' : 'Details'}
+          <ChevronRight size={11} className={`transition-transform ${open ? 'rotate-90' : ''}`} />
+        </button>
+        <div className="ui-detail" data-open={open}>
+          <div>{detail}</div>
         </div>
       </div>
+      {showDate && (
+        <span className={`text-[10.5px] tnum shrink-0 pt-1 ${isBacklog ? 'text-[var(--bad)] font-semibold' : 'text-[var(--text-3)]'}`}>
+          {formatDate(displayDate)}
+        </span>
+      )}
+      <ChevronRight size={14} className="text-[var(--text-3)] shrink-0 mt-1.5" />
     </div>
   );
 }

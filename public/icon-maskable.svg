@@ -1,7 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <rect width="1024" height="1024" fill="#07070B"/>
-  <circle cx="512" cy="512" r="438" fill="#101017" stroke="#25252F" stroke-width="12"/>
-  <path d="M305 190h165v350c0 82 39 121 106 121s106-39 106-121V190h116v363c0 145-86 243-222 243S354 698 354 553V383h-49z" fill="#fff"/>
-  <path d="M488 245h226L592 472h97L385 815l57-235h-76z" fill="#FF2D3D"/>
-  <rect x="268" y="846" width="488" height="30" rx="15" fill="#FF2D3D"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#151925"/>
+      <stop offset="1" stop-color="#0D0F16"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#7B7BF7"/>
+      <stop offset="1" stop-color="#A98CFF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.28" cy="0.18" r="0.85">
+      <stop offset="0" stop-color="#7B7BF7" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#7B7BF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="0" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="510.5" height="510.5" rx="0" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1.5"/>
+  <rect x="0" y="0" width="512" height="512" rx="0" fill="url(#glow)"/>
+  <g transform="translate(256 256) scale(0.74) translate(-256 -256)">
+  <g transform="translate(256 268)">
+    <path d="M-64 -96 L-64 96 L-26 96 L-26 8 L26 96 L72 96 L6 -14 C44 -26 62 -52 62 -84 C62 -118 30 -132 -10 -132 C-40 -132 -58 -122 -70 -108 L-44 -80 C-36 -88 -28 -94 -12 -94 C8 -94 20 -86 20 -70 C20 -54 8 -46 -14 -46 L-64 -46 Z" fill="#EEF1F8"/>
+    <path d="M-78 -158 L-46 -178 L-12 -158 L-12 -128 L-46 -146 L-78 -128 Z" fill="url(#acc)" opacity="0.95"/>
+  </g></g>
 </svg>

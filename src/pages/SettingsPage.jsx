@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import useStore from '../store/useStore';
 import { APP_ICONS, iconUrl } from '../lib/appIcons';
-import { APP_SPLASHES, splashThumb } from '../lib/appSplashes';
+import { APP_SPLASHES } from '../lib/appSplashes';
 import InfoSheet from '../components/InfoSheet';
 import { formatDateShort } from '../utils/helpers';
 import {
@@ -250,7 +250,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6 animate-fadeIn pb-8">
       <div className="flex items-start justify-between gap-4">
-        <div><div className="flex items-center gap-3"><div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white grid place-items-center shadow-lg shadow-indigo-500/20"><Settings2 size={21}/></div><div><h1 className="page-title">Settings</h1><p className="page-sub">Everything for your schedule, appearance, backup and app updates.</p></div></div></div>
+        <div><div className="flex items-center gap-3"><div className="w-9 h-9 rounded-[10px] bg-[var(--surface-3)] text-[var(--text-2)] grid place-items-center"><Settings2 size={18}/></div><div><h1 className="page-title">Settings</h1><p className="page-sub">Everything for your schedule, appearance, backup and app updates.</p></div></div></div>
       </div>
 
       <section className="card-surface p-5 md:p-6">
@@ -532,7 +532,7 @@ export default function SettingsPage() {
                     : 'border-gray-200 dark:border-white/10 hover:border-indigo-300'
                 }`}
               >
-                <img src={splashThumb(sp.id)} alt={sp.label} style={sp.tint ? { filter: sp.tint } : undefined} className="w-14 h-[74px] object-cover rounded-xl shadow-md shadow-black/20" />
+                <span aria-hidden="true" className="w-14 h-[74px] rounded-[10px] border border-white/10" style={{ background: sp.swatch }} />
                 <span className="text-[11px] font-semibold text-gray-700 dark:text-gray-200">{sp.label}</span>
               </button>
             ))}
