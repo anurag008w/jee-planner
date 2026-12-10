@@ -1846,3 +1846,11 @@ html[data-design='aurora'] .ui-plan-card {
   border: 1px solid var(--line) !important;
   border-radius: 18px !important;
 }
+
+/* Cinematic light chrome: header must follow the paper palette */
+html[data-design='cinematic']:not(.dark) header.sticky.top-0 {
+  background: linear-gradient(180deg, #FBF7F1 0%, rgba(251, 247, 241, .90) 62%, rgba(251, 247, 241, 0) 100%) !important;
+}
+html[data-design='cinematic'] .tabbar {
+  background: linear-gradient(0deg, var(--bg-elev) 42%, color-mix(in srgb, var(--bg-elev) 92%, transparent) 100%) !important;
+}
