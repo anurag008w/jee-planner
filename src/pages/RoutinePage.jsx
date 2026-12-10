@@ -143,6 +143,11 @@ export default function RoutinePage() {
 
   // Practice content: drill today's chapters. Revision: yesterday + last week.
   const practiceChapters = useMemo(() => chapterLines(todayPlan), [todayPlan]);
+  // What the library block is actually for: the lectures still pending.
+  const backlogChapters = useMemo(
+    () => chapterLines((schedule.backlogList || []).filter((l) => completions[l.id] !== 'completed')).slice(0, 3),
+    [schedule.backlogList, completions]
+  );
   const revisionChapters = useMemo(() => {
     const yesterday = chapterLines((schedule.dayMap || {})[addDays(today, -1)]);
     const lastWeek = chapterLines((schedule.dayMap || {})[addDays(today, -7)]);
@@ -289,7 +294,7 @@ export default function RoutinePage() {
           <Target size={16} className="text-indigo-500" />
           Today's Blocks
           <span className="ml-auto text-[10.5px] font-bold px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-300 whitespace-nowrap">
-            {doneCount + missedCount} of {visibleTimeline.length} marked
+            {doneCount + missedCount} of {visibleTimeline.length} marked{rescueActive && !showFullDay ? ' · comeback day' : ''}
           </span>
         </h3>
         {adaptiveOn && isOffDay ? (
@@ -382,6 +387,14 @@ export default function RoutinePage() {
                           <p className="text-[10px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-300 mb-1">Drill today's chapters</p>
                           {practiceChapters.slice(0, 3).map((line) => (
                             <p key={line} className="text-[11px] text-cyan-800 dark:text-cyan-200 truncate">• {line}</p>
+                          ))}
+                        </div>
+                      )}
+                      {block.id === 'library-free' && backlogChapters.length > 0 && (
+                        <div className="mt-2 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-500/[.07] border border-amber-100 dark:border-amber-500/20">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-300 mb-1">Clear the backlog here</p>
+                          {backlogChapters.map((line) => (
+                            <p key={line} className="text-[11px] text-amber-800 dark:text-amber-200 truncate">• {line}</p>
                           ))}
                         </div>
                       )}

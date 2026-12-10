@@ -234,7 +234,9 @@ export function buildDayForLectures(routine, slots) {
   }));
 
   const opts = {
-    practice: practice.length ? sumMinutes(practice) : PRACTICE_MIN,
+    // Practice is the block that decides his marks, so it never drops below
+    // the real 45-minute slot even if an older routine saved a shorter one.
+    practice: Math.max(PRACTICE_MIN, practice.length ? sumMinutes(practice) : PRACTICE_MIN),
     ...(dinner ? { dinner: blockMinutes(dinner) || 45 } : {}),
     ...(revision ? { revision: blockMinutes(revision) || REVISION_MIN } : {}),
     ...(work ? { work: { ...work, minutes: blockMinutes(work) || 30 } } : {}),
