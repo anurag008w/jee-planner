@@ -638,9 +638,22 @@ html[data-design='cinematic'] .undo-toast { border-radius: 3px; }
 html[data-design='editorial'] .undo-toast { border-radius: 0; border: 0; border-top: 2px solid var(--line-strong); border-bottom: 2px solid var(--line-strong); background: var(--bg-elev); }
 html[data-design='aurora'] .undo-toast { border-radius: 18px; background: rgba(255, 255, 255, .10); backdrop-filter: blur(18px); }
 
-.td-panel-head { flex-wrap: nowrap !important; gap: 8px; }
-.td-panel-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.td-panel-head { flex-wrap: nowrap !important; gap: 7px; }
+.td-panel-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+/* The overdue count never gets eaten by the ellipsis, and Day plan never wraps. */
+.td-panel-alarm {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: var(--bad);
+}
+/* On a phone the alarm is already on the page header and on every row,
+   so the panel head gives its width to the lecture count instead. */
+@media (max-width: 430px) { .td-panel-alarm { display: none; } }
 .td-mark-all { flex-shrink: 0; }
+.td-panel-link { flex-shrink: 0; white-space: nowrap; }
 
 /* Lecture titles never run into the line below. */
 .td-list .ui-row-title, .ui-row-title {

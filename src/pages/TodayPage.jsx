@@ -190,7 +190,8 @@ export default function TodayPage() {
         <section className="td-panel td-today">
           <div className="td-panel-head">
             <h2 className="td-panel-title"><span className="pt-plain">Today</span><span className="pt-cine">Tonight</span></h2>
-            <span className="td-panel-meta tnum">{todayPlan.length} lectures{backlogInToday > 0 ? ` · ${backlogInToday} overdue` : ''}</span>
+            <span className="td-panel-meta tnum">{todayPlan.length} lectures</span>
+            {backlogInToday > 0 && <span className="td-panel-alarm tnum">{backlogInToday} overdue</span>}
             {todayPlan.length > 0 && (
               <button
                 onClick={() => markAttended(
