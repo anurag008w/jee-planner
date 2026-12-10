@@ -1897,3 +1897,33 @@ html[data-design='aurora'] .sheet-panel .sheet-primary {
   color: #080714 !important;
   border-radius: 14px !important;
 }
+
+/* Studio accent chips (violet/indigo/purple fills) in the drawn languages */
+html[data-design='cinematic'] [class*="bg-violet-1"],
+html[data-design='cinematic'] [class*="bg-indigo-1"],
+html[data-design='cinematic'] [class*="bg-purple-1"],
+html[data-design='editorial'] [class*="bg-violet-1"],
+html[data-design='editorial'] [class*="bg-indigo-1"],
+html[data-design='editorial'] [class*="bg-purple-1"],
+html[data-design='aurora'] [class*="bg-violet-1"],
+html[data-design='aurora'] [class*="bg-indigo-1"],
+html[data-design='aurora'] [class*="bg-purple-1"] {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text-2) !important;
+  box-shadow: none !important;
+}
+html[data-design='cinematic'] [class*="dark:bg-violet-9"],
+html[data-design='cinematic'] [class*="dark:bg-indigo-9"],
+html[data-design='cinematic'] [class*="dark:bg-purple-9"],
+html[data-design='editorial'] [class*="dark:bg-violet-9"],
+html[data-design='editorial'] [class*="dark:bg-indigo-9"],
+html[data-design='editorial'] [class*="dark:bg-purple-9"],
+html[data-design='aurora'] [class*="dark:bg-violet-9"],
+html[data-design='aurora'] [class*="dark:bg-indigo-9"],
+html[data-design='aurora'] [class*="dark:bg-purple-9"] {
+  background-color: transparent !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text-2) !important;
+}
