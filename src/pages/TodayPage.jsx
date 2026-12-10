@@ -6,6 +6,7 @@ import OffDayCatchUp from '../components/OffDayCatchUp';
 import ProgressBar from '../components/ProgressBar';
 import { getToday, formatDateFull, getGreeting, formatDateShort, getSubjectColor } from '../utils/helpers';
 import { computePace } from '../store/pace';
+import { resolveDesign } from '../theme/designs';
 import { ChevronRight, CheckCircle2, Sun, Moon, Sunset, PartyPopper } from 'lucide-react';
 
 export default function TodayPage() {
@@ -45,6 +46,9 @@ export default function TodayPage() {
   const backlogInToday = todayPlan.filter((l) => l.isBacklog).length;
 
   const nextLecture = todayPlan.find((l) => (completions[l.id] || 'not_started') !== 'completed') || null;
+  const designDefault = useStore((st) => st.designDefault);
+  const designByPage = useStore((st) => st.designByPage);
+  const design = resolveDesign(designByPage, designDefault, 'today');
   const pace = computePace(lectures, completions, schedule, settings);
   const daysLeft = pace.daysLeft;
   const paceNeeded = remaining === 0 ? '0.0' : pace.requiredPace.toFixed(1);
@@ -76,6 +80,9 @@ export default function TodayPage() {
             <div className="td-col-rail">
 {!isOffDay && nextLecture && (
         <section className="td-next" style={{ '--subj': getSubjectColor(nextLecture.subject).hex || 'var(--accent)' }}>
+          <p className="td-next-eyebrow">
+            {nextLecture.subject}{nextLecture.chapter ? ` · ${nextLecture.chapter}` : ''}
+          </p>
           <div className="td-next-top">
             <span className="td-kicker">Next up</span>
             <span className="td-next-lecture tnum">Lecture {nextLecture.lectureNumber}</span>
@@ -87,9 +94,14 @@ export default function TodayPage() {
           </p>
           <h2 className="td-next-title">{nextLecture.topic || nextLecture.chapter}</h2>
           <p className="td-next-meta">
-            {nextLecture.facultyName}
+            <span className="td-next-fac">{nextLecture.facultyName}</span>
             {nextLecture.isBacklog && <span className="td-next-late">Overdue</span>}
           </p>
+          {nextLecture.isBacklog && (
+            <p className="td-next-tag">
+              Overdue{nextLecture.lectureNumber ? ` · Lecture ${nextLecture.lectureNumber}` : ''}
+            </p>
+          )}
           <div className="td-next-actions">
             <button onClick={() => useStore.getState().setSelectedLecture(nextLecture)} className="td-next-open">
               Open lecture
@@ -177,7 +189,7 @@ export default function TodayPage() {
 {!isOffDay && todayPlan.length > 0 && (
         <section className="td-panel td-today">
           <div className="td-panel-head">
-            <h2 className="td-panel-title">Today</h2>
+            <h2 className="td-panel-title"><span className="pt-plain">Today</span><span className="pt-cine">Tonight</span></h2>
             <span className="td-panel-meta tnum">{todayPlan.length} lectures{backlogInToday > 0 ? ` · ${backlogInToday} overdue` : ''}</span>
             <button onClick={() => setPage('routine')} className="td-panel-link">
               Day plan

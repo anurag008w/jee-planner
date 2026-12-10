@@ -376,3 +376,202 @@ html[data-design='cinematic'] .td-next-done {
   color: #FFB27A !important;
 }
 html[data-design='cinematic'] .check-dot { border-radius: 2px !important; }
+
+/* ═══ Structural variants for Today ═══════════════════════════════════
+   Each language gets the composition its mockup drew: the eyebrow, the
+   tag, the section label, the row numbering and the mark-done control
+   all change shape, not just colour. */
+
+/* Studio default: the extra pieces stay out of the way. */
+.td-next-eyebrow, .td-next-tag, .pt-cine { display: none; }
+.pt-plain { display: inline; }
+.td-next { display: flex; flex-direction: column; }
+.td-next-top { order: 1; }
+.td-next-subject { order: 3; }
+.td-next-title { order: 2; }
+.td-next-meta { order: 4; }
+.td-next-tag { order: 5; }
+.td-next-actions { order: 6; margin-top: auto; }
+
+/* ── Cinematic: eyebrow above the title, outlined tag, TONIGHT, orbs ── */
+html[data-design='cinematic'] .td-next-eyebrow {
+  display: block;
+  order: 0;
+  font-size: 9px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: #FF8A3D;
+}
+html[data-design='cinematic'] .td-next-top,
+html[data-design='cinematic'] .td-next-subject,
+html[data-design='cinematic'] .td-next-late { display: none; }
+html[data-design='cinematic'] .td-next-title { order: 1; margin-top: 10px; }
+html[data-design='cinematic'] .td-next-meta { order: 2; color: rgba(255, 255, 255, .62); }
+html[data-design='cinematic'] .td-next-tag {
+  display: inline-block;
+  order: 3;
+  align-self: flex-start;
+  margin-top: 14px;
+  padding: 4px 10px;
+  font-size: 9px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #FFB27A;
+  border: 1px solid rgba(255, 138, 61, .45);
+  border-radius: 2px;
+}
+html[data-design='cinematic'] .td-next-actions { order: 4; margin-top: 20px; }
+html[data-design='cinematic'] .pt-plain { display: none; }
+html[data-design='cinematic'] .pt-cine {
+  display: inline;
+  text-transform: uppercase;
+  letter-spacing: .26em;
+  font-size: 10px;
+  color: #FF8A3D;
+}
+html[data-design='cinematic'] .td-hello {
+  font-size: 11px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--text-2);
+}
+html[data-design='cinematic'] .td-hello-icon { display: none; }
+html[data-design='cinematic'] .td-today-num { font-size: 19px; }
+html[data-design='cinematic'] .td-today-label { font-size: 8px; letter-spacing: .2em; }
+html[data-design='cinematic'] .check-dot {
+  width: 30px; height: 30px;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .45), var(--tone, #FF8A3D) 62%) !important;
+  color: rgba(10, 7, 6, .55) !important;
+  box-shadow: 0 0 16px color-mix(in srgb, var(--tone, #FF8A3D) 70%, transparent);
+}
+html[data-design='cinematic'] .check-dot.is-done {
+  background: radial-gradient(circle at 32% 28%, #9FF3D8, var(--ok) 70%) !important;
+  color: #06231B !important;
+  box-shadow: 0 0 18px rgba(87, 191, 162, .8);
+}
+html[data-design='cinematic'] header.sticky.top-0 {
+  background: linear-gradient(180deg, #0B0810 0%, rgba(11, 8, 16, .86) 62%, transparent 100%) !important;
+}
+html[data-design='cinematic'] header.sticky.top-0 h2 {
+  font-size: 10px !important;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+/* ── Editorial: masthead, ruled CTA, italics, roman numerals ────────── */
+html[data-design='editorial'] .td-next-top { order: 1; }
+html[data-design='editorial'] .td-next-title { order: 2; }
+html[data-design='editorial'] .td-next-subject { order: 3; }
+html[data-design='editorial'] .td-next-meta { order: 4; }
+html[data-design='editorial'] .td-next-tag {
+  display: block;
+  order: 5;
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--bad);
+}
+html[data-design='editorial'] .td-next-late { display: none; }
+html[data-design='editorial'] .td-next-subjdot { display: none; }
+html[data-design='editorial'] .td-next-subject {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-2);
+  font-style: italic;
+  margin-top: 10px;
+}
+html[data-design='editorial'] .td-next-meta {
+  font-style: italic;
+  color: var(--text-3);
+  margin-top: 4px;
+}
+html[data-design='editorial'] .td-next-open {
+  justify-content: space-between;
+  border: 0 !important;
+  border-top: 1px solid var(--line-strong) !important;
+  border-bottom: 1px solid var(--line-strong) !important;
+  padding: 14px 0 !important;
+  font-family: var(--fb) !important;
+  font-size: 11px !important;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  font-weight: 400 !important;
+}
+html[data-design='editorial'] .td-next-done { border-radius: 0 !important; }
+html[data-design='editorial'] .td-hello {
+  font-size: 40px;
+  font-weight: 400;
+  letter-spacing: -.02em;
+  line-height: 1.02;
+}
+html[data-design='editorial'] .td-hello-icon { display: none; }
+html[data-design='editorial'] .td-greet {
+  border-top: 2px solid var(--line-strong);
+  padding-top: 14px;
+  align-items: flex-start;
+}
+html[data-design='editorial'] .td-sub { font-style: italic; }
+html[data-design='editorial'] .check-dot {
+  width: 26px; height: 26px;
+  border-radius: 2px !important;
+  border: 1px solid var(--line-strong) !important;
+  background: transparent !important;
+  color: var(--text-3) !important;
+  box-shadow: none !important;
+}
+html[data-design='editorial'] .check-dot.is-done {
+  background: transparent !important;
+  border-color: var(--ok) !important;
+  color: var(--ok) !important;
+}
+html[data-design='editorial'] header.sticky.top-0 {
+  background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 88%, transparent) 70%, transparent 100%) !important;
+  border-bottom: 2px solid var(--line-strong) !important;
+}
+html[data-design='editorial'] header.sticky.top-0 h2 {
+  font-family: var(--font-display);
+  font-size: 16px !important;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* ── Aurora: gradient header to the top edge, glass hero, orb rows ──── */
+html[data-design='aurora'] .td-next-eyebrow,
+html[data-design='aurora'] .td-next-tag { display: none; }
+html[data-design='aurora'] .td-hello {
+  font-size: 30px;
+  background: linear-gradient(92deg, #FFFFFF 0%, #C9C4FF 62%, #8FE9DC 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html[data-design='aurora']:not(.dark) .td-hello {
+  background: linear-gradient(92deg, #14122B 0%, #3B2FA8 62%, #0E8C7E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html[data-design='aurora'] header.sticky.top-0 {
+  background: linear-gradient(180deg, rgba(124, 92, 255, .34) 0%, rgba(10, 10, 24, .55) 58%, transparent 100%) !important;
+  backdrop-filter: blur(10px);
+}
+html[data-design='aurora']:not(.dark) header.sticky.top-0 {
+  background: linear-gradient(180deg, rgba(124, 92, 255, .22) 0%, rgba(239, 240, 251, .55) 58%, transparent 100%) !important;
+}
+html[data-design='aurora'] .check-dot {
+  width: 30px; height: 30px;
+  border: 1px solid rgba(255, 255, 255, .35) !important;
+  border-radius: 50% !important;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .5), var(--tone, #8E7BFF)) !important;
+  color: #0A0A18 !important;
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--tone, #8E7BFF) 80%, transparent);
+}
+html[data-design='aurora'] .check-dot.is-done {
+  background: linear-gradient(160deg, #A7EEDC, #34E0C8) !important;
+  color: #06231B !important;
+}
