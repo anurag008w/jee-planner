@@ -118,6 +118,50 @@ export default function TodayPage() {
         </section>
       )}
 
+      {!isOffDay && !nextLecture && todayPlan.length > 0 && todayCompleted === todayPlan.length && (
+        <section className="td-next td-complete" style={{ '--subj': (tomorrowLectures[0] && getSubjectColor(tomorrowLectures[0].subject).hex) || 'var(--ok)' }}>
+          <p className="td-next-eyebrow">
+            {tomorrow ? formatDateShort(tomorrow) : 'Tomorrow'}
+            {tomorrowLectures.length > 0 ? ` · ${tomorrowLectures.length} lecture${tomorrowLectures.length > 1 ? 's' : ''}` : ' · nothing scheduled'}
+          </p>
+          <div className="td-next-top">
+            <span className="td-kicker">Day complete</span>
+            <span className="td-next-lecture tnum">{todayCompleted} of {todayPlan.length}</span>
+          </div>
+          {tomorrowLectures[0] ? (
+            <>
+              <p className="td-next-subject">
+                <span className="td-next-subjdot" />
+                {tomorrowLectures[0].subject}
+                {tomorrowLectures[0].chapter && <span className="td-next-branch">{tomorrowLectures[0].chapter}</span>}
+              </p>
+              <h2 className="td-next-title">{tomorrowLectures[0].topic || tomorrowLectures[0].chapter}</h2>
+              <p className="td-next-meta">
+                <span className="td-next-fac">{tomorrowLectures[0].facultyName}</span>
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="td-next-subject">
+                <span className="td-next-subjdot" />
+                Nothing on the plan
+              </p>
+              <h2 className="td-next-title">Nothing scheduled tomorrow</h2>
+              <p className="td-next-meta">
+                <span className="td-next-fac">Tomorrow is clear</span>
+              </p>
+            </>
+          )}
+          <p className="td-next-tag td-next-cleartag">All {todayPlan.length} marked today</p>
+          <div className="td-next-actions">
+            <button onClick={() => setPage('schedule')} className="td-next-open">
+              Tomorrow&apos;s plan
+              <ChevronRight size={15} />
+            </button>
+          </div>
+        </section>
+      )}
+
       {isOffDay && (
         <section className="td-panel td-offday">
           <div className="td-panel-head">
