@@ -187,17 +187,13 @@ export default function ChapterProgressPage() {
   return (
     <div className="animate-fadeIn space-y-4">
       <div>
-        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-1">Chapter Progress</h2>
-        <p className="text-[12.5px] text-gray-500 dark:text-gray-400">
-          {totalChapters} chapters • {completedChapters} done • {inProgress} in progress • {notStarted} not started
-        </p>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white">{totalChapters} chapters</h2>
       </div>
 
       <div className="flex items-center gap-2 flex-wrap text-[10.5px] font-semibold">
         <span className="px-2.5 py-1 rounded-md bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300">FULL · {planSummary.fullLec} L</span>
         <span className="px-2.5 py-1 rounded-md bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">ONE SHOT · {planSummary.oneLec} L</span>
         <span className="px-2.5 py-1 rounded-md bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">ONE SHOT + PYQ · {planSummary.pyqLec} L</span>
-        <span className="text-gray-400 dark:text-gray-500 font-normal ml-1">koi chapter full ki jagah one-shot se bhi ho sakta hai — strategy pehle se set hai</span>
         <span className="ml-auto flex items-center gap-1.5">
           <span className={`px-2.5 py-1 rounded-md border ${Object.keys(settings.chapterPhases || {}).length ? 'bg-indigo-50 dark:bg-indigo-900/20 border-indigo-200 dark:border-indigo-800/40 text-indigo-600 dark:text-indigo-300' : 'bg-white dark:bg-[#1a1c2b] border-gray-100 dark:border-white/10 text-gray-400 dark:text-gray-500'}`}>
             Phase overrides: {Object.keys(settings.chapterPhases || {}).length}
@@ -277,18 +273,18 @@ export default function ChapterProgressPage() {
         )}
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
-        <div className="bg-green-50 dark:bg-green-900/10 rounded-xl p-3 text-center border border-green-100 dark:border-green-800/20">
-          <p className="text-xl font-bold text-green-600 dark:text-green-400">{completedChapters}</p>
-          <p className="text-[10.5px] text-green-600/70 dark:text-green-400/70 font-medium">Completed</p>
+      <div className="ui-metrics">
+        <div className="ui-metric">
+          <div className="k">Completed</div>
+          <div className="v">{completedChapters}</div>
         </div>
-        <div className="bg-amber-50 dark:bg-amber-900/10 rounded-xl p-3 text-center border border-amber-100 dark:border-amber-800/20">
-          <p className="text-xl font-bold text-amber-600 dark:text-amber-400">{inProgress}</p>
-          <p className="text-[10.5px] text-amber-600/70 dark:text-amber-400/70 font-medium">In Progress</p>
+        <div className="ui-metric">
+          <div className="k">In progress</div>
+          <div className="v">{inProgress}</div>
         </div>
-        <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-3 text-center border border-gray-100 dark:border-white/5">
-          <p className="text-xl font-bold text-gray-500 dark:text-gray-400">{notStarted}</p>
-          <p className="text-[10.5px] text-gray-400 dark:text-gray-500 font-medium">Not Started</p>
+        <div className="ui-metric">
+          <div className="k">Not started</div>
+          <div className="v">{notStarted}</div>
         </div>
       </div>
 
@@ -302,7 +298,7 @@ export default function ChapterProgressPage() {
             aria-pressed={sortBy === f}
             className={`px-3 py-1.5 rounded-lg text-[11.5px] font-medium capitalize transition-all flex items-center ${
               sortBy === f
-                ? 'bg-indigo-100 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent-ink)]'
                 : 'bg-white dark:bg-[#1a1c2b] text-gray-500 dark:text-gray-400 border border-gray-100 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/5'
             }`}
           >
