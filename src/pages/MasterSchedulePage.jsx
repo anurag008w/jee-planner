@@ -12,7 +12,7 @@ const weekdayOf = (dateStr) => {
 };
 
 export default function MasterSchedulePage() {
-  const { lectures, completions, filters, setFilters, resetFilters, schedule, settings } = useStore();
+  const { lectures, completions, filters, setFilters, resetFilters, schedule, settings, markAttended } = useStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [showFilters, setShowFilters] = useState(false);
   const [view, setView] = useState('resolved');
@@ -130,24 +130,35 @@ export default function MasterSchedulePage() {
     const dayBacklog = rows.filter((l) => l.isBacklog).length;
     return (
       <div key={date} className={`card-surface overflow-hidden ${isToday ? 'border-[var(--accent-line)]' : ''}`}>
+        <div className="day-head">
         <button
           onClick={() => toggleDate(date)}
           aria-expanded={open}
-          className="w-full flex flex-wrap items-center gap-x-2.5 gap-y-1 px-3 py-2 min-h-10 text-left hover:bg-[var(--surface-2)] transition-colors"
+          className="day-head-main"
         >
           <span className={`w-[3px] self-stretch my-2 rounded-full ${isToday ? 'bg-[var(--accent)]' : missed ? 'bg-[var(--bad)]' : 'bg-transparent'}`} />
           <span className="text-[12.5px] font-semibold text-[var(--text)] tnum shrink-0">{formatDate(date)}</span>
           <span className="text-[10.5px] text-[var(--text-3)] shrink-0">{weekdayOf(date)}</span>
           {isToday && <span className="pill !bg-[var(--accent-soft)] !text-[var(--accent-ink)]">Today</span>}
-          {dayBacklog > 0 && <span className="text-[10.5px] font-semibold text-[var(--bad)] tnum">{dayBacklog} overdue</span>}
+          {dayBacklog > 0 && <span className="day-overdue text-[10.5px] font-semibold text-[var(--bad)] tnum">{dayBacklog} overdue</span>}
           {doneAll && rows.length > 0 && <span className="w-1.5 h-1.5 rounded-full bg-[var(--ok)] shrink-0" />}
-          <span className="ml-auto flex items-center gap-2 shrink-0 whitespace-nowrap">
-            <span className="text-[10.5px] text-[var(--text-3)] tnum">
+          <span className="ml-auto flex items-center gap-2 min-w-0">
+            <span className="day-count text-[10.5px] text-[var(--text-3)] tnum">
               {rows.length} lecture{rows.length > 1 ? 's' : ''}{doneCount > 0 ? ` · ${doneCount} done` : ''}
             </span>
-            <ChevronRight size={14} className={`text-[var(--text-3)] transition-transform ${open ? 'rotate-90' : ''}`} />
+            <ChevronRight size={14} className={`shrink-0 text-[var(--text-3)] transition-transform ${open ? 'rotate-90' : ''}`} />
           </span>
         </button>
+        {rows.length > 0 && !doneAll && (
+          <button
+            onClick={() => markAttended(rows.filter((l) => completions[l.id] !== 'completed').map((l) => l.id), `Marked ${rows.filter((l) => completions[l.id] !== 'completed').length} lectures attended on ${formatDate(date)}`)}
+            className="day-mark"
+            title="Mark every lecture on this day as attended"
+          >
+            Mark day
+          </button>
+        )}
+        </div>
         <div className="ui-detail" data-open={open}>
           <div>
             <div className="px-2.5 pb-2.5 pt-0.5 space-y-1.5 border-t border-[var(--line)]">

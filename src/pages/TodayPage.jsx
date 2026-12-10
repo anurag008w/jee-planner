@@ -191,13 +191,15 @@ export default function TodayPage() {
           <div className="td-panel-head">
             <h2 className="td-panel-title"><span className="pt-plain">Today</span><span className="pt-cine">Tonight</span></h2>
             <span className="td-panel-meta tnum">{todayPlan.length} lectures{backlogInToday > 0 ? ` · ${backlogInToday} overdue` : ''}</span>
-            {todayPlan.some((l) => completions[l.id] !== 'completed') && (
+            {todayPlan.length > 0 && (
               <button
                 onClick={() => markAttended(
                   todayPlan.filter((l) => completions[l.id] !== 'completed').map((l) => l.id),
                   `Marked ${todayPlan.filter((l) => completions[l.id] !== 'completed').length} lectures attended`,
                 )}
-                className="td-mark-all"
+                className={`td-mark-all${todayPlan.some((l) => completions[l.id] !== 'completed') ? '' : ' is-hidden'}`}
+                aria-hidden={todayPlan.some((l) => completions[l.id] !== 'completed') ? undefined : 'true'}
+                tabIndex={todayPlan.some((l) => completions[l.id] !== 'completed') ? 0 : -1}
                 title="Mark every lecture today as attended"
               >
                 Mark all
