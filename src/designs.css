@@ -2032,3 +2032,10 @@ html[data-design='aurora']:not(.dark) .st-hero .td-kicker {
   color: var(--text-3) !important;
   -webkit-text-fill-color: currentColor !important;
 }
+/* The "0/392" counter on the stats hero */
+html[data-design='cinematic']:not(.dark) .st-hero .td-next-lecture,
+html[data-design='editorial']:not(.dark) .st-hero .td-next-lecture,
+html[data-design='aurora']:not(.dark) .st-hero .td-next-lecture {
+  color: var(--text-2) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
