@@ -153,7 +153,7 @@ export default function StudyArenaPage() {
   };
 
   return (
-    <div className="animate-fadeIn space-y-5 pb-8">
+    <div className="ui-arena animate-fadeIn space-y-5 pb-8">
       <header className="flex items-center gap-3">
         <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${style.iconBg} text-white flex items-center justify-center shadow-lg`}>
           <SubjectIcon size={20} />
@@ -165,7 +165,7 @@ export default function StudyArenaPage() {
       </header>
 
       {/* Horizontally scrollable touch-friendly subject tabs for any number of subjects (3, 4, 5+) */}
-      <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl border border-gray-100 dark:border-white/5 bg-gray-50 dark:bg-white/[.025] overflow-x-auto scrollbar-none">
+      <div className="ui-arena-tabs flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl border border-gray-100 dark:border-white/5 bg-gray-50 dark:bg-white/[.025] overflow-x-auto scrollbar-none">
         {availableSubjects.map(s => {
           const Icon = s.icon;
           const active = subject === s.key;
@@ -174,9 +174,9 @@ export default function StudyArenaPage() {
             <button
               key={s.key}
               onClick={() => changeSubject(s.key)}
-              className={`flex-1 min-w-[100px] sm:min-w-[130px] rounded-xl px-2.5 py-2.5 transition-all duration-200 border whitespace-nowrap ${
+              className={`ui-arena-tab flex-1 min-w-[100px] sm:min-w-[130px] rounded-xl px-2.5 py-2.5 transition-all duration-200 border whitespace-nowrap ${
                 active
-                  ? `${s.active} shadow-sm`
+                  ? `is-on ${s.active} shadow-sm`
                   : 'border-transparent text-gray-500 dark:text-gray-400 hover:bg-white dark:hover:bg-white/[.04] hover:text-gray-800 dark:hover:text-gray-200'
               }`}
             >
@@ -192,14 +192,14 @@ export default function StudyArenaPage() {
 
       {/* Branch Tabs if active subject has branches */}
       {branchTabs.length > 1 && (
-        <div className="flex gap-2 overflow-x-auto scrollbar-none pb-1 -mx-1 px-1">
+        <div className="ui-arena-subtabs flex gap-2 overflow-x-auto scrollbar-none pb-1 -mx-1 px-1">
           {branchTabs.map(tab => (
             <button
               key={tab}
               onClick={() => { setChemTab(tab); setExpanded(null); }}
-              className={`px-3.5 py-1.5 rounded-xl text-[12px] whitespace-nowrap font-medium transition-all border ${
+              className={`ui-arena-subtab px-3.5 py-1.5 rounded-xl text-[12px] whitespace-nowrap font-medium transition-all border ${
                 chemTab === tab
-                  ? 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/30 shadow-sm'
+                  ? 'is-on bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/30 shadow-sm'
                   : 'bg-white dark:bg-[#1a1c2b] text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 border-gray-100 dark:border-white/5'
               }`}
             >
@@ -269,13 +269,13 @@ export default function StudyArenaPage() {
 
           return (
             <div key={chapter.seriesKey} className="relative">
-              {idx < data.chapters.length - 1 && <div className="absolute left-[19px] top-[44px] bottom-0 w-0.5 bg-gray-200 dark:bg-white/10" />}
+              {idx < data.chapters.length - 1 && <div className="ui-thread absolute left-[19px] top-[44px] bottom-0 w-0.5 bg-gray-200 dark:bg-white/10" />}
               <div className="relative flex gap-3 sm:gap-4 pb-4">
-                <button type="button" className={`flex-shrink-0 w-10 h-10 rounded-full border-2 flex items-center justify-center z-10 transition-all shadow-sm hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-current ${isDone ? 'bg-green-500 border-green-500 text-white' : isOpen ? `${style.active} border-current` : 'bg-white dark:bg-[#1a1c2b] border-gray-200 dark:border-white/10 text-gray-400 dark:text-gray-500 hover:border-gray-300 dark:hover:border-white/20'}`} onClick={(event) => { event.stopPropagation(); setExtraEditor({ seriesKey: chapter.seriesKey, name: chapter.name }); setExtraDraft(String(extraCount)); }} aria-label={`Set extra lectures for ${chapter.name}`} title="Set extra lectures">
+                <button type="button" className={`ui-node flex-shrink-0 w-10 h-10 rounded-full border-2 flex items-center justify-center z-10 transition-all shadow-sm hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-current ${isDone ? 'is-done bg-green-500 border-green-500 text-white' : isOpen ? `${style.active} border-current` : 'bg-white dark:bg-[#1a1c2b] border-gray-200 dark:border-white/10 text-gray-400 dark:text-gray-500 hover:border-gray-300 dark:hover:border-white/20'}`} onClick={(event) => { event.stopPropagation(); setExtraEditor({ seriesKey: chapter.seriesKey, name: chapter.name }); setExtraDraft(String(extraCount)); }} aria-label={`Set extra lectures for ${chapter.name}`} title="Set extra lectures">
                   {isDone ? <CheckCircle2 size={18} /> : <span className="text-[11px] font-bold">{idx + 1}</span>}
                 </button>
 
-                <div className={`flex-1 rounded-xl border transition-all duration-200 overflow-hidden ${isOpen ? 'bg-white dark:bg-[#1a1c2b] border-gray-200 dark:border-white/10 shadow-sm' : 'bg-white dark:bg-[#1a1c2b] border-gray-100 dark:border-white/5 hover:border-gray-200 dark:hover:border-white/10 hover:shadow-sm'}`}>
+                <div className={`ui-chapter flex-1 rounded-xl border transition-all duration-200 overflow-hidden ${isOpen ? 'is-open bg-white dark:bg-[#1a1c2b] border-gray-200 dark:border-white/10 shadow-sm' : 'bg-white dark:bg-[#1a1c2b] border-gray-100 dark:border-white/5 hover:border-gray-200 dark:hover:border-white/10 hover:shadow-sm'}`}>
                   <button className="w-full text-left p-4" onClick={() => setExpanded(isOpen ? null : chapter.seriesKey)} aria-expanded={isOpen}>
                     <div className="flex items-start justify-between gap-3 mb-2"><div className="min-w-0"><div className="flex items-center gap-2 flex-wrap mb-1.5">
                       {branchColor && <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${branchColor.badge} ${branchColor.dark}`}>{(chapter.lectures[0].chemistryBranch || chapter.lectures[0].branch || '').replace(/ Chemistry$/i, '')}</span>}
@@ -313,5 +313,5 @@ export default function StudyArenaPage() {
 }
 
 function MiniStat({ label, value, icon }) {
-  return <div className="bg-white dark:bg-[#1a1c2b] rounded-xl border border-gray-100 dark:border-white/5 p-3"><div className="flex items-center gap-2 text-gray-400 dark:text-gray-500"><span>{icon}</span><span className="text-[10px] uppercase tracking-wider font-bold">{label}</span></div><p className="text-lg font-black text-gray-900 dark:text-white mt-1">{value}</p></div>;
+  return <div className="ui-ministat bg-white dark:bg-[#1a1c2b] rounded-xl border border-gray-100 dark:border-white/5 p-3"><div className="flex items-center gap-2 text-gray-400 dark:text-gray-500"><span>{icon}</span><span className="text-[10px] uppercase tracking-wider font-bold">{label}</span></div><p className="text-lg font-black text-gray-900 dark:text-white mt-1">{value}</p></div>;
 }

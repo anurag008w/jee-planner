@@ -315,15 +315,15 @@ export default function ChapterProgressPage() {
         </div>
       </div>
 
-      <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-[11px] font-medium text-gray-400 dark:text-gray-500 uppercase">Sort:</span>
+      <div className="ui-chips flex items-center gap-2 flex-wrap">
+        <span className="ui-chips-label text-[11px] font-medium text-gray-400 dark:text-gray-500 uppercase">Sort:</span>
         {['current', 'completion', 'name', 'subject'].map(f => (
           <button
             key={f}
             onClick={() => toggleSort(f)}
             aria-label={`Sort by ${f === 'current' ? 'current' : f}`}
             aria-pressed={sortBy === f}
-            className={`px-3 py-1.5 rounded-lg text-[11.5px] font-medium capitalize transition-all flex items-center ${
+            className={`ui-chip px-3 py-1.5 rounded-lg text-[11.5px] font-medium capitalize transition-all flex items-center ${
               sortBy === f
                 ? 'bg-[var(--accent-soft)] text-[var(--accent-ink)]'
                 : 'bg-white dark:bg-[#1a1c2b] text-gray-500 dark:text-gray-400 border border-gray-100 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/5'
@@ -343,7 +343,7 @@ export default function ChapterProgressPage() {
             }
           }}
           aria-pressed={reorderMode}
-          className={`min-h-[34px] px-3 py-1.5 rounded-lg text-[11.5px] font-bold transition-all flex items-center gap-1.5 border shadow-sm ${
+          className={`ui-chip ui-chip-reorder min-h-[34px] px-3 py-1.5 rounded-lg text-[11.5px] font-bold transition-all flex items-center gap-1.5 border shadow-sm ${
             reorderMode
               ? 'bg-purple-600 text-white border-purple-600 shadow-purple-500/20'
               : 'bg-white dark:bg-[#1a1c2b] text-purple-600 dark:text-purple-400 border-purple-200 dark:border-purple-800/40 hover:bg-purple-50 dark:hover:bg-purple-900/20'
@@ -360,7 +360,7 @@ export default function ChapterProgressPage() {
               value={filterClass}
               onChange={(e) => setFilterClass(e.target.value)}
               aria-label="Filter by class"
-              className="px-3 py-1.5 rounded-lg text-[11.5px] font-semibold bg-white dark:bg-[#1a1c2b] text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/40 outline-none cursor-pointer"
+              className="ui-select px-3 py-1.5 rounded-lg text-[11.5px] font-semibold bg-white dark:bg-[#1a1c2b] text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/40 outline-none cursor-pointer"
             >
               <option value="All">All Classes ({chapters.length})</option>
               <option value="11th">Class 11 ({classCounts.c11})</option>
@@ -371,7 +371,7 @@ export default function ChapterProgressPage() {
             value={filterStrategy}
             onChange={(e) => setFilterStrategy(e.target.value)}
             aria-label="Filter by strategy"
-            className="px-3 py-1.5 rounded-lg text-[11.5px] font-medium bg-white dark:bg-[#1a1c2b] text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-white/10 outline-none cursor-pointer"
+            className="ui-select px-3 py-1.5 rounded-lg text-[11.5px] font-medium bg-white dark:bg-[#1a1c2b] text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-white/10 outline-none cursor-pointer"
           >
             {STRATEGY_FILTERS.map(s => (
               <option key={s} value={s}>{s === 'All' ? 'All Strategies' : s}</option>
@@ -381,7 +381,7 @@ export default function ChapterProgressPage() {
             value={filterSubject}
             onChange={(e) => setFilterSubject(e.target.value)}
             aria-label="Filter by subject"
-            className={`px-3 py-1.5 rounded-lg text-[11.5px] font-semibold border outline-none cursor-pointer transition-colors ${
+            className={`ui-select px-3 py-1.5 rounded-lg text-[11.5px] font-semibold border outline-none cursor-pointer transition-colors ${
               reorderMode && filterSubject !== 'All'
                 ? 'bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 border-purple-300 dark:border-purple-800'
                 : 'bg-white dark:bg-[#1a1c2b] text-gray-600 dark:text-gray-400 border-gray-200 dark:border-white/10'

@@ -1262,3 +1262,505 @@ html[data-design='editorial'] .td-list .ui-row .ui-row-fac {
 }
 html[data-design='cinematic'] .td-list .ui-row .ui-row-fac::before,
 html[data-design='editorial'] .td-list .ui-row .ui-row-fac::before { content: ''; }
+
+/* ═══ Subjects, Chapters, Arena, Statistics, Settings ═══════════════════
+   These five screens were still Studio's chrome under every language:
+   raw Tailwind greys in Chapters and Arena, a 2+1 metric block that
+   broke the row, subject colour on the Arena tabs, and one pink card
+   doing the alarm's job. Below, each language takes them. */
+
+/* Three metrics belong on one line; four keep the 2x2. */
+html[data-design='cinematic'] div:has(> .ui-metric:nth-child(3)):not(:has(> .ui-metric:nth-child(4))),
+html[data-design='editorial'] div:has(> .ui-metric:nth-child(3)):not(:has(> .ui-metric:nth-child(4))),
+html[data-design='aurora'] div:has(> .ui-metric:nth-child(3)):not(:has(> .ui-metric:nth-child(4))) {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+/* ── Cinematic ── */
+html[data-design='cinematic'] .ui-metric {
+  border-radius: 3px !important;
+  border-color: rgba(255, 154, 60, .18) !important;
+  background: rgba(255, 255, 255, .022) !important;
+}
+html[data-design='cinematic'] .ui-metric .k { font-size: 8.5px !important; letter-spacing: .22em; color: rgba(255, 154, 60, .85) !important; }
+html[data-design='cinematic'] .ui-metric .v { font-family: var(--font-display); font-weight: 600; letter-spacing: -.02em; }
+html[data-design='cinematic'] .subj-card { border-radius: 3px !important; border-color: rgba(255, 154, 60, .18) !important; background: rgba(255, 255, 255, .022) !important; }
+html[data-design='cinematic'] .subj-card .subj-ring { border-color: rgba(255, 154, 60, .35) !important; }
+html[data-design='cinematic'] .chapter-spine { gap: 1px; }
+html[data-design='cinematic'] .settings-page section.card-surface { border-radius: 3px !important; border-color: rgba(255, 154, 60, .16) !important; background: rgba(255, 255, 255, .02) !important; }
+html[data-design='cinematic'] .settings-page h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; }
+
+/* ── Editorial ── */
+html[data-design='editorial'] .ui-metric {
+  border: 0 !important; border-radius: 0 !important;
+  border-bottom: 1px solid rgba(243, 237, 225, .16) !important;
+  background: none !important; padding-left: 0 !important; padding-right: 0 !important;
+}
+html[data-design='editorial'] .ui-metric .k { font-size: 8.5px !important; letter-spacing: .22em; color: rgba(243, 237, 225, .55) !important; }
+html[data-design='editorial'] .ui-metric .v { font-family: var(--font-display); font-weight: 400; }
+html[data-design='editorial'] .subj-card {
+  border: 0 !important; border-radius: 0 !important; background: none !important;
+  border-bottom: 1px solid rgba(243, 237, 225, .16) !important;
+  padding-left: 0 !important; padding-right: 0 !important;
+}
+html[data-design='editorial'] .subj-card .subj-ring { border-radius: 0 !important; }
+html[data-design='editorial'] .settings-page section.card-surface {
+  border: 0 !important; border-radius: 0 !important; background: none !important;
+  border-bottom: 1px solid rgba(243, 237, 225, .16) !important;
+  padding-left: 0 !important; padding-right: 0 !important;
+}
+html[data-design='editorial'] .settings-page h2 { font-family: var(--font-display); font-weight: 400; font-size: 17px; letter-spacing: -.01em; }
+
+/* ── Aurora ── */
+html[data-design='aurora'] .ui-metric {
+  border-radius: 18px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .03)) !important;
+  border-color: rgba(255, 255, 255, .10) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14) !important;
+}
+html[data-design='aurora'] .subj-card {
+  border-radius: 22px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .035)) !important;
+  border-color: rgba(255, 255, 255, .12) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 8px 22px rgba(6, 8, 22, .35) !important;
+}
+html[data-design='aurora'] .settings-page section.card-surface {
+  border-radius: 22px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .028)) !important;
+  border-color: rgba(255, 255, 255, .11) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14) !important;
+}
+html[data-design='aurora'] .settings-page h2 { font-size: 15px; letter-spacing: -.01em; }
+
+/* Toggles and chips follow the language's accent, not Studio's violet. */
+html[data-design='cinematic'] button[role='switch'][aria-checked='true'],
+html[data-design='editorial'] button[role='switch'][aria-checked='true'],
+html[data-design='aurora'] button[role='switch'][aria-checked='true'] {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+html[data-design='cinematic'] button[role='switch'][aria-checked='true'] span,
+html[data-design='editorial'] button[role='switch'][aria-checked='true'] span,
+html[data-design='aurora'] button[role='switch'][aria-checked='true'] span { background: #0B0C10 !important; }
+
+/* Editorial's metric block loses its card box as well as its tiles. */
+html[data-design='editorial'] .ui-metrics {
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+/* Three metrics on one line need a tighter kicker so labels do not wrap. */
+html[data-design='cinematic'] div:has(> .ui-metric:nth-child(3)):not(:has(> .ui-metric:nth-child(4))) .ui-metric .k,
+html[data-design='editorial'] div:has(> .ui-metric:nth-child(3)):not(:has(> .ui-metric:nth-child(4))) .ui-metric .k,
+html[data-design='aurora'] div:has(> .ui-metric:nth-child(3)):not(:has(> .ui-metric:nth-child(4))) .ui-metric .k {
+  font-size: 8px !important;
+  letter-spacing: .10em !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============ ARENA (Study Arena page) ============ */
+html[data-design='cinematic'] .ui-arena-tab,
+html[data-design='editorial'] .ui-arena-tab,
+html[data-design='aurora'] .ui-arena-tab,
+html[data-design='cinematic'] .ui-arena-subtab,
+html[data-design='editorial'] .ui-arena-subtab,
+html[data-design='aurora'] .ui-arena-subtab {
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  box-shadow: none !important;
+}
+html[data-design='cinematic'] .ui-node.is-done,
+html[data-design='editorial'] .ui-node.is-done,
+html[data-design='aurora'] .ui-node.is-done {
+  background: transparent !important;
+  border-color: var(--ok) !important;
+  color: var(--ok) !important;
+}
+
+/* --- Cinematic: hairline tab rail, divided stat cells, ruled chapter cards --- */
+html[data-design='cinematic'] .ui-arena-tabs {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  gap: 22px !important;
+}
+html[data-design='cinematic'] .ui-arena-tab {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 8px 0 10px !important;
+  margin-bottom: -1px;
+  color: var(--text-3) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase;
+}
+html[data-design='cinematic'] .ui-arena-tab.is-on {
+  color: var(--accent-ink) !important;
+  border-bottom-color: var(--accent) !important;
+}
+html[data-design='cinematic'] .ui-arena-subtab {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 4px 0 6px !important;
+  color: var(--text-3) !important;
+  font-size: 10.5px !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase;
+}
+html[data-design='cinematic'] .ui-arena-subtab.is-on {
+  color: var(--accent-ink) !important;
+  border-bottom-color: var(--accent-line) !important;
+}
+html[data-design='cinematic'] .ui-ministat {
+  background: transparent !important;
+  border: 0 !important;
+  border-left: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  padding: 2px 0 2px 14px !important;
+}
+html[data-design='cinematic'] .ui-ministat:first-child {
+  border-left: 0 !important;
+  padding-left: 0 !important;
+}
+html[data-design='cinematic'] .ui-ministat > div span:last-child {
+  font-size: 9px !important;
+  letter-spacing: .16em !important;
+  color: var(--text-3) !important;
+}
+html[data-design='cinematic'] .ui-ministat > p {
+  font-family: var(--font-display);
+  font-size: 27px !important;
+  font-weight: 600 !important;
+  letter-spacing: -.015em;
+  line-height: 1;
+  margin-top: 8px !important;
+  color: var(--text) !important;
+}
+html[data-design='cinematic'] .ui-chapter {
+  border-radius: var(--r-panel) !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+html[data-design='cinematic'] .ui-chapter.is-open {
+  border-color: var(--accent-line) !important;
+  background: var(--surface-2) !important;
+}
+html[data-design='cinematic'] .ui-node {
+  border-radius: 2px !important;
+  border: 1px solid var(--line-strong) !important;
+  background: var(--bg-elev) !important;
+  color: var(--text-3) !important;
+  box-shadow: none !important;
+}
+html[data-design='cinematic'] .ui-node span {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 11px !important;
+  letter-spacing: .04em;
+}
+html[data-design='cinematic'] .ui-thread {
+  background: var(--line) !important;
+  width: 1px !important;
+}
+
+/* --- Editorial: serif tab rail over a rule, ruled stat band, paper chapter cards --- */
+html[data-design='editorial'] .ui-arena-tabs {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line-strong) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  gap: 24px !important;
+}
+html[data-design='editorial'] .ui-arena-tab {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1.5px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 8px 0 9px !important;
+  margin-bottom: -1px;
+  color: var(--text-2) !important;
+  font-family: var(--font-display);
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: .02em;
+}
+html[data-design='editorial'] .ui-arena-tab.is-on {
+  color: var(--text) !important;
+  border-bottom-color: var(--accent) !important;
+}
+html[data-design='editorial'] .ui-arena-subtab {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 4px 0 !important;
+  color: var(--text-3) !important;
+  font-family: var(--font-display);
+  font-size: 12px !important;
+  font-style: italic;
+}
+html[data-design='editorial'] .ui-arena-subtab.is-on {
+  color: var(--text) !important;
+  border-bottom: 1px solid var(--accent) !important;
+}
+html[data-design='editorial'] .ui-ministat {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line-strong) !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  padding: 9px 0 10px !important;
+}
+html[data-design='editorial'] .ui-ministat > div span:last-child {
+  font-size: 9px !important;
+  letter-spacing: .18em !important;
+  color: var(--text-3) !important;
+}
+html[data-design='editorial'] .ui-ministat > p {
+  font-family: var(--font-display);
+  font-size: 26px !important;
+  font-weight: 500 !important;
+  line-height: 1;
+  margin-top: 7px !important;
+  color: var(--text) !important;
+}
+html[data-design='editorial'] .ui-chapter {
+  border-radius: 0 !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+html[data-design='editorial'] .ui-chapter.is-open {
+  border-color: var(--line-strong) !important;
+  background: var(--surface-2) !important;
+}
+html[data-design='editorial'] .ui-node {
+  border-radius: 0 !important;
+  border: 1px solid var(--line-strong) !important;
+  background: transparent !important;
+  color: var(--text-2) !important;
+  box-shadow: none !important;
+}
+html[data-design='editorial'] .ui-node span {
+  font-family: var(--font-display);
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+html[data-design='editorial'] .ui-thread {
+  background: var(--line) !important;
+  width: 1px !important;
+}
+
+/* --- Aurora: glass tab capsules, glass stat cells, glass chapter cards --- */
+html[data-design='aurora'] .ui-arena-tabs {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 18px !important;
+  padding: 6px !important;
+  gap: 6px !important;
+}
+html[data-design='aurora'] .ui-arena-tab {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 13px !important;
+  padding: 9px 13px !important;
+  color: var(--text-3) !important;
+  font-size: 11.5px !important;
+}
+html[data-design='aurora'] .ui-arena-tab.is-on {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-line) !important;
+  color: var(--text) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07) !important;
+}
+html[data-design='aurora'] .ui-arena-subtab {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 11px !important;
+  color: var(--text-3) !important;
+  padding: 6px 11px !important;
+}
+html[data-design='aurora'] .ui-arena-subtab.is-on {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-line) !important;
+  color: var(--text) !important;
+}
+html[data-design='aurora'] .ui-ministat {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 16px !important;
+  padding: 12px !important;
+}
+html[data-design='aurora'] .ui-ministat > div span:last-child {
+  font-size: 9.5px !important;
+  letter-spacing: .12em !important;
+  color: var(--text-3) !important;
+}
+html[data-design='aurora'] .ui-ministat > p {
+  font-family: var(--font-display);
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  line-height: 1;
+  margin-top: 8px !important;
+  color: var(--text) !important;
+}
+html[data-design='aurora'] .ui-chapter {
+  border-radius: 18px !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface-2) !important;
+  box-shadow: none !important;
+}
+html[data-design='aurora'] .ui-chapter.is-open {
+  border-color: var(--accent-line) !important;
+  background: var(--surface-3) !important;
+}
+html[data-design='aurora'] .ui-node {
+  border: 1.5px solid var(--accent-line) !important;
+  background: transparent !important;
+  color: var(--accent-ink) !important;
+  box-shadow: none !important;
+}
+html[data-design='aurora'] .ui-thread {
+  background: var(--line) !important;
+  width: 1px !important;
+}
+
+/* Arena stat row: three cells across on phone, per design */
+html[data-design='cinematic'] .ui-arena .grid-cols-3:has(> .ui-ministat),
+html[data-design='editorial'] .ui-arena .grid-cols-3:has(> .ui-ministat) {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  align-items: start;
+}
+html[data-design='aurora'] .ui-arena .grid-cols-3:has(> .ui-ministat) {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+html[data-design='cinematic'] .ui-arena .grid-cols-3:has(> .ui-ministat) > .ui-ministat:nth-child(2),
+html[data-design='cinematic'] .ui-arena .grid-cols-3:has(> .ui-ministat) > .ui-ministat:nth-child(3) {
+  padding-left: 12px !important;
+}
+html[data-design='editorial'] .ui-arena .grid-cols-3:has(> .ui-ministat) > .ui-ministat {
+  padding-right: 10px !important;
+}
+
+/* ============ CHIPS + SELECTS (filter rows) ============ */
+html[data-design='cinematic'] .ui-chip,
+html[data-design='editorial'] .ui-chip,
+html[data-design='aurora'] .ui-chip {
+  box-shadow: none !important;
+}
+html[data-design='cinematic'] .ui-chips-label,
+html[data-design='editorial'] .ui-chips-label,
+html[data-design='aurora'] .ui-chips-label {
+  font-size: 9px !important;
+  letter-spacing: .18em !important;
+  color: var(--text-3) !important;
+}
+
+/* Cinematic: hairline chips, uppercase, square */
+html[data-design='cinematic'] .ui-chip {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
+  color: var(--text-2) !important;
+  font-size: 10px !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  padding: 6px 9px !important;
+}
+html[data-design='cinematic'] .ui-chip[aria-pressed='true'] {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-line) !important;
+  color: var(--accent-ink) !important;
+}
+html[data-design='cinematic'] .ui-chip-reorder {
+  color: var(--text-3) !important;
+  border-color: var(--line-strong) !important;
+}
+
+/* Editorial: serif chips on a rule */
+html[data-design='editorial'] .ui-chip {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--text-2) !important;
+  font-family: var(--font-display);
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  padding: 5px 9px !important;
+}
+html[data-design='editorial'] .ui-chip[aria-pressed='true'] {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-line) !important;
+  color: var(--text) !important;
+}
+html[data-design='editorial'] .ui-chip-reorder {
+  color: var(--text-2) !important;
+  border-color: var(--line) !important;
+}
+
+/* Aurora: glass chips */
+html[data-design='aurora'] .ui-chip {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 11px !important;
+  color: var(--text-2) !important;
+  font-size: 11.5px !important;
+  padding: 6px 11px !important;
+}
+html[data-design='aurora'] .ui-chip[aria-pressed='true'] {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-line) !important;
+  color: var(--text) !important;
+}
+html[data-design='aurora'] .ui-chip-reorder {
+  color: var(--accent-ink) !important;
+  border-color: var(--accent-line) !important;
+}
+
+/* Selects (all three drawn languages) */
+html[data-design='cinematic'] .ui-select {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
+  color: var(--text-2) !important;
+  font-size: 10.5px !important;
+  letter-spacing: .06em !important;
+  padding: 6px 8px !important;
+}
+html[data-design='editorial'] .ui-select {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--text-2) !important;
+  font-family: var(--font-display);
+  font-size: 12px !important;
+  padding: 5px 8px !important;
+}
+html[data-design='aurora'] .ui-select {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 11px !important;
+  color: var(--text-2) !important;
+  font-size: 11.5px !important;
+  padding: 6px 9px !important;
+}
+
+/* Arena tab rail: keep three labels on one line at 390px */
+html[data-design='cinematic'] .ui-arena-tabs { gap: 16px !important; }
+html[data-design='cinematic'] .ui-arena-tab { font-size: 10px !important; letter-spacing: .10em !important; }
+html[data-design='aurora'] .ui-ministat > div span:last-child {
+  white-space: nowrap;
+  font-size: 8.5px !important;
+  letter-spacing: .06em !important;
+}
