@@ -241,7 +241,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="settings-page space-y-6 animate-fadeIn pb-8">
+    <div className="settings-page ui-settings space-y-6 animate-fadeIn pb-8">
       <div className="flex items-start justify-between gap-4">
         <div><div className="flex items-center gap-3"><div><h1 className="page-title">Settings</h1><p className="page-sub">Batches, appearance, backups.</p></div></div></div>
       </div>

@@ -41,9 +41,9 @@ export default function SetupWizard() {
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
-      <div className="relative card-surface w-full max-w-md p-6 animate-fadeIn max-h-[90vh] overflow-y-auto">
+      <div className="relative card-surface ui-setup w-full max-w-md p-6 animate-fadeIn max-h-[90vh] overflow-y-auto">
         <div className="flex items-center gap-2.5 mb-1">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white grid place-items-center shadow-lg">
+          <div className="ui-setup-badge w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white grid place-items-center shadow-lg">
             <Sparkles size={17} />
           </div>
           <h2 className="text-lg font-bold text-gray-900 dark:text-white">Quick setup</h2>

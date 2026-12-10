@@ -2336,3 +2336,57 @@ html[data-design='aurora'] .ui-sync-modal input {
   border-radius: 2px !important;
 }
 html[data-design='aurora'] .ui-sync-modal input { border-radius: 12px !important; }
+
+/* --- confirm dialog + quick setup + settings rhythm per design --- */
+html[data-design='cinematic'] .confirm-card {
+  border-radius: 3px !important;
+  border-color: var(--line) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 30px 70px -40px rgba(0, 0, 0, .95) !important;
+}
+html[data-design='editorial'] .confirm-card { border-radius: 0 !important; }
+html[data-design='cinematic'] .confirm-icon,
+html[data-design='editorial'] .confirm-icon {
+  border-radius: 2px !important;
+  background: transparent !important;
+  border: 1px solid var(--bad-line, var(--line)) !important;
+  box-shadow: none !important;
+}
+html[data-design='cinematic'] .confirm-btn { border-radius: 2px !important; }
+html[data-design='editorial'] .confirm-btn { border-radius: 0 !important; }
+html[data-design='cinematic'] .confirm-btn-ghost { background: transparent !important; border: 1px solid var(--line) !important; color: var(--text-2) !important; }
+html[data-design='cinematic'] .confirm-btn-strong {
+  background: var(--bad) !important;
+  color: var(--surface) !important;
+  box-shadow: none !important;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: 12.5px !important;
+}
+html[data-design='cinematic'] .ui-setup,
+html[data-design='editorial'] .ui-setup {
+  border-radius: 3px !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+}
+html[data-design='editorial'] .ui-setup { border-radius: 0 !important; }
+html[data-design='cinematic'] .ui-setup-badge,
+html[data-design='editorial'] .ui-setup-badge {
+  background: transparent !important;
+  border: 1px solid var(--accent-line) !important;
+  color: var(--accent-ink) !important;
+  box-shadow: none !important;
+  border-radius: 2px !important;
+}
+html[data-design='cinematic'] .ui-setup [class*="bg-indigo-6"],
+html[data-design='editorial'] .ui-setup [class*="bg-indigo-6"],
+html[data-design='aurora'] .ui-setup [class*="bg-indigo-6"] {
+  background: var(--accent-ink) !important;
+  border-color: var(--accent-ink) !important;
+  color: var(--surface) !important;
+}
+html[data-design='cinematic'] .ui-setup [class*="rounded-full"],
+html[data-design='editorial'] .ui-setup [class*="rounded-full"] { border-radius: 2px !important; }
+html[data-design='aurora'] .ui-settings.space-y-6 > * + * { margin-top: 14px !important; }
+html[data-design='cinematic'] .ui-settings.space-y-6 > * + *,
+html[data-design='editorial'] .ui-settings.space-y-6 > * + * { margin-top: 16px !important; }
