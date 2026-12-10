@@ -139,8 +139,8 @@ export default function StatisticsPage() {
       </div>
 
       <div className="bg-white dark:bg-[#1a1c2b] rounded-2xl border border-gray-100 dark:border-white/5 p-5">
-        <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-          <Zap size={16} className="text-amber-500" />
+        <h3 className="text-[13px] font-semibold text-[var(--text)] mb-4 flex items-center gap-2">
+          <Zap size={15} className="text-[var(--text-3)]" />
           Lectures by Subject
         </h3>
         <div className="space-y-4">
@@ -168,8 +168,8 @@ export default function StatisticsPage() {
 
       {branches.length > 0 && (
         <div className="bg-white dark:bg-[#1a1c2b] rounded-2xl border border-gray-100 dark:border-white/5 p-5">
-          <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-            <TrendingUp size={16} className="text-emerald-500" />
+          <h3 className="text-[13px] font-semibold text-[var(--text)] mb-4 flex items-center gap-2">
+            <TrendingUp size={15} className="text-[var(--text-3)]" />
             {branches.some(b => b.name.includes('Chemistry')) ? 'Chemistry Branches' : 'Subject Branches'}
           </h3>
           <div className={`grid grid-cols-${Math.min(branches.length, 3)} gap-3`}>
@@ -197,8 +197,8 @@ export default function StatisticsPage() {
       )}
 
       <div className="bg-white dark:bg-[#1a1c2b] rounded-2xl border border-gray-100 dark:border-white/5 p-5">
-        <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-          <Clock size={16} className="text-purple-500" />
+        <h3 className="text-[13px] font-semibold text-[var(--text)] mb-4 flex items-center gap-2">
+          <Clock size={15} className="text-[var(--text-3)]" />
           Phase Distribution
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -219,8 +219,8 @@ export default function StatisticsPage() {
       </div>
 
       <div className="bg-white dark:bg-[#1a1c2b] rounded-2xl border border-gray-100 dark:border-white/5 p-5">
-        <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-          <CheckCircle2 size={16} className="text-blue-500" />
+        <h3 className="text-[13px] font-semibold text-[var(--text)] mb-4 flex items-center gap-2">
+          <CheckCircle2 size={15} className="text-[var(--text-3)]" />
           Faculty Overview
         </h3>
         <div className="space-y-3">

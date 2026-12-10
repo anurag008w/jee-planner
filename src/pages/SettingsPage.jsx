@@ -250,13 +250,13 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6 animate-fadeIn pb-8">
       <div className="flex items-start justify-between gap-4">
-        <div><div className="flex items-center gap-3"><div className="w-9 h-9 rounded-[10px] bg-[var(--surface-3)] text-[var(--text-2)] grid place-items-center"><Settings2 size={18}/></div><div><h1 className="page-title">Settings</h1><p className="page-sub">Everything for your schedule, appearance, backup and app updates.</p></div></div></div>
+        <div><div className="flex items-center gap-3"><div className="w-9 h-9 rounded-[10px] bg-[var(--surface-3)] text-[var(--text-2)] grid place-items-center"><Settings2 size={18}/></div><div><h1 className="page-title">Settings</h1><p className="page-sub">Batches, appearance, backups.</p></div></div></div>
       </div>
 
       <section className="card-surface p-5 md:p-6">
-        <SectionTitle icon={Layers} title="Batches & Profiles" subtitle="Manage your JEE batches, choose which batch opens by default, or add new batches." />
+        <SectionTitle icon={Layers} title="Batches & Profiles" subtitle="Pick the batch that opens by default." />
         <div className="mt-5 space-y-4">
-          <Row title="Active study batch" desc="Sabhi pages (Today, Calendar, Schedule, Subjects, Stats) par current active batch.">
+          <Row title="Active study batch">
             <div className="flex items-center gap-2 flex-wrap">
               <select
                 value={activeBatchId}
@@ -277,7 +277,7 @@ export default function SettingsPage() {
               </button>
             </div>
           </Row>
-          <Row title="Default startup batch" desc="App open ya reload hone par yeh batch automatically open hoga.">
+          <Row title="Default startup batch">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-gray-800 dark:text-gray-200">
                 {batches?.[defaultBatchId]?.name || 'JEE Master 2026'}

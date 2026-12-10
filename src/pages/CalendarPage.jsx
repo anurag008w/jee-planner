@@ -278,8 +278,8 @@ export default function CalendarPage() {
           ) : (
             <div className="card-surface ui-empty !py-6">
               <div className="ic"><Calendar size={18} /></div>
-              <p className="text-[12.5px] font-medium text-[var(--text-2)]">Pick a date</p>
-              <p className="text-[11px] mt-0.5">Details yahan dikhenge</p>
+              <p className="text-[12.5px] font-medium text-[var(--text-2)]">No day selected</p>
+              <p className="text-[11px] mt-0.5">Tap a date to see its lectures</p>
             </div>
           )}
         </div>
