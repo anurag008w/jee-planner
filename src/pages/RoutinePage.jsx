@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import useStore from '../store/useStore';
 import { getToday, formatDateFull, formatDateShort } from '../utils/helpers';
 import { buildTimeline, buildDayForLectures, formatTime12, ROUTINE_TYPES, logStatus, DEFAULT_SUNDAY_ROUTINE, ROUTINE_TIMES } from '../store/routine';
@@ -58,6 +58,9 @@ export default function RoutinePage() {
   const [editOpen, setEditOpen] = useState(false);
   const [openGroups, setOpenGroups] = useState({ morning: true, study: true, evening: false });
   const [lastDeleted, setLastDeleted] = useState(null);
+  // The "lectures moved to tomorrow" notice is a one-time toast per day: it
+  // shows once for five seconds, and the day keeps a quiet line about it.
+  const [showSpillToast, setShowSpillToast] = useState(false);
   const [editTarget, setEditTarget] = useState('weekday');
   const [showFullDay, setShowFullDay] = useState(false);
   const [extraReveals, setExtraReveals] = useState(0);
@@ -215,6 +218,21 @@ export default function RoutinePage() {
 
   // The editor shows the same clock times the day view does, so the shape of
   // the day stays visible while he edits it.
+  const spillCount = (dayRoutine && dayRoutine.spilledLectures) || 0;
+  useEffect(() => {
+    if (!spillCount) return undefined;
+    // Shown once, ever. Persisted, so a reload, a later visit or a new day
+    // never brings it back. The quiet line under the heading keeps the fact.
+    const key = 'jee-spill-notice-seen-v1';
+    try {
+      if (localStorage.getItem(key)) return undefined;
+      localStorage.setItem(key, '1');
+    } catch { /* private mode */ }
+    setShowSpillToast(true);
+    const timer = window.setTimeout(() => setShowSpillToast(false), 5000);
+    return () => window.clearTimeout(timer);
+  }, [spillCount]);
+
   const rowById = useMemo(() => {
     const map = {};
     (timeline || []).forEach((row) => { map[row.id] = row; });
@@ -320,17 +338,11 @@ export default function RoutinePage() {
               </button>
             )}
           </div>
-        ) : (dayRoutine.spilledLectures > 0 || timelineOverrun) ? (
-          <div className={`mb-3 rounded-xl border px-3 py-2.5 flex items-start gap-2 ${
-            dayRoutine.spilledLectures > 0
-              ? 'border-indigo-200 dark:border-indigo-500/25 bg-indigo-50 dark:bg-indigo-500/[.07]'
-              : 'border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/[.07]'
-          }`}>
-            <AlertTriangle size={14} className={`shrink-0 mt-0.5 ${dayRoutine.spilledLectures > 0 ? 'text-indigo-500' : 'text-amber-500'}`} />
-            <p className={`text-[11px] leading-relaxed ${dayRoutine.spilledLectures > 0 ? 'text-indigo-800 dark:text-indigo-300' : 'text-amber-800 dark:text-amber-300'}`}>
-              {dayRoutine.spilledLectures > 0
-                ? `Today has ${todayPlan.length} lectures at ${Math.round(dayRoutine.lectureMinutes || 120)} min. The day fits the first ${todayPlan.length - dayRoutine.spilledLectures} without running past midnight, so ${dayRoutine.spilledLectures === 1 ? 'the last one stays in your plan and moves' : `the last ${dayRoutine.spilledLectures} stay in your plan and move`} to tomorrow. Shorten the lecture length in Routine Settings to fit more in one day.`
-                : `${timeline.filter((b) => b.type === 'study').length} lectures at ${Math.round((dayRoutine.lectureMinutes || 120))} min is ${(Math.round(timeline.filter((b) => b.type === 'study').reduce((a, b) => a + b.minutes, 0) / 60 * 10) / 10)}h of lecture time, so the day runs past midnight. Shorten the lecture length or move the lecture start in Routine Settings.`}
+        ) : timelineOverrun ? (
+          <div className="mb-3 rounded-xl border border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/[.07] px-3 py-2.5 flex items-start gap-2">
+            <AlertTriangle size={14} className="text-amber-500 shrink-0 mt-0.5" />
+            <p className="text-[11px] text-amber-800 dark:text-amber-300 leading-relaxed">
+              {timeline.filter((b) => b.type === 'study').length} lectures at {Math.round((dayRoutine.lectureMinutes || 120))} min is {(Math.round(timeline.filter((b) => b.type === 'study').reduce((a, b) => a + b.minutes, 0) / 60 * 10) / 10)}h of lecture time, so the day runs past midnight. Shorten the lecture length or move the lecture start in Routine Settings.
             </p>
           </div>
         ) : rescueActive && !showFullDay && (
@@ -341,6 +353,19 @@ export default function RoutinePage() {
             <button onClick={() => setShowFullDay(true)} className="btn btn-secondary px-3 py-1.5 text-[11px] whitespace-nowrap">
               Show the full day
             </button>
+          </div>
+        )}
+        {spillCount > 0 && (
+          <p className="text-[10px] text-gray-400 dark:text-gray-500 -mt-1 mb-2">
+            {spillCount === 1 ? '1 lecture did not fit today' : `${spillCount} lectures did not fit today`} and moved to tomorrow. Shorten the lecture length in Routine Settings to fit more in one day.
+          </p>
+        )}
+        {showSpillToast && spillCount > 0 && (
+          <div className="mb-3 rounded-xl border border-indigo-200 dark:border-indigo-500/25 bg-indigo-50 dark:bg-indigo-500/[.07] px-3 py-2.5 flex items-start gap-2 animate-fadeIn">
+            <AlertTriangle size={14} className="text-indigo-500 shrink-0 mt-0.5" />
+            <p className="text-[11px] text-indigo-800 dark:text-indigo-300 leading-relaxed">
+              Today has {todayPlan.length} lectures at {Math.round(dayRoutine.lectureMinutes || 120)} min. The day fits {todayPlan.length - spillCount} without running past midnight, so {spillCount === 1 ? 'the last one moves' : `the last ${spillCount} move`} to tomorrow.
+            </p>
           </div>
         )}
         <div className="space-y-3">
