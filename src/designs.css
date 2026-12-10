@@ -960,3 +960,92 @@ html[data-design='editorial'] .td-complete .td-next-cleartag { letter-spacing: .
 }
 html[data-design='cinematic'] .td-next-when { display: none; }
 html[data-design='editorial'] .td-next-when { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+
+/* ═══ Aurora: the row is its own glass shape ══════════════════════════
+   In the mockup the row is the surface, not a card inside a card: a soft
+   glass pill with the subject orb as its anchor, the subject set above
+   the title and chapter and faculty stacked underneath. */
+html[data-design='aurora'] .ui-row {
+  margin: 5px 0 !important;
+  padding: 12px 14px !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .085) 0%, rgba(255, 255, 255, .035) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    0 8px 22px rgba(6, 8, 22, .35) !important;
+}
+html[data-design='aurora'] .ui-row[data-state='done'] {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, .02) 100%) !important;
+  border-color: rgba(255, 255, 255, .08) !important;
+}
+/* The colour bar is not part of this language; the orb carries the subject. */
+html[data-design='aurora'] .ui-row .ui-spine { display: none !important; }
+/* The orb is the anchor. */
+html[data-design='aurora'] .ui-row .check-dot {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid color-mix(in srgb, var(--tone) 55%, rgba(255, 255, 255, .25)) !important;
+  background: color-mix(in srgb, var(--tone) 16%, transparent) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 9%, transparent), inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+  color: color-mix(in srgb, var(--tone) 70%, #FFFFFF) !important;
+}
+html[data-design='aurora'] .ui-row .check-dot.is-done {
+  background: color-mix(in srgb, var(--ok) 82%, transparent) !important;
+  border-color: rgba(255, 255, 255, .38) !important;
+  box-shadow: 0 0 0 4px rgba(52, 199, 123, .16), inset 0 1px 0 rgba(255, 255, 255, .4) !important;
+  color: #06251A !important;
+}
+/* The subject sets above the title in letterspaced small caps. */
+html[data-design='aurora'] .ui-row-main > div:first-child > span:first-child {
+  font-size: 9px !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase;
+  font-weight: 700 !important;
+}
+html[data-design='aurora'] .ui-row .ui-row-title { font-size: 15.5px; font-weight: 650; letter-spacing: -.01em; margin-top: 3px; }
+html[data-design='aurora'] .ui-row .ui-row-sub { margin-top: 5px; color: rgba(255, 255, 255, .55); }
+/* The container behind the rows is a quiet tray, not a second card. */
+html[data-design='aurora'] .td-list, html[data-design='aurora'] .ui-detail > div > div {
+  background: none !important;
+  border-color: rgba(255, 255, 255, .07) !important;
+}
+
+/* The day's container stops being a card so the rows are the shapes. */
+html[data-design='aurora'] .card-surface:has(> .ui-detail .ui-row),
+html[data-design='aurora'] .card-surface:has(> .ui-row) {
+  background: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-design='aurora'] .day-head-main {
+  gap: 8px;
+  padding-left: 4px;
+}
+html[data-design='aurora'] .day-head-main > span:nth-child(2),
+html[data-design='aurora'] .day-head-main > span:nth-child(3) {
+  font-size: 9px !important;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .55) !important;
+}
+
+/* Row numerals, as the mockup sets them. */
+html[data-design='aurora'] .td-list,
+html[data-design='aurora'] .ui-detail > div > div,
+html[data-design='aurora'] .card-surface,
+html[data-design='aurora'] .td-panel { counter-reset: aurora-row; }
+html[data-design='aurora'] .ui-row { counter-increment: aurora-row; }
+html[data-design='aurora'] .ui-row::before {
+  content: counter(aurora-row, upper-roman);
+  flex: 0 0 16px;
+  width: 16px;
+  align-self: center;
+  text-align: left;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: rgba(255, 255, 255, .38);
+}
