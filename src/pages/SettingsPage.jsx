@@ -564,7 +564,7 @@ export default function SettingsPage() {
             <span className="theme-picker-name">Default</span>
             <select
               className="theme-picker-select"
-              value={designDefault || 'studio'}
+              value={designDefault || 'aurora'}
               onChange={(e) => setDesignDefault(e.target.value)}
               aria-label="Default design for every page"
             >

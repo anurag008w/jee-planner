@@ -508,7 +508,7 @@ const useStore = create(
 
         currentPage: 'today',
         theme: 'light',
-        designDefault: 'studio',
+        designDefault: 'aurora',
         toast: null,
         undoState: null,
         designByPage: {},

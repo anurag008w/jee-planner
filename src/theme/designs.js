@@ -25,5 +25,5 @@ export const PAGES = [
 export const resolveDesign = (designByPage, designDefault, page) => {
   const picked = designByPage && designByPage[page];
   if (picked && DESIGN_IDS.includes(picked)) return picked;
-  return DESIGN_IDS.includes(designDefault) ? designDefault : 'studio';
+  return DESIGN_IDS.includes(designDefault) ? designDefault : 'aurora';
 };

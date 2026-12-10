@@ -2590,3 +2590,27 @@ html[data-design='cinematic']:not(.dark) .td-next .td-next-meta { color: #4A3F35
 html.dark[data-design='cinematic'], html.dark[data-design='editorial'], html.dark[data-design='aurora'], html.dark[data-design='studio'] { --text-3: #A6AFC2 !important; }
 html.dark .ui-chip, html.dark .ui-chip-reorder, html.dark .ui-chip * { color: #A6AFC2 !important; }
 .dark { --text-3: #A6AFC2 !important; }
+
+/* Cinematic hero: display title with the amber rule, filled CTA in both modes,
+   secondary ink that does not read as disabled on a phone. */
+html[data-design='cinematic'] .td-next .td-next-title {
+  font-size: 40px !important;
+  line-height: .98 !important;
+  letter-spacing: -.04em !important;
+  text-transform: none !important;
+  font-family: var(--font-display) !important;
+  padding-bottom: 14px !important;
+  border-bottom: 2px solid var(--accent) !important;
+  margin-bottom: 12px !important;
+}
+html[data-design='cinematic'] .td-next .td-next-lecture { color: #C9CFDE !important; }
+html[data-design='cinematic'] .td-next .td-next-fac { color: #C9CFDE !important; }
+html[data-design='cinematic'].dark .td-next .td-next-open,
+html[data-design='cinematic'].dark .td-next-open {
+  background: linear-gradient(100deg, #FF8A3D, #E0472F) !important;
+  color: #120A06 !important;
+  -webkit-text-fill-color: currentColor !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  box-shadow: 0 18px 44px -18px rgba(255, 110, 60, .85), inset 0 1px 0 rgba(255, 255, 255, .45) !important;
+}
