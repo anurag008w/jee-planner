@@ -664,6 +664,28 @@ const useStore = create(
             blocks.splice(to, 0, moved);
             return { routineSunday: { ...cur, blocks } };
           }),
+        // Duplicate: a copy of the block right under the original.
+        duplicateRoutineBlock: (id) =>
+          set((s) => {
+            const blocks = [...(s.routine?.blocks || [])];
+            const idx = blocks.findIndex((b) => b.id === id);
+            if (idx < 0) return {};
+            const src = blocks[idx];
+            const copy = { ...src, id: `block-${Date.now()}`, label: `${src.label} (copy)`, pinned: undefined };
+            blocks.splice(idx + 1, 0, copy);
+            return { routine: { ...s.routine, blocks } };
+          }),
+        duplicateSundayBlock: (id) =>
+          set((s) => {
+            const cur = s.routineSunday || DEFAULT_SUNDAY_ROUTINE;
+            const blocks = [...(cur.blocks || [])];
+            const idx = blocks.findIndex((b) => b.id === id);
+            if (idx < 0) return {};
+            const src = blocks[idx];
+            const copy = { ...src, id: `block-${Date.now()}`, label: `${src.label} (copy)`, pinned: undefined };
+            blocks.splice(idx + 1, 0, copy);
+            return { routineSunday: { ...cur, blocks } };
+          }),
         // Undo for delete: put the exact block back where it was.
         restoreRoutineBlock: (block, index) =>
           set((s) => {

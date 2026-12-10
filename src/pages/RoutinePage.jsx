@@ -52,9 +52,9 @@ export default function RoutinePage() {
     routine, routineLog, schedule, settings, lectures, completions,
     batches, activeBatchId, adaptive, dayStartOverrides, routineSunday,
     setSelectedLecture, setPage,
-    setRoutineWakeTime, setRoutineTimes, updateRoutineBlock, addRoutineBlock, addPracticeBlock, removeRoutineBlock, moveRoutineBlock, moveRoutineBlockTo, restoreRoutineBlock,
+    setRoutineWakeTime, setRoutineTimes, updateRoutineBlock, addRoutineBlock, addPracticeBlock, removeRoutineBlock, moveRoutineBlock, moveRoutineBlockTo, duplicateRoutineBlock, restoreRoutineBlock,
     resetRoutine, cycleRoutineBlockStatus, startDayNow, clearDayStart,
-    setSundayWakeTime, updateSundayBlock, addSundayBlock, removeSundayBlock, moveSundayBlock, moveSundayBlockTo, restoreSundayBlock, resetSundayRoutine,
+    setSundayWakeTime, updateSundayBlock, addSundayBlock, removeSundayBlock, moveSundayBlock, moveSundayBlockTo, duplicateSundayBlock, restoreSundayBlock, resetSundayRoutine,
   } = useStore();
   const [editOpen, setEditOpen] = useState(false);
   const [openGroups, setOpenGroups] = useState({ morning: true, study: true, evening: false });
@@ -255,8 +255,8 @@ export default function RoutinePage() {
   }, [editingSunday, editRoutine, timeline]);
 
   const editActions = editingSunday
-    ? { setWake: setSundayWakeTime, setTimes: null, update: updateSundayBlock, add: addSundayBlock, remove: removeSundayBlock, move: moveSundayBlock, moveTo: moveSundayBlockTo, restore: restoreSundayBlock, reset: resetSundayRoutine }
-    : { setWake: setRoutineWakeTime, setTimes: setRoutineTimes, update: updateRoutineBlock, add: addRoutineBlock, remove: removeRoutineBlock, move: moveRoutineBlock, moveTo: moveRoutineBlockTo, restore: restoreRoutineBlock, reset: resetRoutine };
+    ? { setWake: setSundayWakeTime, setTimes: null, update: updateSundayBlock, add: addSundayBlock, remove: removeSundayBlock, move: moveSundayBlock, moveTo: moveSundayBlockTo, duplicate: duplicateSundayBlock, restore: restoreSundayBlock, reset: resetSundayRoutine }
+    : { setWake: setRoutineWakeTime, setTimes: setRoutineTimes, update: updateRoutineBlock, add: addRoutineBlock, remove: removeRoutineBlock, move: moveRoutineBlock, moveTo: moveRoutineBlockTo, duplicate: duplicateRoutineBlock, restore: restoreRoutineBlock, reset: resetRoutine };
 
   // Finger/mouse dragging: while the grip is held, the row under the finger
   // is the drop target and letting go moves the block there. Hit-testing is by
@@ -828,6 +828,12 @@ export default function RoutinePage() {
                   className="w-full text-left px-3 py-2.5 rounded-xl text-[12.5px] font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/5"
                 >
                   Add a block below
+                </button>
+                <button
+                  onClick={() => { editActions.duplicate(target.id); setMenuId(null); }}
+                  className="w-full text-left px-3 py-2.5 rounded-xl text-[12.5px] font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/5"
+                >
+                  Duplicate block
                 </button>
                 <button
                   onClick={() => {
