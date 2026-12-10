@@ -209,18 +209,18 @@ export default function StudyArenaPage() {
         </div>
       )}
 
-      <section className={`bg-gradient-to-br ${style.hero} rounded-2xl p-5 text-white shadow-lg`}>
+      <section className="card-surface p-5">
         <div className="flex items-center justify-between mb-3 gap-4">
-          <div>
-            <p className="text-white/70 text-[12px] font-semibold uppercase tracking-wider">Overall {subject}</p>
-            <p className="text-[11px] text-white/55 mt-0.5">Keep the sequence moving, one chapter at a time.</p>
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[.07em] text-[var(--text-3)]">Overall {subject}</p>
+            <p className="text-[11.5px] text-[var(--text-2)] mt-0.5">One chapter at a time.</p>
           </div>
-          <p className="text-2xl font-bold flex-shrink-0">{data.pct}%</p>
+          <p className="text-2xl font-bold text-[var(--text)] flex-shrink-0">{data.pct}%</p>
         </div>
-        <div className="w-full h-2 bg-white/15 rounded-full overflow-hidden">
-          <div className="h-full bg-white rounded-full transition-all duration-700" style={{ width: `${data.pct}%` }} />
+        <div className="w-full h-2 rounded-full overflow-hidden bg-[var(--surface-3)]">
+          <div className="h-full rounded-full transition-all duration-700" style={{ width: `${data.pct}%`, background: 'var(--accent)' }} />
         </div>
-        <p className="text-white/60 text-[11px] mt-2 text-right">{data.done} of {data.total} completed</p>
+        <p className="text-[11px] mt-2 text-right text-[var(--text-3)]">{data.done} of {data.total} completed</p>
       </section>
 
       {branchStats.length > 0 && (
