@@ -1927,3 +1927,17 @@ html[data-design='aurora'] [class*="dark:bg-purple-9"] {
   border: 1px solid var(--line) !important;
   color: var(--text-2) !important;
 }
+
+/* Aurora light: the glass primary button needs a solid body, and glass chips a border */
+html[data-design='aurora']:not(.dark) .btn-primary,
+html[data-design='aurora']:not(.dark) .td-next-open {
+  background: linear-gradient(100deg, #7C5CFF 0%, #9B6BFF 60%, #34E0C8 130%) !important;
+  border-color: transparent !important;
+  color: #080714 !important;
+  box-shadow: 0 10px 24px -14px rgba(124, 92, 255, .85) !important;
+}
+html[data-design='aurora']:not(.dark) .btn-secondary {
+  background: rgba(255, 255, 255, .55) !important;
+  border-color: rgba(40, 30, 90, .12) !important;
+  color: var(--text-2) !important;
+}
