@@ -85,6 +85,7 @@ export default function LectureCard({ lecture, compact = false, showDate = false
           <p className="ui-row-sub">
             <span style={{ color: tone }} className="font-semibold">{lecture.subject}</span>
             <span className="truncate">{lecture.chapterName}</span>
+            {lecture.facultyName && <span className="truncate ui-row-fac">{lecture.facultyName}</span>}
           </p>
         </div>
         {showDate && (

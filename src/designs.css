@@ -1165,3 +1165,72 @@ html[data-design='aurora'] .ui-row .ui-row-sub > span:nth-child(2) {
   color: rgba(255, 255, 255, .55);
 }
 html[data-design='aurora'] .ui-row::before { color: rgba(255, 255, 255, .46); }
+
+/* The faculty line the mockups carry. The compact row has always held it
+   back; the three drawn languages show it, Studio keeps its row as it is. */
+.ui-row-fac { display: none; }
+html[data-design='cinematic'] .ui-row-fac,
+html[data-design='editorial'] .ui-row-fac,
+html[data-design='aurora'] .ui-row-fac { display: inline; }
+html[data-design='cinematic'] .ui-row .ui-row-fac::before,
+html[data-design='editorial'] .ui-row .ui-row-fac::before { content: ' · '; }
+html[data-design='cinematic'] .ui-row .ui-row-fac { color: rgba(255, 255, 255, .42); font-size: 10.5px; }
+html[data-design='editorial'] .ui-row .ui-row-fac { color: rgba(243, 237, 225, .45); font-size: 10.5px; font-style: italic; }
+html[data-design='aurora'] .ui-row .ui-row-sub > span:nth-child(3) {
+  order: 2;
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 1px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, .42);
+}
+
+/* Calendar dots: the subject palette is Studio's. Each language marks the
+   same information in its own ink, and red still means overdue. */
+html[data-design='cinematic'] .cal-dot { background: rgba(255, 154, 60, .55) !important; box-shadow: none !important; }
+html[data-design='cinematic'] .cal-dot.is-backlog,
+html[data-design='cinematic'] .cal-dot.is-missed { background: var(--bad) !important; box-shadow: none !important; }
+html[data-design='editorial'] .cal-dot {
+  background: rgba(243, 237, 225, .40) !important;
+  width: 8px !important;
+  height: 2px !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html[data-design='editorial'] .cal-dot.is-backlog,
+html[data-design='editorial'] .cal-dot.is-missed { background: var(--accent) !important; box-shadow: none !important; }
+html[data-design='aurora'] .cal-dot { background: rgba(170, 160, 255, .62) !important; box-shadow: none !important; }
+html[data-design='aurora'] .cal-dot.is-backlog,
+html[data-design='aurora'] .cal-dot.is-missed { background: var(--bad) !important; box-shadow: none !important; }
+html[data-design='editorial'] .cal-dots { gap: 2px; }
+
+/* The app shell declares the dark palette again on its own wrapper, and
+   that is where the accent flips back to Studio's violet. Put each
+   language's accent back on that wrapper so var(--accent) stays theirs. */
+html[data-design='cinematic'] .dark {
+  --accent: #FF8A3D; --accent-ink: #FFB27A;
+  --accent-soft: rgba(255, 138, 61, .10); --accent-line: rgba(255, 138, 61, .34);
+}
+html[data-design='editorial'] .dark {
+  --accent: #C8A45E; --accent-ink: #D9BC82;
+  --accent-soft: rgba(200, 164, 94, .12); --accent-line: rgba(200, 164, 94, .38);
+}
+html[data-design='aurora'] .dark {
+  --accent: #8E7BFF; --accent-ink: #B9AEFF;
+  --accent-soft: rgba(124, 92, 255, .18); --accent-line: rgba(124, 92, 255, .45);
+}
+
+/* Keep "which subject" without the subject palette: the dots are ordered
+   the way the day is planned, so the ramp carries the identity in ink. */
+html[data-design='editorial'] .cal-dot:nth-child(1) { background: rgba(243, 237, 225, .62) !important; }
+html[data-design='editorial'] .cal-dot:nth-child(2) { background: rgba(200, 164, 94, .85) !important; }
+html[data-design='editorial'] .cal-dot:nth-child(3) { background: rgba(243, 237, 225, .30) !important; }
+html[data-design='cinematic'] .cal-dot:nth-child(1) { background: rgba(255, 154, 60, .85) !important; }
+html[data-design='cinematic'] .cal-dot:nth-child(2) { background: rgba(255, 154, 60, .55) !important; }
+html[data-design='cinematic'] .cal-dot:nth-child(3) { background: rgba(255, 154, 60, .32) !important; }
+html[data-design='aurora'] .cal-dot:nth-child(1) { background: rgba(190, 182, 255, .90) !important; }
+html[data-design='aurora'] .cal-dot:nth-child(2) { background: rgba(170, 160, 255, .62) !important; }
+html[data-design='aurora'] .cal-dot:nth-child(3) { background: rgba(150, 140, 240, .38) !important; }
