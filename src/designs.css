@@ -1854,3 +1854,46 @@ html[data-design='cinematic']:not(.dark) header.sticky.top-0 {
 html[data-design='cinematic'] .tabbar {
   background: linear-gradient(0deg, var(--bg-elev) 42%, color-mix(in srgb, var(--bg-elev) 92%, transparent) 100%) !important;
 }
+
+/* ============ STUDIO SURFACE SWEEP ============ */
+/* Every element still painted with the Studio dark panel colour takes the
+   drawn language's own surface, in both light and dark. */
+html[data-design='cinematic'] [class*="dark:bg-[#1a1c2b]"],
+html[data-design='editorial'] [class*="dark:bg-[#1a1c2b]"],
+html[data-design='aurora'] [class*="dark:bg-[#1a1c2b]"],
+html[data-design='cinematic'] [class*="dark:bg-[#1f2235]"],
+html[data-design='editorial'] [class*="dark:bg-[#1f2235]"],
+html[data-design='aurora'] [class*="dark:bg-[#1f2235]"] {
+  background-color: var(--surface) !important;
+}
+
+/* Sheets and dialogs in each language */
+html[data-design='cinematic'] .sheet-panel {
+  border-radius: 4px !important;
+  box-shadow: 0 30px 70px -40px rgba(0, 0, 0, .95) !important;
+}
+html[data-design='editorial'] .sheet-panel {
+  border-radius: 0 !important;
+  border-color: var(--line-strong) !important;
+  box-shadow: 0 30px 70px -40px rgba(0, 0, 0, .95) !important;
+}
+html[data-design='aurora'] .sheet-panel {
+  border-radius: 24px !important;
+}
+html[data-design='cinematic'] .sheet-panel .sheet-primary {
+  background: var(--accent) !important;
+  color: #120A06 !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+html[data-design='editorial'] .sheet-panel .sheet-primary {
+  background: var(--accent) !important;
+  color: #14110D !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html[data-design='aurora'] .sheet-panel .sheet-primary {
+  background: linear-gradient(100deg, var(--accent) 0%, #9B6BFF 60%, #34E0C8 130%) !important;
+  color: #080714 !important;
+  border-radius: 14px !important;
+}
