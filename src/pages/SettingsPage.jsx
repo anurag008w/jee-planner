@@ -488,7 +488,7 @@ export default function SettingsPage() {
       <section className="card-surface p-5 md:p-6"><SectionTitle icon={Sparkles} title="Phase planning" subtitle="Auto chapters by default; manual date windows when you need them."/><div className="flex justify-end mt-4"><button onClick={resetPhaseRanges} className="btn btn-secondary px-3 py-2 text-xs"><RefreshCw size={13}/> Reset to Auto</button></div><div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">{['Phase 1','Phase 2','Phase 3','Phase 4'].map(p=>{const cur=settings.phaseRanges?.[p]||{start:'',end:''};return <div key={p} className="p-3 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/[.03]"><div className="text-xs font-bold mb-2">{p}</div><div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2"><input type="date" value={cur.start} onChange={e=>updatePhase(p,'start',e.target.value,settings.phaseRanges,setPhaseRanges)} className="field text-xs"/><span className="text-[10px] text-gray-400">to</span><input type="date" value={cur.end} onChange={e=>updatePhase(p,'end',e.target.value,settings.phaseRanges,setPhaseRanges)} className="field text-xs"/></div></div>})}</div><p className="text-[10.5px] text-gray-400 mt-3">Daily caps remain Phase 1 = 2, Phase 2 = 3, Phase 3 = 4, Phase 4 = 5.</p></section>
 
       <section className="card-surface p-5 md:p-6"><SectionTitle icon={Palette} title="Appearance" subtitle="Quickly control the app surface without cluttering the sidebar."/><div className="mt-4"><ToggleRow title={theme==='dark'?'Dark mode':'Light mode'} desc="Theme is saved locally on this device." on={theme==='dark'} onClick={toggleTheme}/></div>
-        <div className="mt-4 pt-4 border-t border-gray-100 dark:border-white/5">
+        <div className="mt-5 pt-5 border-t border-gray-100 dark:border-white/5">
           <button
             onClick={() => setInfo(ICON_INFO)}
             className="flex items-center gap-1.5 text-xs font-semibold text-gray-700 dark:text-gray-200 hover:text-indigo-500 transition-colors"
@@ -496,24 +496,35 @@ export default function SettingsPage() {
             <Star size={13} className="text-indigo-500" /> App icon
             <Info size={12} className="text-gray-400" />
           </button>
-          <div className="mt-3 grid grid-cols-3 gap-3">
-            {APP_ICONS.map((icon) => (
-              <button
-                key={icon.id}
-                onClick={() => setAppIcon(icon.id)}
-                className={`flex flex-col items-center gap-1.5 rounded-2xl border p-3 transition-colors ${
-                  (appIcon || 'monogram') === icon.id
-                    ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20'
-                    : 'border-gray-200 dark:border-white/10 hover:border-indigo-300'
-                }`}
-              >
-                <img src={iconUrl(icon.id, 192)} alt={icon.label} className="w-14 h-14 rounded-2xl shadow-md shadow-black/20" />
-                <span className="text-[11px] font-semibold text-gray-700 dark:text-gray-200">{icon.label}</span>
-              </button>
-            ))}
+          <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {APP_ICONS.map((icon) => {
+              const on = (appIcon || 'monogram') === icon.id
+              return (
+                <button
+                  key={icon.id}
+                  onClick={() => setAppIcon(icon.id)}
+                  aria-pressed={on}
+                  className={`group relative flex flex-col items-center gap-2.5 rounded-2xl border p-4 transition-colors ${
+                    on
+                      ? 'border-indigo-400 bg-indigo-500/10 dark:border-indigo-400 dark:bg-indigo-500/[.14]'
+                      : 'border-gray-200 bg-gray-50/60 hover:border-indigo-300 dark:border-white/10 dark:bg-white/[.04] dark:hover:border-indigo-400/60'
+                  }`}
+                >
+                  {on && <CheckCircle2 size={14} className="absolute right-2.5 top-2.5 text-indigo-500 dark:text-indigo-300" />}
+                  <img
+                    src={iconUrl(icon.id, 512)}
+                    alt={icon.label}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-[72px] w-[72px] rounded-[20px] shadow-lg shadow-black/30 ring-1 ring-black/10 dark:ring-white/15"
+                  />
+                  <span className="text-[11.5px] font-semibold leading-none text-gray-700 dark:text-gray-100">{icon.label}</span>
+                </button>
+              )
+            })}
           </div>
         </div>
-        <div className="mt-4 pt-4 border-t border-gray-100 dark:border-white/5">
+        <div className="mt-5 pt-5 border-t border-gray-100 dark:border-white/5">
           <button
             onClick={() => setInfo(SPLASH_INFO)}
             className="flex items-center gap-1.5 text-xs font-semibold text-gray-700 dark:text-gray-200 hover:text-indigo-500 transition-colors"
@@ -521,21 +532,33 @@ export default function SettingsPage() {
             <Sparkles size={13} className="text-indigo-500" /> Splash screen
             <Info size={12} className="text-gray-400" />
           </button>
-          <div className="mt-3 grid grid-cols-3 gap-3">
-            {APP_SPLASHES.map((sp) => (
-              <button
-                key={sp.id}
-                onClick={() => setAppSplash(sp.id)}
-                className={`flex flex-col items-center gap-1.5 rounded-2xl border p-3 transition-colors ${
-                  (appSplash || 'crimson-moon') === sp.id
-                    ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20'
-                    : 'border-gray-200 dark:border-white/10 hover:border-indigo-300'
-                }`}
-              >
-                <span aria-hidden="true" className="w-14 h-[74px] rounded-[10px] border border-white/10" style={{ background: sp.swatch }} />
-                <span className="text-[11px] font-semibold text-gray-700 dark:text-gray-200">{sp.label}</span>
-              </button>
-            ))}
+          <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {APP_SPLASHES.map((sp) => {
+              const on = (appSplash || 'crimson-moon') === sp.id
+              return (
+                <button
+                  key={sp.id}
+                  onClick={() => setAppSplash(sp.id)}
+                  aria-pressed={on}
+                  className={`group relative flex flex-col items-center gap-2.5 rounded-2xl border p-4 transition-colors ${
+                    on
+                      ? 'border-indigo-400 bg-indigo-500/10 dark:border-indigo-400 dark:bg-indigo-500/[.14]'
+                      : 'border-gray-200 bg-gray-50/60 hover:border-indigo-300 dark:border-white/10 dark:bg-white/[.04] dark:hover:border-indigo-400/60'
+                  }`}
+                >
+                  {on && <CheckCircle2 size={14} className="absolute right-2.5 top-2.5 text-indigo-500 dark:text-indigo-300" />}
+                  <span
+                    aria-hidden="true"
+                    className="relative grid h-[124px] w-[76px] place-items-center overflow-hidden rounded-[12px] ring-1 ring-black/15 dark:ring-white/15"
+                    style={{ background: sp.swatch }}
+                  >
+                    <span className="grid h-8 w-8 place-items-center rounded-full border border-white/25 bg-white/5 text-[13px] font-black text-white/85 shadow-[0_0_18px_rgba(123,123,247,.45)]">R</span>
+                    <span className="absolute inset-x-0 bottom-2 text-center text-[7px] font-bold uppercase tracking-[.18em] text-white/55">RankUp</span>
+                  </span>
+                  <span className="text-[11.5px] font-semibold leading-none text-gray-700 dark:text-gray-100">{sp.label}</span>
+                </button>
+              )
+            })}
           </div>
           <p className="text-[10.5px] text-gray-400 mt-3">Shows the next time the app opens.</p>
         </div>
