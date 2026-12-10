@@ -508,6 +508,8 @@ const useStore = create(
 
         currentPage: 'today',
         theme: 'light',
+        designDefault: 'studio',
+        designByPage: {},
         searchOpen: false,
         selectedDate: null,
         selectedLecture: null,
@@ -766,6 +768,13 @@ const useStore = create(
         // UI & Navigation
         setPage: (page) => set({ currentPage: page, sidebarOpen: false }),
         toggleTheme: () => set((s) => ({ theme: s.theme === 'light' ? 'dark' : 'light' })),
+        setDesignDefault: (id) => set(() => ({ designDefault: id })),
+        setPageDesign: (page, id) => set((s) => {
+          const next = { ...(s.designByPage || {}) };
+          if (!id || id === 'default') delete next[page];
+          else next[page] = id;
+          return { designByPage: next };
+        }),
         setSearchOpen: (open) => set({ searchOpen: open }),
         setSelectedDate: (date) => set({ selectedDate: date }),
         setSelectedLecture: (lecture) => set({ selectedLecture: lecture }),
@@ -1503,6 +1512,8 @@ const useStore = create(
             activeBatchId: s.activeBatchId,
             defaultBatchId: s.defaultBatchId,
             theme: s.theme,
+            designDefault: s.designDefault,
+            designByPage: s.designByPage,
             completions: s.completions,
             settings: s.settings,
             extraLectureCounts: s.extraLectureCounts,
@@ -1616,6 +1627,8 @@ const useStore = create(
         activeBatchId: state.activeBatchId,
         defaultBatchId: state.defaultBatchId,
         theme: state.theme,
+        designDefault: state.designDefault,
+        designByPage: state.designByPage,
         currentPage: state.currentPage,
         sync: state.sync,
         routine: state.routine,

@@ -4,6 +4,7 @@ import './index.css'
 import './productionPolish.css'
 import './ui.css'
 import './mobile.css'
+import './designs.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(

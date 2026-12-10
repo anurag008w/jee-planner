@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import useStore from '../store/useStore';
+import { DESIGNS, PAGES } from '../theme/designs';
 import { APP_ICONS, iconUrl } from '../lib/appIcons';
 import { APP_SPLASHES } from '../lib/appSplashes';
 import InfoSheet from '../components/InfoSheet';
@@ -50,15 +51,7 @@ const ALL_INDIAN_HOLIDAYS = [
 ];
 
 export default function SettingsPage() {
-  const {
-    theme, toggleTheme, settings, appIcon, setAppIcon, appSplash, setAppSplash,
-    setPreviewDate, setStartDate, setAutoShift, setSundaysOff, setSaturdaysOff, setAdaptivePhases,
-    toggleOffDay, setPhaseRanges, resetPhaseRanges,
-    exportBackup, importBackup,
-    batches, activeBatchId, defaultBatchId,
-    setActiveBatch, setDefaultBatch, setBatchModalOpen,
-    adaptive, setAdaptive, setSetupDone,
-  } = useStore();
+  const { theme, toggleTheme, settings, appIcon, setAppIcon, appSplash, setAppSplash, setPreviewDate, setStartDate, setAutoShift, setSundaysOff, setSaturdaysOff, setAdaptivePhases, toggleOffDay, setPhaseRanges, resetPhaseRanges, exportBackup, importBackup, batches, activeBatchId, defaultBatchId, setActiveBatch, setDefaultBatch, setBatchModalOpen, adaptive, setAdaptive, setSetupDone, designDefault, designByPage, setDesignDefault, setPageDesign } = useStore();
 
   const [info, setInfo] = useState(null);
   const adaptiveCfg = { enabled: true, rescueDay: true, practiceAutoSize: true, honestPacing: true, timelineLearning: true, sundayRoutine: true, ...(adaptive || {}) };
@@ -561,6 +554,45 @@ export default function SettingsPage() {
             })}
           </div>
           <p className="text-[10.5px] text-gray-400 mt-3">Shows the next time the app opens.</p>
+        </div>
+      </section>
+
+      <section className="card-surface p-5 md:p-6" id="theme">
+        <SectionTitle icon={Palette} title="Theme" subtitle="Pick a design for each page. Anything left on Default follows the app default." />
+        <div className="mt-4">
+          <div className="theme-picker-row">
+            <span className="theme-picker-name">Default</span>
+            <select
+              className="theme-picker-select"
+              value={designDefault || 'studio'}
+              onChange={(e) => setDesignDefault(e.target.value)}
+              aria-label="Default design for every page"
+            >
+              {DESIGNS.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+            </select>
+          </div>
+          {PAGES.map((pg) => (
+            <div className="theme-picker-row" key={pg.id}>
+              <span className="theme-picker-name">{pg.name}</span>
+              <select
+                className="theme-picker-select"
+                value={(designByPage && designByPage[pg.id]) || 'default'}
+                onChange={(e) => setPageDesign(pg.id, e.target.value)}
+                aria-label={`Design for ${pg.name}`}
+              >
+                <option value="default">Default</option>
+                {DESIGNS.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+              </select>
+            </div>
+          ))}
+        </div>
+        <div className="theme-preview-grid">
+          {DESIGNS.map((d) => (
+            <div className="theme-preview" key={d.id}>
+              <b>{d.name}</b>
+              <span>{d.blurb}</span>
+            </div>
+          ))}
         </div>
       </section>
 

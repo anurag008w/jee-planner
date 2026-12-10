@@ -9,6 +9,7 @@ import SyncModal from './components/SyncModal';
 import BatchModal from './components/BatchModal';
 import SetupWizard from './components/SetupWizard';
 import { applyAppIcon } from './lib/appIcons';
+import { resolveDesign } from './theme/designs';
 import TodayPage from './pages/TodayPage';
 import RoutinePage from './pages/RoutinePage';
 import CalendarPage from './pages/CalendarPage';
@@ -18,6 +19,7 @@ import StudyArenaPage from './pages/StudyArenaPage';
 import ChapterProgressPage from './pages/ChapterProgressPage';
 import StatisticsPage from './pages/StatisticsPage';
 import SettingsPage from './pages/SettingsPage';
+import ClassicTodayPage from './legacy/TodayPageClassic';
 
 const pages = {
   today: TodayPage,
@@ -33,11 +35,18 @@ const pages = {
 };
 
 export default function App() {
-  const { theme, searchOpen, selectedLecture, sidebarOpen, currentPage, syncOpen, batchModalOpen, setupDone, appIcon } = useStore();
+  const { theme, searchOpen, selectedLecture, sidebarOpen, currentPage, syncOpen, batchModalOpen, setupDone, appIcon, designDefault, designByPage } = useStore();
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
   const promptedRef = useRef(false);
 
   useEffect(() => { document.documentElement.classList.toggle('dark', theme === 'dark'); }, [theme]);
+  // Design language is resolved per page: a page override wins, otherwise the default.
+  const design = resolveDesign(designByPage, designDefault, currentPage);
+  useEffect(() => {
+    document.documentElement.dataset.design = design;
+    // Classic carries its own stylesheet; only fetched when a page uses it.
+    if (design === 'classic') import('./classic.css');
+  }, [design]);
   useEffect(() => { applyAppIcon(appIcon); }, [appIcon]);
   useEffect(() => { useStore.getState().recompute(); }, []);
   useEffect(() => {
@@ -55,7 +64,7 @@ export default function App() {
     }
   }, []);
 
-  const PageComponent = pages[currentPage] || TodayPage;
+  const PageComponent = design === 'classic' && currentPage === 'today' ? ClassicTodayPage : pages[currentPage];
   const desktopOffset = desktopSidebarOpen ? 'lg:ml-[var(--sidebar-width)]' : 'lg:ml-0';
 
   return (

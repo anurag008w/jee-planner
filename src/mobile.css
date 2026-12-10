@@ -27,7 +27,7 @@
   }
   .ui-meta { font-size: 12px !important; gap: 7px !important; margin-top: 7px !important; line-height: 1.4; }
 
-  main h2,
+  main h2:not(.td-next-title):not(.sheet-title):not(.td-hello),
   main .ui-section-title {
     font-size: 15px !important;
     font-weight: 700 !important;
@@ -201,7 +201,7 @@
 @media (max-width: 767px) {
   /* tighter rows: the list should not take a screen and a half */
   .ui-row { padding-top: 11px !important; padding-bottom: 11px !important; }
-  .ui-row .ui-row-title { font-size: 14px !important; }
+  .ui-row .ui-row-title { font-size: 14px; }
   .ui-row-sub { font-size: 11.5px !important; }
   .td-list { gap: 4px; }
   .td-panel { padding: 13px 14px; }
