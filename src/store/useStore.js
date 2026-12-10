@@ -1678,7 +1678,10 @@ const useStore = create(
           // Lunch belongs to the morning now (his rule, 10 Dec), so a routine
           // built with an afternoon lunch is rebuilt once around the new day.
           if (!state.routineLunchMorning && state.routine && Array.isArray(state.routine.blocks)) {
-            state.routine = rebuildAroundLectures(state.routine);
+            // The saved routine still carried the old 6 AM template. He cannot
+            // wake before 8, and lunch sits before the lectures, so the day is
+            // rebuilt once around an 8 AM wake.
+            state.routine = { ...rebuildAroundLectures(state.routine), wakeTime: '08:00' };
             state.routineLunchMorning = true;
           }
           if (!state.batches) state.batches = {};

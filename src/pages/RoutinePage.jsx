@@ -305,11 +305,17 @@ export default function RoutinePage() {
               </button>
             )}
           </div>
-        ) : timelineOverrun ? (
-          <div className="mb-3 rounded-xl border border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/[.07] px-3 py-2.5 flex items-start gap-2">
-            <AlertTriangle size={14} className="text-amber-500 shrink-0 mt-0.5" />
-            <p className="text-[11px] text-amber-800 dark:text-amber-300 leading-relaxed">
-              {timeline.filter((b) => b.type === 'study').length} lectures at {Math.round((dayRoutine.lectureMinutes || 120))} min is {(Math.round(timeline.filter((b) => b.type === 'study').reduce((a, b) => a + b.minutes, 0) / 60 * 10) / 10)}h of lecture time, so the day runs past midnight. Shorten the lecture length or move the lecture start in Routine Settings.
+        ) : (dayRoutine.spilledLectures > 0 || timelineOverrun) ? (
+          <div className={`mb-3 rounded-xl border px-3 py-2.5 flex items-start gap-2 ${
+            dayRoutine.spilledLectures > 0
+              ? 'border-indigo-200 dark:border-indigo-500/25 bg-indigo-50 dark:bg-indigo-500/[.07]'
+              : 'border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/[.07]'
+          }`}>
+            <AlertTriangle size={14} className={`shrink-0 mt-0.5 ${dayRoutine.spilledLectures > 0 ? 'text-indigo-500' : 'text-amber-500'}`} />
+            <p className={`text-[11px] leading-relaxed ${dayRoutine.spilledLectures > 0 ? 'text-indigo-800 dark:text-indigo-300' : 'text-amber-800 dark:text-amber-300'}`}>
+              {dayRoutine.spilledLectures > 0
+                ? `Today has ${todayPlan.length} lectures at ${Math.round(dayRoutine.lectureMinutes || 120)} min. The day fits the first ${todayPlan.length - dayRoutine.spilledLectures} without running past midnight, so ${dayRoutine.spilledLectures === 1 ? 'the last one stays in your plan and moves' : `the last ${dayRoutine.spilledLectures} stay in your plan and move`} to tomorrow. Shorten the lecture length in Routine Settings to fit more in one day.`
+                : `${timeline.filter((b) => b.type === 'study').length} lectures at ${Math.round((dayRoutine.lectureMinutes || 120))} min is ${(Math.round(timeline.filter((b) => b.type === 'study').reduce((a, b) => a + b.minutes, 0) / 60 * 10) / 10)}h of lecture time, so the day runs past midnight. Shorten the lecture length or move the lecture start in Routine Settings.`}
             </p>
           </div>
         ) : rescueActive && !showFullDay && (
