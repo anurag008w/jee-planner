@@ -1049,3 +1049,81 @@ html[data-design='aurora'] .ui-row::before {
   letter-spacing: .1em;
   color: rgba(255, 255, 255, .38);
 }
+
+/* ═══ Calendar cells, drawn per language ═════════════════════════════
+   The shared grid is not the language: each of these sets the number,
+   the rules or fills, and what today and an off day look like. */
+html[data-design='cinematic'] .cal-grid { gap: 5px !important; }
+html[data-design='cinematic'] .cal-cell {
+  border: 1px solid rgba(255, 154, 60, .20) !important;
+  border-radius: 2px !important;
+  background: none !important;
+}
+html[data-design='cinematic'] .cal-cell.is-empty { border-color: transparent !important; background: none !important; }
+html[data-design='cinematic'] .cal-cell[data-today='true'] {
+  background: rgba(255, 138, 61, .13) !important;
+  border-color: rgba(255, 138, 61, .66) !important;
+}
+html[data-design='cinematic'] .cal-cell[data-off='true'] { background: none !important; }
+html[data-design='cinematic'] .cal-num { font-family: var(--font-display); font-size: 17px; letter-spacing: -.02em; }
+html[data-design='cinematic'] .cal-num.is-today { color: #FF9A3C; }
+html[data-design='cinematic'] .cal-num.is-off { color: rgba(255, 255, 255, .42); }
+html[data-design='cinematic'] .cal-off-label { font-size: 7.5px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .5); }
+
+html[data-design='editorial'] .cal-grid { gap: 0 !important; }
+html[data-design='editorial'] .cal-cell {
+  border: 0 !important;
+  border-bottom: 1px solid rgba(243, 237, 225, .16) !important;
+  border-radius: 0 !important;
+  background: none !important;
+}
+html[data-design='editorial'] .cal-cell.is-empty { border-bottom-color: transparent !important; }
+html[data-design='editorial'] .cal-cell[data-off='true'] { background: none !important; }
+html[data-design='editorial'] .cal-cell[data-today='true'] {
+  background: none !important;
+  box-shadow: inset 0 0 0 1px var(--accent) !important;
+}
+html[data-design='editorial'] .cal-num { font-family: var(--font-display); font-size: 18px; font-weight: 400; }
+html[data-design='editorial'] .cal-num.is-today { color: var(--accent); }
+html[data-design='editorial'] .cal-off-label { font-size: 7.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--text-3); }
+
+html[data-design='aurora'] .cal-grid { gap: 5px !important; }
+html[data-design='aurora'] .cal-cell {
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, .05) !important;
+  border: 1px solid rgba(255, 255, 255, .09) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+}
+html[data-design='aurora'] .cal-cell.is-empty { background: none !important; border-color: transparent !important; box-shadow: none !important; }
+html[data-design='aurora'] .cal-cell[data-off='true'] { background: rgba(255, 255, 255, .03) !important; }
+html[data-design='aurora'] .cal-cell[data-today='true'] {
+  background: linear-gradient(180deg, rgba(126, 114, 255, .30), rgba(126, 114, 255, .12)) !important;
+  border-color: rgba(160, 150, 255, .72) !important;
+  box-shadow: 0 6px 18px rgba(110, 100, 255, .30), inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+}
+html[data-design='aurora'] .cal-num { font-family: var(--font-display); font-size: 16px; }
+html[data-design='aurora'] .cal-num.is-today { color: #E4E0FF; }
+
+/* Today and selection are the language's, not Studio's violet pill.
+   The shared sheet still paints .cal-num.is-today as a filled badge and
+   .dark rings a selected cell in violet; on these three designs the cell
+   carries today, so the badge goes flat and the ring takes the accent. */
+html[data-design='cinematic'] .cal-num.is-today,
+html[data-design='editorial'] .cal-num.is-today,
+html[data-design='aurora'] .cal-num.is-today {
+  background: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+html[data-design='cinematic'] .cal-cell[data-selected='true'] {
+  background: rgba(255, 138, 61, .10) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 154, 60, .55) !important;
+}
+html[data-design='editorial'] .cal-cell[data-selected='true'] {
+  background: rgba(200, 164, 94, .09) !important;
+  box-shadow: inset 0 0 0 1px var(--accent) !important;
+}
+html[data-design='aurora'] .cal-cell[data-selected='true'] {
+  background: rgba(126, 114, 255, .16) !important;
+  box-shadow: inset 0 0 0 1px rgba(160, 150, 255, .55) !important;
+}
