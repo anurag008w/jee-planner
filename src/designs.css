@@ -402,14 +402,30 @@ html[data-design='cinematic'] .td-next-eyebrow {
   text-transform: uppercase;
   color: #FF8A3D;
 }
-html[data-design='cinematic'] .td-next-top,
 html[data-design='cinematic'] .td-next-subject,
 html[data-design='cinematic'] .td-next-late { display: none; }
-html[data-design='cinematic'] .td-next-title { order: 1; margin-top: 10px; }
-html[data-design='cinematic'] .td-next-meta { order: 2; color: rgba(255, 255, 255, .62); }
+/* The numeral row sits in the hero in every state, so Next up and Day
+   complete are the same height. */
+html[data-design='cinematic'] .td-next-top {
+  display: flex;
+  order: 1;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 10px;
+}
+html[data-design='cinematic'] .td-next-top .td-kicker,
+html[data-design='cinematic'] .td-next-top .td-next-lecture {
+  font-size: 8.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+html[data-design='cinematic'] .td-next-top .td-next-lecture { color: rgba(255, 255, 255, .52); margin-left: auto; }
+html[data-design='cinematic'] .td-next-title { order: 2; margin-top: 8px; }
+html[data-design='cinematic'] .td-next-meta { order: 3; color: rgba(255, 255, 255, .62); }
 html[data-design='cinematic'] .td-next-tag {
   display: inline-block;
-  order: 3;
+  order: 4;
   align-self: flex-start;
   margin-top: 14px;
   padding: 4px 10px;
@@ -932,3 +948,15 @@ html[data-design='aurora']:not(.dark) .ui-title, html[data-design='aurora']:not(
 .td-complete .td-next-cleartag { color: var(--ok); }
 .td-complete .td-next-actions { justify-content: flex-start; }
 html[data-design='editorial'] .td-complete .td-next-cleartag { letter-spacing: .16em; }
+
+/* The day-complete card says what tomorrow holds in the meta line, so the
+   date and count are there without adding a line that would change height. */
+.td-next-when {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 10.5px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+html[data-design='cinematic'] .td-next-when { display: none; }
+html[data-design='editorial'] .td-next-when { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }

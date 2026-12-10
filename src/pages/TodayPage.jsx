@@ -138,6 +138,7 @@ export default function TodayPage() {
               <h2 className="td-next-title">{tomorrowLectures[0].topic || tomorrowLectures[0].chapter}</h2>
               <p className="td-next-meta">
                 <span className="td-next-fac">{tomorrowLectures[0].facultyName}</span>
+                <span className="td-next-when">{tomorrow ? formatDateShort(tomorrow) : 'Tomorrow'} · {tomorrowLectures.length} lecture{tomorrowLectures.length > 1 ? 's' : ''}</span>
               </p>
             </>
           ) : (
