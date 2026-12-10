@@ -555,7 +555,7 @@ export default function RoutinePage() {
             type="time"
             value={editRoutine.wakeTime}
             onChange={(e) => editActions.setWake(e.target.value || '08:00')}
-            className="field text-xs !w-[108px] shrink-0"
+            className="field text-xs !w-[136px] shrink-0"
           />
         </div>
         {editActions.setTimes && (
@@ -573,7 +573,7 @@ export default function RoutinePage() {
                   type="time"
                   value={editRoutine[row.key] || ROUTINE_TIMES[row.key]}
                   onChange={(e) => e.target.value && editActions.setTimes({ [row.key]: e.target.value })}
-                  className="field text-xs !w-[108px] shrink-0"
+                  className="field text-xs !w-[136px] shrink-0"
                 />
               </div>
             ))}
