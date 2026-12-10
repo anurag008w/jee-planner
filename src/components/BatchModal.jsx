@@ -346,13 +346,13 @@ export default function BatchModal() {
       onClick={() => setBatchModalOpen(false)}
     >
       <div
-        className="w-full max-w-2xl bg-white dark:bg-[#1a1c2b] rounded-2xl shadow-2xl border border-[var(--color-border)] dark:border-[#2c2f40] flex flex-col max-h-[90vh] overflow-hidden animate-scaleIn"
+        className="ui-batch-modal w-full max-w-2xl bg-white dark:bg-[#1a1c2b] rounded-2xl shadow-2xl border border-[var(--color-border)] dark:border-[#2c2f40] flex flex-col max-h-[90vh] overflow-hidden animate-scaleIn"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-[var(--color-border)] dark:border-[#2c2f40] flex items-center justify-between gap-3 bg-gray-50/50 dark:bg-white/[.02]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white grid place-items-center shadow-lg shadow-indigo-500/20">
+            <div className="ui-batch-icon w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white grid place-items-center shadow-lg shadow-indigo-500/20">
               <Layers size={20} />
             </div>
             <div>
@@ -431,7 +431,7 @@ export default function BatchModal() {
                 return (
                   <div
                     key={batch.id}
-                    className={`p-4 rounded-xl border transition-all duration-200 ${
+                    className={`ui-batch-card p-4 rounded-xl border transition-all duration-200 ${
                       isActive
                         ? 'border-indigo-500 bg-indigo-50/40 dark:bg-indigo-900/15 shadow-sm ring-1 ring-indigo-500/20'
                         : 'border-gray-200 dark:border-white/10 bg-white dark:bg-[#1f2235] hover:border-gray-300 dark:hover:border-white/20'

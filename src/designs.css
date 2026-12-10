@@ -2212,3 +2212,68 @@ html[data-design='aurora'] .subj-ring {
   filter: none !important;
   box-shadow: none !important;
 }
+
+/* ============ BATCH MANAGER DIALOG ============ */
+html[data-design='cinematic'] .ui-batch-modal,
+html[data-design='editorial'] .ui-batch-modal {
+  border-radius: 3px !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 30px 70px -40px rgba(0, 0, 0, .95) !important;
+}
+html[data-design='aurora'] .ui-batch-modal {
+  border-radius: 24px !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+}
+html[data-design='cinematic'] .ui-batch-icon,
+html[data-design='editorial'] .ui-batch-icon,
+html[data-design='aurora'] .ui-batch-icon {
+  background: transparent !important;
+  border: 1px solid var(--accent-line) !important;
+  color: var(--accent-ink) !important;
+  box-shadow: none !important;
+  border-radius: 2px !important;
+}
+html[data-design='aurora'] .ui-batch-icon { border-radius: 12px !important; }
+html[data-design='cinematic'] .ui-batch-card {
+  border-radius: 2px !important;
+  border-color: var(--line) !important;
+  background: transparent !important;
+}
+html[data-design='editorial'] .ui-batch-card {
+  border-radius: 0 !important;
+  border-color: var(--line) !important;
+  background: transparent !important;
+}
+html[data-design='aurora'] .ui-batch-card {
+  border-radius: 16px !important;
+  border-color: var(--line) !important;
+  background: var(--surface-2) !important;
+}
+/* Studio accent text (blue/indigo/violet) becomes the design's accent ink */
+html[data-design='cinematic'] [class*="text-blue-"],
+html[data-design='cinematic'] [class*="text-indigo-"],
+html[data-design='cinematic'] [class*="text-violet-"],
+html[data-design='editorial'] [class*="text-blue-"],
+html[data-design='editorial'] [class*="text-indigo-"],
+html[data-design='editorial'] [class*="text-violet-"],
+html[data-design='aurora'] [class*="text-blue-"],
+html[data-design='aurora'] [class*="text-indigo-"],
+html[data-design='aurora'] [class*="text-violet-"] {
+  color: var(--accent-ink) !important;
+}
+/* Amber/green pill fills inside the batch dialog go neutral */
+html[data-design='cinematic'] .ui-batch-modal [class*="bg-amber-1"],
+html[data-design='cinematic'] .ui-batch-modal [class*="bg-emerald-1"],
+html[data-design='cinematic'] .ui-batch-modal [class*="bg-green-1"],
+html[data-design='editorial'] .ui-batch-modal [class*="bg-amber-1"],
+html[data-design='editorial'] .ui-batch-modal [class*="bg-emerald-1"],
+html[data-design='editorial'] .ui-batch-modal [class*="bg-green-1"],
+html[data-design='aurora'] .ui-batch-modal [class*="bg-amber-1"],
+html[data-design='aurora'] .ui-batch-modal [class*="bg-emerald-1"],
+html[data-design='aurora'] .ui-batch-modal [class*="bg-green-1"] {
+  background-color: transparent !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text-2) !important;
+}
