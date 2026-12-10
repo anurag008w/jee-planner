@@ -1866,3 +1866,47 @@ html:not(.dark) .check-dot { background: color-mix(in srgb, var(--tone, var(--ac
 .ms-head .ui-title { font-size: 24px; }
 .ms-search-row { margin-top: 10px; }
 .ms-search-row > div { height: 34px !important; border-radius: 11px !important; }
+
+/* ── Routine: the pace numbers are facts on the page, not four cards ──── */
+.routine-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px !important;
+  padding: 16px 2px 2px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+@media (min-width: 640px) { .routine-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.routine-facts .ui-metric { background: transparent !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+.routine-facts .ui-metric .k { font-family: var(--font-ui); font-size: 9.5px !important; font-weight: 700 !important; letter-spacing: .12em !important; color: var(--text-3) !important; }
+.routine-facts .ui-metric .v { font-family: var(--font-display) !important; font-size: 25px !important; font-weight: 600 !important; letter-spacing: -.035em !important; color: var(--text) !important; margin-top: 2px; }
+.routine-facts .ui-metric[data-tone="bad"] .v { color: var(--bad) !important; }
+.routine-facts .ui-metric .s { font-family: var(--font-ui); font-size: 11px !important; color: var(--text-3) !important; }
+
+/* Titles across the app carry the display face. */
+.ui-title { font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: -.035em; }
+.ui-hero h1, .ui-hero .ui-hero-title { font-family: var(--font-display); letter-spacing: -.035em; }
+.dark .card-surface { border-color: rgba(255, 255, 255, .05); }
+html:not(.dark) .card-surface { box-shadow: var(--sh-panel); }
+
+/* The check has to win the row in dark, not whisper. */
+.check-dot {
+  width: 36px;
+  height: 36px;
+  border-width: 2.5px;
+  border-color: color-mix(in srgb, var(--tone, var(--accent)) 72%, transparent);
+  background: color-mix(in srgb, var(--tone, var(--accent)) 20%, transparent);
+  color: var(--tone, var(--accent));
+}
+.check-dot:hover { background: color-mix(in srgb, var(--tone, var(--accent)) 32%, transparent); border-color: var(--tone, var(--accent)); }
+.check-dot.is-done { background: var(--ok); border-color: var(--ok); color: #FFFFFF; box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 18%, transparent); }
+
+/* Page titles and section cards carry the identity too. */
+.page-title { font-family: var(--font-display); font-size: 26px; font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
+.page-sub { font-family: var(--font-ui); font-size: 12px; color: var(--text-3); }
+.settings-page > .card-surface, .settings-page section.card-surface { border-radius: var(--r-panel) !important; }
+.settings-page h2, .settings-page h3 { font-family: var(--font-display); letter-spacing: -.02em; }
+.settings-page .pill { font-family: var(--font-ui); }

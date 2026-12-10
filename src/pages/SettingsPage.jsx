@@ -248,9 +248,9 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="space-y-6 animate-fadeIn pb-8">
+    <div className="settings-page space-y-6 animate-fadeIn pb-8">
       <div className="flex items-start justify-between gap-4">
-        <div><div className="flex items-center gap-3"><div className="w-9 h-9 rounded-[10px] bg-[var(--surface-3)] text-[var(--text-2)] grid place-items-center"><Settings2 size={18}/></div><div><h1 className="page-title">Settings</h1><p className="page-sub">Batches, appearance, backups.</p></div></div></div>
+        <div><div className="flex items-center gap-3"><div><h1 className="page-title">Settings</h1><p className="page-sub">Batches, appearance, backups.</p></div></div></div>
       </div>
 
       <section className="card-surface p-5 md:p-6">

@@ -321,7 +321,7 @@ export default function RoutinePage() {
         </div>
       </div>
 
-      <div className="ui-metrics animate-fadeIn">
+      <div className="ui-metrics routine-facts animate-fadeIn">
         <div className="ui-metric" data-tone={pace.backlog > 0 ? 'bad' : undefined}>
           <p className="k">Behind</p>
           <p className="v">{pace.backlog}</p>
