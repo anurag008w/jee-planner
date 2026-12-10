@@ -2646,3 +2646,4 @@ html[data-design='cinematic'].dark .td-next-open {
   white-space: normal !important;
   overflow-wrap: break-word;
 }
+html[data-design='aurora']:not(.dark) { --bad: #B02463; }
