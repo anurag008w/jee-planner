@@ -2554,8 +2554,8 @@ html[data-design='aurora']:not(.dark) [class*="text-[#C42A72]"],
 html[data-design='aurora']:not(.dark) .ui-row-chip-overdue { color: #B02C63 !important; }
 
 /* Dark mode: the bare light greys and the dimmest token were falling below 4.5:1 */
-html.dark main [class*="text-gray-400"],
-html.dark main [class*="text-gray-500"] { color: #A9B1C4 !important; }
+html.dark [class*="text-gray-400"],
+html.dark [class*="text-gray-500"] { color: #A9B1C4 !important; }
 html.dark[data-design] { --text-3: #97909F; }
 html.dark[data-design][data-design] { --text-3: #9AA3B8; }
 html.dark { --text-3: #9AA3B8 !important; }
@@ -2670,3 +2670,5 @@ html[data-design='cinematic']:not(.dark) .st-hero .td-pace-v {
 html[data-design='cinematic']:not(.dark) .st-hero .ui-metric .k {
   color: var(--accent-ink) !important;
 }
+html:not(.dark) { --ok: #1A5C49; }
+html[data-design][data-design]:not(.dark) { --ok: #1A5C49; }
