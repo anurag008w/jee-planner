@@ -1910,3 +1910,27 @@ html:not(.dark) .card-surface { box-shadow: var(--sh-panel); }
 .settings-page > .card-surface, .settings-page section.card-surface { border-radius: var(--r-panel) !important; }
 .settings-page h2, .settings-page h3 { font-family: var(--font-display); letter-spacing: -.02em; }
 .settings-page .pill { font-family: var(--font-ui); }
+
+/* ── Sheets and dialogs speak the same language as the pages ─────────── */
+.sheet-panel {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 40px 90px -44px rgba(0, 0, 0, .9), 0 2px 0 rgba(255, 255, 255, .04) inset !important;
+}
+.sheet-panel .sheet-title, .sheet-panel h2, .sheet-panel h3 {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -.032em;
+  color: var(--text);
+}
+.sheet-panel .sheet-primary {
+  background: linear-gradient(180deg, #8F8FF8 0%, #6E6EF2 100%);
+  color: #FFFFFF;
+  border: 0;
+  border-radius: 14px;
+  font-weight: 700;
+  box-shadow: 0 16px 32px -18px rgba(124, 124, 246, .9);
+}
+.sheet-panel .sheet-primary:hover { filter: brightness(1.05); }

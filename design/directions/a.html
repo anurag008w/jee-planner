@@ -1,0 +1,69 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:SG;src:url(sg.woff2) format('woff2');font-weight:300 700}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{width:390px;background:#07060A;color:#EDE9F2;font-family:SG,Helvetica,Arial,sans-serif;overflow:hidden}
+.grain{position:fixed;inset:0;opacity:.5;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:overlay}
+.wrap{position:relative;padding:0 0 26px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 0;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#6E667A}
+.hero{position:relative;margin:14px 14px 0;border-radius:4px;padding:26px 20px 22px;overflow:hidden;
+ background:radial-gradient(120% 100% at 78% 6%,rgba(255,138,61,.30) 0%,rgba(255,138,61,0) 58%),radial-gradient(90% 80% at 8% 100%,rgba(198,32,58,.35) 0%,rgba(198,32,58,0) 62%),linear-gradient(168deg,#1A1114 0%,#0B0810 64%,#07060A 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 40px 90px -50px rgba(255,110,60,.55)}
+.hero:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 120px 30px rgba(0,0,0,.75);pointer-events:none}
+.scene{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#FF8A3D}
+.hsub{margin-top:14px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#9A8FА8;color:#9A8FA8}
+h1{margin-top:8px;font-size:53px;line-height:.93;font-weight:600;letter-spacing:-.045em;text-shadow:0 24px 60px rgba(0,0,0,.85),0 0 60px rgba(255,138,61,.22)}
+.byline{margin-top:12px;font-size:11.5px;color:#A79EB4;letter-spacing:.02em}
+.tag{display:inline-block;margin-top:16px;padding:4px 10px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#FFB27A;border:1px solid rgba(255,138,61,.45);border-radius:2px;background:rgba(255,138,61,.07)}
+.cta{margin-top:22px;display:flex;align-items:center;justify-content:space-between;padding:15px 16px;border-radius:3px;
+ background:linear-gradient(100deg,#FF8A3D,#E0472F);color:#120A06;font-weight:700;font-size:14px;letter-spacing:.01em;
+ box-shadow:0 18px 44px -18px rgba(255,110,60,.85),inset 0 1px 0 rgba(255,255,255,.45)}
+.sec{margin:30px 20px 0}
+.sech{display:flex;justify-content:space-between;align-items:baseline;font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:#6E667A;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.10)}
+.credits{margin-top:2px}
+.cred{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:start;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.num{font-size:10px;color:#5B5468;letter-spacing:.1em;padding-top:3px}
+.subj{font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:#FF8A3D}
+.ctitle{margin-top:5px;font-size:19px;font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.cmeta{margin-top:5px;font-size:10.5px;color:#7C7488;letter-spacing:.02em}
+.dot{width:7px;height:7px;border-radius:50%;margin-top:6px;box-shadow:0 0 14px currentColor}
+.alarm{margin:34px 14px 0;padding:22px 20px;border-radius:4px;background:linear-gradient(120deg,rgba(198,32,58,.20),rgba(198,32,58,0) 70%);border:1px solid rgba(226,59,78,.35);box-shadow:0 30px 70px -50px rgba(226,59,78,.9)}
+.alarm .n{font-size:64px;font-weight:600;line-height:.9;letter-spacing:-.05em;color:#FF5468;text-shadow:0 0 44px rgba(255,84,104,.55)}
+.alarm .l{margin-top:8px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#B98F96}
+.alarm .s{margin-top:10px;font-size:10.5px;color:#7C7488;line-height:1.5}
+.pace{margin:22px 20px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:1px solid rgba(255,255,255,.10);padding-top:16px}
+.pcell{padding-right:10px;border-right:1px solid rgba(255,255,255,.07)}
+.pcell:last-child{border:0;padding-left:12px}
+.pk{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#6E667A}
+.pv{margin-top:7px;font-size:23px;font-weight:600;letter-spacing:-.035em}
+.ps{margin-top:3px;font-size:9.5px;color:#6E667A}
+</style></head><body>
+<div class="grain"></div>
+<div class="wrap">
+  <div class="top"><span>Scene 01</span><span>Thu 10 Dec 2026</span></div>
+  <div class="hero">
+    <div class="scene">Next up</div>
+    <div class="hsub">Mathematics · Determinants</div>
+    <h1>Introduction</h1>
+    <div class="byline">Sachin Jakhar Sir</div>
+    <div class="tag">Overdue · Lecture 1</div>
+    <div class="cta"><span>Open lecture</span><span>→</span></div>
+  </div>
+  <div class="sec">
+    <div class="sech"><span>Tonight</span><span>5 lectures · 0 done</span></div>
+    <div class="credits">
+      <div class="cred"><div class="num">01</div><div><div class="subj">Mathematics</div><div class="ctitle">Introduction</div><div class="cmeta">Determinants · Sachin Jakhar Sir</div></div><div class="dot" style="color:#D9A24A;background:#D9A24A"></div></div>
+      <div class="cred"><div class="num">02</div><div><div class="subj" style="color:#6E8BFF">Physics</div><div class="ctitle">Charge</div><div class="cmeta">Electrostatics · Saleem Ahmad Sir</div></div><div class="dot" style="color:#6E8BFF;background:#6E8BFF"></div></div>
+      <div class="cred"><div class="num">03</div><div><div class="subj" style="color:#57BFA2">Physical Chemistry</div><div class="ctitle">Binary Solution Concentration Terms</div><div class="cmeta">Solutions · Mohan Singh Sir</div></div><div class="dot" style="color:#57BFA2;background:#57BFA2"></div></div>
+    </div>
+  </div>
+  <div class="alarm">
+    <div class="n">326</div>
+    <div class="l">Overdue lectures</div>
+    <div class="s">77 missed days · 24 off days taken · 30.2 a day clears them by 06 Mar</div>
+  </div>
+  <div class="pace">
+    <div class="pcell"><div class="pk">Overall</div><div class="pv">0%</div><div class="ps">0 of 392</div></div>
+    <div class="pcell"><div class="pk">Needed</div><div class="pv">30.2</div><div class="ps">a day</div></div>
+    <div class="pcell"><div class="pk">Finish</div><div class="pv">06 Mar</div><div class="ps">13 study days</div></div>
+  </div>
+</div></body></html>

@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:SG;src:url(sg.woff2) format('woff2');font-weight:300 700}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{width:390px;color:#F2F3FF;font-family:SG,Helvetica,Arial,sans-serif;overflow:hidden;
+ background:
+  radial-gradient(90% 60% at 10% 0%,rgba(124,92,255,.55) 0%,rgba(124,92,255,0) 60%),
+  radial-gradient(80% 50% at 95% 12%,rgba(52,224,200,.42) 0%,rgba(52,224,200,0) 58%),
+  radial-gradient(90% 55% at 70% 92%,rgba(255,92,170,.38) 0%,rgba(255,92,170,0) 60%),
+  linear-gradient(170deg,#0B0A1A 0%,#0A0A18 55%,#080713 100%)}
+.wrap{padding:0 16px 26px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 2px 0;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,243,255,.55)}
+.glass{border-radius:24px;background:rgba(255,255,255,.07);backdrop-filter:blur(22px) saturate(140%);
+ border:1px solid rgba(255,255,255,.16);
+ box-shadow:0 30px 70px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.30)}
+.hero{margin-top:16px;padding:20px;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;width:220px;height:220px;right:-70px;top:-90px;border-radius:50%;
+ background:radial-gradient(circle,rgba(124,92,255,.85) 0%,rgba(124,92,255,0) 70%);filter:blur(6px)}
+.hk{position:relative;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:rgba(242,243,255,.62)}
+h1{position:relative;margin-top:12px;font-size:34px;line-height:1.02;font-weight:600;letter-spacing:-.035em;
+ background:linear-gradient(92deg,#FFFFFF 0%,#C9C4FF 60%,#8FE9DC 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hsub{position:relative;margin-top:10px;font-size:11.5px;color:rgba(242,243,255,.66)}
+.chip{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:5px 11px;border-radius:999px;
+ background:rgba(255,92,170,.16);border:1px solid rgba(255,92,170,.42);color:#FFC2E0;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.chip i{width:5px;height:5px;border-radius:50%;background:#FF5CAA;box-shadow:0 0 12px #FF5CAA}
+.cta{position:relative;margin-top:20px;display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-radius:16px;
+ background:linear-gradient(100deg,#7C5CFF 0%,#9B6BFF 45%,#34E0C8 130%);color:#080714;font-weight:700;font-size:14px;
+ box-shadow:0 22px 50px -22px rgba(124,92,255,.95),inset 0 1px 0 rgba(255,255,255,.5)}
+.sec{margin-top:22px}
+.sech{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 10px;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:rgba(242,243,255,.55)}
+.rows{display:flex;flex-direction:column;gap:9px}
+.row{display:grid;grid-template-columns:34px 1fr auto;gap:11px;align-items:center;padding:14px 15px;border-radius:18px;
+ background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.orb{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:10px;font-weight:700;color:#080714}
+.subj{font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,243,255,.58)}
+.rt{margin-top:4px;font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.rm{margin-top:4px;font-size:10px;color:rgba(242,243,255,.5)}
+.chev{color:rgba(242,243,255,.42);font-size:15px}
+.alarm{margin-top:22px;padding:20px;border-radius:24px;position:relative;overflow:hidden;
+ background:linear-gradient(120deg,rgba(255,92,170,.22),rgba(124,92,255,.16));border:1px solid rgba(255,140,200,.34);
+ box-shadow:0 30px 70px -46px rgba(255,92,170,.9),inset 0 1px 0 rgba(255,255,255,.28)}
+.an{font-size:56px;line-height:.92;font-weight:600;letter-spacing:-.05em;color:#FFD1E8;text-shadow:0 0 40px rgba(255,92,170,.7)}
+.al{margin-top:8px;font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,209,232,.8)}
+.as{margin-top:9px;font-size:10.5px;color:rgba(242,243,255,.62);line-height:1.5}
+.pace{margin-top:16px;padding:16px 18px;border-radius:20px;display:grid;grid-template-columns:1fr 1fr 1fr;
+ background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px)}
+.pc{padding-right:8px}
+.pc+.pc{padding-left:12px;border-left:1px solid rgba(255,255,255,.13)}
+.pk{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,243,255,.5)}
+.pv{margin-top:7px;font-size:21px;font-weight:600;letter-spacing:-.03em}
+.ps{margin-top:3px;font-size:9px;color:rgba(242,243,255,.45)}
+</style></head><body><div class="wrap">
+  <div class="top"><span>Good afternoon</span><span>0/5 done</span></div>
+  <div class="glass hero">
+    <div class="hk">Next up · Lecture 1</div>
+    <h1>Introduction</h1>
+    <div class="hsub">Mathematics · Determinants · Sachin Jakhar Sir</div>
+    <div class="chip"><i></i>Overdue</div>
+    <div class="cta"><span>Open lecture</span><span>→</span></div>
+  </div>
+  <div class="sec">
+    <div class="sech"><span>Today · 5 lectures</span><span>Thu 10 Dec</span></div>
+    <div class="rows">
+      <div class="row"><div class="orb" style="background:linear-gradient(160deg,#FFD9A0,#D9A24A)">M</div><div><div class="subj">Mathematics</div><div class="rt">Introduction</div><div class="rm">Determinants · Sachin Jakhar Sir</div></div><div class="chev">›</div></div>
+      <div class="row"><div class="orb" style="background:linear-gradient(160deg,#A9C2FF,#6E8BFF)">P</div><div><div class="subj">Physics</div><div class="rt">Charge</div><div class="rm">Electrostatics · Saleem Ahmad Sir</div></div><div class="chev">›</div></div>
+      <div class="row"><div class="orb" style="background:linear-gradient(160deg,#A7EEDC,#57BFA2)">C</div><div><div class="subj">Physical Chemistry</div><div class="rt">Binary Solution Concentration Terms</div><div class="rm">Solutions · Mohan Singh Sir</div></div><div class="chev">›</div></div>
+    </div>
+  </div>
+  <div class="alarm">
+    <div class="an">326</div>
+    <div class="al">Overdue lectures</div>
+    <div class="as">77 missed days · 24 off days taken · 30.2 a day clears them by 06 Mar</div>
+  </div>
+  <div class="pace">
+    <div class="pc"><div class="pk">Overall</div><div class="pv">0%</div><div class="ps">0 of 392</div></div>
+    <div class="pc"><div class="pk">Needed</div><div class="pv">30.2</div><div class="ps">a day</div></div>
+    <div class="pc"><div class="pk">Finish</div><div class="pv">06 Mar</div><div class="ps">13 study days</div></div>
+  </div>
+</div></body></html>

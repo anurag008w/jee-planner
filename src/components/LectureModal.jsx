@@ -25,7 +25,7 @@ export default function LectureModal() {
         role="dialog"
         aria-modal="true"
         aria-label={`${lecture.subject} — ${lecture.topic}`}
-        className="relative w-full max-w-lg bg-white dark:bg-[#1a1c2b] rounded-2xl shadow-2xl border border-gray-200 dark:border-white/10 overflow-hidden animate-scaleIn max-h-[85vh] flex flex-col"
+        className="sheet-panel relative w-full max-w-lg overflow-hidden animate-scaleIn max-h-[85vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div className={`px-6 py-5 border-b border-gray-100 dark:border-white/5 ${isCompleted ? 'bg-green-50/50 dark:bg-green-900/10' : ''}`}>
@@ -51,7 +51,7 @@ export default function LectureModal() {
               <X size={18} />
             </button>
           </div>
-          <h2 className={`text-lg font-bold mt-3 leading-snug ${isCompleted ? 'text-green-600 dark:text-green-400' : 'text-gray-900 dark:text-white'}`}>
+          <h2 className={`sheet-title mt-3 leading-snug ${isCompleted ? 'text-[var(--ok)]' : ''}`}>
             {lecture.topic}
           </h2>
         </div>
@@ -100,7 +100,7 @@ export default function LectureModal() {
             className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-semibold transition-all duration-200 ${
               isCompleted
                 ? 'bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-white/10'
-                : 'bg-green-600 text-white hover:bg-green-700 shadow-lg shadow-green-500/25'
+                : 'sheet-primary'
             }`}
           >
             {isCompleted ? (
