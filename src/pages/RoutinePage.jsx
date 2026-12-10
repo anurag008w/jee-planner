@@ -411,7 +411,7 @@ export default function RoutinePage() {
                 <div className="flex items-center gap-3 px-3 py-2.5">
                   <div className="w-[64px] shrink-0 text-right">
                     <p className="text-[11.5px] font-semibold tnum text-[var(--text)] leading-tight whitespace-nowrap">{formatTime12(block.start)}</p>
-                    <p className="text-[10px] tnum text-[var(--text-3)] leading-tight whitespace-nowrap">{formatTime12(block.end)}</p>
+                    <p className="text-[10px] tnum text-[var(--text-3)] leading-tight whitespace-nowrap">to {formatTime12(block.end)}</p>
                   </div>
                   <span
                     className="tl-node"
