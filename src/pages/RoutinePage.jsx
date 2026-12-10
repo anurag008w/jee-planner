@@ -124,7 +124,6 @@ export default function RoutinePage() {
   // A day that does not fit is not compressed and no lecture is shortened: it
   // runs to its real end and the header says so.
   const dayOverfull = plannedMinutes + startMin > 1440;
-  const dayCompressed = fitToDay && plannedMinutes > 1440 - startMin;
   const timeline = useMemo(
     () => buildTimeline(dayRoutine, dayStart || undefined, fitToDay && !dayOverfull),
     [dayRoutine, dayStart, fitToDay, dayOverfull]
@@ -493,11 +492,6 @@ export default function RoutinePage() {
           </button>
         )}
         <p className="text-[10.5px] text-gray-400 dark:text-gray-500 mt-3 px-1">Tap the circle to mark a block done, again for missed, once more to clear.</p>
-        {dayCompressed && !(rescueActive && !showFullDay) && (
-          <p className="text-[10.5px] text-indigo-400 dark:text-indigo-300 mt-1 px-1">
-            Late start: the day was compressed so everything fits before midnight. Free time dropped, breaks and meals shortened, study kept.
-          </p>
-        )}
       </div>
 
       {/* Learned start time: one-tap suggestion, his call */}
