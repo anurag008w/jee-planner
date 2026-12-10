@@ -71,7 +71,7 @@ export default function LectureModal() {
 
           <div className="flex items-center gap-3 pt-2">
             <span className="text-[12px] font-medium text-gray-500 dark:text-gray-400">Status:</span>
-            <span className={`text-[12px] font-semibold px-3 py-1 rounded-full ${
+            <span className={`ui-status text-[12px] font-semibold px-3 py-1 rounded-full ${
               isCompleted
                 ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300'
                 : status === 'in_progress'

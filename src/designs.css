@@ -1941,3 +1941,94 @@ html[data-design='aurora']:not(.dark) .btn-secondary {
   border-color: rgba(40, 30, 90, .12) !important;
   color: var(--text-2) !important;
 }
+
+/* Status pill in the lecture sheet */
+html[data-design='cinematic'] .ui-status,
+html[data-design='editorial'] .ui-status {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
+  color: var(--text-2) !important;
+  font-size: 10px !important;
+  letter-spacing: .10em !important;
+  text-transform: uppercase;
+  padding: 3px 7px !important;
+}
+html[data-design='editorial'] .ui-status { border-radius: 0 !important; font-family: var(--font-display); letter-spacing: .04em !important; font-size: 11.5px !important; text-transform: none; }
+html[data-design='aurora'] .ui-status {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text-2) !important;
+  font-size: 11px !important;
+  padding: 3px 9px !important;
+}
+
+/* ============ LIGHT-MODE CONTRAST FIXES ============ */
+/* The stats hero and its pace labels were painted white for a coloured card.
+   On the cream grounds they vanish, so they take the palette's own ink. */
+html[data-design='cinematic']:not(.dark) .st-hero .st-hero-pct,
+html[data-design='editorial']:not(.dark) .st-hero .st-hero-pct,
+html[data-design='aurora']:not(.dark) .st-hero .st-hero-pct {
+  color: var(--text) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-design='cinematic']:not(.dark) .st-hero .st-hero-pct span,
+html[data-design='editorial']:not(.dark) .st-hero .st-hero-pct span,
+html[data-design='aurora']:not(.dark) .st-hero .st-hero-pct span,
+html[data-design='cinematic']:not(.dark) .st-hero .td-pace-k,
+html[data-design='editorial']:not(.dark) .st-hero .td-pace-k,
+html[data-design='aurora']:not(.dark) .st-hero .td-pace-k {
+  color: var(--text-3) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+/* Metric labels carried the dark paper ink; in light they take the muted ink. */
+html[data-design='editorial']:not(.dark) .ui-metric .k {
+  color: var(--text-3) !important;
+}
+html[data-design='cinematic']:not(.dark) .ui-metric .k {
+  color: var(--accent-ink) !important;
+}
+/* Next-up meta line and any white-alpha caption on a light ground */
+html[data-design='cinematic']:not(.dark) .td-next-meta,
+html[data-design='cinematic']:not(.dark) .td-next-top .td-next-lecture,
+html[data-design='cinematic']:not(.dark) .cal-off-label {
+  color: var(--text-3) !important;
+}
+html[data-design='aurora']:not(.dark) .ui-row .ui-row-sub {
+  color: var(--text-3) !important;
+}
+
+/* Stats hero: line and numbers take the palette ink on a light ground */
+html[data-design='cinematic']:not(.dark) .st-hero .st-hero-line,
+html[data-design='editorial']:not(.dark) .st-hero .st-hero-line,
+html[data-design='aurora']:not(.dark) .st-hero .st-hero-line {
+  color: var(--text-2) !important;
+}
+html[data-design='cinematic']:not(.dark) .st-hero .st-hero-n,
+html[data-design='editorial']:not(.dark) .st-hero .st-hero-n,
+html[data-design='aurora']:not(.dark) .st-hero .st-hero-n {
+  color: var(--text) !important;
+}
+html[data-design='cinematic']:not(.dark) .st-hero-split,
+html[data-design='editorial']:not(.dark) .st-hero-split,
+html[data-design='aurora']:not(.dark) .st-hero-split {
+  border-top-color: var(--line) !important;
+}
+/* The pace numbers under the hero */
+html[data-design='cinematic']:not(.dark) .ui-metric .v,
+html[data-design='editorial']:not(.dark) .ui-metric .v,
+html[data-design='aurora']:not(.dark) .ui-metric .v {
+  color: var(--text) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+/* Section eyebrows that were tuned for a dark card */
+html[data-design='editorial']:not(.dark) .st-hero .td-pace-v,
+html[data-design='cinematic']:not(.dark) .st-hero .td-pace-v {
+  color: var(--text-2) !important;
+}
+html[data-design='cinematic']:not(.dark) .st-hero .td-kicker,
+html[data-design='editorial']:not(.dark) .st-hero .td-kicker,
+html[data-design='aurora']:not(.dark) .st-hero .td-kicker {
+  color: var(--text-3) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
