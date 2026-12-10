@@ -641,6 +641,16 @@ const useStore = create(
           set((s) => ({
             routine: { ...s.routine, blocks: (s.routine?.blocks || []).filter((b) => b.id !== id) },
           })),
+        // Reorder: move a block one place up or down in his own order.
+        moveRoutineBlock: (id, dir) =>
+          set((s) => {
+            const blocks = [...(s.routine?.blocks || [])];
+            const i = blocks.findIndex((b) => b.id === id);
+            const j = i + dir;
+            if (i < 0 || j < 0 || j >= blocks.length) return {};
+            [blocks[i], blocks[j]] = [blocks[j], blocks[i]];
+            return { routine: { ...s.routine, blocks } };
+          }),
         resetRoutine: () => set({ routine: DEFAULT_ROUTINE }),
         // Sunday template editing (same shape, separate state)
         setSundayWakeTime: (wakeTime) =>
@@ -669,6 +679,16 @@ const useStore = create(
           set((s) => {
             const cur = s.routineSunday || DEFAULT_SUNDAY_ROUTINE;
             return { routineSunday: { ...cur, blocks: (cur.blocks || []).filter((b) => b.id !== id) } };
+          }),
+        moveSundayBlock: (id, dir) =>
+          set((s) => {
+            const cur = s.routineSunday || DEFAULT_SUNDAY_ROUTINE;
+            const blocks = [...(cur.blocks || [])];
+            const i2 = blocks.findIndex((b) => b.id === id);
+            const j2 = i2 + dir;
+            if (i2 < 0 || j2 < 0 || j2 >= blocks.length) return {};
+            [blocks[i2], blocks[j2]] = [blocks[j2], blocks[i2]];
+            return { routineSunday: { ...cur, blocks } };
           }),
         resetSundayRoutine: () => set({ routineSunday: DEFAULT_SUNDAY_ROUTINE }),
         cycleRoutineBlockStatus: (date, blockId) =>

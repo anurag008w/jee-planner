@@ -7,7 +7,7 @@ import { analyzeBehavior, practiceMinutes, honestFinishDate, DEFAULT_ADAPTIVE } 
 import {
   Sunrise, BookOpen, Brain, UtensilsCrossed, Coffee, Sparkles, BedDouble, Zap,
   Check, X, Plus, Trash2, RotateCcw, Target, Flame, PenLine,
-  AlertTriangle, ChevronRight, Pencil, Gauge, Play, Lightbulb,
+  AlertTriangle, ChevronRight, ChevronUp, ChevronDown, Pencil, Gauge, Play, Lightbulb,
   GraduationCap, Briefcase,
 } from 'lucide-react';
 
@@ -51,9 +51,9 @@ export default function RoutinePage() {
     routine, routineLog, schedule, settings, lectures, completions,
     batches, activeBatchId, adaptive, dayStartOverrides, routineSunday,
     setSelectedLecture, setPage,
-    setRoutineWakeTime, setRoutineTimes, updateRoutineBlock, addRoutineBlock, addPracticeBlock, removeRoutineBlock,
+    setRoutineWakeTime, setRoutineTimes, updateRoutineBlock, addRoutineBlock, addPracticeBlock, removeRoutineBlock, moveRoutineBlock,
     resetRoutine, cycleRoutineBlockStatus, startDayNow, clearDayStart,
-    setSundayWakeTime, updateSundayBlock, addSundayBlock, removeSundayBlock, resetSundayRoutine,
+    setSundayWakeTime, updateSundayBlock, addSundayBlock, removeSundayBlock, moveSundayBlock, resetSundayRoutine,
   } = useStore();
   const [editOpen, setEditOpen] = useState(false);
   const [editTarget, setEditTarget] = useState('weekday');
@@ -221,8 +221,8 @@ export default function RoutinePage() {
     ? (routineSunday && routineSunday.blocks && routineSunday.blocks.length ? routineSunday : DEFAULT_SUNDAY_ROUTINE)
     : routine;
   const editActions = editingSunday
-    ? { setWake: setSundayWakeTime, setTimes: null, update: updateSundayBlock, add: addSundayBlock, remove: removeSundayBlock, reset: resetSundayRoutine }
-    : { setWake: setRoutineWakeTime, setTimes: setRoutineTimes, update: updateRoutineBlock, add: addRoutineBlock, remove: removeRoutineBlock, reset: resetRoutine };
+    ? { setWake: setSundayWakeTime, setTimes: null, update: updateSundayBlock, add: addSundayBlock, remove: removeSundayBlock, move: moveSundayBlock, reset: resetSundayRoutine }
+    : { setWake: setRoutineWakeTime, setTimes: setRoutineTimes, update: updateRoutineBlock, add: addRoutineBlock, remove: removeRoutineBlock, move: moveRoutineBlock, reset: resetRoutine };
 
   return (
     <div className="space-y-6 pb-4">
@@ -595,26 +595,49 @@ export default function RoutinePage() {
 
         {editOpen && (
           <div className="mt-4 space-y-2">
-            {editRoutine.blocks.map((b) => (
-              <div key={b.id} className="p-3 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/[.03] space-y-2">
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={b.label}
-                    onChange={(e) => editActions.update(b.id, { label: e.target.value })}
-                    className="field text-xs flex-1 min-w-0"
-                    aria-label="Block name"
-                  />
+            {editRoutine.blocks.map((b, i) => (
+              <div key={b.id} className="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[.03] p-3">
+                <div className="flex items-start gap-2">
+                  <div className="shrink-0 flex flex-col rounded-lg border border-gray-200 dark:border-white/10 overflow-hidden">
+                    <button
+                      onClick={() => editActions.move(b.id, -1)}
+                      disabled={i === 0}
+                      aria-label={`Move ${b.label} up`}
+                      className="w-7 h-6 grid place-items-center text-gray-500 dark:text-gray-400 disabled:opacity-25 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
+                    >
+                      <ChevronUp size={12} />
+                    </button>
+                    <button
+                      onClick={() => editActions.move(b.id, 1)}
+                      disabled={i === editRoutine.blocks.length - 1}
+                      aria-label={`Move ${b.label} down`}
+                      className="w-7 h-6 grid place-items-center text-gray-500 dark:text-gray-400 disabled:opacity-25 hover:bg-gray-50 dark:hover:bg-white/5 border-t border-gray-200 dark:border-white/10 transition-colors"
+                    >
+                      <ChevronDown size={12} />
+                    </button>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <input
+                      type="text"
+                      value={b.label}
+                      onChange={(e) => editActions.update(b.id, { label: e.target.value })}
+                      className="field text-[12.5px] font-semibold w-full"
+                      aria-label="Block name"
+                    />
+                    <p className="text-[10.5px] text-gray-400 mt-1">
+                      {TYPE_LABEL[b.type] || 'Custom'} · {b.minutes} min{b.pinned ? ` · starts ${b.pinned}` : ''}{b.type === 'study' && b.slot ? ` · slot ${b.slot}` : ''}
+                    </p>
+                  </div>
                   <button
                     onClick={() => editActions.remove(b.id)}
                     aria-label={`Delete ${b.label}`}
-                    className="shrink-0 w-8 h-8 rounded-lg border border-red-200 dark:border-red-500/30 text-red-500 flex items-center justify-center hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
+                    className="shrink-0 w-7 h-7 rounded-md text-gray-300 dark:text-gray-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 grid place-items-center transition-colors"
                   >
-                    <Trash2 size={13} />
+                    <Trash2 size={12} />
                   </button>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  <label className="text-[10px] text-gray-400">
+                <div className="grid grid-cols-2 gap-2 mt-2.5">
+                  <label className="text-[10px] font-medium text-gray-400">
                     Minutes
                     <input
                       type="number"
@@ -625,7 +648,7 @@ export default function RoutinePage() {
                       className="field text-xs mt-1 w-full"
                     />
                   </label>
-                  <label className="text-[10px] text-gray-400">
+                  <label className="text-[10px] font-medium text-gray-400">
                     Type
                     <select
                       value={b.type}
@@ -635,22 +658,29 @@ export default function RoutinePage() {
                       {ROUTINE_TYPES.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
                     </select>
                   </label>
-                  <label className="text-[10px] text-gray-400">
-                    Lecture slot
-                    <input
-                      type="number"
-                      min="0"
-                      value={b.slot || ''}
-                      placeholder="—"
-                      onChange={(e) => editActions.update(b.id, { slot: e.target.value ? Number(e.target.value) : undefined })}
-                      className="field text-xs mt-1 w-full"
-                    />
-                  </label>
-                  <label className="text-[10px] text-gray-400">
-                    Pin to time
+                  {b.type === 'study' && (
+                    <label className="text-[10px] font-medium text-gray-400">
+                      Lecture slot
+                      <input
+                        type="number"
+                        min="1"
+                        max="8"
+                        value={b.slot || ''}
+                        placeholder="1"
+                        onChange={(e) => editActions.update(b.id, { slot: e.target.value ? Number(e.target.value) : undefined })}
+                        className="field text-xs mt-1 w-full"
+                      />
+                    </label>
+                  )}
+                  <label className="text-[10px] font-medium text-gray-400">
+                    Starts at
                     <input
                       type="time"
                       value={b.pinned || ''}
+                      placeholder={(() => {
+                        const row = timeline.find((x) => x.id === b.id);
+                        return row ? formatTime12(row.start) : 'auto';
+                      })()}
                       onChange={(e) => editActions.update(b.id, { pinned: e.target.value || undefined })}
                       className="field text-xs mt-1 w-full"
                     />
