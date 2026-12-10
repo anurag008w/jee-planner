@@ -571,6 +571,8 @@ const useStore = create(
         routineClassRemoved: false,
         // One-time upgrade flag: the day rebuilt around the 12:00 library session
         routineAnchoredTwelve: false,
+        // One-time upgrade flag: lunch moved to the morning, before the lectures
+        routineLunchMorning: false,
         setAdaptive: (patch) =>
           set((s) => ({ adaptive: { ...DEFAULT_ADAPTIVE, ...(s.adaptive || {}), ...patch } })),
         setAppIcon: (id) => set({ appIcon: id }),
@@ -1548,6 +1550,7 @@ const useStore = create(
         setupDone: state.setupDone,
         dayStartOverrides: state.dayStartOverrides,
         routineAnchoredTwelve: state.routineAnchoredTwelve,
+        routineLunchMorning: state.routineLunchMorning,
       }),
       version: 11,
       migrate: (persisted) => {
@@ -1671,6 +1674,12 @@ const useStore = create(
           if (!state.routineAnchoredTwelve && state.routine && Array.isArray(state.routine.blocks)) {
             state.routine = rebuildAroundLectures(state.routine);
             state.routineAnchoredTwelve = true;
+          }
+          // Lunch belongs to the morning now (his rule, 10 Dec), so a routine
+          // built with an afternoon lunch is rebuilt once around the new day.
+          if (!state.routineLunchMorning && state.routine && Array.isArray(state.routine.blocks)) {
+            state.routine = rebuildAroundLectures(state.routine);
+            state.routineLunchMorning = true;
           }
           if (!state.batches) state.batches = {};
           if (!state.batches[DEFAULT_BATCH_ID]) {
