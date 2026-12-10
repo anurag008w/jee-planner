@@ -48,7 +48,7 @@ html[data-design='cinematic']:not(.dark) {
   --line-strong: rgba(26, 17, 14, .22);
   --text: #1A110E;
   --text-2: #5C4B44;
-  --text-3: #8B7770;
+  --text-3: #75635C;
   --accent: #C2471F;
   --accent-ink: #A33A17;
   --accent-soft: rgba(194, 71, 31, .10);
@@ -165,7 +165,7 @@ html[data-design='editorial']:not(.dark) {
   --line-strong: rgba(23, 19, 15, .40);
   --text: #17130F;
   --text-2: #5C5040;
-  --text-3: #857663;
+  --text-3: #71685A;
   --accent: #8A6A22;
   --accent-ink: #6E5418;
   --bad: #A33F1C;
@@ -265,7 +265,7 @@ html[data-design='aurora']:not(.dark) {
   --line-strong: rgba(60, 50, 120, .24);
   --text: #14122B;
   --text-2: #4A4670;
-  --text-3: #6E6A96;
+  --text-3: #5E5A86;
   --accent: #5A44E0;
   --accent-ink: #4632C4;
   --accent-soft: rgba(90, 68, 224, .12);
@@ -2058,4 +2058,150 @@ html[data-design='aurora']:not(.dark) .td-next .td-next-lecture {
 html[data-design='cinematic']:not(.dark) .td-next .td-next-fac,
 html[data-design='editorial']:not(.dark) .td-next .td-next-fac {
   color: var(--text-2) !important;
+}
+
+/* ============ LIGHT GROUNDS: INK NORMALISATION ============ */
+/* Row faculty lines were painted with the dark paper ink at 45%. */
+html[data-design='cinematic']:not(.dark) .ui-row-fac,
+html[data-design='editorial']:not(.dark) .ui-row-fac,
+html[data-design='aurora']:not(.dark) .ui-row-fac,
+html[data-design='cinematic']:not(.dark) .ui-row-faculty,
+html[data-design='editorial']:not(.dark) .ui-row-faculty,
+html[data-design='aurora']:not(.dark) .ui-row-faculty {
+  color: var(--text-3) !important;
+}
+/* Subject labels carry the subject tone inline; on cream that tone is too
+   light, so the label takes the ink and the rail and dot keep the colour. */
+html[data-design='cinematic']:not(.dark) .ui-row-sub > span[style],
+html[data-design='editorial']:not(.dark) .ui-row-sub > span[style],
+html[data-design='aurora']:not(.dark) .ui-row-sub > span[style],
+html[data-design='cinematic']:not(.dark) .ui-row-main > span[style],
+html[data-design='editorial']:not(.dark) .ui-row-main > span[style],
+html[data-design='aurora']:not(.dark) .ui-row-main > span[style] {
+  color: var(--text) !important;
+}
+/* Studio greys and indigo text on a light ground become palette ink. */
+html[data-design='cinematic']:not(.dark) [class*="text-gray-4"],
+html[data-design='cinematic']:not(.dark) [class*="text-gray-5"],
+html[data-design='editorial']:not(.dark) [class*="text-gray-4"],
+html[data-design='editorial']:not(.dark) [class*="text-gray-5"],
+html[data-design='aurora']:not(.dark) [class*="text-gray-4"],
+html[data-design='aurora']:not(.dark) [class*="text-gray-5"] {
+  color: var(--text-3) !important;
+}
+html[data-design='cinematic']:not(.dark) [class*="text-indigo-"],
+html[data-design='cinematic']:not(.dark) [class*="text-blue-"],
+html[data-design='cinematic']:not(.dark) [class*="text-violet-"],
+html[data-design='cinematic']:not(.dark) [class*="text-purple-"],
+html[data-design='editorial']:not(.dark) [class*="text-indigo-"],
+html[data-design='editorial']:not(.dark) [class*="text-blue-"],
+html[data-design='editorial']:not(.dark) [class*="text-violet-"],
+html[data-design='editorial']:not(.dark) [class*="text-purple-"],
+html[data-design='aurora']:not(.dark) [class*="text-indigo-"],
+html[data-design='aurora']:not(.dark) [class*="text-blue-"],
+html[data-design='aurora']:not(.dark) [class*="text-violet-"],
+html[data-design='aurora']:not(.dark) [class*="text-purple-"] {
+  color: var(--accent-ink) !important;
+}
+/* Positive/green text needs a darker body on paper. */
+html[data-design='cinematic']:not(.dark) [class*="text-emerald-"],
+html[data-design='cinematic']:not(.dark) [class*="text-green-"],
+html[data-design='editorial']:not(.dark) [class*="text-emerald-"],
+html[data-design='editorial']:not(.dark) [class*="text-green-"],
+html[data-design='aurora']:not(.dark) [class*="text-emerald-"],
+html[data-design='aurora']:not(.dark) [class*="text-green-"] {
+  color: var(--ok-ink, #1D6B55) !important;
+}
+
+/* Subject tones readable as text on light grounds (they are also rails/dots) */
+html[data-design='cinematic']:not(.dark),
+html[data-design='editorial']:not(.dark),
+html[data-design='aurora']:not(.dark) {
+  --subj-physics: #33509E;
+  --subj-math: #8A5A10;
+  --subj-chem: #10614C;
+  --subj-organic: #5B3E9E;
+  --subj-inorganic: #1F6076;
+}
+/* Subject label inside a row (stacked row variant) */
+html[data-design='cinematic']:not(.dark) .ui-row-main span[style],
+html[data-design='editorial']:not(.dark) .ui-row-main span[style],
+html[data-design='aurora']:not(.dark) .ui-row-main span[style] {
+  color: var(--text) !important;
+}
+
+/* Light grounds: accent-ink and status tones that were hardcoded for dark */
+html[data-design='cinematic']:not(.dark),
+html[data-design='editorial']:not(.dark),
+html[data-design='aurora']:not(.dark) {
+  --ok: #1F6B55;
+  --ok-soft: rgba(31, 107, 85, .12);
+}
+html[data-design='cinematic']:not(.dark) .cal-num.is-off,
+html[data-design='editorial']:not(.dark) .cal-num.is-off,
+html[data-design='aurora']:not(.dark) .cal-num.is-off {
+  color: var(--text-3) !important;
+  opacity: 1 !important;
+}
+html[data-design='cinematic']:not(.dark) .cal-num.is-today,
+html[data-design='editorial']:not(.dark) .cal-num.is-today,
+html[data-design='aurora']:not(.dark) .cal-num.is-today {
+  color: var(--accent-ink) !important;
+}
+html[data-design='cinematic']:not(.dark) .td-next-tag,
+html[data-design='cinematic']:not(.dark) .td-next-eyebrow,
+html[data-design='cinematic']:not(.dark) .pt-cine,
+html[data-design='editorial']:not(.dark) .td-next-tag,
+html[data-design='editorial']:not(.dark) .td-next-eyebrow,
+html[data-design='editorial']:not(.dark) .pt-cine,
+html[data-design='aurora']:not(.dark) .td-next-tag,
+html[data-design='aurora']:not(.dark) .td-next-eyebrow,
+html[data-design='aurora']:not(.dark) .pt-cine {
+  color: var(--accent-ink) !important;
+}
+/* Aurora light: the row sub-line and day-head count were white-alpha */
+html[data-design='aurora']:not(.dark) .ui-row .ui-row-sub,
+html[data-design='aurora']:not(.dark) .ui-row .ui-row-sub span,
+html[data-design='aurora']:not(.dark) .day-head-main > span:nth-child(3) {
+  color: var(--text-3) !important;
+}
+html[data-design='aurora']:not(.dark) .ui-row .ui-row-sub > span[style] {
+  color: var(--text) !important;
+}
+html[data-design='aurora']:not(.dark) .day-head-main > span:first-child {
+  color: var(--text) !important;
+}
+html[data-design='aurora']:not(.dark) .day-head-main > span:nth-child(n+2) {
+  color: var(--text-3) !important;
+}
+/* Next-up card lines on a light ground, all three drawn designs */
+html[data-design='cinematic']:not(.dark) .td-next .td-next-fac,
+html[data-design='editorial']:not(.dark) .td-next .td-next-fac,
+html[data-design='aurora']:not(.dark) .td-next .td-next-fac {
+  color: var(--text-2) !important;
+}
+html[data-design='cinematic']:not(.dark) .td-next .td-next-subject,
+html[data-design='editorial']:not(.dark) .td-next .td-next-subject,
+html[data-design='aurora']:not(.dark) .td-next .td-next-subject {
+  color: var(--text) !important;
+}
+html[data-design='cinematic']:not(.dark) .td-next .td-next-late,
+html[data-design='editorial']:not(.dark) .td-next .td-next-late,
+html[data-design='aurora']:not(.dark) .td-next .td-next-late {
+  color: var(--bad) !important;
+}
+/* Cyan/sky/teal class chips (the "11th" tag) take the badge treatment too */
+html[data-design='cinematic'] [class*="bg-cyan-1"],
+html[data-design='cinematic'] [class*="bg-sky-1"],
+html[data-design='cinematic'] [class*="bg-teal-1"],
+html[data-design='editorial'] [class*="bg-cyan-1"],
+html[data-design='editorial'] [class*="bg-sky-1"],
+html[data-design='editorial'] [class*="bg-teal-1"],
+html[data-design='aurora'] [class*="bg-cyan-1"],
+html[data-design='aurora'] [class*="bg-sky-1"],
+html[data-design='aurora'] [class*="bg-teal-1"] {
+  background-color: transparent !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text-2) !important;
+  box-shadow: none !important;
 }
