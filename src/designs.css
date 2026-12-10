@@ -2647,3 +2647,26 @@ html[data-design='cinematic'].dark .td-next-open {
   overflow-wrap: break-word;
 }
 html[data-design='aurora']:not(.dark) { --bad: #B02463; }
+
+/* Cinematic light: the stats hero is cream, so its ink is the palette's dark ink.
+   (The dark-hero ink block above was measured against a stale reading.) */
+html[data-design='cinematic']:not(.dark) .st-hero .st-hero-pct,
+html[data-design='cinematic']:not(.dark) .st-hero .st-hero-n {
+  color: var(--text) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-design='cinematic']:not(.dark) .st-hero .st-hero-pct span,
+html[data-design='cinematic']:not(.dark) .st-hero .td-pace-k,
+html[data-design='cinematic']:not(.dark) .st-hero .st-hero-line,
+html[data-design='cinematic']:not(.dark) .st-hero .st-hero-stand,
+html[data-design='cinematic']:not(.dark) .st-hero .st-hero-stand-n {
+  color: var(--text-3) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-design='cinematic']:not(.dark) .st-hero .td-pace-v {
+  color: var(--text) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-design='cinematic']:not(.dark) .st-hero .ui-metric .k {
+  color: var(--accent-ink) !important;
+}
