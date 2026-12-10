@@ -100,14 +100,14 @@ export default function LectureCard({ lecture, compact = false, showDate = false
   return (
     <div
       className={`ui-row items-start !px-3.5 !py-3 ${isCompleted ? 'opacity-90' : ''}`}
-      style={{ '--tone': isCompleted ? 'var(--ok)' : isBacklog ? 'var(--bad)' : tone }}
+      style={{ '--tone': isCompleted ? 'var(--ok)' : tone }}
       data-state={isCompleted ? 'done' : undefined}
       onClick={() => setSelectedLecture(lecture)}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedLecture(lecture); } }}
     >
-      {showTimeline && <span className="ui-spine" style={{ background: isCompleted ? 'var(--ok)' : isBacklog ? 'var(--bad)' : tone, color: isCompleted ? 'var(--ok)' : isBacklog ? 'var(--bad)' : tone }} />}
+      {showTimeline && <span className="ui-spine" style={{ background: isCompleted ? 'var(--ok)' : tone, color: isCompleted ? 'var(--ok)' : tone }} />}
       <div className="pt-[3px]">
         <CheckDot done={isCompleted} onClick={() => toggleComplete(lecture.id)} label={isCompleted ? 'Mark incomplete' : 'Mark complete'} />
       </div>
@@ -117,7 +117,7 @@ export default function LectureCard({ lecture, compact = false, showDate = false
             <span className="w-1.5 h-1.5 rounded-full" style={{ background: tone }} />
             {lecture.chemistryBranch || lecture.subject}
           </span>
-          {isBacklog && <span className="pill !h-[17px] !text-[9px] !bg-[var(--bad-soft)] !text-[var(--bad)]">Backlog</span>}
+          {isBacklog && <span className="pill !h-[17px] !text-[9px] backlog-chip">Overdue</span>}
           {isOneShot && <span className="pill !h-[17px] !text-[9px]">One shot</span>}
         </div>
         <p className="ui-row-title mt-0.5">{lecture.topic}</p>

@@ -43,105 +43,89 @@ export default function TodayPage() {
   const isPreviewing = settings.previewDate && settings.previewDate !== getToday();
   const backlogInToday = todayPlan.filter((l) => l.isBacklog).length;
 
-  return (
-    <div className="space-y-5 pb-4">
-      <div className="ui-head ui-hero animate-fadeIn">
-        <div className="min-w-0">
-          <h1 className="ui-title flex items-center gap-2">
-            <GreetingIcon size={22} className="ui-hero-icon shrink-0" />
-            <span className="truncate">{getGreeting()}</span>
-          </h1>
-          <div className="ui-meta">
-            <span>{formatDateFull(today)}</span>
-            <span className="w-1 h-1 rounded-full bg-[var(--text-3)]" />
-            <span>{currentPhase}</span>
-            {isOffDay && (
-              <span className="pill !bg-[var(--warn-soft)] !text-[var(--warn)]">
-                {isSunday ? 'Sunday off' : 'Off day'}
-              </span>
-            )}
-            {isPreviewing && (
-              <span className="pill !bg-[var(--warn-soft)] !text-[var(--warn)]">Preview · {formatDateShort(getToday())}</span>
-            )}
-          </div>
-        </div>
-        {todayPlan.length > 0 && (
-          <div className="hero-ring-row flex items-center gap-3 shrink-0">
-            <div className="text-right hidden sm:block">
-              <p className="text-[10.5px] text-[var(--text-3)] tnum leading-none">{todayCompleted}/{todayPlan.length} done</p>
-            </div>
-            <p className="hero-done sm:hidden text-[12px] font-semibold text-[var(--text-2)] tnum leading-none">
-              {todayCompleted}<span className="text-[var(--text-3)] font-medium">/{todayPlan.length} done</span>
-            </p>
-            <span className="relative grid place-items-center">
-            <svg viewBox="0 0 36 36" className="w-12 h-12 -rotate-90 ui-ring">
-              <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--surface-3)" strokeWidth="3" />
-              <circle
-                cx="18" cy="18" r="15.5" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round"
-                strokeDasharray={`${2 * Math.PI * 15.5}`}
-                strokeDashoffset={`${2 * Math.PI * 15.5 * (1 - todayPercent / 100)}`}
-                className="transition-all duration-500"
-              />
-            </svg>
-              <span className="hero-ring-pct tnum">{todayPercent}%</span>
-            </span>
-          </div>
-        )}
-        {todayPlan.length > 0 && (
-          <div className="ui-hero-bar">
-            <div className="ui-hero-track">
-              <div className="ui-hero-fill" style={{ width: `${todayPercent}%` }} />
-            </div>
-          </div>
-        )}
-      </div>
+  const nextLecture = todayPlan.find((l) => (completions[l.id] || 'not_started') !== 'completed') || null;
+  const daysLeft = schedule.estimatedEndDate
+    ? Math.max(1, Math.round((new Date(schedule.estimatedEndDate) - new Date(today)) / 86400000))
+    : 0;
+  const paceNeeded = daysLeft ? (remaining / daysLeft).toFixed(1) : null;
 
-      <div className="ui-metrics animate-fadeIn">
-        <div className="ui-metric">
-          <p className="k">Today</p>
-          <p className="v">{isOffDay ? 'Off' : todayPlan.length ? `${todayPlan.length}` : '—'}</p>
-          <p className="s">{isOffDay ? (isSunday ? 'Sunday' : 'Holiday') : todayPlan.length ? `lecture${todayPlan.length > 1 ? 's' : ''} planned` : 'nothing planned'}</p>
+  return (
+    <div className="td-page animate-fadeIn">
+      <header className="td-greet">
+        <div className="min-w-0">
+          <h1 className="td-hello">
+            <GreetingIcon size={18} className="td-hello-icon" />
+            {getGreeting()}
+          </h1>
+          <p className="td-sub">
+            {formatDateFull(today)}
+            <span className="td-dot" />
+            {currentPhase}
+            {isOffDay && <span className="td-tag">{isSunday ? 'Sunday off' : 'Off day'}</span>}
+            {isPreviewing && <span className="td-tag">Preview · {formatDateShort(getToday())}</span>}
+          </p>
         </div>
-        <div className="ui-metric" data-tone={overallPercent > 0 ? 'ok' : undefined}>
-          <p className="k">Overall</p>
-          <p className="v">{overallPercent}%</p>
-          <p className="s tnum">{totalCompleted}/{totalLectures} lectures</p>
-        </div>
-        <div className="ui-metric" data-tone={backlog.length > 0 ? 'bad' : undefined}>
-          <p className="k">Backlog</p>
-          <p className="v">{backlog.length}</p>
-          <p className="s">{schedule.missedDates?.length || 0} missed day{(schedule.missedDates?.length || 0) === 1 ? '' : 's'}</p>
-        </div>
-        <div className="ui-metric">
-          <p className="k">Finish by</p>
-          <p className="v">{schedule.estimatedEndDate ? formatDateShort(schedule.estimatedEndDate) : '—'}</p>
-          <p className="s">at current pace</p>
-        </div>
-      </div>
+        {todayPlan.length > 0 && (
+          <div className="td-today-count">
+            <span className="tnum td-today-num">{todayCompleted}<span>/{todayPlan.length}</span></span>
+            <span className="td-today-label">done today</span>
+          </div>
+        )}
+      </header>
+
+      {!isOffDay && nextLecture && (
+        <section className="td-next" style={{ '--tone': getSubjectColor(nextLecture.subject).hex || 'var(--accent)' }}>
+          <div className="td-next-top">
+            <span className="td-kicker">Next up</span>
+            <span className="td-next-lecture tnum">Lec {nextLecture.lectureNumber}</span>
+          </div>
+          <p className="td-next-subject">
+            <span className="td-next-subjdot" />
+            {nextLecture.subject}
+            {nextLecture.chapter && <span className="td-next-branch">{nextLecture.chapter}</span>}
+          </p>
+          <h2 className="td-next-title">{nextLecture.topic || nextLecture.chapter}</h2>
+          <p className="td-next-meta">
+            {nextLecture.facultyName}
+            {nextLecture.isBacklog && <span className="td-next-late">backlog</span>}
+          </p>
+          <div className="td-next-actions">
+            <button onClick={() => useStore.getState().setSelectedLecture(nextLecture)} className="td-next-open">
+              Open lecture
+              <ChevronRight size={15} />
+            </button>
+            <button
+              onClick={() => useStore.getState().toggleComplete(nextLecture.id)}
+              className="td-next-done"
+              aria-label={`Mark ${nextLecture.chapter} as done`}
+            >
+              <CheckCircle2 size={18} />
+            </button>
+          </div>
+        </section>
+      )}
 
       {isOffDay && (
-        <div className="card-surface p-4 animate-fadeIn">
-          <div className="flex items-center gap-2 mb-3">
-            <PartyPopper size={15} className="text-[var(--warn)]" />
-            <h3 className="text-[13.5px] font-semibold text-[var(--text)]">{isSunday ? 'Sunday off' : 'Off day'}</h3>
-            <span className="text-[11.5px] text-[var(--text-3)] ml-auto">Backlog clear karna ho toh</span>
+        <section className="td-panel">
+          <div className="td-panel-head">
+            <h2 className="td-panel-title">{isSunday ? 'Sunday off' : 'Off day'}</h2>
+            <span className="td-panel-meta">Backlog clear karna ho toh</span>
           </div>
           <OffDayCatchUp date={today} compact />
-        </div>
+        </section>
       )}
 
       {!isOffDay && todayPlan.length > 0 && (
-        <section className="animate-fadeIn">
-          <div className="flex items-center gap-2 mb-2.5">
-            <h2 className="text-[13.5px] font-semibold text-[var(--text)]">Today</h2>
-            <span className="pill tnum">{todayPlan.length} lectures</span>
-            {backlogInToday > 0 && <span className="pill !bg-[var(--bad-soft)] !text-[var(--bad)] tnum">{backlogInToday} backlog</span>}
-            <button onClick={() => setPage('routine')} className="ml-auto inline-flex items-center gap-1 text-[11.5px] font-semibold text-[var(--text-3)] hover:text-[var(--accent)] transition-colors">
+        <section className="td-panel">
+          <div className="td-panel-head">
+            <h2 className="td-panel-title">Today</h2>
+            <span className="td-panel-meta tnum">{todayPlan.length} lectures{backlogInToday > 0 ? ` · ${backlogInToday} backlog` : ''}</span>
+            <button onClick={() => setPage('routine')} className="td-panel-link">
               Day plan
               <ChevronRight size={12} />
             </button>
           </div>
-          <div className="space-y-2">
+          <div className="td-list">
             {todayPlan.map((lecture) => (
               <LectureCard key={lecture.id} lecture={lecture} showTimeline onAdjust={(l) => setAdjustLecture(l)} />
             ))}
@@ -150,78 +134,85 @@ export default function TodayPage() {
       )}
 
       {!isOffDay && todayPlan.length === 0 && (
-        <div className="card-surface ui-empty animate-fadeIn">
-          <div className="ic"><CheckCircle2 size={20} /></div>
-          <p className="text-[13.5px] font-semibold text-[var(--text)]">Nothing scheduled today</p>
-          <p className="text-[12px] mt-1">
-            {backlog.length > 0 ? `${backlog.length} backlog lectures pending` : 'Plan ke hisaab se on-track'}
-          </p>
-        </div>
+        <section className="td-panel td-panel-empty">
+          <CheckCircle2 size={18} className="td-empty-ic" />
+          <p className="td-empty-title">Nothing scheduled today</p>
+          <p className="td-empty-body">{backlog.length > 0 ? `${backlog.length} backlog lectures pending` : 'Plan ke hisaab se on-track'}</p>
+        </section>
       )}
 
       {backlog.length > 0 && (
-        <div className="card-surface overflow-hidden animate-fadeIn">
-          <button
-            onClick={() => setBacklogOpen((o) => !o)}
-            aria-expanded={backlogOpen}
-            className="w-full flex items-center gap-2.5 px-3.5 h-12 text-left hover:bg-[var(--surface-2)] transition-colors"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--bad)] shrink-0" />
-            <span className="text-[13px] font-semibold text-[var(--text)]">Backlog</span>
-            <span className="text-[11.5px] text-[var(--text-3)] tnum">{backlog.length}</span>
-            <ChevronRight size={15} className={`ml-auto text-[var(--text-3)] transition-transform ${backlogOpen ? 'rotate-90' : ''}`} />
+        <section className="td-panel td-backlog">
+          <button onClick={() => setBacklogOpen((o) => !o)} aria-expanded={backlogOpen} className="td-backlog-head">
+            <span className="td-backlog-num tnum">{backlog.length}</span>
+            <span className="td-backlog-text">
+              <span className="td-backlog-title">overdue lectures</span>
+              <span className="td-backlog-sub tnum">
+                {schedule.missedDates?.length || 0} missed day{(schedule.missedDates?.length || 0) === 1 ? '' : 's'}
+                {paceNeeded ? ` · need ${paceNeeded}/day to finish by ${formatDateShort(schedule.estimatedEndDate)}` : ''}
+              </span>
+            </span>
+            <ChevronRight size={16} className={`td-backlog-chev ${backlogOpen ? 'is-open' : ''}`} />
           </button>
-          <div className={`grid transition-all duration-200 ${backlogOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
-            <div className="overflow-hidden">
-              <div className="px-2.5 pb-2.5 pt-0.5 space-y-1.5 border-t border-[var(--line)]">
-                {backlog.map((l) => (
-                  <LectureCard key={l.id} lecture={{ ...l, isBacklog: true }} compact showDate onAdjust={(lec) => setAdjustLecture(lec)} />
-                ))}
-              </div>
+          {backlogOpen && (
+            <div className="td-backlog-body">
+              {backlog.map((l) => (
+                <LectureCard key={l.id} lecture={{ ...l, isBacklog: true }} compact showDate onAdjust={(lec) => setAdjustLecture(lec)} />
+              ))}
             </div>
-          </div>
-        </div>
+          )}
+        </section>
       )}
 
+      <section className="td-panel td-pace">
+        <div className="td-pace-row">
+          <div className="td-pace-cell">
+            <span className="td-pace-k">Overall</span>
+            <span className="td-pace-v tnum">{overallPercent}%</span>
+            <span className="td-pace-s tnum">{totalCompleted}/{totalLectures} lectures</span>
+          </div>
+          <div className="td-pace-cell">
+            <span className="td-pace-k">Pace needed</span>
+            <span className="td-pace-v tnum">{paceNeeded || '—'}</span>
+            <span className="td-pace-s">{paceNeeded ? 'lectures a day' : 'set a start date'}</span>
+          </div>
+          <div className="td-pace-cell">
+            <span className="td-pace-k">Finish by</span>
+            <span className="td-pace-v tnum">{schedule.estimatedEndDate ? formatDateShort(schedule.estimatedEndDate) : '—'}</span>
+            <span className="td-pace-s">{daysLeft ? `${daysLeft} days left` : 'at current pace'}</span>
+          </div>
+        </div>
+        <div className="td-pace-track">
+          <div className="td-pace-fill" style={{ width: `${Math.max(overallPercent, 1.5)}%` }} />
+        </div>
+        <div className="td-subj-line">
+          {subjects.map((s) => (
+            <span key={s.name} className="td-subj">
+              <span className="td-subj-dot" style={{ background: s.color }} />
+              {s.name}
+              <span className="td-subj-n tnum">{s.completed}/{s.total}</span>
+            </span>
+          ))}
+        </div>
+      </section>
+
       {tomorrowLectures.length > 0 && (
-        <section className="animate-fadeIn">
-          <div className="flex items-center gap-2 mb-2.5">
-            <h2 className="text-[13.5px] font-semibold text-[var(--text)]">Next up</h2>
-            <span className="text-[11.5px] text-[var(--text-3)]">{formatDateShort(tomorrow)}</span>
-            <button onClick={() => setPage('schedule')} className="ml-auto inline-flex items-center gap-1 text-[11.5px] font-semibold text-[var(--text-3)] hover:text-[var(--accent)] transition-colors">
+        <section className="td-panel">
+          <div className="td-panel-head">
+            <h2 className="td-panel-title">Tomorrow</h2>
+            <span className="td-panel-meta">{formatDateShort(tomorrow)}</span>
+            <button onClick={() => setPage('schedule')} className="td-panel-link">
               Full schedule
               <ChevronRight size={12} />
             </button>
           </div>
-          <div className="space-y-1.5">
+          <div className="td-list td-list-compact">
             {tomorrowLectures.slice(0, 3).map((l) => (
               <LectureCard key={l.id} lecture={l} compact onAdjust={(lec) => setAdjustLecture(lec)} />
             ))}
           </div>
         </section>
       )}
-
-      <section className="card-surface p-4 animate-fadeIn">
-        <div className="flex items-center justify-between mb-2.5">
-          <h2 className="text-[13.5px] font-semibold text-[var(--text)]">Progress</h2>
-          <span className="text-[12px] font-semibold text-[var(--text-2)] tnum">{overallPercent}%</span>
-        </div>
-        <ProgressBar value={overallPercent} size="lg" />
-        <p className="mt-2 text-[11px] text-[var(--text-3)] tnum">{totalCompleted} done · {remaining} left</p>
-        <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {subjects.map((s) => (
-            <div key={s.name} className="min-w-0">
-              <div className="flex items-baseline justify-between gap-2 mb-1">
-                <span className="text-[11.5px] font-medium text-[var(--text-2)] truncate">{s.name}</span>
-                <span className="text-[10.5px] text-[var(--text-3)] tnum shrink-0">{s.completed}/{s.total}</span>
-              </div>
-              <div className="h-1 rounded-full bg-[var(--surface-3)] overflow-hidden">
-                <div className="h-full rounded-full transition-all duration-500" style={{ width: `${s.pct}%`, background: s.color }} />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {adjustLecture && (
         <LectureAdjustModal lecture={adjustLecture} onClose={() => setAdjustLecture(null)} />

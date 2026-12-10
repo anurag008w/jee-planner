@@ -1355,3 +1355,176 @@ nav button:active { transform: scale(.94); }
 .dark .cal-cell[data-selected='true'] { box-shadow: inset 0 0 0 2px var(--accent), 0 0 24px -6px rgba(138, 138, 255, .5); }
 .dark .cal-num.is-today { box-shadow: 0 0 0 3px rgba(138, 138, 255, .18), 0 6px 16px -4px rgba(138, 138, 255, .7); }
 .dark .cal-today-edge { box-shadow: 0 0 14px rgba(138, 138, 255, .8); }
+
+/* ============================================================================
+   Confirm dialog: the app's own destructive-action surface.
+   ========================================================================== */
+.confirm-layer { padding-bottom: 0; }
+.confirm-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px 20px 0 0;
+  padding: 18px 18px calc(16px + env(safe-area-inset-bottom));
+  box-shadow: var(--sh-3);
+  animation: confirmUp .22s cubic-bezier(.2, .8, .2, 1);
+}
+@media (min-width: 640px) {
+  .confirm-card { border-radius: 20px; padding: 20px; }
+}
+@keyframes confirmUp {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.confirm-head { display: flex; align-items: flex-start; gap: 10px; }
+.confirm-icon {
+  display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
+  background: var(--bad-soft); color: var(--bad);
+}
+.confirm-card[data-tone='warn'] .confirm-icon { background: var(--warn-soft); color: var(--warn); }
+.confirm-card[data-tone='info'] .confirm-icon { background: var(--accent-soft); color: var(--accent); }
+.confirm-title { font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; color: var(--text); line-height: 1.3; padding-top: 6px; }
+.confirm-x {
+  margin-left: auto; flex-shrink: 0;
+  width: 30px; height: 30px; border-radius: 9px;
+  display: grid; place-items: center;
+  color: var(--text-3);
+  transition: background .15s ease, color .15s ease;
+}
+.confirm-x:hover { background: var(--surface-3); color: var(--text); }
+.confirm-body { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--text-2); }
+.confirm-actions { display: flex; gap: 9px; margin-top: 18px; }
+.confirm-btn {
+  flex: 1;
+  min-height: 46px;
+  border-radius: 13px;
+  font-size: 14px; font-weight: 700;
+  transition: transform .12s ease, filter .15s ease, background .15s ease;
+}
+.confirm-btn:active { transform: scale(.985); }
+.confirm-btn-ghost { background: var(--surface-3); color: var(--text-2); }
+.confirm-btn-ghost:hover { color: var(--text); }
+.confirm-btn-strong {
+  background: linear-gradient(180deg, #F58077 0%, #E8615A 100%);
+  color: #2A0A08;
+  box-shadow: 0 10px 24px -14px rgba(240, 113, 106, .9), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.confirm-card[data-tone='warn'] .confirm-btn-strong {
+  background: linear-gradient(180deg, #EFB769 0%, #D89A3F 100%);
+  color: #2A1B04;
+  box-shadow: 0 10px 24px -14px rgba(224, 162, 74, .9), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.confirm-card[data-tone='info'] .confirm-btn-strong {
+  background: linear-gradient(180deg, #9A9AFF 0%, #7C7CF6 100%);
+  color: #0B0B18;
+  box-shadow: 0 10px 24px -12px rgba(138, 138, 255, .8), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.dark .confirm-card {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0) 40%);
+}
+
+/* ============================================================================
+   Today, phone-first. Hierarchy: one loud card, quiet panels, no alarm red
+   except the single overdue moment.
+   ========================================================================== */
+.td-page { display: flex; flex-direction: column; gap: 18px; max-width: 560px; }
+@media (min-width: 1024px) { .td-page { max-width: 100%; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 20px; align-items: start; } }
+
+/* quiet greeting: text on the page, not another card */
+.td-greet { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 2px 2px 0; }
+.td-hello { display: flex; align-items: center; gap: 8px; font-size: 21px; font-weight: 750; letter-spacing: -.025em; color: var(--text); line-height: 1.15; }
+.td-hello-icon { color: var(--accent); flex-shrink: 0; }
+.td-sub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 5px; font-size: 12px; color: var(--text-3); }
+.td-dot { width: 3px; height: 3px; border-radius: 999px; background: var(--text-3); }
+.td-tag { padding: 2px 7px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); font-size: 10.5px; font-weight: 700; }
+.td-today-count { text-align: right; flex-shrink: 0; }
+.td-today-num { display: block; font-size: 22px; font-weight: 800; line-height: 1; color: var(--text); }
+.td-today-num span { color: var(--text-3); font-weight: 650; }
+.td-today-label { display: block; margin-top: 3px; font-size: 10px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3); }
+
+/* the one loud element on the screen */
+.td-next {
+  position: relative;
+  overflow: hidden;
+  padding: 18px;
+  border-radius: 24px;
+  color: var(--text);
+  background:
+    radial-gradient(120% 130% at 88% -10%, color-mix(in srgb, var(--tone) 30%, transparent) 0%, transparent 62%),
+    linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+  border: 1px solid color-mix(in srgb, var(--tone) 34%, var(--line));
+  box-shadow: 0 26px 60px -34px color-mix(in srgb, var(--tone) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+.td-next-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.td-kicker { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); }
+.td-next-lecture { font-size: 11px; font-weight: 700; color: var(--text-3); }
+.td-next-subject { display: flex; align-items: center; gap: 7px; margin-top: 14px; font-size: 12px; font-weight: 700; color: var(--text-2); }
+.td-next-subjdot { width: 7px; height: 7px; border-radius: 999px; background: var(--tone); box-shadow: 0 0 10px color-mix(in srgb, var(--tone) 80%, transparent); }
+.td-next-branch { color: var(--text-3); font-weight: 600; }
+.td-next-title { margin-top: 6px; font-size: 23px; line-height: 1.18; font-weight: 800; letter-spacing: -.03em; color: var(--text); }
+.td-next-meta { margin-top: 7px; font-size: 12px; color: var(--text-3); display: flex; align-items: center; gap: 8px; }
+.td-next-late { padding: 2px 7px; border-radius: 999px; background: var(--surface-3); color: var(--text-2); font-size: 10px; font-weight: 700; }
+.td-next-actions { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+.td-next-open {
+  flex: 1;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 48px; border-radius: 14px;
+  font-size: 14.5px; font-weight: 750;
+  color: #0B0B18;
+  background: linear-gradient(180deg, #A6A6FF 0%, #7C7CF6 100%);
+  box-shadow: 0 14px 30px -16px rgba(138, 138, 255, .9), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.td-next-done {
+  width: 48px; height: 48px; border-radius: 14px;
+  display: grid; place-items: center;
+  background: var(--surface-3); color: var(--text-2);
+  border: 1px solid var(--line);
+}
+.td-next-done:active { transform: scale(.96); }
+
+/* quiet panels: flat surfaces, no border noise, no radius shouting */
+.td-panel { padding: 15px 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+.td-panel-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.td-panel-title { font-size: 14.5px; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
+.td-panel-meta { font-size: 11.5px; color: var(--text-3); font-weight: 600; }
+.td-panel-link { margin-left: auto; display: inline-flex; align-items: center; gap: 2px; font-size: 11.5px; font-weight: 700; color: var(--text-3); }
+.td-panel-link:hover { color: var(--accent); }
+.td-list { display: flex; flex-direction: column; gap: 6px; }
+.td-panel-empty { text-align: center; padding: 22px 16px; }
+.td-empty-ic { color: var(--ok); margin: 0 auto 6px; }
+.td-empty-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+.td-empty-body { margin-top: 3px; font-size: 12px; color: var(--text-3); }
+
+/* the single alarm moment: the overdue pile */
+.td-backlog { padding: 0; overflow: hidden; }
+.td-backlog-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; text-align: left; }
+.td-backlog-num { font-size: 21px; font-weight: 800; color: var(--bad); line-height: 1; }
+.td-backlog-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.td-backlog-title { font-size: 13px; font-weight: 700; color: var(--text); }
+.td-backlog-sub { font-size: 11px; color: var(--text-3); }
+.td-backlog-chev { margin-left: auto; color: var(--text-3); transition: transform .18s ease; flex-shrink: 0; }
+.td-backlog-chev.is-open { transform: rotate(90deg); }
+.td-backlog-body { display: flex; flex-direction: column; gap: 6px; padding: 0 10px 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+
+/* pace: numbers that are true at 0 done */
+.td-pace-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.td-pace-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.td-pace-k { font-size: 9.5px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; color: var(--text-3); }
+.td-pace-v { font-size: 20px; font-weight: 800; color: var(--text); line-height: 1.1; }
+.td-pace-s { font-size: 10.5px; color: var(--text-3); }
+.td-pace-track { position: relative; height: 4px; margin-top: 14px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.td-pace-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7C7CF6, #A6A6FF); }
+.td-subj-line { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; }
+.td-subj { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 650; color: var(--text-2); }
+.td-subj-dot { width: 6px; height: 6px; border-radius: 999px; }
+.td-subj-n { color: var(--text-3); font-weight: 600; }
+
+/* Today: the list is quiet. Overdue is signalled once, in the backlog row,
+   so rows lose the red rail and the red chip and stop truncating titles. */
+.td-list .ui-row { --tone: var(--line-strong) !important; }
+.td-list .ui-row .pill { background: var(--surface-3) !important; color: var(--text-2) !important; box-shadow: none !important; }
+.td-list .ui-row .truncate { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+.td-list .ui-row .ui-row-title { font-size: 14.5px; font-weight: 700; letter-spacing: -.01em; }
+.td-list .ui-row .max-w-\[180px\] { max-width: none !important; }
+.backlog-chip { background: var(--surface-3); color: var(--text-2); font-weight: 700; }

@@ -6,6 +6,7 @@ import {
 import {
   X, Download, Upload, AlertTriangle, KeyRound, Check, Loader2, ShieldCheck,
 } from 'lucide-react';
+import ConfirmDialog from './ConfirmDialog';
 
 function shortSha(sha) {
   return sha ? sha.slice(0, 7) : '—';
@@ -81,24 +82,35 @@ export default function SyncModal() {
     return `Push ho gaya (${shortSha(res.fileSha)}).`;
   });
 
+  const [ask, setAsk] = useState(null);
   const doForcePull = () => {
-    if (!window.confirm('Force Pull? Tumhara local data MIT jayega, GitHub wala aa jayega. Pakka?')) return;
-    run('fpull', async () => {
+    setAsk({
+      title: 'Force pull from GitHub?',
+      body: 'Tumhara local data MIT jayega aur GitHub wala wapas aa jayega. Yeh undo nahi hota.',
+      confirmLabel: 'Force pull',
+      tone: 'danger',
+      action: () => run('fpull', async () => {
       const { sha, data } = await fetchRemote(cfg());
       if (!data) throw new Error('GitHub pe file nahi mili.');
       importBackup({ ...data, app: 'jee-planner' });
       markSynced({ sha, snapshot: snapshotOf(data) });
       return `Force Pull ho gaya (remote ${shortSha(sha)}).`;
+    }),
     });
   };
 
   const doForcePush = () => {
-    if (!window.confirm('Force Push? GitHub ka data MIT jayega, tumhara local chadh jayega. Pakka?')) return;
-    run('fpush', async () => {
+    setAsk({
+      title: 'Force push to GitHub?',
+      body: 'GitHub ka data MIT jayega aur tumhara local data wahan chadh jayega. Yeh undo nahi hota.',
+      confirmLabel: 'Force push',
+      tone: 'danger',
+      action: () => run('fpush', async () => {
       const { sha } = await fetchRemote(cfg());
       const res = await pushRemote(cfg(), localPayload, sha);
       markSynced({ sha: res.fileSha, snapshot: snapshotOf(localPayload) });
       return `Force Push ho gaya (${shortSha(res.fileSha)}).`;
+    }),
     });
   };
 
@@ -177,6 +189,16 @@ export default function SyncModal() {
           )}
         </div>
       </div>
+
+      <ConfirmDialog
+        open={!!ask}
+        title={ask?.title}
+        body={ask?.body}
+        confirmLabel={ask?.confirmLabel}
+        tone={ask?.tone || 'danger'}
+        onConfirm={() => { const a = ask; setAsk(null); a?.action?.(); }}
+        onCancel={() => setAsk(null)}
+      />
     </div>
   );
 }

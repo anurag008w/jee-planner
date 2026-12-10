@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import useStore from '../store/useStore';
+import ConfirmDialog from './ConfirmDialog';
 import { formatDateShort } from '../utils/helpers';
 import {
   X, Layers, Star, Check, Plus, Copy, Trash2, Edit3, Download, Upload,
@@ -164,17 +165,20 @@ export default function BatchModal() {
       showFeedback('Core inbuilt batch delete nahi kiya ja sakta.', true);
       return;
     }
-    const confirmDelete = window.confirm(
-      `"${batch.name}" batch ko delete karna chahte ho? Iska sara data delete ho jayega.`
-    );
-    if (!confirmDelete) return;
-
-    try {
-      deleteBatch(batch.id);
-      showFeedback(`"${batch.name}" batch delete ho gaya.`);
-    } catch (err) {
-      showFeedback(err.message, true);
-    }
+    setAsk({
+      title: `Delete "${batch.name}"?`,
+      body: 'Iska sara data delete ho jayega. Yeh undo nahi hota.',
+      confirmLabel: 'Delete batch',
+      tone: 'danger',
+      action: () => {
+        try {
+          deleteBatch(batch.id);
+          showFeedback(`"${batch.name}" batch delete ho gaya.`);
+        } catch (err) {
+          showFeedback(err.message, true);
+        }
+      },
+    });
   };
 
   const handleDuplicate = (batch) => {
