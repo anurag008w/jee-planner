@@ -1546,6 +1546,9 @@ nav button:active { transform: scale(.94); }
 .ui-row-sub-stacked { align-items: flex-start !important; text-align: left !important; justify-content: flex-start !important; }
 .ui-row-sub-stacked .ui-row-chapter,
 .ui-row-sub-stacked .ui-row-faculty { text-align: left; }
+/* a stacked sub-line is content-sized, so it needs a ceiling or the ellipsis
+   never engages and the text runs under the edge of the card */
+.ui-row-sub-stacked > * { min-width: 0; max-width: 100%; }
 
 /* Routine: the next block is the one loud element on the page */
 .routine-next {
@@ -1962,6 +1965,10 @@ html:not(.dark) .card-surface { box-shadow: var(--sh-panel); }
   letter-spacing: .01em;
   white-space: nowrap;
   line-height: 1;
+}
+.lec-chip { max-width: 100%; }
+@media (max-width: 340px) {
+  .lec-chip { white-space: normal; height: auto; padding: 3px 7px; line-height: 1.25; text-align: left; }
 }
 .lec-chip-range { font-variant-numeric: tabular-nums; }
 .lec-chip-marks { color: var(--text-2); }

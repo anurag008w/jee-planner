@@ -98,7 +98,6 @@ export default function LectureModal() {
                   <Pencil size={15} />
                 </button>
               </div>
-              <p className="mt-1 text-[12.5px] text-[var(--text-3)]">{lectureSource(lecture)}</p>
               {chips.length > 0 && (
                 <div className="lec-chips mt-2">
                   {chips.map((c) => (
