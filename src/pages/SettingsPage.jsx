@@ -463,12 +463,12 @@ export default function SettingsPage() {
             <span className="font-semibold text-gray-800 dark:text-gray-200">Add a custom off day</span>
             <p className="text-[10.5px] text-gray-400">Mark any date as a holiday for this batch.</p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap min-w-0 max-w-full">
             <input
               type="date"
               value={customOffInput}
               onChange={e => setCustomOffInput(e.target.value)}
-              className="field w-auto text-xs py-1.5"
+              className="field w-auto min-w-0 max-w-full text-xs py-1.5"
             />
             <button
               onClick={handleAddCustomOff}
@@ -487,13 +487,13 @@ export default function SettingsPage() {
               return (
                 <div
                   key={h.date}
-                  className={`flex items-center justify-between p-3 rounded-xl border transition-all ${
+                  className={`flex items-center justify-between gap-2 p-3 rounded-xl border transition-all min-w-0 max-w-full ${
                     off
                       ? 'bg-amber-50 dark:bg-amber-900/10 border-amber-200 dark:border-amber-800/30'
                       : 'bg-gray-50 dark:bg-white/[.03] border-gray-200 dark:border-white/10'
                   }`}
                 >
-                  <div className="min-w-0 pr-2">
+                  <div className="min-w-0 flex-1 pr-2">
                     <div className="text-xs font-semibold truncate text-gray-900 dark:text-white">
                       {h.label ? `${formatDateShort(h.date)} (${h.label})` : formatDateShort(h.date)}
                     </div>

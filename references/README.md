@@ -11,4 +11,10 @@ Rules:
 
 | file | received | what it is |
 | --- | --- | --- |
-| _(none yet)_ | | The 9 Dec 19:36 and 19:39 reference images are not stored on our side. Re-requested from the user on 11 Dec. |
+| `2026-12-09-icon-board.jpg` | 9 Dec 2026, forwarded 11 Dec 11:26 | Icon board: six icons plus the RANKUP wordmark (1536x1024) |
+| `2026-12-09-splash-storyboard.jpg` | 9 Dec 2026, forwarded 11 Dec 11:26 | Splash storyboard: six-step timeline with timings, plus alternate splash styles (1536x1024) |
+| `2026-12-09-icon-r-crown.jpg` | 9 Dec 2026, forwarded 11 Dec 11:26 | R with crown and red cloth, full quality (1254x1254) |
+| `2026-12-09-icon-climber.jpg` | 9 Dec 2026, forwarded 11 Dec 11:26 | Climber on a peak under a large moon, red clouds, full quality (1254x1254) |
+| `2026-12-09-icon-chess-king.jpg` | 9 Dec 2026, forwarded 11 Dec 11:26 | Gold chess king, red halo, fallen pieces, full quality (1254x1254) |
+| `2026-12-09-icon-ruby-crown.jpg` | 9 Dec 2026, forwarded 11 Dec 11:26 | Ruby crown on velvet, full quality (1254x1254) |
+| `2026-12-09-splash-embers.jpg` | 9 Dec 2026, forwarded 11 Dec 11:26 | Splash background: embers and lava, dark centre, title space at top (941x1672) |
