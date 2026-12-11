@@ -566,6 +566,8 @@ const useStore = create(
         appIcon: 'monogram',
         // Chosen cinematic splash screen (see Settings -> Splash screen)
         appSplash: 'crimson-moon',
+        // Titles the student typed for a lecture, keyed by lecture id
+        lectureTitles: {},
         // First-time quick setup: runs once on a fresh install only
         setupDone: false,
         // One-day "start my day now" overrides: { 'YYYY-MM-DD': 'HH:MM' }
@@ -582,6 +584,14 @@ const useStore = create(
           set((s) => ({ adaptive: { ...DEFAULT_ADAPTIVE, ...(s.adaptive || {}), ...patch } })),
         setAppIcon: (id) => set({ appIcon: id }),
         setAppSplash: (id) => set({ appSplash: id }),
+        setLectureTitle: (id, title) =>
+          set((s) => {
+            const next = { ...(s.lectureTitles || {}) };
+            const t = String(title || '').trim();
+            if (t) next[String(id)] = t;
+            else delete next[String(id)];
+            return { lectureTitles: next };
+          }),
         setSetupDone: (done) => set({ setupDone: !!done }),
         startDayNow: (date) =>
           set((s) => {
@@ -1689,6 +1699,7 @@ const useStore = create(
         adaptive: state.adaptive,
         appIcon: state.appIcon,
         appSplash: state.appSplash,
+        lectureTitles: state.lectureTitles,
         setupDone: state.setupDone,
         dayStartOverrides: state.dayStartOverrides,
         routineAnchoredTwelve: state.routineAnchoredTwelve,
@@ -1699,6 +1710,7 @@ const useStore = create(
         const base = persisted || {};
         // v11: flat icon ids replaced by the cinematic set
         if (!['monogram', 'climber', 'chess', 'crown', 'hourglass', 'target'].includes(base.appIcon)) base.appIcon = 'monogram';
+        if (!base.lectureTitles || typeof base.lectureTitles !== 'object') base.lectureTitles = {};
         // Anyone with stored data has already used the app: never show setup.
         if (base.setupDone === undefined) base.setupDone = true;
         // If persisted data already has batches, retain them and ensure inbuilt batches exist

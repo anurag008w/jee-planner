@@ -13,16 +13,13 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
-// Branded startup splash: the full visible + fade-out startup experience is ~4 seconds.
-const BOOT_SPLASH_TOTAL_MS = 4000
-const BOOT_SPLASH_FADE_MS = 420
-window.setTimeout(() => {
+// Branded startup splash: hand over as soon as the app has painted its first
+// frame. The splash keeps its own short floor so the hand-over never flashes.
+requestAnimationFrame(() => {
   requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      window.__hideBootSplash?.()
-    })
+    window.__hideBootSplash?.()
   })
-}, BOOT_SPLASH_TOTAL_MS - BOOT_SPLASH_FADE_MS)
+})
 
 const RELEASE_API = 'https://api.github.com/repos/anurag008w/jee-planner/releases/latest'
 const AUTO_UPDATE_KEY = 'jee-planner-auto-updates'

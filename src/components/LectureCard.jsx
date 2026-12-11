@@ -3,6 +3,7 @@ import useStore from '../store/useStore';
 import { getSubjectColor, formatDate } from '../utils/helpers';
 import { getLectureLoad } from '../data/chapterStrategy';
 import { Check, ChevronRight, ArrowLeftRight, Clock } from 'lucide-react';
+import { lectureHeadline, lectureSource, lectureChips } from '../lib/lectureTitle';
 
 const SUBJECT_TONE = {
   Physics: 'var(--subj-physics)',
@@ -32,7 +33,8 @@ function CheckDot({ done, onClick, label }) {
 }
 
 export default function LectureCard({ lecture, compact = false, showDate = false, showTimeline = false, showOriginal = false, onAdjust }) {
-  const { toggleComplete, markAttended, completions, setSelectedLecture } = useStore();
+  const { toggleComplete, markAttended, completions, setSelectedLecture, lectureTitles } = useStore();
+  const customTitle = (lectureTitles || {})[lecture.id];
   const [open, setOpen] = useState(false);
   const status = completions[lecture.id] || 'not_started';
   const isCompleted = status === 'completed';
@@ -81,12 +83,18 @@ export default function LectureCard({ lecture, compact = false, showDate = false
         label={isCompleted ? 'Mark incomplete' : 'Mark attended'}
       />
         <div className="ui-row-main">
-          <p className="ui-row-title !text-[12.5px]">{lecture.topic}</p>
+          <p className="ui-row-title !text-[12.5px]">{lectureHeadline(lecture, customTitle)}</p>
           <p className="ui-row-sub">
             <span style={{ color: tone }} className="font-semibold">{lecture.subject}</span>
-            <span className="truncate">{lecture.chapterName}</span>
-            {lecture.facultyName && <span className="truncate ui-row-fac">{lecture.facultyName}</span>}
+            <span className="truncate">{lectureSource(lecture)}</span>
           </p>
+          {lectureChips(lecture).length > 0 && (
+            <div className="lec-chips">
+              {lectureChips(lecture).map((c) => (
+                <span key={c.kind} className={`lec-chip lec-chip-${c.kind}`}>{c.label}</span>
+              ))}
+            </div>
+          )}
         </div>
         {showDate && (
           <span className={`text-[10.5px] tnum shrink-0 ${isBacklog ? 'text-[var(--bad)] font-semibold' : 'text-[var(--text-3)]'}`}>
@@ -125,11 +133,17 @@ export default function LectureCard({ lecture, compact = false, showDate = false
           {isBacklog && <span className="pill !h-[17px] !text-[9px] backlog-chip">Overdue</span>}
           {isOneShot && <span className="pill !h-[17px] !text-[9px]">One shot</span>}
         </div>
-        <p className="ui-row-title mt-0.5">{lecture.topic}</p>
+        <p className="ui-row-title mt-0.5">{lectureHeadline(lecture, customTitle)}</p>
         <p className="ui-row-sub ui-row-sub-stacked">
-          <span className="ui-row-chapter">{lecture.chapterName}</span>
-          <span className="ui-row-faculty">{lecture.facultyName}</span>
+          <span className="ui-row-faculty">{lectureSource(lecture)}</span>
         </p>
+        {lectureChips(lecture).length > 0 && (
+          <div className="lec-chips">
+            {lectureChips(lecture).map((c) => (
+              <span key={c.kind} className={`lec-chip lec-chip-${c.kind}`}>{c.label}</span>
+            ))}
+          </div>
+        )}
       </div>
       {showDate && (
         <span className={`text-[10.5px] tnum shrink-0 pt-1 ${isBacklog ? 'text-[var(--bad)] font-semibold' : 'text-[var(--text-3)]'}`}>

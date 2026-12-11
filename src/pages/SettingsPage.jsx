@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import useStore from '../store/useStore';
 import { DESIGNS, PAGES } from '../theme/designs';
 import { APP_ICONS, iconUrl } from '../lib/appIcons';
@@ -52,7 +52,38 @@ const ALL_INDIAN_HOLIDAYS = [
   { date: '2027-11-12', label: 'Guru Nanak Jayanti' },
 ];
 
+
+// Icon tile that is never blank: a placeholder fills the box immediately and the
+// artwork fades in only once the browser has decoded it.
+function IconTile({ id, className = '', imgClassName = '', alt = '', letter = 'R' }) {
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  return (
+    <span className={`relative grid place-items-center overflow-hidden bg-gradient-to-br from-[#2b3048] to-[#12141f] ${className}`}>
+      {!ready && !failed && (
+        <span aria-hidden="true" className="absolute inset-0 bg-white/[.06]">
+          <span className="absolute inset-0 animate-pulse bg-white/[.05]" />
+        </span>
+      )}
+      {failed && <span className="relative text-[15px] font-black text-white/70">{letter}</span>}
+      <img
+        src={iconUrl(id, 512)}
+        alt={alt}
+        loading="eager"
+        decoding="sync"
+        onLoad={() => setReady(true)}
+        onError={() => setFailed(true)}
+        className={`h-full w-full object-cover transition-opacity duration-200 ${ready ? 'opacity-100' : 'opacity-0'} ${imgClassName}`}
+      />
+    </span>
+  );
+}
+
 export default function SettingsPage() {
+  useEffect(() => {
+    // Decode the icon artwork before the picker scrolls into view.
+    APP_ICONS.forEach((icon) => { const im = new Image(); im.src = iconUrl(icon.id, 512); });
+  }, []);
   const { theme, toggleTheme, settings, appIcon, setAppIcon, appSplash, setAppSplash, setPreviewDate, setStartDate, setAutoShift, setSundaysOff, setSaturdaysOff, setAdaptivePhases, toggleOffDay, setPhaseRanges, resetPhaseRanges, exportBackup, importBackup, batches, activeBatchId, defaultBatchId, setActiveBatch, setDefaultBatch, setBatchModalOpen, adaptive, setAdaptive, setSetupDone, designDefault, designByPage, setDesignDefault, setPageDesign } = useStore();
 
   const [info, setInfo] = useState(null);
@@ -508,11 +539,10 @@ export default function SettingsPage() {
                   }`}
                 >
                   {on && <CheckCircle2 size={14} className="absolute right-2.5 top-2.5 text-indigo-500 dark:text-indigo-300" />}
-                  <img
-                    src={iconUrl(icon.id, 512)}
+                  <IconTile
+                    id={icon.id}
                     alt={icon.label}
-                    loading="lazy"
-                    decoding="async"
+                    letter={icon.label.charAt(0)}
                     className="h-[72px] w-[72px] rounded-[20px] shadow-lg shadow-black/30 ring-1 ring-black/10 dark:ring-white/15"
                   />
                   <span className="text-[11.5px] font-semibold leading-none text-gray-700 dark:text-gray-100">{icon.label}</span>
@@ -549,7 +579,10 @@ export default function SettingsPage() {
                     className="relative grid h-[124px] w-[76px] place-items-center overflow-hidden rounded-[12px] ring-1 ring-black/15 dark:ring-white/15"
                     style={{ background: sp.swatch }}
                   >
-                    <span className="grid h-8 w-8 place-items-center rounded-full border border-white/25 bg-white/5 text-[13px] font-black text-white/85 shadow-[0_0_18px_rgba(123,123,247,.45)]">R</span>
+                    <IconTile
+                      id={appIcon || 'monogram'}
+                      className="h-8 w-8 rounded-[9px] ring-1 ring-white/25 shadow-[0_0_18px_rgba(123,123,247,.45)]"
+                    />
                     <span className="absolute inset-x-0 bottom-2 text-center text-[7px] font-bold uppercase tracking-[.18em] text-white/55">RankUp</span>
                   </span>
                   <span className="text-[11.5px] font-semibold leading-none text-gray-700 dark:text-gray-100">{sp.label}</span>

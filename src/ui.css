@@ -1792,6 +1792,7 @@ html:not(.dark) .tabbar { box-shadow: 0 -1px 0 rgba(16, 20, 40, .07), 0 -16px 34
 .tab-label {
   font-family: var(--font-display);
   font-size: 10px;
+  white-space: nowrap;
   font-weight: 600;
   letter-spacing: .01em;
   line-height: 1;
@@ -1934,3 +1935,52 @@ html:not(.dark) .card-surface { box-shadow: var(--sh-panel); }
   box-shadow: 0 16px 32px -18px rgba(124, 124, 246, .9);
 }
 .sheet-panel .sheet-primary:hover { filter: brightness(1.05); }
+
+/* ---- Lecture name hierarchy: subject leads, metadata becomes chips ---- */
+.lec-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+.lec-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  line-height: 1;
+}
+.lec-chip-range { font-variant-numeric: tabular-nums; }
+.lec-chip-marks { color: var(--text-2); }
+.lec-chip-difficulty { color: var(--text-2); }
+
+.td-next-chips {
+  order: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.td-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  color: inherit;
+  opacity: .72;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  line-height: 1;
+}
+.td-chip-range { font-variant-numeric: tabular-nums; }

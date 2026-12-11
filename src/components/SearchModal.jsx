@@ -2,9 +2,10 @@ import { useState, useRef, useEffect } from 'react';
 import useStore from '../store/useStore';
 import { Search, X, ArrowRight } from 'lucide-react';
 import { getSubjectColor, getBranchColor } from '../utils/helpers';
+import { lectureHeadline, lectureSource, lectureSearchText } from '../lib/lectureTitle';
 
 export default function SearchModal() {
-  const { setSearchOpen, setSelectedLecture, lectures, completions } = useStore();
+  const { setSearchOpen, setSelectedLecture, lectures, completions, lectureTitles } = useStore();
   const [query, setQuery] = useState('');
   const inputRef = useRef(null);
 
@@ -19,11 +20,7 @@ export default function SearchModal() {
   const q = query.toLowerCase().trim();
   const results = q.length >= 2
     ? lectures.filter(l =>
-        l.chapterName.toLowerCase().includes(q) ||
-        l.topic.toLowerCase().includes(q) ||
-        l.facultyName.toLowerCase().includes(q) ||
-        l.subject.toLowerCase().includes(q) ||
-        l.chemistryBranch.toLowerCase().includes(q) ||
+        lectureSearchText(l, (lectureTitles || {})[l.id]).includes(q) ||
         String(l.lectureNumber).includes(q)
       ).map(l => ({ ...l, status: completions[l.id] || 'not_started' }))
     : [];
@@ -101,10 +98,10 @@ export default function SearchModal() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-[13px] font-medium text-gray-900 dark:text-white truncate">
-                          {l.topic}
+                          {lectureHeadline(l, (lectureTitles || {})[l.id])}
                         </p>
                         <p className="text-[11.5px] text-gray-500 dark:text-gray-400 truncate">
-                          {l.chapterName} • {l.facultyName}
+                          {l.chapterName} • {lectureSource(l)}
                         </p>
                       </div>
                       <ArrowRight size={14} className="text-gray-300 dark:text-gray-600 group-hover:text-indigo-500 transition-colors flex-shrink-0" />

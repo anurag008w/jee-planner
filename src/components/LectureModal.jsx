@@ -1,9 +1,13 @@
+import { useState } from 'react';
 import useStore from '../store/useStore';
-import { X, Check, Clock, BookOpen, User, Calendar, Hash, ChevronLeft, ChevronRight, RotateCcw, ArrowLeftRight } from 'lucide-react';
+import { X, Check, Clock, BookOpen, User, Calendar, Hash, ChevronLeft, ChevronRight, RotateCcw, ArrowLeftRight, Pencil, Undo2, Info } from 'lucide-react';
+import { lectureHeadline, lectureSource, lectureChips } from '../lib/lectureTitle';
 import { formatDateFull, getSubjectColor, getBranchColor, getPhaseColor } from '../utils/helpers';
 
 export default function LectureModal() {
-  const { selectedLecture, setSelectedLecture, toggleComplete, completions, lectures, setAdjustLecture } = useStore();
+  const { selectedLecture, setSelectedLecture, toggleComplete, completions, lectures, setAdjustLecture, lectureTitles, setLectureTitle } = useStore();
+  const [renaming, setRenaming] = useState(false);
+  const [draft, setDraft] = useState('');
   if (!selectedLecture) return null;
 
   const lecture = selectedLecture;
@@ -12,6 +16,13 @@ export default function LectureModal() {
   const subjectColor = getSubjectColor(lecture.subject);
   const branchColor = lecture.chemistryBranch ? getBranchColor(lecture.chemistryBranch) : null;
   const phaseColor = getPhaseColor(lecture.phase);
+
+  const customTitle = (lectureTitles || {})[lecture.id] || '';
+  const headline = lectureHeadline(lecture, customTitle);
+  const chips = lectureChips(lecture);
+  const startRename = () => { setDraft(customTitle || headline); setRenaming(true); };
+  const saveRename = () => { setLectureTitle(lecture.id, draft); setRenaming(false); };
+  const resetName = () => { setLectureTitle(lecture.id, ''); setRenaming(false); };
 
   const subjectLectures = lectures.filter(l => l.subject === lecture.subject);
   const currentIdx = subjectLectures.findIndex(l => l.id === lecture.id);
@@ -24,7 +35,7 @@ export default function LectureModal() {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={`${lecture.subject} — ${lecture.topic}`}
+        aria-label={`${lecture.subject} — ${headline}`}
         className="sheet-panel relative w-full max-w-lg overflow-hidden animate-scaleIn max-h-[85vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
@@ -51,9 +62,52 @@ export default function LectureModal() {
               <X size={18} />
             </button>
           </div>
-          <h2 className={`sheet-title mt-3 leading-snug ${isCompleted ? 'text-[var(--ok)]' : ''}`}>
-            {lecture.topic}
-          </h2>
+          {renaming ? (
+            <div className="mt-3">
+              <label htmlFor="lecture-rename" className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-3)]">Your name for this lecture</label>
+              <input
+                id="lecture-rename"
+                autoFocus
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Enter') saveRename(); if (e.key === 'Escape') setRenaming(false); }}
+                className="mt-1.5 w-full rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[15px] font-semibold text-[var(--text)] outline-none focus:border-[var(--accent)]"
+              />
+              <div className="mt-2 flex items-center gap-2">
+                <button onClick={saveRename} className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-[12.5px] font-semibold text-white">Save</button>
+                <button onClick={() => setRenaming(false)} className="rounded-lg border border-[var(--line)] px-3 py-1.5 text-[12.5px] font-semibold text-[var(--text-2)]">Cancel</button>
+                {customTitle && (
+                  <button onClick={resetName} className="ml-auto inline-flex items-center gap-1 text-[12px] font-semibold text-[var(--text-3)]">
+                    <Undo2 size={13} /> Use original
+                  </button>
+                )}
+              </div>
+            </div>
+          ) : (
+            <>
+              <div className="mt-3 flex items-start gap-2">
+                <h2 className={`sheet-title leading-snug flex-1 ${isCompleted ? 'text-[var(--ok)]' : ''}`}>
+                  {headline}
+                </h2>
+                <button
+                  onClick={startRename}
+                  aria-label="Rename this lecture"
+                  title="Rename this lecture"
+                  className="mt-1 shrink-0 rounded-lg p-1.5 text-[var(--text-3)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
+                >
+                  <Pencil size={15} />
+                </button>
+              </div>
+              <p className="mt-1 text-[12.5px] text-[var(--text-3)]">{lectureSource(lecture)}</p>
+              {chips.length > 0 && (
+                <div className="lec-chips mt-2">
+                  {chips.map((c) => (
+                    <span key={c.kind} className={`lec-chip lec-chip-${c.kind}`}>{c.label}</span>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
         </div>
 
         <div className="flex-1 overflow-y-auto scrollbar-thin px-6 py-5 space-y-4">
@@ -66,6 +120,9 @@ export default function LectureModal() {
           )}
           {lecture.timings && (
             <DetailRow icon={<Clock size={16} />} label="Timing" value={lecture.timings} />
+          )}
+          {lecture.studyNote && (
+            <DetailRow icon={<Info size={16} />} label="Note" value={lecture.studyNote} />
           )}
           <DetailRow icon={<span className="text-[13px] font-bold">S</span>} label="Slot" value={`Slot ${lecture.slot}`} />
 

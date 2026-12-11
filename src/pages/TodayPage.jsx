@@ -7,6 +7,7 @@ import ProgressBar from '../components/ProgressBar';
 import { getToday, formatDateFull, getGreeting, formatDateShort, getSubjectColor } from '../utils/helpers';
 import { computePace } from '../store/pace';
 import { resolveDesign } from '../theme/designs';
+import { lectureHeadline, lectureSource, lectureChips } from '../lib/lectureTitle';
 import { ChevronRight, CheckCircle2, Sun, Moon, Sunset, PartyPopper } from 'lucide-react';
 
 export default function TodayPage() {
@@ -48,6 +49,7 @@ export default function TodayPage() {
   const nextLecture = todayPlan.find((l) => (completions[l.id] || 'not_started') !== 'completed') || null;
   const designDefault = useStore((st) => st.designDefault);
   const designByPage = useStore((st) => st.designByPage);
+  const lectureTitles = useStore((st) => st.lectureTitles) || {};
   const design = resolveDesign(designByPage, designDefault, 'today');
   const pace = computePace(lectures, completions, schedule, settings);
   const daysLeft = pace.daysLeft;
@@ -92,11 +94,18 @@ export default function TodayPage() {
             {nextLecture.subject}
             {nextLecture.chapter && <span className="td-next-branch">{nextLecture.chapter}</span>}
           </p>
-          <h2 className="td-next-title">{nextLecture.topic || nextLecture.chapter}</h2>
+          <h2 className="td-next-title">{lectureHeadline(nextLecture, lectureTitles[nextLecture.id])}</h2>
           <p className="td-next-meta">
-            <span className="td-next-fac">{nextLecture.facultyName}</span>
+            <span className="td-next-fac">{lectureSource(nextLecture)}</span>
             {nextLecture.isBacklog && <span className="td-next-late">Overdue</span>}
           </p>
+          {lectureChips(nextLecture).length > 0 && (
+            <div className="td-next-chips">
+              {lectureChips(nextLecture).map((c) => (
+                <span key={c.kind} className={`td-chip td-chip-${c.kind}`}>{c.label}</span>
+              ))}
+            </div>
+          )}
           {nextLecture.isBacklog && (
             <p className="td-next-tag">
               Overdue{nextLecture.lectureNumber ? ` · Lecture ${nextLecture.lectureNumber}` : ''}
@@ -135,9 +144,9 @@ export default function TodayPage() {
                 {tomorrowLectures[0].subject}
                 {tomorrowLectures[0].chapter && <span className="td-next-branch">{tomorrowLectures[0].chapter}</span>}
               </p>
-              <h2 className="td-next-title">{tomorrowLectures[0].topic || tomorrowLectures[0].chapter}</h2>
+              <h2 className="td-next-title">{lectureHeadline(tomorrowLectures[0], lectureTitles[tomorrowLectures[0].id])}</h2>
               <p className="td-next-meta">
-                <span className="td-next-fac">{tomorrowLectures[0].facultyName}</span>
+                <span className="td-next-fac">{lectureSource(tomorrowLectures[0])}</span>
                 <span className="td-next-when">{tomorrow ? formatDateShort(tomorrow) : 'Tomorrow'} · {tomorrowLectures.length} lecture{tomorrowLectures.length > 1 ? 's' : ''}</span>
               </p>
             </>
