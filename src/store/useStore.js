@@ -565,7 +565,7 @@ const useStore = create(
         // Chosen cinematic app icon (see Settings -> App icon)
         appIcon: 'monogram',
         // Chosen cinematic splash screen (see Settings -> Splash screen)
-        appSplash: 'crimson-moon',
+        appSplash: 'embers',
         // Titles the student typed for a lecture, keyed by lecture id
         lectureTitles: {},
         // First-time quick setup: runs once on a fresh install only

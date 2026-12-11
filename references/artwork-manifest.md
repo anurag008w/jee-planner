@@ -45,3 +45,16 @@ holds no record of any reference, because the 9 Dec images were never stored.
   are not targets; they are marked as such in README.md.
 - Gap to raise: the only mountain art and the only chess art on hand are the square icon files
   (`2026-12-09-icon-climber.jpg`, `2026-12-09-icon-chess-king.jpg`), not 9:16 backgrounds.
+
+## Splash backgrounds shipped in the app (added 11 Dec)
+- `public/splash/embers.jpg` is `2026-12-09-splash-embers.jpg` (941x1672, his own portrait
+  background) resized to 900x1600.
+- `public/splash/mountain.jpg` and `public/splash/chess.jpg` are 9:16 centre crops of the
+  square icon art (`2026-12-09-icon-climber.jpg`, `2026-12-09-icon-chess-king.jpg`, both
+  1254x1254): crop box x 274-979, full height, then resized to 900x1600. Nothing was
+  stretched and no pixels were invented. If he sends portrait versions, swap these two
+  files and the crops go away.
+- `public/splash/<id>-thumb.jpg` (270x480) are the same three images, downscaled for the
+  Settings picker only.
+- The wordmark, crown, tagline and loading bar are drawn by `index.html` at run time, never
+  baked into the artwork.

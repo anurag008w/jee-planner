@@ -10,7 +10,7 @@ import { formatDateShort } from '../utils/helpers';
 import {
   Settings2, CalendarDays, RefreshCw, Download, Upload, Palette, RotateCcw,
   Github, CheckCircle2, AlertCircle, ExternalLink, Sparkles, MonitorCog,
-  Layers, Star, Plus, BrainCircuit, Info, Wand2,
+  Layers, Star, Plus, BrainCircuit, Info, Wand2, Crown,
 } from 'lucide-react';
 
 const APP_VERSION = String(import.meta.env.VITE_APP_VERSION || 'dev').replace(/^v/, '');
@@ -532,7 +532,7 @@ export default function SettingsPage() {
                   key={icon.id}
                   onClick={() => setAppIcon(icon.id)}
                   aria-pressed={on}
-                  className={`group relative flex flex-col items-center gap-2.5 rounded-2xl border p-4 transition-colors ${
+                  className={`group relative flex min-w-0 flex-col items-center gap-2.5 rounded-2xl border p-2.5 transition-colors ${
                     on
                       ? 'border-indigo-400 bg-indigo-500/10 dark:border-indigo-400 dark:bg-indigo-500/[.14]'
                       : 'border-gray-200 bg-gray-50/60 hover:border-indigo-300 dark:border-white/10 dark:bg-white/[.04] dark:hover:border-indigo-400/60'
@@ -559,15 +559,15 @@ export default function SettingsPage() {
             <Sparkles size={13} className="text-indigo-500" /> Splash screen
             <Info size={12} className="text-gray-400" />
           </button>
-          <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div className="mt-3 grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(92px, 100%), 1fr))' }}>
             {APP_SPLASHES.map((sp) => {
-              const on = (appSplash || 'crimson-moon') === sp.id
+              const on = (appSplash || 'embers') === sp.id
               return (
                 <button
                   key={sp.id}
                   onClick={() => setAppSplash(sp.id)}
                   aria-pressed={on}
-                  className={`group relative flex flex-col items-center gap-2.5 rounded-2xl border p-4 transition-colors ${
+                  className={`group relative flex min-w-0 flex-col items-center gap-2.5 rounded-2xl border p-2.5 transition-colors ${
                     on
                       ? 'border-indigo-400 bg-indigo-500/10 dark:border-indigo-400 dark:bg-indigo-500/[.14]'
                       : 'border-gray-200 bg-gray-50/60 hover:border-indigo-300 dark:border-white/10 dark:bg-white/[.04] dark:hover:border-indigo-400/60'
@@ -576,14 +576,18 @@ export default function SettingsPage() {
                   {on && <CheckCircle2 size={14} className="absolute right-2.5 top-2.5 text-indigo-500 dark:text-indigo-300" />}
                   <span
                     aria-hidden="true"
-                    className="relative grid h-[124px] w-[76px] place-items-center overflow-hidden rounded-[12px] ring-1 ring-black/15 dark:ring-white/15"
-                    style={{ background: sp.swatch }}
+                    className="relative grid aspect-[76/124] w-full max-w-[92px] place-items-center overflow-hidden rounded-[12px] bg-cover bg-center ring-1 ring-black/15 dark:ring-white/15"
+                    style={{ backgroundImage: `url(${sp.thumb})` }}
                   >
-                    <IconTile
-                      id={appIcon || 'monogram'}
-                      className="h-8 w-8 rounded-[9px] ring-1 ring-white/25 shadow-[0_0_18px_rgba(123,123,247,.45)]"
-                    />
-                    <span className="absolute inset-x-0 bottom-2 text-center text-[7px] font-bold uppercase tracking-[.18em] text-white/55">RankUp</span>
+                    <span className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/80" />
+                    <span className="relative flex flex-col items-center gap-[3px]">
+                      <Crown className="h-[13px] w-[13px] text-amber-300 drop-shadow-[0_0_6px_rgba(226,58,74,.55)]" />
+                      <span className="text-[9px] font-extrabold italic leading-none tracking-tight text-white">RANK<span className="text-red-500">UP</span></span>
+                      <span className="mt-[5px] text-[4.5px] font-semibold uppercase leading-none tracking-[.22em] text-white/60">Study &middot; Track</span>
+                      <span className="mt-[3px] block h-[2px] w-[26px] overflow-hidden rounded-full bg-white/20">
+                        <span className="block h-full w-2/3 rounded-full bg-gradient-to-r from-red-800 to-red-400" />
+                      </span>
+                    </span>
                   </span>
                   <span className="text-[11.5px] font-semibold leading-none text-gray-700 dark:text-gray-100">{sp.label}</span>
                 </button>
