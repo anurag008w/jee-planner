@@ -313,7 +313,7 @@ jobs:
           cp "android/app/build/outputs/apk/release/named/JEE-Planner-${RELEASE_TAG}.apk" "apk/JEE-Planner-${RELEASE_TAG}.apk"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "apk/JEE-Planner-${RELEASE_TAG}.apk"
+          git add -f "apk/JEE-Planner-${RELEASE_TAG}.apk"
           if git diff --cached --quiet; then echo "mirror copy already present"; exit 0; fi
           git commit -m "chore(apk): publish ${RELEASE_TAG} to the CDN mirror [skip ci]"
           git push origin HEAD:main || (git fetch origin main && git rebase origin/main && git push origin HEAD:main)
