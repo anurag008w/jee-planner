@@ -703,6 +703,12 @@ html[data-design='aurora'] .undo-toast { border-radius: 18px; background: rgba(2
   overflow: hidden;
 }
 .day-overdue { white-space: nowrap; }
+@media (max-width: 340px) {
+  /* day header: the date keeps the first line, the count and the overdue flag
+     wrap under it instead of running past the card */
+  .day-head-main { flex-wrap: wrap; row-gap: 4px; }
+  .day-head-main > .ml-auto { margin-left: 0; }
+}
 .day-count { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* The day's own mark-all sits in the header. On a phone the lecture count
    gives way to it so nothing overlaps or wraps. */

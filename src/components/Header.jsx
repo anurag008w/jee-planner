@@ -59,8 +59,8 @@ export default function Header() {
           <Menu size={19} />
         </button>
 
-        <div className="min-w-0 flex items-baseline gap-2.5">
-          <h2 className="text-[13.5px] sm:text-[14px] font-semibold text-[var(--text)] whitespace-nowrap">
+        <div className="min-w-0 flex-1 flex items-baseline gap-2.5">
+          <h2 className="text-[13.5px] sm:text-[14px] font-semibold text-[var(--text)] truncate">
             <span className="sm:hidden">{shortTitles[currentPage] || pageTitles[currentPage] || 'RankUp'}</span>
             <span className="hidden sm:inline">{pageTitles[currentPage] || 'RankUp'}</span>
           </h2>

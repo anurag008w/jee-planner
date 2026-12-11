@@ -139,7 +139,7 @@ export default function LectureModal() {
           </div>
         </div>
 
-        <div className="px-6 py-4 border-t border-gray-100 dark:border-white/5 flex items-center gap-3">
+        <div className="sheet-footer px-6 py-4 border-t border-gray-100 dark:border-white/5 flex items-center gap-3">
           {prev && (
             <button
               onClick={() => setSelectedLecture(prev)}

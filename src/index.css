@@ -298,6 +298,12 @@
   transition: all .15s ease; cursor: pointer; user-select: none;
   white-space: nowrap; flex-shrink: 0;
 }
+/* A button never grows past its container: below the phone breakpoint its label
+   wraps and it may shrink, instead of running under the card edge. */
+.btn { max-width: 100%; }
+@media (max-width: 340px) {
+  .btn { white-space: normal; text-align: center; flex-shrink: 1; }
+}
 .btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 .btn:active { transform: translateY(0) scale(.98); }
 

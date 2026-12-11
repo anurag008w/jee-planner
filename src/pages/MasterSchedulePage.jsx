@@ -194,7 +194,7 @@ export default function MasterSchedulePage() {
             {overdueCount > 0 && view === 'resolved' && <span className="tnum">{overdueCount} missed days</span>}
           </div>
         </div>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="ui-seg">
             <button onClick={() => setView('resolved')} data-active={view === 'resolved'} aria-pressed={view === 'resolved'}>Current</button>
             <button onClick={() => setView('original')} data-active={view === 'original'} aria-pressed={view === 'original'}>Original</button>

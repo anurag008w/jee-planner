@@ -399,6 +399,19 @@ main { padding-top: 18px !important; }
 .ui-row[data-state="done"] .ui-row-title { color: var(--text-3); text-decoration: line-through; }
 
 .ui-row-main { flex: 1; min-width: 0; }
+/* On the narrowest screens the trailing date is already in the group heading,
+   so it steps aside rather than squeezing the lecture title to four characters
+   a line. */
+@media (max-width: 340px) {
+  .ui-row-date { display: none; }
+  /* Stack the row: the check and the adjust action keep the first line, the
+     text column takes the full width under them so a lecture title never gets
+     squeezed to a few characters a line. */
+  .ui-row { flex-wrap: wrap; row-gap: 6px; }
+  .ui-row-main { flex: 1 1 100%; order: 2; }
+  .ui-row > .row-act { order: 1; margin-left: auto; }
+  .ui-row > .ui-spine { display: none; }
+}
 
 .ui-row-title {
   font-size: var(--fs-body);
@@ -1943,6 +1956,11 @@ html:not(.dark) .card-surface { box-shadow: var(--sh-panel); }
   box-shadow: 0 16px 32px -18px rgba(124, 124, 246, .9);
 }
 .sheet-panel .sheet-primary:hover { filter: brightness(1.05); }
+/* Footer actions: the primary action keeps a usable width, the icon buttons
+   share the row under it instead of pushing each other past the edge. */
+.sheet-footer { flex-wrap: wrap; }
+.sheet-footer > .flex-1 { flex: 1 1 100%; order: -1; }
+.sheet-footer > button { flex: 1 1 auto; justify-content: center; }
 
 /* ---- Lecture name hierarchy: subject leads, metadata becomes chips ---- */
 .lec-chips {
