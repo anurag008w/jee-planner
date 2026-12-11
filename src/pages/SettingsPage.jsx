@@ -583,7 +583,6 @@ export default function SettingsPage() {
                     <span className="relative flex flex-col items-center gap-[3px]">
                       <Crown className="h-[13px] w-[13px] text-amber-300 drop-shadow-[0_0_6px_rgba(226,58,74,.55)]" />
                       <span className="text-[9px] font-extrabold italic leading-none tracking-tight text-white">RANK<span className="text-red-500">UP</span></span>
-                      <span className="mt-[5px] text-[4.5px] font-semibold uppercase leading-none tracking-[.22em] text-white/60">Study &middot; Track</span>
                       <span className="mt-[3px] block h-[2px] w-[26px] overflow-hidden rounded-full bg-white/20">
                         <span className="block h-full w-2/3 rounded-full bg-gradient-to-r from-red-800 to-red-400" />
                       </span>

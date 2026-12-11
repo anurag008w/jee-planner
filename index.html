@@ -45,12 +45,12 @@
       .sp-chess .bs-bg { background-image: url('splash/chess.jpg'); background-position: center 64%; }
       .bs-shade {
         position: absolute; inset: 0;
-        background: linear-gradient(180deg, rgba(4,4,8,.62) 0%, rgba(4,4,8,.22) 32%, rgba(4,4,8,.46) 56%, rgba(4,4,8,.84) 74%, rgba(4,4,8,.96) 100%);
+        background: linear-gradient(180deg, rgba(4,4,8,.60) 0%, rgba(4,4,8,.20) 32%, rgba(4,4,8,.40) 56%, rgba(4,4,8,.72) 76%, rgba(4,4,8,.92) 100%);
       }
       .bs-col { position: absolute; left: 0; right: 0; bottom: 10vh; display: flex; flex-direction: column; align-items: center; }
       .bs-col::before {
         content: ''; position: absolute; left: -20%; right: -20%; top: -14%; bottom: -12%; z-index: -1;
-        background: radial-gradient(62% 66% at 50% 52%, rgba(4,4,8,.86) 0%, rgba(4,4,8,.62) 48%, rgba(4,4,8,0) 80%);
+        background: radial-gradient(84% 46% at 50% 58%, rgba(4,4,8,.90) 0%, rgba(4,4,8,.58) 52%, rgba(4,4,8,0) 86%);
       }
       .bs-emblem {
         width: 44px; height: 31px; margin-bottom: 6px;
@@ -115,9 +115,9 @@
         color: rgba(240,240,248,.9); font: 600 11px/1 Inter, system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase;
         opacity: 0; animation: bs-fade-in .24s 3.18s ease-out forwards;
       }
-      .bs-ready svg { width: 36px; height: 36px; filter: drop-shadow(0 0 12px rgba(255,77,94,.85)); }
-      .bs-ready circle, .bs-ready path { stroke-dasharray: 130; stroke-dashoffset: 130; animation: bs-draw .35s 3.2s cubic-bezier(.4,0,.2,1) forwards; }
-      .bs-ready path { animation-delay: 3.35s; }
+      .bs-ready svg { width: 34px; height: 34px; filter: drop-shadow(0 0 12px rgba(226,58,74,.7)); }
+      .bs-ready circle { transform-origin: 50% 50%; animation: bs-pop .22s 3.16s ease-out both; }
+      .bs-ready path { stroke-dasharray: 26; stroke-dashoffset: 26; animation: bs-draw .14s 3.18s ease-out forwards; }
       @keyframes bs-bg-in { to { opacity: 1; transform: scale(1); } }
       @keyframes bs-ring-in { to { opacity: 1; } }
       @keyframes bs-ring-out { to { opacity: 0; } }
@@ -131,13 +131,15 @@
       @keyframes bs-fade-out { from { opacity: 1; } to { opacity: 0; } }
       @keyframes bs-fill { from { width: 0%; } to { width: 100%; } }
       @keyframes bs-draw { to { stroke-dashoffset: 0; } }
+      @keyframes bs-pop { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: scale(1); } }
       @media (prefers-reduced-motion: reduce) {
         .bs-bg, .bs-emblem, .bs-ring, .bs-ring::before, .bs-logo, .bs-title, .bs-tag,
         .bs-loading, .bs-fill, .bs-ready, .bs-ready circle, .bs-ready path { animation: none; }
         .bs-bg { opacity: 1; transform: none; }
         .bs-emblem, .bs-logo, .bs-title, .bs-tag, .bs-ready { opacity: 1; transform: none; filter: none; }
         .bs-ring, .bs-loading { opacity: 0; }
-        .bs-ready circle, .bs-ready path { stroke-dashoffset: 0; }
+        .bs-ready circle { opacity: 1; transform: none; }
+        .bs-ready path { stroke-dashoffset: 0; }
       }
     </style>
   </head>
@@ -183,7 +185,7 @@
           <div class="bs-pct" id="bs-pct">0%</div>
         </div>
         <div class="bs-ready" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#E2333F" stroke-width="1.6" /><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#FFF1F2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#E2333F" /><path d="M7.4 12.4l3 3 6.2-6.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
           <span>Ready</span>
         </div>
       </div>
