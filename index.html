@@ -224,7 +224,7 @@
             </defs>
             <path d="M10 150 C 55 176 130 168 190 52 C 182 100 138 152 86 158 C 55 162 26 160 10 150 Z" fill="url(#bsRed)" />
           </svg>
-          <img class="bs-mark" id="bs-mark" src="icons/monogram-192.png" alt="" aria-hidden="true" />
+          <img class="bs-mark" id="bs-mark" src="icons/monogram-512.png" alt="" aria-hidden="true" />
         </div>
         <div class="bs-streak" aria-hidden="true"></div>
       </div>
@@ -262,7 +262,7 @@
           if (ICONS[savedIcon]) ICON = savedIcon;
         } catch (e) {}
         var mark = document.getElementById('bs-mark');
-        if (mark) mark.src = 'icons/' + ICON + '-192.png';
+        if (mark) mark.src = 'icons/' + ICON + '-512.png';
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!reduced) {
           var pct = document.getElementById('bs-pct'), p = 0;
