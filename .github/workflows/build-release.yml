@@ -298,6 +298,25 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.release_tag }}
+          files: android/app/build/outputs/apk/release/named/JEE-Planner-*.apk
+
+      # The same signed APK is published under apk/ so the app can fetch it from
+      # a CDN (jsDelivr) instead of the release asset. Bytes are untouched.
+      - name: Publish APK to the CDN mirror path
+        if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -e
+          mkdir -p apk
+          cp "android/app/build/outputs/apk/release/named/JEE-Planner-${RELEASE_TAG}.apk" "apk/JEE-Planner-${RELEASE_TAG}.apk"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "apk/JEE-Planner-${RELEASE_TAG}.apk"
+          if git diff --cached --quiet; then echo "mirror copy already present"; exit 0; fi
+          git commit -m "chore(apk): publish ${RELEASE_TAG} to the CDN mirror [skip ci]"
+          git push origin HEAD:main || (git fetch origin main && git rebase origin/main && git push origin HEAD:main)
           name: JEE Planner ${{ inputs.release_tag }}
           generate_release_notes: true
           files: android/app/build/outputs/apk/release/named/JEE-Planner-*.apk
