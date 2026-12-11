@@ -66,6 +66,7 @@ export default function RoutinePage() {
   const dragRef = useRef({ id: null, over: null });
   // One card open at a time; the row itself is a compact line.
   const [openBlockId, setOpenBlockId] = useState(null);
+  const [hintOpen, setHintOpen] = useState({});
   const [menuId, setMenuId] = useState(null);
   const [pinId, setPinId] = useState(null);
   const [editTarget, setEditTarget] = useState('weekday');
@@ -298,9 +299,8 @@ export default function RoutinePage() {
       <div className="ui-head animate-fadeIn">
         <div className="min-w-0">
           <h1 className="ui-title">Daily Routine</h1>
-          <div className="ui-meta">
+          <div className="ui-meta rt-meta">
             <span>{formatDateFull(today)}</span>
-            <span className="w-1 h-1 rounded-full bg-[var(--text-3)]" />
             <span className="tnum">
               {formatTime12(dayStart || baseRoutine.wakeTime)}
               {timeline.length > 0 ? ` – ${formatTime12(timeline[timeline.length - 1].end)}` : ''}
@@ -422,9 +422,29 @@ export default function RoutinePage() {
                       <p className={`tl-title text-[13px] font-semibold truncate ${status === 'done' ? 'text-[var(--text-3)] line-through' : 'text-[var(--text)]'}`}>{block.label}</p>
                       {isNow && <span className="pill !bg-[var(--accent)] !text-white shrink-0">Now</span>}
                     </div>
-                    <p className="text-[10.5px] text-[var(--text-3)] tnum truncate">
-                      {TYPE_LABEL[block.type] || 'Custom'} · {block.minutes} min
-                    </p>
+                    <div className="tl-meta">
+                      <span className="tl-sub tnum">{TYPE_LABEL[block.type] || 'Custom'} · {block.minutes} min</span>
+                      {lecture && (
+                        <button
+                          onClick={() => setSelectedLecture(lecture)}
+                          className="tl-slot"
+                        >
+                          Slot {block.slot} · {lecture.subject}{lecture.chapterName ? ` — ${lecture.chapterName}` : ''}{lecture.lectureNumber ? ` · L${lecture.lectureNumber}` : ''}
+                        </button>
+                      )}
+                      {block.type === 'study' && block.slot && !lecture && (
+                        <span className="tl-sub">No lecture in slot {block.slot}</span>
+                      )}
+                      {hints.length > 0 && (
+                        <button
+                          onClick={() => setHintOpen((o) => ({ ...o, [block.id]: !o[block.id] }))}
+                          aria-expanded={hintOpen[block.id] ? 'true' : 'false'}
+                          className="tl-hints-toggle"
+                        >
+                          {hintOpen[block.id] ? 'Hide' : `${hints.reduce((n, h) => n + h.items.length, 0)} chapters`}
+                        </button>
+                      )}
+                    </div>
                   </div>
                   <button
                     onClick={() => cycleRoutineBlockStatus(today, block.id)}
@@ -440,26 +460,11 @@ export default function RoutinePage() {
                     {status === 'missed' ? <X size={14} /> : <Check size={14} strokeWidth={3} />}
                   </button>
                 </div>
-                {(lecture || hints.length > 0) && (
+                {hints.length > 0 && hintOpen[block.id] && (
                   <div className="px-3 pb-2.5 pl-[81px] space-y-1.5">
-                    {lecture && (
-                      <button
-                        onClick={() => setSelectedLecture(lecture)}
-                        className="w-full flex items-center gap-2 h-8 px-2.5 rounded-[8px] bg-[var(--accent-soft)] text-[11.5px] font-medium text-[var(--accent-ink)] hover:brightness-[.98] transition"
-                      >
-                        <BookOpen size={12} className="shrink-0" />
-                        <span className="flex-1 min-w-0 truncate text-left">
-                          Slot {block.slot}: {lecture.subject}{lecture.chapterName ? ` — ${lecture.chapterName}` : ''}{lecture.lectureNumber ? ` · L${lecture.lectureNumber}` : ''}
-                        </span>
-                        <ChevronRight size={12} className="shrink-0 opacity-60" />
-                      </button>
-                    )}
-                    {block.type === 'study' && block.slot && !lecture && (
-                      <p className="text-[10.5px] text-[var(--text-3)]">No lecture in slot {block.slot} today — revision or backlog.</p>
-                    )}
                     {hints.map((h) => (
                       <div key={h.label}>
-                        <p className="text-[9.5px] font-bold uppercase tracking-[.07em]" style={{ color: h.tone }}>{h.label}</p>
+                        <p className="text-[9.5px] font-semibold" style={{ color: h.tone }}>{h.label}</p>
                         {h.items.map((line) => (
                           <p key={line} className="text-[11px] text-[var(--text-2)] truncate">• {line}</p>
                         ))}

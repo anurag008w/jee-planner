@@ -181,7 +181,7 @@ export default function MasterSchedulePage() {
   };
 
   return (
-    <div className="animate-fadeIn space-y-4">
+    <div className="ms-page animate-fadeIn space-y-4">
       <div className="ui-head ms-head !mb-0">
         <div className="min-w-0">
           <h1 className="ui-title">Master Schedule</h1>

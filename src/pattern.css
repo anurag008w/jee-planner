@@ -140,3 +140,42 @@ html[data-design] .td-page .td-next-open { flex: 1 1 auto; min-width: 0; }
 html[data-design] .td-page .ui-row-compact .row-chev { display: none; }
 html[data-design] .td-page .ui-row-compact .ui-row-date { font-size: var(--t-micro) !important; flex: 0 0 auto; padding-top: 0 !important; align-self: center; }
 html[data-design] .td-page .ui-row-compact .check-dot { width: 26px; height: 26px; }
+
+
+/* ---------- Routine block internals ---------- */
+/* Date and time range each on their own line: no bullet left hanging at the
+   end of a wrapped line. */
+html[data-design] .rt-page .rt-meta { flex-direction: column; align-items: flex-start; gap: 2px; }
+/* One title line, one meta line. The slot link lives on the meta line and the
+   chapter hints open on a tap. */
+html[data-design] .rt-page .tl-meta { display: flex; align-items: baseline; gap: var(--sp-2); min-width: 0; margin-top: 2px; font-size: var(--t-meta); color: var(--text-3); overflow: hidden; white-space: nowrap; }
+html[data-design] .rt-page .tl-slot { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: none; border: 0; padding: 0; font-size: var(--t-meta); color: var(--accent-ink); text-align: left; }
+html[data-design] .rt-page .tl-hints-toggle { flex: 0 0 auto; font-size: var(--t-micro); color: var(--accent-ink); border: 0; background: none; padding: 0; text-decoration: underline; }
+
+/* ---------- the sweep: Calendar, Schedule, Stats, Settings ---------- */
+/* Same five sizes, same spacing unit, same row height as Today and Routine. */
+html[data-design] .ui-head .ui-title,
+html[data-design] .page-title,
+html[data-design] .td-hello { font-size: var(--t-display) !important; font-weight: 750 !important; letter-spacing: -.02em !important; line-height: 1.2 !important; }
+
+html[data-design] .cal-page,
+html[data-design] .ms-page,
+html[data-design] .st-page,
+html[data-design] .settings-page { padding: var(--sp-4); }
+
+html[data-design] .card-surface { padding: var(--sp-3); border-radius: 16px; }
+
+/* Caps with tracking read as shouting and cost a third more width at 130%. */
+html[data-design] .cal-page .uppercase,
+html[data-design] .ms-page .uppercase,
+html[data-design] .st-page .uppercase,
+html[data-design] .settings-page .uppercase { text-transform: none !important; letter-spacing: 0 !important; }
+
+html[data-design] .cal-page h2,
+html[data-design] .ms-page h2,
+html[data-design] .st-page h2,
+html[data-design] .settings-page h2 { font-size: var(--t-card); font-weight: 650; letter-spacing: -.01em; }
+
+html[data-design] .cal-page .ui-row,
+html[data-design] .ms-page .ui-row,
+html[data-design] .st-page .ui-row { min-height: var(--row-h-compact); padding: var(--sp-2) var(--sp-3); }
