@@ -27,11 +27,12 @@ export const compareVersions = (a, b) => {
  * under apk/ in the repo; GitHub stays as the fallback and as the source of
  * truth for the release itself.
  */
-export const apkMirrors = (asset) => {
+export const apkMirrors = (asset, releaseTag) => {
   if (!asset?.browser_download_url) return [];
   const name = String(asset.name || '').trim();
   const list = [];
-  if (name) list.push(`https://cdn.jsdelivr.net/gh/anurag008w/jee-planner@main/apk/${name}`);
+  const tag = String(releaseTag || '').trim();
+  if (name && tag) list.push(`https://cdn.jsdelivr.net/gh/anurag008w/jee-planner@apk-${tag}/apk/${name}`);
   list.push(asset.browser_download_url);
   return list;
 };
@@ -133,7 +134,7 @@ export function useInAppUpdate({ latest, installedVersion }) {
         if (typeof data?.received === 'number') setReceived(data.received);
         if (typeof data?.total === 'number' && data.total > 0) setTotal(data.total);
       });
-      const sources = apkMirrors(asset);
+      const sources = apkMirrors(asset, latest?.tag_name);
       const res = await ApkUpdater.download({
         url: sources[0] || asset.browser_download_url,
         mirrors: sources.slice(1),
