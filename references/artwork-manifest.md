@@ -36,3 +36,12 @@ holds no record of any reference, because the 9 Dec images were never stored.
   `windowSplashScreenAnimatedIcon` `@drawable/splash_logo_animated`, a white vector
   mark (108dp, rotated -18 degrees)
 - Verdict: same invented family as the in-app icons, at five densities.
+
+## Splash variant set (decided 11 Dec, after his correction)
+- Reference: `2026-12-09-splash-storyboard.jpg` is the real splash reference, sequence and timings.
+- Backgrounds he named: embers (`2026-12-09-splash-embers.jpg`), mountain, chess.
+- The five finished splash screens sent after the storyboard (study desk, climber, maths board,
+  sunrise mountain, red moon lake) were **sent in error**. They are kept for provenance only and
+  are not targets; they are marked as such in README.md.
+- Gap to raise: the only mountain art and the only chess art on hand are the square icon files
+  (`2026-12-09-icon-climber.jpg`, `2026-12-09-icon-chess-king.jpg`), not 9:16 backgrounds.
