@@ -96,6 +96,10 @@
     color-scheme: dark;
   }
 
+  /* The app never shows a scrollbar gutter: on Android's WebView a classic
+     scrollbar paints as a permanent band down the edge of the page. */
+  html, body { scrollbar-width: none; -ms-overflow-style: none; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
   /* Global sleek scrollbars that match light/dark themes everywhere */
   * {
     scrollbar-width: thin;

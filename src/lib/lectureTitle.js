@@ -163,3 +163,13 @@ export function lectureSearchText(lecture, customTitle) {
   ];
   return parts.join(' ').toLowerCase();
 }
+
+// The one time fact a row shows: where the lecture ends and how long it is.
+export function lectureTime(lecture) {
+  // The record carries the range in `timings`; a legacy raw topic carries it
+  // inside the string. Read both, the same way the chips do.
+  const raw = String((lecture && lecture.timings) || '').trim() || parseTopic(lecture).range;
+  const m = raw.match(RANGE_RE);
+  if (m) return m[3] ? `${m[2]}/${m[3]}` : m[2];
+  return raw;
+}

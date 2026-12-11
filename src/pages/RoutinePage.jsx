@@ -294,7 +294,7 @@ export default function RoutinePage() {
   }, [dragId, editActions]);
 
   return (
-    <div className="space-y-5 pb-4">
+    <div className="rt-page space-y-5 pb-4">
       <div className="ui-head animate-fadeIn">
         <div className="min-w-0">
           <h1 className="ui-title">Daily Routine</h1>
@@ -354,7 +354,7 @@ export default function RoutinePage() {
             <Play size={14} />
           </span>
           <span className="ui-row-main">
-            <span className="block text-[9.5px] font-bold uppercase tracking-[.08em] text-[#C4C4FF]">Next up</span>
+            
             <span className="ui-row-title">
               {nextLecture.subject}{nextLecture.chapterName ? ` — ${nextLecture.chapterName}` : ''}{nextLecture.lectureNumber ? ` · Lecture ${nextLecture.lectureNumber}` : ''}
             </span>
@@ -365,7 +365,7 @@ export default function RoutinePage() {
 
       <section className="animate-fadeIn">
         <div className="flex items-center gap-2 mb-2.5">
-          <h2 className="text-[13.5px] font-semibold text-[var(--text)]">Today's blocks</h2>
+          <h2 className="p-section text-[13.5px] font-semibold text-[var(--text)]">Today's blocks</h2>
           {rescueActive && !showFullDay && <span className="pill !bg-[var(--ok-soft)] !text-[var(--ok)]">Comeback day</span>}
           <span className="ml-auto hidden sm:block text-[11px] text-[var(--text-3)]">Tap the circle: done → missed → clear</span>
         </div>
@@ -410,7 +410,7 @@ export default function RoutinePage() {
               >
                 <div className="flex items-center gap-3 px-3 py-2.5">
                   <div className="w-[64px] shrink-0 text-right">
-                    <p className="text-[11.5px] font-semibold tnum text-[var(--text)] leading-tight whitespace-nowrap">{formatTime12(block.start)}</p>
+                    <p className="tl-time text-[11.5px] font-semibold tnum text-[var(--text)] leading-tight whitespace-nowrap">{formatTime12(block.start)}</p>
                     <p className="text-[10px] tnum text-[var(--text-3)] leading-tight whitespace-nowrap">to {formatTime12(block.end)}</p>
                   </div>
                   <span
@@ -419,7 +419,7 @@ export default function RoutinePage() {
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <p className={`text-[13px] font-semibold truncate ${status === 'done' ? 'text-[var(--text-3)] line-through' : 'text-[var(--text)]'}`}>{block.label}</p>
+                      <p className={`tl-title text-[13px] font-semibold truncate ${status === 'done' ? 'text-[var(--text-3)] line-through' : 'text-[var(--text)]'}`}>{block.label}</p>
                       {isNow && <span className="pill !bg-[var(--accent)] !text-white shrink-0">Now</span>}
                     </div>
                     <p className="text-[10.5px] text-[var(--text-3)] tnum truncate">

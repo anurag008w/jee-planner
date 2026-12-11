@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import useStore from '../store/useStore';
-import { getSubjectColor, formatDate } from '../utils/helpers';
+import { getSubjectColor, formatDate, formatDateShort } from '../utils/helpers';
 import { getLectureLoad } from '../data/chapterStrategy';
 import { Check, ChevronRight, ArrowLeftRight, Clock } from 'lucide-react';
-import { lectureHeadline, lectureSource, lectureChips } from '../lib/lectureTitle';
+import { lectureHeadline, lectureSource, lectureChips, lectureTime } from '../lib/lectureTitle';
 
 const SUBJECT_TONE = {
   Physics: 'var(--subj-physics)',
@@ -11,6 +11,14 @@ const SUBJECT_TONE = {
   Chemistry: 'var(--subj-chem)',
   Biology: 'var(--subj-chem)',
 };
+
+// The chips read "0:00 - 2:11 of 4:22"; a row only needs where you are in the
+// lecture, so the leading zero point is dropped to keep the line on one row.
+const factsLine = (lecture) => lectureChips(lecture)
+  .map((c) => c.label.replace(/^0:00\s*[-\u2013]\s*/, ''))
+  .join(' \u00b7 ');
+
+const shortSubject = (name) => (name === 'Mathematics' ? 'Maths' : /Chemistry$/.test(name || '') ? 'Chemistry' : name);
 
 const toneFor = (lecture) => {
   if (lecture.chemistryBranch === 'Physical Chemistry') return '#3D82F6';
@@ -32,7 +40,7 @@ function CheckDot({ done, onClick, label }) {
   );
 }
 
-export default function LectureCard({ lecture, compact = false, showDate = false, showTimeline = false, showOriginal = false, onAdjust }) {
+export default function LectureCard({ lecture, compact = false, pattern = false, showDate = false, showTimeline = false, showOriginal = false, onAdjust }) {
   const { toggleComplete, markAttended, completions, setSelectedLecture, lectureTitles } = useStore();
   const customTitle = (lectureTitles || {})[lecture.id];
   const [open, setOpen] = useState(false);
@@ -68,37 +76,41 @@ export default function LectureCard({ lecture, compact = false, showDate = false
   if (compact) {
     return (
       <div
-        className="ui-row !py-2.5"
+        className="ui-row ui-row-compact !py-2.5"
         style={{ '--tone': tone }}
         data-state={isCompleted ? 'done' : undefined}
+        data-backlog={isBacklog ? '' : undefined}
         onClick={() => setSelectedLecture(lecture)}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedLecture(lecture); } }}
       >
-        <span className="ui-spine" style={{ background: tone, color: tone }} />
         <CheckDot
         done={isCompleted}
         onClick={() => (isCompleted ? toggleComplete(lecture.id) : markAttended([lecture.id], 'Lecture marked attended'))}
         label={isCompleted ? 'Mark incomplete' : 'Mark attended'}
       />
         <div className="ui-row-main">
-          <p className="ui-row-title !text-[12.5px]">{lectureHeadline(lecture, customTitle)}</p>
-          <p className="ui-row-sub">
-            <span style={{ color: tone }} className="font-semibold">{lecture.subject}</span>
-            <span className="truncate">{lectureSource(lecture)}</span>
-          </p>
-          {lectureChips(lecture).length > 0 && (
-            <div className="lec-chips">
-              {lectureChips(lecture).map((c) => (
-                <span key={c.kind} className={`lec-chip lec-chip-${c.kind}`}>{c.label}</span>
-              ))}
-            </div>
+          <p className="ui-row-title !text-[12.5px] ui-row-title-clamp">{lectureHeadline(lecture, customTitle)}</p>
+          {pattern ? (
+            <p className="ui-row-meta">
+              <span className="ui-row-subj" style={{ color: tone }}>
+                <span className="ui-row-dot" style={{ background: tone }} />
+                {shortSubject(lecture.chemistryBranch || lecture.subject)}
+              </span>
+              {lectureTime(lecture) && <span className="ui-row-time">{lectureTime(lecture)}</span>}
+            </p>
+          ) : (
+            <p className="ui-row-facts">
+              <span className="ui-row-subj" style={{ color: tone }}>{lecture.subject}</span>
+              <span className="ui-row-fac">{lectureSource(lecture)}</span>
+              {factsLine(lecture)}
+            </p>
           )}
         </div>
         {showDate && (
           <span className={`text-[10.5px] tnum shrink-0 ${isBacklog ? 'text-[var(--bad)] font-semibold' : 'text-[var(--text-3)]'}`}>
-            {formatDate(displayDate)}
+            {pattern ? formatDateShort(displayDate) : formatDate(displayDate)}
           </span>
         )}
         <ChevronRight size={14} className="row-chev shrink-0" />
@@ -111,12 +123,12 @@ export default function LectureCard({ lecture, compact = false, showDate = false
       className={`ui-row items-start !px-3.5 !py-3 ${isCompleted ? 'opacity-90' : ''}`}
       style={{ '--tone': isCompleted ? 'var(--ok)' : tone }}
       data-state={isCompleted ? 'done' : undefined}
+      data-backlog={isBacklog ? '' : undefined}
       onClick={() => setSelectedLecture(lecture)}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedLecture(lecture); } }}
     >
-      {showTimeline && <span className="ui-spine" style={{ background: isCompleted ? 'var(--ok)' : tone, color: isCompleted ? 'var(--ok)' : tone }} />}
       <div className="pt-[3px]">
         <CheckDot
         done={isCompleted}
@@ -125,24 +137,23 @@ export default function LectureCard({ lecture, compact = false, showDate = false
       />
       </div>
       <div className="ui-row-main">
-        <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[.05em]" style={{ color: tone }}>
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: tone }} />
-            {lecture.chemistryBranch || lecture.subject}
+        <p className="ui-row-title ui-row-title-clamp">{lectureHeadline(lecture, customTitle)}</p>
+        <p className="ui-row-meta">
+          <span className="ui-row-subj" style={{ color: tone }}>
+            <span className="ui-row-dot" style={{ background: tone }} />
+            {pattern ? shortSubject(lecture.chemistryBranch || lecture.subject) : (lecture.chemistryBranch || lecture.subject)}
           </span>
-          {isBacklog && <span className="pill !h-[17px] !text-[9px] backlog-chip">Overdue</span>}
-          {isOneShot && <span className="pill !h-[17px] !text-[9px]">One shot</span>}
-        </div>
-        <p className="ui-row-title mt-0.5">{lectureHeadline(lecture, customTitle)}</p>
-        <p className="ui-row-sub ui-row-sub-stacked">
-          <span className="ui-row-faculty">{lectureSource(lecture)}</span>
+          {pattern ? (
+            lectureTime(lecture) && <span className="ui-row-time">{lectureTime(lecture)}</span>
+          ) : (
+            <span className="ui-row-fac">{lectureSource(lecture)}</span>
+          )}
         </p>
-        {lectureChips(lecture).length > 0 && (
-          <div className="lec-chips">
-            {lectureChips(lecture).map((c) => (
-              <span key={c.kind} className={`lec-chip lec-chip-${c.kind}`}>{c.label}</span>
-            ))}
-          </div>
+        {!pattern && (
+          <p className="ui-row-facts">
+            {isBacklog && <span className="ui-fact-overdue">Overdue</span>}
+            {factsLine(lecture)}
+          </p>
         )}
       </div>
       {showDate && (

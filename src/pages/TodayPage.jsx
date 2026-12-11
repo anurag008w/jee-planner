@@ -7,7 +7,7 @@ import ProgressBar from '../components/ProgressBar';
 import { getToday, formatDateFull, getGreeting, formatDateShort, getSubjectColor } from '../utils/helpers';
 import { computePace } from '../store/pace';
 import { resolveDesign } from '../theme/designs';
-import { lectureHeadline, lectureSource, lectureChips } from '../lib/lectureTitle';
+import { lectureHeadline, lectureSource, lectureChips, lectureTime } from '../lib/lectureTitle';
 import { ChevronRight, CheckCircle2, Sun, Moon, Sunset, PartyPopper } from 'lucide-react';
 
 export default function TodayPage() {
@@ -82,35 +82,15 @@ export default function TodayPage() {
             <div className="td-col-rail">
 {!isOffDay && nextLecture && (
         <section className="td-next" style={{ '--subj': getSubjectColor(nextLecture.subject).hex || 'var(--accent)' }}>
-          <p className="td-next-eyebrow">
-            {nextLecture.subject}{nextLecture.chapter ? ` · ${nextLecture.chapter}` : ''}
+          <h2 className="td-next-title td-next-title-clamp">{lectureHeadline(nextLecture, lectureTitles[nextLecture.id])}</h2>
+          <p className="ui-row-meta td-next-meta">
+            <span className="ui-row-subj" style={{ color: getSubjectColor(nextLecture.subject).hex || 'var(--accent)' }}>
+              <span className="ui-row-dot" style={{ background: getSubjectColor(nextLecture.subject).hex || 'var(--accent)' }} />
+              {nextLecture.subject}
+            </span>
+            {lectureTime(nextLecture) && <span className="ui-row-time">{lectureTime(nextLecture)}</span>}
+            {nextLecture.isBacklog && <span className="ui-row-time td-overdue-mark">Overdue</span>}
           </p>
-          <div className="td-next-top">
-            <span className="td-kicker">Next up</span>
-            <span className="td-next-lecture tnum">Lecture {nextLecture.lectureNumber}</span>
-          </div>
-          <p className="td-next-subject">
-            <span className="td-next-subjdot" />
-            {nextLecture.subject}
-            {nextLecture.chapter && <span className="td-next-branch">{nextLecture.chapter}</span>}
-          </p>
-          <h2 className="td-next-title">{lectureHeadline(nextLecture, lectureTitles[nextLecture.id])}</h2>
-          <p className="td-next-meta">
-            <span className="td-next-fac">{lectureSource(nextLecture)}</span>
-            {nextLecture.isBacklog && <span className="td-next-late">Overdue</span>}
-          </p>
-          {lectureChips(nextLecture).length > 0 && (
-            <div className="td-next-chips">
-              {lectureChips(nextLecture).map((c) => (
-                <span key={c.kind} className={`td-chip td-chip-${c.kind}`}>{c.label}</span>
-              ))}
-            </div>
-          )}
-          {nextLecture.isBacklog && (
-            <p className="td-next-tag">
-              Overdue{nextLecture.lectureNumber ? ` · Lecture ${nextLecture.lectureNumber}` : ''}
-            </p>
-          )}
           <div className="td-next-actions">
             <button onClick={() => useStore.getState().setSelectedLecture(nextLecture)} className="td-next-open">
               Open lecture
@@ -198,7 +178,7 @@ export default function TodayPage() {
           {backlogOpen && (
             <div className="td-backlog-body">
               {backlog.map((l) => (
-                <LectureCard key={l.id} lecture={{ ...l, isBacklog: true }} compact showDate onAdjust={(lec) => setAdjustLecture(lec)} />
+                <LectureCard key={l.id} lecture={{ ...l, isBacklog: true }} pattern compact showDate onAdjust={(lec) => setAdjustLecture(lec)} />
               ))}
             </div>
           )}
@@ -267,7 +247,7 @@ export default function TodayPage() {
           </div>
           <div className="td-list">
             {todayPlan.map((lecture) => (
-              <LectureCard key={lecture.id} lecture={lecture} showTimeline onAdjust={(l) => setAdjustLecture(l)} />
+              <LectureCard key={lecture.id} lecture={lecture} pattern showTimeline onAdjust={(l) => setAdjustLecture(l)} />
             ))}
           </div>
         </section>
@@ -293,7 +273,7 @@ export default function TodayPage() {
           </div>
           <div className="td-list td-list-compact">
             {tomorrowLectures.slice(0, 3).map((l) => (
-              <LectureCard key={l.id} lecture={l} compact onAdjust={(lec) => setAdjustLecture(lec)} />
+              <LectureCard key={l.id} lecture={l} pattern compact onAdjust={(lec) => setAdjustLecture(lec)} />
             ))}
           </div>
         </section>
