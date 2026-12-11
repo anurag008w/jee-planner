@@ -1,6 +1,6 @@
 // sw.js — JEE Planner service worker v6 (silent in-place auto-update, no reinstall).
 const CACHE = 'jee-planner-v6';
-const ASSET_RE = /\/assets\/.+\.(js|css|woff2?|png|svg|webp|avif|json)$/;
+const ASSET_RE = /(\/assets\/.+\.(js|css|woff2?|png|svg|webp|avif|json)|\/splash\/.+\.jpg)$/;
 const NAV_RE = /^\/(index\.html)?(\?.*)?$/;
 
 self.addEventListener('install', (e) => {

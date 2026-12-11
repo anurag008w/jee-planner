@@ -51,6 +51,9 @@ const checkLatestGitHubRelease = async () => {
 // ----- PWA: in-place auto-update + GitHub release awareness -----
 // The user can disable all periodic update checks from Settings → Updates.
 if ('serviceWorker' in navigator) {
+  // A page that loads with no controller is the first visit on this device: the
+  // worker claims it a moment later, and reloading there would replay the splash.
+  const hadController = !!navigator.serviceWorker.controller
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').then((reg) => {
       reg.addEventListener('updatefound', () => {
@@ -74,7 +77,7 @@ if ('serviceWorker' in navigator) {
 
     let reloading = false
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (reloading) return
+      if (reloading || !hadController) return
       reloading = true
       window.location.reload()
     })

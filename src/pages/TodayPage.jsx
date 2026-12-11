@@ -176,7 +176,7 @@ export default function TodayPage() {
         <section className="td-panel td-offday">
           <div className="td-panel-head">
             <h2 className="td-panel-title">{isSunday ? 'Sunday off' : 'Off day'}</h2>
-            <span className="td-panel-meta">Backlog clear karna ho toh</span>
+            <span className="td-panel-meta">To clear the backlog</span>
           </div>
           <OffDayCatchUp date={today} compact />
         </section>
@@ -277,7 +277,7 @@ export default function TodayPage() {
         <section className="td-panel td-panel-empty">
           <CheckCircle2 size={18} className="td-empty-ic" />
           <p className="td-empty-title">Nothing scheduled today</p>
-          <p className="td-empty-body">{backlog.length > 0 ? `${backlog.length} backlog lectures pending` : 'Plan ke hisaab se on-track'}</p>
+          <p className="td-empty-body">{backlog.length > 0 ? `${backlog.length} backlog lectures pending` : 'On track with the plan'}</p>
         </section>
       )}
 

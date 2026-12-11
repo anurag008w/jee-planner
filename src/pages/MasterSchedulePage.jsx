@@ -194,7 +194,7 @@ export default function MasterSchedulePage() {
             {overdueCount > 0 && view === 'resolved' && <span className="tnum">{overdueCount} missed days</span>}
           </div>
         </div>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="ui-seg">
             <button onClick={() => setView('resolved')} data-active={view === 'resolved'} aria-pressed={view === 'resolved'}>Current</button>
             <button onClick={() => setView('original')} data-active={view === 'original'} aria-pressed={view === 'original'}>Original</button>
@@ -264,7 +264,7 @@ export default function MasterSchedulePage() {
         <div className="card-surface ui-empty animate-fadeIn">
           <div className="ic"><Inbox size={20} /></div>
           <p className="text-[13px] font-semibold text-[var(--text)]">No lectures match</p>
-          <p className="text-[11.5px] mt-1">Filters hatao ya kuch aur try karo.</p>
+          <p className="text-[11.5px] mt-1">Clear filters or try another search.</p>
           <button onClick={() => { resetFilters(); setSearchQuery(''); }} className="btn btn-primary mt-3 mx-auto">
             <SlidersHorizontal size={13} /> Clear filters
           </button>

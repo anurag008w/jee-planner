@@ -25,8 +25,8 @@ function b64decodeUnicode(b64) {
 }
 
 function cfgCheck(cfg) {
-  if (!cfg.token) throw new Error('GitHub token nahi dala — pehle Sync settings me token save karo.');
-  if (!cfg.owner || !cfg.repo) throw new Error('Repo owner/name missing hai.');
+  if (!cfg.token) throw new Error('No GitHub token - save one in Sync settings first.');
+  if (!cfg.owner || !cfg.repo) throw new Error('Repo owner/name is missing.');
 }
 
 export async function fetchRemote(cfg) {
@@ -36,11 +36,11 @@ export async function fetchRemote(cfg) {
   try {
     r = await fetch(url, { headers: headers(cfg.token) });
   } catch {
-    throw new Error('Network error — internet check karo.');
+    throw new Error('Network error - check your connection.');
   }
   if (r.status === 404) return { sha: null, data: null };
-  if (r.status === 401) throw new Error('Token galat/expired hai (401). Naya token banao.');
-  if (r.status === 403) throw new Error('Permission nahi (403) — token me repo access do.');
+  if (r.status === 401) throw new Error('Token invalid or expired (401). Create a new one.');
+  if (r.status === 403) throw new Error('No permission (403) - give the token repo access.');
   if (!r.ok) throw new Error(`GitHub pull failed (${r.status}).`);
   const j = await r.json();
   return { sha: j.sha, data: JSON.parse(b64decodeUnicode(j.content || '')) };
@@ -59,13 +59,13 @@ export async function pushRemote(cfg, payload, sha) {
   try {
     r = await fetch(url, { method: 'PUT', headers: headers(cfg.token), body: JSON.stringify(body) });
   } catch {
-    throw new Error('Network error — internet check karo.');
+    throw new Error('Network error - check your connection.');
   }
   if (r.status === 409 || r.status === 422) {
-    throw new Error('CONFLICT — GitHub pe naya data aa gaya hai. Pehle Pull karo (ya Force Push).');
+    throw new Error('Conflict - GitHub has newer data. Pull first (or force push).');
   }
-  if (r.status === 401) throw new Error('Token galat/expired hai (401).');
-  if (r.status === 403) throw new Error('Permission nahi (403) — token me repo access do.');
+  if (r.status === 401) throw new Error('Token invalid or expired (401).');
+  if (r.status === 403) throw new Error('No permission (403) - give the token repo access.');
   if (!r.ok) throw new Error(`GitHub push failed (${r.status}).`);
   const j = await r.json();
   return { fileSha: j.content?.sha || '', commitSha: j.commit?.sha || '' };

@@ -15,7 +15,10 @@ def hasSigning = keystoreFile.exists()
 def versionCodeFromTag = { ->
     try {
         def tag = providers.exec {
-            commandLine 'git', 'describe', '--tags', '--abbrev=0'
+            // --match keeps the apk-v* CDN mirror tags out: git describe would
+            // otherwise return one of them and the regex below would fall back
+            // to versionCode 1, which Android refuses to install over an older app.
+            commandLine 'git', 'describe', '--tags', '--abbrev=0', '--match', 'v[0-9]*'
         }.standardOutput.asText.get()
         def m = (tag =~ /^v(\d+)\.(\d+)\.(\d+)/)
         if (m) { return (m[0][1].toInteger() * 10000) + (m[0][2].toInteger() * 100) + m[0][3].toInteger() }

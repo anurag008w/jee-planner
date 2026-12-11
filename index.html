@@ -32,268 +32,215 @@
         transition: opacity 480ms ease, visibility 480ms ease;
       }
       #boot-splash.boot-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+      /* Splash: full-bleed artwork faded in from the dark start the storyboard
+         shows, with the app's own composition on top. No app icon is drawn. */
       .bs-bg {
         position: absolute; inset: 0;
-        background-size: cover; background-position: center top;
-        opacity: 0; transform: scale(1.06);
-        animation: bs-bg .9s 0s cubic-bezier(.2,.8,.2,1) forwards;
+        background-size: cover; background-position: center 30%; background-repeat: no-repeat;
+        opacity: .14; transform: scale(1.05);
+        animation: bs-bg-in 1.2s 1.4s cubic-bezier(.3,.7,.3,1) forwards;
       }
-      /* Splash frames are pure CSS gradients: no bitmaps, no extra weight,
-         and every frame belongs to the same ink + violet family as the app. */
-      .sp-crimson-moon .bs-bg {
-        background:
-          radial-gradient(120% 85% at 78% 12%, rgba(224, 71, 92, .34) 0%, transparent 58%),
-          radial-gradient(100% 70% at 12% 88%, rgba(91, 91, 214, .30) 0%, transparent 60%),
-          linear-gradient(160deg, #14101A 0%, #0A0B10 62%, #0A0B10 100%);
-      }
-      .sp-embers .bs-bg {
-        background:
-          radial-gradient(80% 60% at 50% 100%, rgba(214, 122, 40, .38) 0%, transparent 62%),
-          radial-gradient(60% 45% at 82% 22%, rgba(224, 71, 92, .16) 0%, transparent 60%),
-          linear-gradient(180deg, #0B0A0C 0%, #12100F 100%);
-      }
-      .sp-grandmaster .bs-bg {
-        background:
-          radial-gradient(95% 70% at 50% 24%, rgba(123, 123, 247, .28) 0%, transparent 62%),
-          linear-gradient(200deg, #101018 0%, #08080C 100%);
-      }
-      .sp-study-desk .bs-bg {
-        background:
-          radial-gradient(70% 55% at 24% 22%, rgba(123, 123, 247, .22) 0%, transparent 60%),
-          radial-gradient(90% 70% at 80% 90%, rgba(43, 34, 82, .55) 0%, transparent 65%),
-          linear-gradient(180deg, #0C0D16 0%, #08080E 100%);
-      }
-      .sp-math-board .bs-bg {
-        background:
-          repeating-linear-gradient(115deg, rgba(255, 255, 255, .028) 0 2px, transparent 2px 26px),
-          radial-gradient(90% 70% at 50% 30%, rgba(52, 74, 92, .40) 0%, transparent 65%),
-          linear-gradient(180deg, #0A0E10 0%, #07090B 100%);
-      }
-      .sp-mountain-dawn .bs-bg {
-        background:
-          radial-gradient(120% 70% at 50% 100%, rgba(233, 174, 92, .26) 0%, transparent 58%),
-          radial-gradient(90% 60% at 50% 8%, rgba(123, 123, 247, .22) 0%, transparent 62%),
-          linear-gradient(180deg, #0B0C14 0%, #0A0B10 100%);
-      }
-      .sp-mountain-dawn .bs-shade { background: linear-gradient(180deg, rgba(5, 5, 8, .30) 0%, rgba(5, 5, 8, .06) 40%, rgba(5, 5, 8, .34) 70%, rgba(5, 5, 8, .86) 100%); }
-      .sp-red-moon .bs-bg {
-        background:
-          radial-gradient(46% 34% at 72% 24%, rgba(226, 58, 74, .42) 0%, rgba(226, 58, 74, .08) 60%, transparent 72%),
-          radial-gradient(120% 90% at 20% 92%, rgba(60, 20, 40, .55) 0%, transparent 60%),
-          linear-gradient(170deg, #0D070C 0%, #08060A 100%);
-      }
+      .sp-embers .bs-bg { background-image: url('splash/embers.jpg'); background-position: center 34%; }
+      .sp-mountain .bs-bg { background-image: url('splash/mountain.jpg'); background-position: center 46%; }
+      .sp-chess .bs-bg { background-image: url('splash/chess.jpg'); background-position: center 64%; }
       .bs-shade {
         position: absolute; inset: 0;
-        background: linear-gradient(180deg, rgba(5,5,8,.40) 0%, rgba(5,5,8,.10) 34%, rgba(5,5,8,.34) 62%, rgba(5,5,8,.88) 100%);
+        background: linear-gradient(180deg, rgba(4,4,8,.60) 0%, rgba(4,4,8,.20) 32%, rgba(4,4,8,.40) 56%, rgba(4,4,8,.72) 76%, rgba(4,4,8,.92) 100%);
       }
-      .bs-stage { position: absolute; inset: 0; display: grid; place-items: center; transform: translateY(-46px); }
+      .bs-col { position: absolute; left: 0; right: 0; bottom: 10vh; display: flex; flex-direction: column; align-items: center; }
+      .bs-col::before {
+        content: ''; position: absolute; left: -20%; right: -20%; top: -14%; bottom: -12%; z-index: -1;
+        background: radial-gradient(84% 46% at 50% 58%, rgba(4,4,8,.90) 0%, rgba(4,4,8,.58) 52%, rgba(4,4,8,0) 86%);
+      }
+      .bs-emblem {
+        width: 44px; height: 31px; margin-bottom: 6px;
+        opacity: 0; transform: translateY(10px) scale(.86);
+        animation: bs-crown-in .6s 1.4s cubic-bezier(.2,.9,.25,1.1) forwards;
+      }
+      .bs-emblem svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 10px rgba(226,58,74,.5)); }
+      .bs-swap { position: relative; width: 100%; height: 128px; display: grid; place-items: center; }
       .bs-ring {
-        position: absolute; width: 208px; height: 208px; border-radius: 50%;
-        box-shadow: 0 0 52px rgba(123,123,247,.34), inset 0 0 30px rgba(123,123,247,.16);
+        position: absolute; width: 178px; height: 178px; border-radius: 50%;
+        box-shadow: 0 0 34px rgba(226,58,74,.34), inset 0 0 22px rgba(226,58,74,.16);
         opacity: 0;
-        animation: bs-ring-in .45s 0s ease-out forwards, bs-ring-pulse 2.4s .7s ease-in-out infinite;
+        animation: bs-ring-in .4s 0s ease-out forwards, bs-ring-out .3s 1.15s ease-in forwards;
       }
       .bs-ring::before {
         content: ''; position: absolute; inset: 0; border-radius: 50%;
-        border: 2px solid transparent; border-top-color: #7B7BF7; border-right-color: rgba(123,123,247,.55);
+        border: 2px solid transparent; border-top-color: #FF4D5E; border-right-color: rgba(255,77,94,.5);
         transform: rotate(-90deg);
-        animation: bs-ring-draw .7s .04s cubic-bezier(.4,0,.2,1) forwards;
+        animation: bs-ring-draw .6s .02s cubic-bezier(.4,0,.2,1) forwards;
       }
-      .bs-mono {
-        position: relative; width: 172px; height: 172px;
+      .bs-logo {
+        position: absolute; inset: 0; display: grid; place-items: center;
         opacity: 0;
-        animation: bs-icon-in .55s .1s cubic-bezier(.2,.9,.25,1.15) forwards;
+        animation: bs-logo-in .8s .6s cubic-bezier(.2,.9,.25,1.12) forwards, bs-logo-out .22s 1.96s ease-in forwards;
       }
-      .bs-swoosh {
-        position: absolute; inset: -14%; width: 128%; height: 128%; overflow: visible;
-        filter: drop-shadow(0 0 16px rgba(123,123,247,.75));
-      }
-      .bs-mark {
-        position: absolute; inset: 14%; width: 72%; height: 72%;
-        border-radius: 22%; object-fit: cover;
-        box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 0 34px rgba(123,123,247,.42), 0 10px 26px rgba(0,0,0,.65);
-        filter: brightness(1.2) saturate(1.06);
-      }
-      .bs-scenes { position: absolute; inset: 0; }
-      .bs-scene { position: absolute; inset: 0; display: none; opacity: .9; }
-      .bs-scene svg { width: 100%; height: 100%; display: block; }
-      .sp-crimson-moon .s-crimson-moon, .sp-embers .s-embers, .sp-grandmaster .s-grandmaster,
-      .sp-study-desk .s-study-desk, .sp-math-board .s-math-board, .sp-mountain-dawn .s-mountain-dawn,
-      .sp-red-moon .s-red-moon, .sp-aurora .s-aurora, .sp-minimal .s-minimal { display: block; }
-      .bs-streak {
-        position: absolute; width: 190px; height: 190px; border-radius: 50%; overflow: hidden; pointer-events: none;
-      }
-      .bs-streak::before {
-        content: ''; position: absolute; top: -30%; left: -80%; width: 46%; height: 160%;
-        background: linear-gradient(100deg, transparent, rgba(255,255,255,.34) 50%, transparent);
-        transform: skewX(-18deg);
-        animation: bs-streak .9s .5s cubic-bezier(.3,.6,.3,1) forwards;
-      }
-      .bs-brand { position: absolute; left: 0; right: 0; top: calc(50% + 62px); display: flex; flex-direction: column; align-items: center; }
-      .bs-crown {
-        width: 34px; height: 34px; border-radius: 50%; margin-bottom: 8px;
-        box-shadow: 0 0 18px rgba(251,191,36,.55);
-        opacity: 0; animation: bs-rise .6s 3.3s ease-out forwards;
+      .bs-swoosh { position: absolute; width: 184px; height: 184px; overflow: visible; filter: drop-shadow(0 0 14px rgba(226,58,74,.6)); }
+      .bs-r {
+        position: relative;
+        font: italic 800 104px/1 Georgia, 'Times New Roman', serif;
+        background: linear-gradient(180deg, #FFFFFF 0%, #D5DAE6 52%, #8F97AB 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 4px 16px rgba(0,0,0,.6));
       }
       .bs-title {
-        font: italic 800 40px/1.08 Georgia, 'Times New Roman', serif; letter-spacing: .01em;
-        filter: drop-shadow(0 3px 14px rgba(123,123,247,.35));
-        opacity: 0;
-        animation: bs-rise .55s .22s ease-out forwards;
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        font: italic 800 54px/1 Georgia, 'Times New Roman', serif; letter-spacing: -.012em; white-space: nowrap;
+        filter: drop-shadow(0 3px 14px rgba(0,0,0,.55));
+        opacity: 0; animation: bs-title-in .55s 2.04s ease-out forwards;
       }
-      .bs-title .t1 {
-        background: linear-gradient(180deg, #FFFFFF 0%, #C9CEDA 55%, #8B93A7 100%);
-        -webkit-background-clip: text; background-clip: text; color: transparent;
-      }
-      .bs-title .t2 {
-        background: linear-gradient(180deg, #C9B8FF 0%, #7B7BF7 60%, #4646BE 100%);
-        -webkit-background-clip: text; background-clip: text; color: transparent;
-      }
+      .bs-title .t1 { background: linear-gradient(180deg,#FFFFFF 0%,#D5DAE6 55%,#9AA2B4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .bs-title .t2 { background: linear-gradient(180deg,#FF8A93 0%,#E2333F 58%,#A8151F 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
       .bs-tag {
-        margin-top: 10px; color: rgba(226,228,245,.60);
-        font: 600 10px/1 Inter, system-ui, sans-serif; letter-spacing: .30em; text-transform: uppercase;
-        opacity: 0; animation: bs-rise .55s .32s ease-out forwards;
+        margin-top: 10px; color: rgba(238,240,248,.76); text-align: center;
+        font: 600 10px/1.5 Inter, system-ui, sans-serif; letter-spacing: .28em; text-transform: uppercase;
+        opacity: 0; animation: bs-rise .5s 2.2s ease-out forwards;
       }
-      .bs-bottom { position: absolute; left: 0; right: 0; bottom: 64px; display: grid; place-items: center; height: 64px; }
-      .bs-loading { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 7px; opacity: 0; animation: bs-rise .4s .3s ease-out forwards; }
-      .bs-load { color: rgba(255,255,255,.5); font: 600 10px/1 Inter, system-ui, sans-serif; letter-spacing: .3em; text-transform: uppercase; }
-      .bs-bar {
-        width: 148px; height: 5px; border-radius: 99px; background: rgba(255,255,255,.10);
-        overflow: hidden;
+      .bs-loading {
+        margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 7px;
+        opacity: 0; animation: bs-fade-in .4s 2.6s ease-out forwards, bs-fade-out .16s 3.12s ease-in forwards;
       }
+      .bs-load { color: rgba(255,255,255,.52); font: 600 9.5px/1 Inter, system-ui, sans-serif; letter-spacing: .3em; text-transform: uppercase; }
+      .bs-bar { width: 150px; height: 4px; border-radius: 99px; background: rgba(255,255,255,.14); overflow: hidden; }
       .bs-fill {
         display: block; width: 0%; height: 100%; border-radius: inherit;
-        background: linear-gradient(90deg, #3F3FA8, #7B7BF7 55%, #B9A6FF);
-        box-shadow: 0 0 14px rgba(123,123,247,.6);
-        animation: bs-fill .85s .38s cubic-bezier(.3,.7,.3,1) forwards;
+        background: linear-gradient(90deg,#8E1420,#E2333F 55%,#FF8A93);
+        box-shadow: 0 0 12px rgba(226,58,74,.6);
+        animation: bs-fill .55s 2.65s cubic-bezier(.3,.7,.3,1) forwards;
       }
-      .bs-pct { color: rgba(255,255,255,.55); font: 600 11px/1 Inter, system-ui, sans-serif; letter-spacing: .08em; }
+      .bs-pct { color: rgba(255,255,255,.6); font: 600 10px/1 Inter, system-ui, sans-serif; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
       .bs-ready {
-        position: absolute; display: flex; flex-direction: column; align-items: center; gap: 8px;
-        color: rgba(226,228,245,.85); font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase;
-        opacity: 0; animation: bs-rise .35s 1.0s ease-out forwards;
+        position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 8px;
+        color: rgba(240,240,248,.9); font: 600 11px/1 Inter, system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase;
+        opacity: 0; animation: bs-fade-in .24s 3.18s ease-out forwards;
       }
-      .bs-ready svg { width: 30px; height: 30px; filter: drop-shadow(0 0 12px rgba(123,123,247,.7)); }
-      .bs-ready circle, .bs-ready path { stroke-dasharray: 120; stroke-dashoffset: 120; animation: bs-draw .4s 1.0s cubic-bezier(.4,0,.2,1) forwards; }
-      .bs-ready path { animation-delay: 1.2s; }
-      @keyframes bs-bg { to { opacity: 1; transform: scale(1); } }
+      .bs-ready svg { width: 34px; height: 34px; filter: drop-shadow(0 0 12px rgba(226,58,74,.7)); }
+      .bs-ready circle { transform-origin: 50% 50%; animation: bs-pop .22s 3.16s ease-out both; }
+      .bs-ready path { stroke-dasharray: 26; stroke-dashoffset: 26; animation: bs-draw .14s 3.18s ease-out forwards; }
+      @keyframes bs-bg-in { to { opacity: 1; transform: scale(1); } }
       @keyframes bs-ring-in { to { opacity: 1; } }
-      @keyframes bs-ring-draw { from { transform: rotate(-90deg) scale(1.12); opacity: 0; } to { transform: rotate(270deg) scale(1); opacity: 1; } }
-      @keyframes bs-ring-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.045); } }
-      @keyframes bs-icon-in { from { opacity: 0; transform: scale(.72); filter: blur(10px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
-      @keyframes bs-streak { from { left: -80%; } to { left: 135%; } }
-      @keyframes bs-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-      @keyframes bs-out { to { opacity: 0; } }
-      @keyframes bs-stage-out { to { opacity: 0; transform: scale(.55) translateY(16px); } }
+      @keyframes bs-ring-out { to { opacity: 0; } }
+      @keyframes bs-ring-draw { from { transform: rotate(-90deg) scale(1.14); opacity: 0; } to { transform: rotate(270deg) scale(1); opacity: 1; } }
+      @keyframes bs-logo-in { from { opacity: 0; transform: scale(.72); filter: blur(10px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
+      @keyframes bs-logo-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.06); } }
+      @keyframes bs-crown-in { to { opacity: 1; transform: translateY(0) scale(1); } }
+      @keyframes bs-title-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes bs-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes bs-fade-in { to { opacity: 1; } }
+      @keyframes bs-fade-out { from { opacity: 1; } to { opacity: 0; } }
       @keyframes bs-fill { from { width: 0%; } to { width: 100%; } }
       @keyframes bs-draw { to { stroke-dashoffset: 0; } }
+      @keyframes bs-pop { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: scale(1); } }
       @media (prefers-reduced-motion: reduce) {
-        .bs-bg, .bs-ring, .bs-ring::before, .bs-mono, .bs-streak::before, .bs-crown, .bs-title, .bs-tag,
+        .bs-bg, .bs-emblem, .bs-ring, .bs-ring::before, .bs-logo, .bs-title, .bs-tag,
         .bs-loading, .bs-fill, .bs-ready, .bs-ready circle, .bs-ready path { animation: none; }
-        .bs-bg, .bs-ring, .bs-mono, .bs-crown, .bs-title, .bs-tag, .bs-ready { opacity: 1; transform: none; filter: none; }
-        .bs-loading { opacity: 0; }
-        .bs-ready circle, .bs-ready path { stroke-dashoffset: 0; }
+        .bs-bg { opacity: 1; transform: none; }
+        .bs-emblem, .bs-logo, .bs-title, .bs-tag, .bs-ready { opacity: 1; transform: none; filter: none; }
+        .bs-ring, .bs-loading { opacity: 0; }
+        .bs-ready circle { opacity: 1; transform: none; }
+        .bs-ready path { stroke-dashoffset: 0; }
       }
     </style>
   </head>
   <body>
-    <div id="boot-splash" class="sp-crimson-moon" aria-label="RankUp loading">
+    <div id="boot-splash" class="sp-embers" aria-label="RankUp loading">
       <div class="bs-bg" aria-hidden="true"></div>
-      <div class="bs-scenes" aria-hidden="true">
-        <div class="bs-scene s-crimson-moon"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><circle cx="308" cy="128" r="58" fill="url(#bsMoonCrimson)"/><circle cx="308" cy="128" r="72" fill="none" stroke="rgba(224,71,92,.35)" stroke-width="1.5"/><defs><radialGradient id="bsMoonCrimson"><stop offset="0" stop-color="#E0475C" stop-opacity=".85"/><stop offset="1" stop-color="#E0475C" stop-opacity="0"/></radialGradient></defs></svg></div>
-        <div class="bs-scene s-embers"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="bsEmb"><stop offset="0" stop-color="#F0A34E" stop-opacity=".9"/><stop offset="1" stop-color="#D67A28" stop-opacity="0"/></radialGradient></defs><circle cx="70" cy="700" r="26" fill="url(#bsEmb)"/><circle cx="150" cy="760" r="18" fill="url(#bsEmb)"/><circle cx="232" cy="716" r="30" fill="url(#bsEmb)"/><circle cx="300" cy="772" r="20" fill="url(#bsEmb)"/><circle cx="330" cy="690" r="12" fill="url(#bsEmb)"/><circle cx="110" cy="790" r="14" fill="url(#bsEmb)"/><circle cx="196" cy="806" r="22" fill="url(#bsEmb)"/><circle cx="262" cy="640" r="9" fill="url(#bsEmb)"/></svg></div>
-        <div class="bs-scene s-grandmaster"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><g fill="rgba(150,150,255,.16)" stroke="rgba(185,166,255,.30)" stroke-width="1.2"><path d="M195 250c-14 0-24 11-24 24 0 9 5 16 12 20l-10 16h44l-10-16c7-4 12-11 12-20 0-13-10-24-24-24z"/><path d="M195 306l-14 54h28z"/><rect x="163" y="360" width="64" height="14" rx="3"/><rect x="155" y="378" width="80" height="16" rx="4"/><rect x="147" y="398" width="96" height="18" rx="5"/></g></svg></div>
-        <div class="bs-scene s-study-desk"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><polygon points="86,150 200,150 330,690 20,690" fill="url(#bsLamp)"/><defs><linearGradient id="bsLamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".26"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></linearGradient></defs><rect x="60" y="686" width="270" height="4" rx="2" fill="rgba(255,214,160,.35)"/><rect x="228" y="646" width="86" height="12" rx="3" fill="rgba(255,214,160,.22)"/><rect x="234" y="632" width="74" height="12" rx="3" fill="rgba(255,214,160,.16)"/></svg></div>
-        <div class="bs-scene s-math-board"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><g stroke="rgba(226,232,240,.13)" stroke-width="1"><line x1="0" y1="300" x2="390" y2="300"/><line x1="0" y1="520" x2="390" y2="520"/><line x1="120" y1="0" x2="120" y2="844"/><line x1="270" y1="0" x2="270" y2="844"/></g><g fill="rgba(230,236,248,.30)" font-family="Georgia, serif" font-style="italic"><text x="34" y="270" font-size="34">a&#178; + b&#178;</text><text x="150" y="480" font-size="30">&#8747; f(x) dx</text><text x="42" y="620" font-size="28">&#960; r&#178;</text></g></svg></div>
-        <div class="bs-scene s-mountain-dawn"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><circle cx="195" cy="560" r="46" fill="url(#bsSun)"/><defs><radialGradient id="bsSun"><stop offset="0" stop-color="#F2C079" stop-opacity=".85"/><stop offset="1" stop-color="#E9AE5C" stop-opacity="0"/></radialGradient></defs><polygon points="0,844 120,600 210,700 300,570 390,844" fill="rgba(8,10,16,.85)"/><polygon points="0,844 90,690 190,780 390,700 390,844" fill="rgba(5,6,10,.95)"/></svg></div>
-        <div class="bs-scene s-red-moon"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><circle cx="268" cy="250" r="92" fill="url(#bsMoonRed)"/><defs><radialGradient id="bsMoonRed"><stop offset="0" stop-color="#E23A4A" stop-opacity=".9"/><stop offset=".7" stop-color="#C22A3A" stop-opacity=".35"/><stop offset="1" stop-color="#C22A3A" stop-opacity="0"/></radialGradient></defs></svg></div>
-        <div class="bs-scene s-aurora"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><path d="M-20 320 C 80 250, 200 380, 410 280 L 410 360 C 200 460, 80 330, -20 400 Z" fill="rgba(62,207,158,.16)"/><path d="M-20 420 C 90 350, 220 470, 410 380 L 410 450 C 220 540, 90 430, -20 500 Z" fill="rgba(123,123,247,.20)"/><path d="M-20 520 C 100 460, 230 560, 410 480 L 410 540 C 230 620, 100 520, -20 590 Z" fill="rgba(169,140,255,.16)"/></svg></div>
-        <div class="bs-scene s-minimal"></div>
-      </div>
       <div class="bs-shade" aria-hidden="true"></div>
-      <div class="bs-stage">
-        <div class="bs-ring" aria-hidden="true"></div>
-        <div class="bs-mono" aria-hidden="true">
-          <svg class="bs-swoosh" viewBox="0 0 200 200">
+      <div class="bs-col">
+        <div class="bs-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 46" fill="none">
             <defs>
-              <linearGradient id="bsRed" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0" stop-color="#3F3FA8" />
-                <stop offset=".55" stop-color="#7B7BF7" />
-                <stop offset="1" stop-color="#B9A6FF" />
+              <linearGradient id="bsGold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFE7A8" />
+                <stop offset=".55" stop-color="#F0B23C" />
+                <stop offset="1" stop-color="#B97C1F" />
               </linearGradient>
             </defs>
-            <path d="M10 150 C 55 176 130 168 190 52 C 182 100 138 152 86 158 C 55 162 26 160 10 150 Z" fill="url(#bsRed)" />
+            <path d="M8 34 L4 12 L20 24 L32 6 L44 24 L60 12 L56 34 Z" fill="url(#bsGold)" />
+            <rect x="8" y="36" width="48" height="7" rx="2.4" fill="url(#bsGold)" />
           </svg>
-          <img class="bs-mark" id="bs-mark" src="icons/monogram-192.png" alt="" aria-hidden="true" />
         </div>
-        <div class="bs-streak" aria-hidden="true"></div>
-      </div>
-      <div class="bs-brand">
-        <div class="bs-title"><span class="t1">RANK</span><span class="t2">UP</span></div>
+        <div class="bs-swap">
+          <div class="bs-ring" aria-hidden="true"></div>
+          <div class="bs-logo" aria-hidden="true">
+            <svg class="bs-swoosh" viewBox="0 0 200 200">
+              <defs>
+                <linearGradient id="bsRed" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#7E1119" />
+                  <stop offset=".55" stop-color="#E2333F" />
+                  <stop offset="1" stop-color="#FF9AA2" />
+                </linearGradient>
+              </defs>
+              <path d="M10 150 C 55 176 130 168 190 52 C 182 100 138 152 86 158 C 55 162 26 160 10 150 Z" fill="url(#bsRed)" />
+            </svg>
+            <span class="bs-r">R</span>
+          </div>
+          <div class="bs-title"><span class="t1">RANK</span><span class="t2">UP</span></div>
+        </div>
         <div class="bs-tag">Study &middot; Track &middot; Improve &middot; Rank Up</div>
-      </div>
-      <div class="bs-bottom">
         <div class="bs-loading" aria-hidden="true">
           <div class="bs-load">Loading</div>
           <div class="bs-bar"><span class="bs-fill"></span></div>
           <div class="bs-pct" id="bs-pct">0%</div>
         </div>
         <div class="bs-ready" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#7B7BF7" stroke-width="1.6"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#E6E2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Ready
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#E2333F" /><path d="M7.4 12.4l3 3 6.2-6.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span>Ready</span>
         </div>
       </div>
     </div>
     <script>
       (function () {
-        var SPLASH = 'crimson-moon';
-        var SPLASHES = { 'crimson-moon': 1, embers: 1, grandmaster: 1, aurora: 1, minimal: 1, 'study-desk': 1, 'math-board': 1, 'mountain-dawn': 1, 'red-moon': 1 };
+        // Storyboard timings, total 3.5s:
+        // 0.0-0.6 ring, 0.6-1.4 R forms, 1.4-2.0 crown, 2.0-2.6 background + wordmark
+        // + tagline, 2.6-3.2 loading bar, 3.2-3.5 complete. The hand-over starts at
+        // 3.4s so it lands inside the storyboard's 3.5s.
+        var VARIANTS = { embers: 1, mountain: 1, chess: 1 };
+        var SPLASH = 'embers';
         try {
-          var saved = JSON.parse(localStorage.getItem('jee-planner-storage') || '{}');
-          var st = (saved && saved.state) || {};
-          if (SPLASHES[st.appSplash]) SPLASH = st.appSplash;
+          var st = (JSON.parse(localStorage.getItem('jee-planner-storage') || '{}') || {}).state || {};
+          if (VARIANTS[st.appSplash]) SPLASH = st.appSplash;
         } catch (e) {}
         var el = document.getElementById('boot-splash');
         el.className = 'sp-' + SPLASH;
-        var ICONS = { monogram: 1, climber: 1, chess: 1, crown: 1, hourglass: 1, target: 1 };
-        var ICON = 'monogram';
-        try {
-          var savedIcon = ((JSON.parse(localStorage.getItem('jee-planner-storage') || '{}') || {}).state || {}).appIcon;
-          if (ICONS[savedIcon]) ICON = savedIcon;
-        } catch (e) {}
-        var mark = document.getElementById('bs-mark');
-        if (mark) mark.src = 'icons/' + ICON + '-192.png';
+
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!reduced) {
-          var pct = document.getElementById('bs-pct'), p = 0;
-          window.setTimeout(function () {
-            var iv = window.setInterval(function () {
-              p = Math.min(100, p + 6 + Math.round(Math.random() * 4));
-              pct.textContent = p + '%';
-              if (p >= 100) window.clearInterval(iv);
-            }, 50);
-          }, 60);
-        }
         var t0 = performance.now();
-        var MIN = reduced ? 300 : 1200;
+        var MIN = reduced ? 400 : 3400;
+        var FADE = 420;
         var ready = false, done = false;
+
+        if (!reduced) {
+          var pct = document.getElementById('bs-pct');
+          if (pct) {
+            var tick = function () {
+              var t = performance.now() - t0;
+              var p = Math.round(((t - 2600) / 600) * 100);
+              pct.textContent = Math.max(0, Math.min(100, p)) + '%';
+              if (t < 3220) requestAnimationFrame(tick);
+              else pct.textContent = '100%';
+            };
+            requestAnimationFrame(tick);
+          }
+        }
+
         function hide() {
           if (done) return;
           done = true;
           el.classList.add('boot-hidden');
-          window.setTimeout(function () { el.remove(); }, 560);
+          window.setTimeout(function () { el.remove(); }, FADE + 80);
         }
         window.__hideBootSplash = function () {
           if (ready) return;
           ready = true;
-          var wait = Math.max(0, MIN - (performance.now() - t0));
-          window.setTimeout(hide, wait);
+          window.setTimeout(hide, Math.max(0, MIN - (performance.now() - t0)));
         };
         el.addEventListener('click', function () {
-          if (ready && performance.now() - t0 > 1600) hide();
+          if (ready && performance.now() - t0 > MIN) hide();
         });
-        // safety net: never leave the app behind a stuck splash
-        window.setTimeout(hide, 3500);
+        // Safety net: even if the app never signals, hand over inside 3.5s.
+        window.setTimeout(hide, reduced ? 700 : 3440);
       })();
     </script>
     <div id="root"></div>

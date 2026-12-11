@@ -580,8 +580,8 @@ export default function RoutinePage() {
                 />
               </div>
             ))}
-            <div className="flex items-center justify-between gap-4 py-3 border-b border-gray-100 dark:border-white/5">
-              <div className="min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 border-b border-gray-100 dark:border-white/5">
+              <div className="min-w-0 flex-1">
                 <div className="text-xs font-semibold">One lecture is</div>
               </div>
               <div className="flex items-center gap-2">

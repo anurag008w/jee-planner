@@ -13,7 +13,7 @@ function shortSha(sha) {
 }
 
 function fmtTime(iso) {
-  if (!iso) return 'kabhi nahi';
+  if (!iso) return 'never';
   try {
     return new Date(iso).toLocaleString('en-IN', {
       day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
@@ -42,7 +42,7 @@ export default function SyncModal() {
 
   const saveSettings = () => {
     setSyncConfig({ token: token.trim(), owner: owner.trim(), repo: repo.trim() });
-    setMsg({ ok: true, text: 'Settings device me save ho gayi (token sirf yahin rahega).' });
+    setMsg({ ok: true, text: 'Settings saved on this device (token stays here).' });
   };
 
   const cfg = () => ({ ...sync, token: token.trim() || sync.token, owner: owner.trim(), repo: repo.trim() });
@@ -54,7 +54,7 @@ export default function SyncModal() {
       const out = await fn();
       setMsg({ ok: true, text: out });
     } catch (e) {
-      setMsg({ ok: false, text: e.message || 'Kuch gadbad ho gayi.' });
+      setMsg({ ok: false, text: e.message || 'Something went wrong.' });
     } finally {
       setBusy(null);
     }
@@ -62,7 +62,7 @@ export default function SyncModal() {
 
   const doPull = () => run('pull', async () => {
     const { sha, data } = await fetchRemote(cfg());
-    if (!data) throw new Error('GitHub pe file nahi mili — pehle Push karo.');
+    if (!data) throw new Error('No file on GitHub yet - push first.');
     const localIsNewer = !!(sync.lastSyncedAt && data.savedAt && data.savedAt <= sync.lastSyncedAt);
     const merged = mergePull(localPayload, data, localIsNewer);
     importBackup({ ...merged, app: 'jee-planner' });
@@ -75,7 +75,7 @@ export default function SyncModal() {
     const { sha, data } = await fetchRemote(cfg());
     if (data && sync.lastSyncedAt && data.savedAt && data.savedAt > sync.lastSyncedAt
         && snapshotOf({ completions: data.completions, settings: data.settings, theme: data.theme, extraLectureCounts: data.extraLectureCounts }) !== sync.lastSnapshot) {
-      throw new Error('GitHub pe naya data hai — pehle Pull karo, phir Push.');
+      throw new Error('GitHub has newer data - pull first, then push.');
     }
     const res = await pushRemote(cfg(), localPayload, sha);
     markSynced({ sha: res.fileSha, snapshot: snapshotOf(localPayload) });
@@ -86,12 +86,12 @@ export default function SyncModal() {
   const doForcePull = () => {
     setAsk({
       title: 'Force pull from GitHub?',
-      body: 'Tumhara local data MIT jayega aur GitHub wala wapas aa jayega. Yeh undo nahi hota.',
+      body: 'Your local data will be erased and the GitHub copy restored. This cannot be undone.',
       confirmLabel: 'Force pull',
       tone: 'danger',
       action: () => run('fpull', async () => {
       const { sha, data } = await fetchRemote(cfg());
-      if (!data) throw new Error('GitHub pe file nahi mili.');
+      if (!data) throw new Error('No file on GitHub.');
       importBackup({ ...data, app: 'jee-planner' });
       markSynced({ sha, snapshot: snapshotOf(data) });
       return `Force Pull ho gaya (remote ${shortSha(sha)}).`;
@@ -102,7 +102,7 @@ export default function SyncModal() {
   const doForcePush = () => {
     setAsk({
       title: 'Force push to GitHub?',
-      body: 'GitHub ka data MIT jayega aur tumhara local data wahan chadh jayega. Yeh undo nahi hota.',
+      body: 'The GitHub data will be erased and replaced with yours. This cannot be undone.',
       confirmLabel: 'Force push',
       tone: 'danger',
       action: () => run('fpush', async () => {
@@ -115,7 +115,7 @@ export default function SyncModal() {
   };
 
   const doLeasePush = () => run('lease', async () => {
-    if (!sync.lastRemoteSha) throw new Error('Lease ke liye pehle ek Pull/Push karo (remote sha chahiye).');
+    if (!sync.lastRemoteSha) throw new Error('Pull or push once first (remote sha needed).');
     const res = await pushRemote(cfg(), localPayload, sync.lastRemoteSha);
     markSynced({ sha: res.fileSha, snapshot: snapshotOf(localPayload) });
     return `Lease Push ho gaya (${shortSha(res.fileSha)}) — remote badla nahi tha.`;
@@ -142,7 +142,7 @@ export default function SyncModal() {
         <div className="p-4 space-y-4">
           <div className="rounded-xl border border-gray-200 dark:border-white/10 p-3 space-y-2.5">
             <label className="flex items-center gap-1.5 text-[12px] font-bold text-gray-700 dark:text-gray-200">
-              <KeyRound size={14} /> GitHub Token <span className="font-medium text-gray-400">(sirf is device me rahega)</span>
+              <KeyRound size={14} /> GitHub Token <span className="font-medium text-gray-400">(stays on this device)</span>
             </label>
             <input type="password" value={token} onChange={(e) => setToken(e.target.value)} placeholder="ghp_xxxx… (classic, repo scope)" className="field" autoComplete="off" />
             <div className="grid grid-cols-2 gap-2">
@@ -166,7 +166,7 @@ export default function SyncModal() {
           </div>
 
           <div className="rounded-xl border border-red-200 dark:border-red-500/25 p-3 space-y-2">
-            <p className="flex items-center gap-1.5 text-[11.5px] font-bold text-red-600 dark:text-red-400"><AlertTriangle size={13} /> Danger zone — dusri side ka data mit jayega</p>
+            <p className="flex items-center gap-1.5 text-[11.5px] font-bold text-red-600 dark:text-red-400"><AlertTriangle size={13} /> Danger zone - the other side loses its data</p>
             <div className="grid grid-cols-2 gap-2">
               <button onClick={doForcePull} disabled={busyAny} className={`${btn} py-2.5 bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-300 border border-red-200 dark:border-red-500/30 hover:bg-red-100 dark:hover:bg-red-500/20`}>
                 {busy === 'fpull' ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />} Force Pull
@@ -176,7 +176,7 @@ export default function SyncModal() {
               </button>
             </div>
             <button onClick={doLeasePush} disabled={busyAny} className={`${btn} w-full py-2.5 bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30 hover:bg-amber-100 dark:hover:bg-amber-500/20`}>
-              {busy === 'lease' ? <Loader2 size={15} className="animate-spin" /> : <ShieldCheck size={15} />} Push with lease <span className="font-normal opacity-70">(remote badla to ruk jayega)</span>
+              {busy === 'lease' ? <Loader2 size={15} className="animate-spin" /> : <ShieldCheck size={15} />} Push with lease <span className="font-normal opacity-70">(stops if the remote changed)</span>
             </button>
           </div>
 

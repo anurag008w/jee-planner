@@ -146,7 +146,7 @@ export default function LectureCard({ lecture, compact = false, showDate = false
         )}
       </div>
       {showDate && (
-        <span className={`text-[10.5px] tnum shrink-0 pt-1 ${isBacklog ? 'text-[var(--bad)] font-semibold' : 'text-[var(--text-3)]'}`}>
+        <span className={`ui-row-date text-[10.5px] tnum shrink-0 pt-1 ${isBacklog ? 'text-[var(--bad)] font-semibold' : 'text-[var(--text-3)]'}`}>
           {formatDate(displayDate)}
         </span>
       )}

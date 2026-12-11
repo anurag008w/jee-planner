@@ -152,7 +152,7 @@ export default function BatchModal() {
 
   const handleSaveRename = (batchId) => {
     if (!editName.trim()) {
-      showFeedback('Batch ka naam khali nahi ho sakta.', true);
+      showFeedback('Batch name cannot be empty.', true);
       return;
     }
     renameBatch(batchId, editName.trim());
@@ -162,12 +162,12 @@ export default function BatchModal() {
 
   const handleDelete = (batch) => {
     if (batch.id === 'default' || batch.isInbuilt) {
-      showFeedback('Core inbuilt batch delete nahi kiya ja sakta.', true);
+      showFeedback('The built-in batch cannot be deleted.', true);
       return;
     }
     setAsk({
       title: `Delete "${batch.name}"?`,
-      body: 'Iska sara data delete ho jayega. Yeh undo nahi hota.',
+      body: 'All its data will be deleted. This cannot be undone.',
       confirmLabel: 'Delete batch',
       tone: 'danger',
       action: () => {
@@ -196,7 +196,7 @@ export default function BatchModal() {
     a.download = `jee-batch-${batch.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showFeedback(`"${batch.name}" ka JSON export download ho gaya.`);
+    showFeedback(`"${batch.name}" JSON downloaded.`);
   };
 
   const handleDownloadSample = () => {
@@ -269,7 +269,7 @@ export default function BatchModal() {
         const parsed = JSON.parse(reader.result);
         createBatchFromParsed(parsed);
       } catch (err) {
-        showFeedback(`File invalid hai: ${err.message}`, true);
+        showFeedback(`Invalid file: ${err.message}`, true);
       }
     };
     reader.readAsText(file);
@@ -288,7 +288,7 @@ export default function BatchModal() {
         : null;
 
       if (!lectures || !lectures.length) {
-        throw new Error('JSON me lectures array nahi mila.');
+        throw new Error('No lectures array found in the JSON.');
       }
 
       const name =
@@ -318,7 +318,7 @@ export default function BatchModal() {
         setDefaultBatch(newId);
       }
 
-      showFeedback(`"${name}" batch successfully add ho gaya!`);
+      showFeedback(`"${name}" added.`);
       setActiveTab('list');
       setNewBatchName('');
       setJsonText('');
@@ -336,7 +336,7 @@ export default function BatchModal() {
       const parsed = JSON.parse(jsonText);
       createBatchFromParsed(parsed);
     } catch (err) {
-      showFeedback(`JSON invalid hai: ${err.message}`, true);
+      showFeedback(`Invalid JSON: ${err.message}`, true);
     }
   };
 
@@ -355,8 +355,8 @@ export default function BatchModal() {
             <div className="ui-batch-icon w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white grid place-items-center shadow-lg shadow-indigo-500/20">
               <Layers size={20} />
             </div>
-            <div>
-              <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white flex flex-wrap items-center gap-2">
                 JEE Batches Manager
                 <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300">
                   {batchList.length} {batchList.length === 1 ? 'Batch' : 'Batches'}
@@ -524,7 +524,7 @@ export default function BatchModal() {
                           <button
                             onClick={() => {
                               setDefaultBatch(batch.id);
-                              showFeedback(`"${batch.name}" ab default batch ban gaya hai.`);
+                              showFeedback(`"${batch.name}" is now the default batch.`);
                             }}
                             className="btn btn-secondary px-2.5 py-1.5 text-xs text-amber-600 dark:text-amber-400 flex items-center gap-1"
                             title="Set as Default (App starts with this batch)"
@@ -601,7 +601,7 @@ export default function BatchModal() {
                   </button>
                 </div>
                 <p className="text-[11px] text-gray-500 dark:text-gray-400">
-                  Kisi bhi JSON file ko choose karo jisme lectures ka array ho (jaise Prayas, Lakshya, Arjuna ya custom batch).
+                  Pick a JSON file with a lectures array (Prayas, Lakshya, Arjuna or your own).
                 </p>
                 <div className="flex items-center gap-3">
                   <input
@@ -624,7 +624,7 @@ export default function BatchModal() {
                       onChange={(e) => setMakeDefaultOnCreate(e.target.checked)}
                       className="rounded text-indigo-600 focus:ring-indigo-500"
                     />
-                    Is batch ko default banao
+                    Make this the default batch
                   </label>
                 </div>
               </div>
@@ -645,7 +645,7 @@ export default function BatchModal() {
                   />
                   <textarea
                     rows={6}
-                    placeholder={`Paste batch JSON yahan karo, e.g.:\n{\n  "name": "Prayas 2.0",\n  "lectures": [ ... ]\n}`}
+                    placeholder={`Paste batch JSON here, e.g.:\n{\n  "name": "Prayas 2.0",\n  "lectures": [ ... ]\n}`}
                     value={jsonText}
                     onChange={(e) => setJsonText(e.target.value)}
                     className="field text-xs font-mono py-2 w-full"
@@ -693,7 +693,7 @@ export default function BatchModal() {
                   </button>
                 </div>
                 <p className="text-[11.5px] text-gray-600 dark:text-gray-300 leading-relaxed">
-                  Apne custom coaching batch (Prayas, Lakshya, Arjuna, Allen, NEET, etc.) ka 100% engine-compliant JSON banwane ke liye is prompt ko copy karein aur ChatGPT, Claude, ya Gemini me paste karein.
+                  Copy this prompt to generate a valid JSON batch for your own coaching batch (Prayas, Lakshya, Arjuna, Allen, NEET). Paste it into ChatGPT, Claude or Gemini.
                 </p>
 
                 <div className="flex items-center justify-between text-xs pt-1 flex-wrap gap-2">
@@ -739,7 +739,7 @@ export default function BatchModal() {
         {/* Footer */}
         <div className="p-3 sm:p-4 border-t border-[var(--color-border)] dark:border-[#2c2f40] flex items-center justify-between bg-gray-50/50 dark:bg-white/[.02] text-xs">
           <span className="text-gray-500 dark:text-gray-400 text-[11px]">
-            Default batch app open hone par apne aap load hota hai.
+            The default batch opens with the app.
           </span>
           <button
             onClick={() => setBatchModalOpen(false)}
