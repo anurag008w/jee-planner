@@ -12,8 +12,8 @@ export function UpdateStorageRow({ updater }) {
   if (!native || !storage) return null;
   const isFolder = storage.mode === 'folder';
   const hint = isFolder
-    ? 'Download ki hui APK yahin save hogi.'
-    : 'Default: phone ke Downloads folder me JEE Planner/ ke andar.';
+    ? 'The APK saves here.'
+    : 'Default: the JEE Planner folder in Downloads.';
 
   const run = async (fn) => {
     setBusy(true);
@@ -114,7 +114,7 @@ export default function InAppUpdatePanel({ updater, latest, releasesUrl }) {
         <div className="flex items-start gap-2 text-[11px] leading-relaxed text-gray-700 dark:text-gray-200">
           <ShieldCheck size={14} className="mt-0.5 shrink-0 text-indigo-600 dark:text-indigo-300" />
           <span>
-            Android ko ek baar ijazat chahiye. Settings me <b>Allow from this source</b> on karo, wapas aao, phir Install dabao.
+            Android needs permission once. In Settings, <b>Allow from this source</b> turn it on, come back, then tap Install.
           </span>
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -125,7 +125,7 @@ export default function InAppUpdatePanel({ updater, latest, releasesUrl }) {
             <Download size={13} /> Install now
           </button>
         </div>
-        {grantHint && <p className="mt-1.5 text-[10px] text-gray-500 dark:text-gray-400">Allow on karne ke baad yahin wapas aake Install dabao.</p>}
+        {grantHint && <p className="mt-1.5 text-[10px] text-gray-500 dark:text-gray-400">Turn Allow on, come back and tap Install.</p>}
       </div>
     );
   }
@@ -134,7 +134,7 @@ export default function InAppUpdatePanel({ updater, latest, releasesUrl }) {
     return (
       <div className="w-full sm:min-w-[280px]">
         <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-          <CheckCircle2 size={14} /> Installer khul gaya. <b>Install</b> dabao.
+          <CheckCircle2 size={14} /> Installer opened. <b>Install</b> dabao.
         </div>
         {saved && !saved.error && (
           <p className="mt-1 flex items-start gap-1.5 text-[10px] text-gray-600 dark:text-gray-300">
@@ -152,7 +152,7 @@ export default function InAppUpdatePanel({ updater, latest, releasesUrl }) {
         </p>
         <div className="mt-1.5 flex flex-wrap items-center gap-2">
           <button className="btn btn-secondary px-3 py-2 text-[11px]" onClick={retryInstall}>Install again</button>
-          <a className="text-[10px] underline underline-offset-2 text-gray-500 dark:text-gray-400" href={fallbackLink} target="_blank" rel="noreferrer">Browser se download</a>
+          <a className="text-[10px] underline underline-offset-2 text-gray-500 dark:text-gray-400" href={fallbackLink} target="_blank" rel="noreferrer">Download in browser</a>
         </div>
       </div>
     );
@@ -163,12 +163,12 @@ export default function InAppUpdatePanel({ updater, latest, releasesUrl }) {
       <div className="w-full sm:min-w-[260px]">
         <div className="flex items-start gap-2 text-xs text-red-600 dark:text-red-300">
           <AlertCircle size={14} className="mt-0.5 shrink-0" />
-          <span>{error || 'Update nahi ho paya.'}</span>
+          <span>{error || 'Update failed.'}</span>
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <button className="btn btn-primary px-3 py-2 text-xs" onClick={start}><Download size={13} /> Try again</button>
           <a className="btn btn-secondary px-3 py-2 text-xs" href={fallbackLink} target="_blank" rel="noreferrer">
-            <ExternalLink size={13} /> Browser se download
+            <ExternalLink size={13} /> Download in browser
           </a>
         </div>
       </div>

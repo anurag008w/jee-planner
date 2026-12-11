@@ -243,7 +243,7 @@ export default function SettingsPage() {
       localStorage.setItem(LAST_RELEASE_KEY, JSON.stringify(data));
       localStorage.setItem(LAST_CHECK_KEY, now);
     } catch (err) {
-      setCheckError('Update check failed. Internet/GitHub connection check karo.');
+      setCheckError('Update check failed. Check your connection.');
     } finally { setChecking(false); }
   };
 
@@ -399,7 +399,7 @@ export default function SettingsPage() {
         <div className="mt-5 space-y-4">
           <Row
             title="Schedule start date"
-            desc={`Day 1 se poora lecture plan recalculate hoga. Original batch start date: ${formatDateShort(activeBatchOrigStart)}`}
+            desc={`The whole plan recalculates from day 1. Original batch start: ${formatDateShort(activeBatchOrigStart)}`}
           >
             <div className="flex items-center gap-2">
               <input
@@ -417,26 +417,26 @@ export default function SettingsPage() {
               </button>
             </div>
           </Row>
-          <Row title="Preview date" desc="Testing ke liye kisi bhi date par backlog behaviour simulate karo.">
+          <Row title="Preview date" desc="Simulate backlog behaviour on any date, for testing.">
             <div className="flex items-center gap-2">
               <input type="date" value={settings.previewDate || ''} onChange={e=>setPreviewDate(e.target.value)} className="field w-auto"/>
               {settings.previewDate && <button className="btn btn-ghost px-2 py-2 text-xs" onClick={()=>setPreviewDate('')}>Clear</button>}
             </div>
           </Row>
-          <ToggleRow title="Auto-shift / cascade" desc="Missed lectures ko next available study day par automatically shift karo." on={settings.autoShift} onClick={()=>setAutoShift(!settings.autoShift)}/>
+          <ToggleRow title="Auto-shift / cascade" desc="Move missed lectures to the next free study day." on={settings.autoShift} onClick={()=>setAutoShift(!settings.autoShift)}/>
           <ToggleRow
             title="Adaptive Phase Pacing"
-            desc="Phase limits (2, 3, 4, 5) aur auto-balancing apply karo. Off karne par batch ka fixed daily pace (3 lectures/day ya original schedule) strictly follow hota hai."
+            desc="Apply phase limits (2, 3, 4, 5) and auto-balancing. Off means the batch keeps its fixed daily pace (3 lectures a day or the original schedule)."
             on={adaptivePhasesOn}
             onClick={() => setAdaptivePhases(!adaptivePhasesOn)}
           />
           <ToggleRow
             title="Saturdays are off days"
-            desc="Calendar me Saturdays automatically free rakho (5-day study week)."
+            desc="Keep Saturdays free (5-day study week)."
             on={saturdayOn}
             onClick={() => setSaturdaysOff(!saturdayOn)}
           />
-          <ToggleRow title="Sundays are off days" desc="Calendar me Sundays automatically free rakho." on={sundayOn} onClick={()=>setSundaysOff(!sundayOn)}/>
+          <ToggleRow title="Sundays are off days" desc="Keep Sundays free." on={sundayOn} onClick={()=>setSundaysOff(!sundayOn)}/>
         </div>
       </section>
 
@@ -460,8 +460,8 @@ export default function SettingsPage() {
         {/* Add custom off-date */}
         <div className="mt-4 p-3 rounded-xl bg-gray-50 dark:bg-white/[.02] border border-gray-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
           <div className="text-xs">
-            <span className="font-semibold text-gray-800 dark:text-gray-200">Custom Off Day add karo</span>
-            <p className="text-[10.5px] text-gray-400">Kisi bhi specific date ko is batch ke liye holiday/off-day mark karo.</p>
+            <span className="font-semibold text-gray-800 dark:text-gray-200">Add a custom off day</span>
+            <p className="text-[10.5px] text-gray-400">Mark any date as a holiday for this batch.</p>
           </div>
           <div className="flex items-center gap-2">
             <input
@@ -508,12 +508,12 @@ export default function SettingsPage() {
           </div>
         ) : (
           <p className="text-xs text-gray-400 mt-3 p-3 bg-gray-50 dark:bg-white/[.02] rounded-xl border border-gray-200 dark:border-white/10">
-            Is batch ki date range me koi pre-configured holiday nahi mila. Upar se custom off-date add kar sakte ho!
+            No holiday in this batch date range. Add a custom off day above.
           </p>
         )}
       </section>
 
-      <section className="card-surface p-5 md:p-6"><SectionTitle icon={Sparkles} title="Phase planning" subtitle="Auto chapters by default; manual date windows when you need them."/><div className="flex justify-end mt-4"><button onClick={resetPhaseRanges} className="btn btn-secondary px-3 py-2 text-xs"><RefreshCw size={13}/> Reset to Auto</button></div><div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">{['Phase 1','Phase 2','Phase 3','Phase 4'].map(p=>{const cur=settings.phaseRanges?.[p]||{start:'',end:''};return <div key={p} className="p-3 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/[.03]"><div className="text-xs font-bold mb-2">{p}</div><div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2"><input type="date" value={cur.start} onChange={e=>updatePhase(p,'start',e.target.value,settings.phaseRanges,setPhaseRanges)} className="field text-xs"/><span className="text-[10px] text-gray-400">to</span><input type="date" value={cur.end} onChange={e=>updatePhase(p,'end',e.target.value,settings.phaseRanges,setPhaseRanges)} className="field text-xs"/></div></div>})}</div><p className="text-[10.5px] text-gray-400 mt-3">Daily caps remain Phase 1 = 2, Phase 2 = 3, Phase 3 = 4, Phase 4 = 5.</p></section>
+      <section className="card-surface p-5 md:p-6"><SectionTitle icon={Sparkles} title="Phase planning" subtitle="Auto chapters by default; manual date windows when you need them."/><div className="flex justify-end mt-4"><button onClick={resetPhaseRanges} className="btn btn-secondary px-3 py-2 text-xs"><RefreshCw size={13}/> Reset to Auto</button></div><div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">{['Phase 1','Phase 2','Phase 3','Phase 4'].map(p=>{const cur=settings.phaseRanges?.[p]||{start:'',end:''};return <div key={p} className="p-3 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/[.03]"><div className="text-xs font-bold mb-2">{p}</div><div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2"><input type="date" value={cur.start} onChange={e=>updatePhase(p,'start',e.target.value,settings.phaseRanges,setPhaseRanges)} className="field text-xs w-full min-w-0"/><span className="text-[10px] text-gray-400">to</span><input type="date" value={cur.end} onChange={e=>updatePhase(p,'end',e.target.value,settings.phaseRanges,setPhaseRanges)} className="field text-xs w-full min-w-0"/></div></div>})}</div><p className="text-[10.5px] text-gray-400 mt-3">Daily caps remain Phase 1 = 2, Phase 2 = 3, Phase 3 = 4, Phase 4 = 5.</p></section>
 
       <section className="card-surface p-5 md:p-6"><SectionTitle icon={Palette} title="Appearance" subtitle="Quickly control the app surface without cluttering the sidebar."/><div className="mt-4"><ToggleRow title={theme==='dark'?'Dark mode':'Light mode'} desc="Theme is saved locally on this device." on={theme==='dark'} onClick={toggleTheme}/></div>
         <div className="mt-5 pt-5 border-t border-gray-100 dark:border-white/5">
@@ -633,7 +633,7 @@ export default function SettingsPage() {
         </div>
       </section>
 
-      <section className="card-surface p-5 md:p-6"><SectionTitle icon={RefreshCw} title="Updates" subtitle="Real release checks against the JEE Planner GitHub Releases feed."/><div className="mt-4 rounded-2xl border border-indigo-100 dark:border-indigo-500/20 bg-indigo-50/60 dark:bg-indigo-500/[.06] p-4"><div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4"><div className="min-w-0"><div className="flex items-center gap-2"><Github size={16}/><span className="text-sm font-bold">JEE Planner {APP_VERSION === 'dev' ? 'Development build' : `v${APP_VERSION}`}</span>{updateAvailable&&<span className="pill bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">Update available</span>}</div><p className="text-[11px] text-gray-500 dark:text-gray-400 mt-1">Version is injected from the release tag at build time.</p>{latest&&<p className="text-[11px] text-gray-500 dark:text-gray-400 mt-2">Latest release: <b>{latest.tag_name}</b>{latest.published_at?` · ${new Date(latest.published_at).toLocaleDateString()}`:''}</p>}{lastChecked&&<p className="text-[10px] text-gray-400 mt-1">Last checked: {new Date(lastChecked).toLocaleString()}</p>}</div><div className="flex flex-wrap items-center gap-2"><button className="btn btn-secondary px-3 py-2 text-xs" disabled={checking} onClick={handleCheck}>{checking?<RefreshCw size={13} className="animate-spin"/>:<RefreshCw size={13}/>} Check now</button><a className="btn btn-secondary px-3 py-2 text-xs" href={latest?.html_url||RELEASES_URL} target="_blank" rel="noreferrer"><ExternalLink size={13}/> Releases</a><InAppUpdatePanel updater={updater} latest={latest} releasesUrl={latest?.html_url||RELEASES_URL}/></div></div>{checkError&&<div className="mt-3 flex items-center gap-2 text-xs text-red-600 dark:text-red-300"><AlertCircle size={14}/>{checkError}</div>}{updateAvailable&&<div className="mt-3 flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-300"><CheckCircle2 size={14}/> {updater.native?`Naya version ${latest?.tag_name||''} ready hai - app ke andar hi download aur install ho jayega.`:'A newer GitHub release is available. Android APK download yahin se start kar sakte ho.'}</div>}</div><UpdateStorageRow updater={updater}/><div className="mt-4"><ToggleRow title="Automatic update checks" desc="Background/PWA update checks ko yahin se ON/OFF karo. OFF karne par app periodic GitHub/SW checks nahi karega." on={autoUpdates} onClick={toggleAutoUpdates}/></div></section>
+      <section className="card-surface p-5 md:p-6"><SectionTitle icon={RefreshCw} title="Updates" subtitle="Real release checks against the JEE Planner GitHub Releases feed."/><div className="mt-4 rounded-2xl border border-indigo-100 dark:border-indigo-500/20 bg-indigo-50/60 dark:bg-indigo-500/[.06] p-4"><div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4"><div className="min-w-0"><div className="flex items-center gap-2"><Github size={16}/><span className="text-sm font-bold">JEE Planner {APP_VERSION === 'dev' ? 'Development build' : `v${APP_VERSION}`}</span>{updateAvailable&&<span className="pill bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">Update available</span>}</div><p className="text-[11px] text-gray-500 dark:text-gray-400 mt-1">Version is injected from the release tag at build time.</p>{latest&&<p className="text-[11px] text-gray-500 dark:text-gray-400 mt-2">Latest release: <b>{latest.tag_name}</b>{latest.published_at?` · ${new Date(latest.published_at).toLocaleDateString()}`:''}</p>}{lastChecked&&<p className="text-[10px] text-gray-400 mt-1">Last checked: {new Date(lastChecked).toLocaleString()}</p>}</div><div className="flex flex-wrap items-center gap-2"><button className="btn btn-secondary px-3 py-2 text-xs" disabled={checking} onClick={handleCheck}>{checking?<RefreshCw size={13} className="animate-spin"/>:<RefreshCw size={13}/>} Check now</button><a className="btn btn-secondary px-3 py-2 text-xs" href={latest?.html_url||RELEASES_URL} target="_blank" rel="noreferrer"><ExternalLink size={13}/> Releases</a><InAppUpdatePanel updater={updater} latest={latest} releasesUrl={latest?.html_url||RELEASES_URL}/></div></div>{checkError&&<div className="mt-3 flex items-center gap-2 text-xs text-red-600 dark:text-red-300"><AlertCircle size={14}/>{checkError}</div>}{updateAvailable&&<div className="mt-3 flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-300"><CheckCircle2 size={14}/> {updater.native?`Version ${latest?.tag_name||''} is ready - it downloads and installs in the app.`:'A newer GitHub release is available. Start the APK download here.'}</div>}</div><UpdateStorageRow updater={updater}/><div className="mt-4"><ToggleRow title="Automatic update checks" desc="Turn background/PWA update checks on or off here. Off means no periodic GitHub or service-worker checks." on={autoUpdates} onClick={toggleAutoUpdates}/></div></section>
 
       <section className="card-surface p-5 md:p-6"><SectionTitle icon={MonitorCog} title="Data & backup" subtitle="Keep a portable copy of progress and schedule settings."/><div className="flex flex-wrap items-center gap-2 mt-4"><button onClick={handleExport} className="btn btn-primary px-3.5 py-2.5 text-xs"><Download size={14}/> Download backup</button><label className="btn btn-secondary px-3.5 py-2.5 text-xs cursor-pointer"><Upload size={14}/> Restore backup<input type="file" accept="application/json,.json" className="hidden" onChange={handleImport}/></label>{backupMsg&&<span className="text-xs text-emerald-600 dark:text-emerald-400">{backupMsg}</span>}</div></section>
       <InfoSheet info={info} onClose={() => setInfo(null)} />

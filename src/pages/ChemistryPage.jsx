@@ -97,7 +97,7 @@ export default function ChemistryPage() {
               <FlaskConical size={26} className="text-gray-400 dark:text-gray-500" />
             </div>
             <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white mb-1">No chapters here yet</h3>
-            <p className="text-[12px] text-gray-400 dark:text-gray-500">Is branch ke lectures abhi schedule me nahi hain.</p>
+            <p className="text-[12px] text-gray-400 dark:text-gray-500">No lectures scheduled for this branch yet.</p>
           </div>
         )}
         {filteredChapters.map((chapter, idx) => {

@@ -2617,11 +2617,15 @@ html[data-design='cinematic'].dark .td-next-open {
 
 /* The pace facts row must never leave the viewport, at any width from 320 up. */
 .routine-facts {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  /* Column count follows the space that is actually there, not a breakpoint:
+     a WebView with raised text scale or a large display size can report a
+     layout width no browser breakpoint anticipates. */
+  grid-template-columns: repeat(auto-fit, minmax(min(148px, 100%), 1fr)) !important;
   gap: 14px 16px !important;
   margin: 0 !important;
   padding-inline: 0 !important;
   max-width: 100% !important;
+  min-width: 0 !important;
 }
 .routine-facts .ui-metric {
   min-width: 0 !important;

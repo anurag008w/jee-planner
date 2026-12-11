@@ -269,6 +269,7 @@ main { padding-top: 18px !important; }
   border-radius: var(--r-sm);
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
   outline: none;
+  min-width: 0;
 }
 
 .dark .field { background: var(--surface-2); border-color: var(--line); color: var(--text); }
@@ -1773,6 +1774,7 @@ html:not(.dark) .tabbar { box-shadow: 0 -1px 0 rgba(16, 20, 40, .07), 0 -16px 34
   position: relative;
   flex: 1 1 0;
   min-width: 0;
+  overflow: hidden;
   height: 52px;
   display: flex;
   flex-direction: column;
@@ -1793,6 +1795,9 @@ html:not(.dark) .tabbar { box-shadow: 0 -1px 0 rgba(16, 20, 40, .07), 0 -16px 34
   font-family: var(--font-display);
   font-size: 10px;
   white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-weight: 600;
   letter-spacing: .01em;
   line-height: 1;
@@ -1871,7 +1876,7 @@ html:not(.dark) .check-dot { background: color-mix(in srgb, var(--tone, var(--ac
 /* ── Routine: the pace numbers are facts on the page, not four cards ──── */
 .routine-facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(148px, 100%), 1fr));
   gap: 14px 18px !important;
   padding: 16px 2px 2px !important;
   background: transparent !important;
@@ -1880,7 +1885,7 @@ html:not(.dark) .check-dot { background: color-mix(in srgb, var(--tone, var(--ac
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-@media (min-width: 640px) { .routine-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .routine-facts { grid-template-columns: repeat(auto-fit, minmax(min(148px, 100%), 1fr)); } }
 .routine-facts .ui-metric { background: transparent !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
 .routine-facts .ui-metric .k { font-family: var(--font-ui); font-size: 9.5px !important; font-weight: 700 !important; letter-spacing: .12em !important; color: var(--text-3) !important; }
 .routine-facts .ui-metric .v { font-family: var(--font-display) !important; font-size: 25px !important; font-weight: 600 !important; letter-spacing: -.035em !important; color: var(--text) !important; margin-top: 2px; }
@@ -1984,3 +1989,17 @@ html:not(.dark) .card-surface { box-shadow: var(--sh-panel); }
   line-height: 1;
 }
 .td-chip-range { font-variant-numeric: tabular-nums; }
+
+<<<<<<< Updated upstream
+/* ---- Guard: the page never grows sideways, whatever the device reports ---- */
+html, body { max-width: 100%; overflow-x: clip; }
+#root, #root > div, main { min-width: 0; max-width: 100%; }
+.routine-facts .ui-metric { min-width: 0 !important; }
+=======
+/* Six tabs at a WebView-narrow width (240 px with raised text scale) have no
+   room for words: drop to icons rather than let the labels collide. */
+@media (max-width: 300px) {
+  .tab-label { display: none; }
+  .tab-item { height: 44px; gap: 0; }
+}
+>>>>>>> Stashed changes

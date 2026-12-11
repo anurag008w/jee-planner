@@ -221,7 +221,7 @@ export default function ChapterProgressPage() {
             <p className="text-[13px] font-bold text-gray-900 dark:text-white">11th Foundation Plan</p>
             <p className="text-[11px] text-gray-400 dark:text-gray-500 truncate">
               {filterSubject === 'All'
-                ? `${distinctSubjects.join(' · ')} — 11th ko 12th ke saath kaise pair karo`
+                ? `${distinctSubjects.join(' · ')} - how 11th pairs with 12th`
                 : `${filterSubject} — 11th priority + base pairing`}
             </p>
           </div>
@@ -234,7 +234,7 @@ export default function ChapterProgressPage() {
               <div className="ui-plan-note p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/40 text-[11.5px] text-indigo-900 dark:text-indigo-200 flex items-start gap-2">
                 <span className="text-sm">💡</span>
                 <p className="leading-relaxed">
-                  <strong>11th & 12th Dono Included:</strong> Is batch me 11th ke <strong>{classCounts.c11} chapters</strong> aur 12th ke <strong>{classCounts.c12} chapters</strong> dono shamil hain. 11th ke chapters aapke regular batch schedule me study honge, aur neeche diya gaya plan batata hai ki 12th ke advanced topics shuru karne se pehle kin 11th core chapters par command zaroori hai.
+                  <strong>11th & 12th Dono Included:</strong> In this batch, 11th <strong>{classCounts.c11} chapters</strong> and 12th <strong>{classCounts.c12} chapters</strong> dono shamil hain. 11th ke chapters aapke regular batch schedule me study honge, aur neeche diya gaya plan batata hai ki 12th ke advanced topics shuru karne se pehle kin 11th core chapters par command zaroori hai.
                 </p>
               </div>
             )}
@@ -348,7 +348,7 @@ export default function ChapterProgressPage() {
               ? 'bg-purple-600 text-white border-purple-600 shadow-purple-500/20'
               : 'bg-white dark:bg-[#1a1c2b] text-purple-600 dark:text-purple-400 border-purple-200 dark:border-purple-800/40 hover:bg-purple-50 dark:hover:bg-purple-900/20'
           }`}
-          title="Chapters ko upar/niche reorder karein"
+          title="Reorder chapters"
         >
           <ArrowUpDown size={13} />
           {reorderMode ? 'Reorder Mode: ON' : '⇅ Reorder'}
@@ -406,7 +406,7 @@ export default function ChapterProgressPage() {
                 Chapter Reordering Mode Active {filterSubject !== 'All' && `• ${filterSubject}`}
               </p>
               <p className="text-[11px] text-purple-800/80 dark:text-purple-300/80">
-                Har chapter par <strong>▲ Up</strong> aur <strong>▼ Down</strong> button se sequence badlein. Batch schedule instantly re-calculate ho jayega.
+                On every chapter <strong>▲ Up</strong> aur <strong>▼ Down</strong> buttons to change the order. The schedule recalculates instantly.
               </p>
             </div>
           </div>
@@ -451,7 +451,7 @@ export default function ChapterProgressPage() {
             </div>
             <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white mb-1">No chapters match your filters</h3>
             <p className="text-[12px] text-gray-400 dark:text-gray-500 max-w-xs mx-auto mb-4">
-              Koi chapter is filter combination me nahi mila.
+              No chapter matches this filter.
             </p>
             <button
               onClick={() => { setFilterSubject('All'); setFilterClass('All'); setFilterStrategy('All'); }}
@@ -517,7 +517,7 @@ export default function ChapterProgressPage() {
                         onClick={() => moveChapter(chapter.subject, chapter.chapter, 'up')}
                         disabled={idx === 0}
                         className="w-9 h-9 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-purple-100 dark:hover:bg-purple-900/40 text-gray-700 dark:text-gray-200 disabled:opacity-25 disabled:pointer-events-none flex items-center justify-center transition-all active:scale-90 border border-gray-200 dark:border-white/10"
-                        title="Chapter upar karo"
+                        title="Move chapter up"
                         aria-label={`Move ${chapter.chapter} up`}
                       >
                         <ChevronUp size={18} />
@@ -526,7 +526,7 @@ export default function ChapterProgressPage() {
                         onClick={() => moveChapter(chapter.subject, chapter.chapter, 'down')}
                         disabled={idx === sorted.length - 1}
                         className="w-9 h-9 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-purple-100 dark:hover:bg-purple-900/40 text-gray-700 dark:text-gray-200 disabled:opacity-25 disabled:pointer-events-none flex items-center justify-center transition-all active:scale-90 border border-gray-200 dark:border-white/10"
-                        title="Chapter niche karo"
+                        title="Move chapter down"
                         aria-label={`Move ${chapter.chapter} down`}
                       >
                         <ChevronDown size={18} />
@@ -583,7 +583,7 @@ export default function ChapterProgressPage() {
                       ? 'bg-indigo-50 dark:bg-indigo-900/20 border-indigo-200 dark:border-indigo-800/40 text-indigo-600 dark:text-indigo-300'
                       : 'bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/10 text-gray-500 dark:text-gray-400'
                   }`}
-                  title="Is chapter ko kisi phase me treat karo (us phase ki daily capacity) — manual override"
+                  title="Treat this chapter in a phase (that phase's daily capacity) - manual override"
                 >
                   <option value="auto">Auto</option>
                   <option value="Phase 1">Phase 1</option>
@@ -593,7 +593,7 @@ export default function ChapterProgressPage() {
                 </select>
                 {settings.chapterPhases?.[chapter.chapter] && (
                   <span className="text-[10px] text-indigo-500 dark:text-indigo-400">
-                    is phase ki capacity se chalega
+                    runs at this phase's capacity
                   </span>
                 )}
               </div>

@@ -264,7 +264,7 @@ export default function MasterSchedulePage() {
         <div className="card-surface ui-empty animate-fadeIn">
           <div className="ic"><Inbox size={20} /></div>
           <p className="text-[13px] font-semibold text-[var(--text)]">No lectures match</p>
-          <p className="text-[11.5px] mt-1">Filters hatao ya kuch aur try karo.</p>
+          <p className="text-[11.5px] mt-1">Clear filters or try another search.</p>
           <button onClick={() => { resetFilters(); setSearchQuery(''); }} className="btn btn-primary mt-3 mx-auto">
             <SlidersHorizontal size={13} /> Clear filters
           </button>

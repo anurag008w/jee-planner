@@ -133,9 +133,9 @@ export default function CalendarPage() {
 
       {/* ---------- toggles + legend ---------- */}
       <div className="flex items-center gap-1.5 flex-wrap">
-        <Toggle active={sundaysOff} onClick={() => setSundaysOff(!sundaysOff)} label={sundaysOff ? 'Sundays off' : 'Sundays study'} title={sundaysOff ? 'Sundays ko study day banao' : 'Sundays ko off day banao'} />
-        <Toggle active={saturdaysOff} onClick={() => setSaturdaysOff(!saturdaysOff)} label={saturdaysOff ? 'Saturdays off' : 'Saturdays study'} title={saturdaysOff ? 'Saturdays ko study day banao' : 'Saturdays ko off day banao'} />
-        <Toggle active={allHolidaysOff} onClick={() => setAllCommonHolidays(!allHolidaysOff)} label={allHolidaysOff ? 'Holidays off' : 'Holidays study'} title={allHolidaysOff ? 'Saare common holidays ko study day banao' : 'Saare common holidays ko off day banao'} />
+        <Toggle active={sundaysOff} onClick={() => setSundaysOff(!sundaysOff)} label={sundaysOff ? 'Sundays off' : 'Sundays study'} title={sundaysOff ? 'Make Sundays study days' : 'Make Sundays off days'} />
+        <Toggle active={saturdaysOff} onClick={() => setSaturdaysOff(!saturdaysOff)} label={saturdaysOff ? 'Saturdays off' : 'Saturdays study'} title={saturdaysOff ? 'Make Saturdays study days' : 'Make Saturdays off days'} />
+        <Toggle active={allHolidaysOff} onClick={() => setAllCommonHolidays(!allHolidaysOff)} label={allHolidaysOff ? 'Holidays off' : 'Holidays study'} title={allHolidaysOff ? 'Make all common holidays study days' : 'Make all common holidays off days'} />
         <button
           onClick={() => setLegendOpen((v) => !v)}
           aria-expanded={legendOpen}
@@ -267,7 +267,7 @@ export default function CalendarPage() {
                     <>
                       <Calendar size={22} className="mx-auto mb-2 text-[var(--text-3)]" />
                       <p className="text-[13px] font-semibold text-[var(--text-2)]">No lectures</p>
-                      <p className="text-[11.5px] text-[var(--text-3)] mt-1">{selectedDate < today ? 'Sab clear' : 'Plan khali hai'}</p>
+                      <p className="text-[11.5px] text-[var(--text-3)] mt-1">{selectedDate < today ? 'All clear' : 'Plan is empty'}</p>
                     </>
                   )}
                 </div>

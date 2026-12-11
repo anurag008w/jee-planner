@@ -148,7 +148,7 @@ export default function LectureAdjustModal({ lecture, onClose }) {
             }`}
           >
             <ArrowDownRight size={15} />
-            Kal ke liye Shift
+            Move to tomorrow
           </button>
 
           {otherTodayLectures.length > 0 && (
@@ -161,7 +161,7 @@ export default function LectureAdjustModal({ lecture, onClose }) {
               }`}
             >
               <ArrowLeftRight size={15} />
-              Aaj ke Slots
+              Today's slots
             </button>
           )}
 
@@ -189,7 +189,7 @@ export default function LectureAdjustModal({ lecture, onClose }) {
                 </h3>
               </div>
               <p className="text-[12.5px] text-amber-800/80 dark:text-amber-300/80 leading-relaxed">
-                Agar aap aaj yeh lecture nahi kar pa rahe, toh ise ek click me kal (ya agle study day) ke liye shift kar sakte hain. Yeh lecture aaj ke list se hatkar <strong>{formatDate(nextStudyDate)}</strong> ke study plan me chala jayega.
+                Can't do this lecture today? One tap moves it to the next study day. It leaves today's list and joins the plan for <strong>{formatDate(nextStudyDate)}</strong>.
               </p>
             </div>
 
@@ -203,7 +203,7 @@ export default function LectureAdjustModal({ lecture, onClose }) {
 
             <div className="text-center">
               <p className="text-[11.5px] text-gray-400 dark:text-gray-500">
-                Off-days (Sundays/Holidays) automatically skip ho jayenge.
+                Off days (Sundays, holidays) are skipped.
               </p>
             </div>
           </div>
@@ -212,7 +212,7 @@ export default function LectureAdjustModal({ lecture, onClose }) {
         {activeTab === 'today' && (
           <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 animate-fadeIn scrollbar-thin">
             <p className="text-[12.5px] text-gray-500 dark:text-gray-400">
-              Aaj ke kis lecture ke saath slot badalna chahte hain? Click karke instant swap karein:
+              Which lecture do you want to swap with? Tap to swap instantly:
             </p>
 
             {otherTodayLectures.map((other) => {
@@ -295,7 +295,7 @@ export default function LectureAdjustModal({ lecture, onClose }) {
             <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-2 scrollbar-thin">
               {candidateLectures.length === 0 ? (
                 <div className="text-center py-10 text-gray-400 dark:text-gray-500 text-[12.5px]">
-                  Koi lecture nahi mila. Search query ya subject filter change karein.
+                  No lecture found. Change the search or subject filter.
                 </div>
               ) : (
                 candidateLectures.map((cand) => {
@@ -341,7 +341,7 @@ export default function LectureAdjustModal({ lecture, onClose }) {
         {hasOverride && (
           <div className="p-3 sm:p-4 bg-gray-50 dark:bg-white/5 border-t border-gray-100 dark:border-white/5 flex items-center justify-between shrink-0">
             <span className="text-[11px] text-gray-400 dark:text-gray-500">
-              Is lecture par manual adjustment active hai
+              Manual adjustment is active on this lecture
             </span>
             <button
               onClick={handleReset}

@@ -832,7 +832,7 @@ const useStore = create(
           }
           const lectures = Array.isArray(batchInput.lectures) ? batchInput.lectures : [];
           if (!lectures.length) {
-            throw new Error('Batch lectures empty hai. Valid lecture list provide karo.');
+            throw new Error('Batch lectures are empty. Provide a valid lecture list.');
           }
 
           const { startDate, endDate } = getBatchOriginalDates(lectures);
@@ -927,11 +927,11 @@ const useStore = create(
             batchId === MISSION100_BATCH_ID ||
             s.batches[batchId]?.isInbuilt
           ) {
-            throw new Error('Inbuilt batch delete nahi kiya ja sakta.');
+            throw new Error('The built-in batch cannot be deleted.');
           }
           const batchKeys = Object.keys(s.batches);
           if (batchKeys.length <= 1) {
-            throw new Error('Aakhri batch delete nahi kiya ja sakta.');
+            throw new Error('The last batch cannot be deleted.');
           }
 
           const nextBatches = { ...s.batches };
@@ -1595,7 +1595,7 @@ const useStore = create(
             !parsed ||
             (parsed.app !== 'jee-planner' && parsed.app !== 'jee-planner-batch')
           ) {
-            throw new Error('Invalid backup — yeh JEE Planner ki backup file nahi hai');
+            throw new Error('Invalid backup - this is not a JEE Planner backup file');
           }
 
           const s = get();

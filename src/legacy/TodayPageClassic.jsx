@@ -121,7 +121,7 @@ export default function TodayPage() {
           <div className="flex items-center gap-2 mb-3">
             <PartyPopper size={15} className="text-[var(--warn)]" />
             <h3 className="text-[13.5px] font-semibold text-[var(--text)]">{isSunday ? 'Sunday off' : 'Off day'}</h3>
-            <span className="text-[11.5px] text-[var(--text-3)] ml-auto">Backlog clear karna ho toh</span>
+            <span className="text-[11.5px] text-[var(--text-3)] ml-auto">To clear the backlog</span>
           </div>
           <OffDayCatchUp date={today} compact />
         </div>
@@ -151,7 +151,7 @@ export default function TodayPage() {
           <div className="ic"><CheckCircle2 size={20} /></div>
           <p className="text-[13.5px] font-semibold text-[var(--text)]">Nothing scheduled today</p>
           <p className="text-[12px] mt-1">
-            {backlog.length > 0 ? `${backlog.length} backlog lectures pending` : 'Plan ke hisaab se on-track'}
+            {backlog.length > 0 ? `${backlog.length} backlog lectures pending` : 'On track with the plan'}
           </p>
         </div>
       )}
