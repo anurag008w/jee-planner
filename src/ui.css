@@ -1995,11 +1995,9 @@ html:not(.dark) .card-surface { box-shadow: var(--sh-panel); }
 html, body { max-width: 100%; overflow-x: clip; }
 #root, #root > div, main { min-width: 0; max-width: 100%; }
 .routine-facts .ui-metric { min-width: 0 !important; }
-=======
 /* Six tabs at a WebView-narrow width (240 px with raised text scale) have no
    room for words: drop to icons rather than let the labels collide. */
 @media (max-width: 300px) {
   .tab-label { display: none; }
   .tab-item { height: 44px; gap: 0; }
 }
->>>>>>> Stashed changes
