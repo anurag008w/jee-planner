@@ -298,6 +298,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.release_tag }}
+          name: JEE Planner ${{ inputs.release_tag }}
+          generate_release_notes: true
           files: android/app/build/outputs/apk/release/named/JEE-Planner-*.apk
 
       # The same signed APK is published under apk/ so the app can fetch it from
@@ -314,12 +316,36 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f "apk/JEE-Planner-${RELEASE_TAG}.apk"
-          if git diff --cached --quiet; then echo "mirror copy already present"; exit 0; fi
-          git commit -m "chore(apk): publish ${RELEASE_TAG} to the CDN mirror [skip ci]"
-          git push origin HEAD:main || (git fetch origin main && git rebase origin/main && git push origin HEAD:main)
-          # Immutable ref the CDN can serve the same signed bytes from
+          if git diff --cached --quiet; then
+            echo "mirror copy already present"
+          else
+            git commit -m "chore(apk): publish ${RELEASE_TAG} to the CDN mirror [skip ci]"
+            git push origin HEAD:main || (git fetch origin main && git rebase origin/main && git push origin HEAD:main)
+          fi
+          # Immutable ref the CDN serves the same signed bytes from
           git tag -f "apk-${RELEASE_TAG}" HEAD
           git push -f origin "refs/tags/apk-${RELEASE_TAG}"
-          name: JEE Planner ${{ inputs.release_tag }}
-          generate_release_notes: true
-          files: android/app/build/outputs/apk/release/named/JEE-Planner-*.apk
+          # Keep the mirror small: newest five apk tags, never the one just created
+          mapfile -t TAGS < <(git tag -l 'apk-v*' --sort=-v:refname)
+          KEEP=("${TAGS[@]:0:5}")
+          for t in "${TAGS[@]:5}"; do
+            if [ "$t" = "apk-${RELEASE_TAG}" ]; then continue; fi
+            git push origin ":refs/tags/$t" || true
+            git tag -d "$t" || true
+            echo "pruned tag $t"
+          done
+          # Drop mirror files whose tag is gone (tagged copies stay downloadable)
+          for f in apk/*.apk; do
+            [ -e "$f" ] || continue
+            base=$(basename "$f" .apk)
+            tag="apk-${base#JEE-Planner-}"
+            if [ "$tag" = "apk-${RELEASE_TAG}" ]; then continue; fi
+            drop=1
+            for k in "${KEEP[@]}"; do if [ "$k" = "$tag" ]; then drop=0; fi; done
+            if [ "$drop" = "1" ]; then git rm -q -f "$f"; echo "pruned file $f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(apk): prune old mirror copies [skip ci]"
+            git push origin HEAD:main || (git fetch origin main && git rebase origin/main && git push origin HEAD:main)
+          fi
+
