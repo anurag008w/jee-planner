@@ -89,9 +89,12 @@ export default function StatisticsPage() {
 
   const completionDates = (batches && activeBatchId && batches[activeBatchId] && batches[activeBatchId].completionDates) || {};
 
+  const lectureIds = new Set(lectures.filter((l) => l.kind !== 'practice').map((l) => l.id));
   const heat = (() => {
     const counts = {};
-    Object.values(completionDates).forEach((d) => { if (d) counts[d] = (counts[d] || 0) + 1; });
+    Object.entries(completionDates).forEach(([id, d]) => {
+      if (d && lectureIds.has(id)) counts[d] = (counts[d] || 0) + 1;
+    });
     const todayStr = schedule.today || new Date().toISOString().slice(0, 10);
     let base;
     try { base = parseISO(todayStr); } catch (e) { base = new Date(); }
