@@ -12,7 +12,7 @@ import { lectureHeadline, lectureSource, lectureChips } from '../lib/lectureTitl
 import { ChevronRight, CheckCircle2, Sun, Moon, Sunset, PartyPopper } from 'lucide-react';
 
 export default function TodayPage() {
-  const { lectures, completions, schedule, settings, setPage, markAttended } = useStore();
+  const { lectures, completions, schedule, settings, setPage, markAttended, setPreviewDate } = useStore();
   const [backlogOpen, setBacklogOpen] = useState(false);
   const [adjustLecture, setAdjustLecture] = useState(null);
 
@@ -41,6 +41,22 @@ export default function TodayPage() {
   const futureDates = Object.keys(schedule.dayMap || {}).filter((d) => d > today).sort();
   const tomorrow = futureDates[0] || '';
   const tomorrowLectures = tomorrow ? (schedule.dayMap[tomorrow] || []) : [];
+  // A plan that has not started yet is not "today". Its first day is still in
+  // the future, so the page says when it starts and dates the day after it,
+  // instead of calling the first day of the plan "Tomorrow" and implying the
+  // student is already behind.
+  const planDays = Object.keys(schedule.dayMap || {})
+    .filter((d) => (schedule.dayMap[d] || []).length > 0)
+    .sort();
+  const planStart = planDays[0] || '';
+  const preStart = !!planStart && planStart > today;
+  const startLectures = preStart ? (schedule.dayMap[planStart] || []) : [];
+  const dayAfter = preStart ? (planDays[1] || '') : '';
+  const dayAfterLectures = dayAfter ? (schedule.dayMap[dayAfter] || []) : [];
+  const weekdayShort = (d) => {
+    const dt = new Date(`${d}T00:00:00`);
+    return Number.isNaN(dt.getTime()) ? '' : dt.toLocaleDateString('en-GB', { weekday: 'short' });
+  };
   const currentPhase = todayPlan.length > 0 ? todayPlan[0].phase : 'Phase 4';
   const hour = new Date().getHours();
   const GreetingIcon = hour < 12 ? Sun : hour < 17 ? Sunset : Moon;
@@ -64,6 +80,14 @@ export default function TodayPage() {
 
   return (
     <div className="td-page animate-fadeIn">
+      {isPreviewing && (
+        <div className="td-preview-bar">
+          <span className="td-preview-text">
+            Previewing {formatDateShort(settings.previewDate)}. Nothing you mark here counts for {formatDateShort(getToday())}.
+          </span>
+          <button type="button" className="td-preview-clear" onClick={() => setPreviewDate('')}>Clear</button>
+        </div>
+      )}
       <header className="td-greet">
         <div className="min-w-0">
           <h1 className="td-hello">
@@ -75,7 +99,6 @@ export default function TodayPage() {
             <span className="td-dot" />
             {currentPhase}
             {isOffDay && <span className="td-tag">{isSunday ? 'Sunday off' : 'Off day'}</span>}
-            {isPreviewing && <span className="td-tag">Preview · {formatDateShort(getToday())}</span>}
           </p>
         </div>
         {todayPlan.length > 0 && (
@@ -302,7 +325,7 @@ export default function TodayPage() {
         </section>
       )}
 
-      {!isOffDay && todayPlan.length === 0 && (
+      {!preStart && !isOffDay && todayPlan.length === 0 && (
         <section className="td-panel td-panel-empty">
           <CheckCircle2 size={18} className="td-empty-ic" />
           <p className="td-empty-title">Nothing scheduled today</p>
@@ -310,7 +333,7 @@ export default function TodayPage() {
         </section>
       )}
 
-      {tomorrowLectures.length > 0 && (
+      {!preStart && tomorrowLectures.length > 0 && (
         <section className="td-panel td-tomorrow">
           <div className="td-panel-head">
             <h2 className="td-panel-title">Tomorrow</h2>
@@ -322,6 +345,38 @@ export default function TodayPage() {
           </div>
           <div className="td-list td-list-compact">
             {tomorrowLectures.slice(0, 3).map((l) => (
+              <LectureCard key={l.id} lecture={l} compact onAdjust={(lec) => setAdjustLecture(lec)} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {preStart && startLectures.length > 0 && (
+        <section className="td-panel td-tomorrow">
+          <div className="td-panel-head">
+            <h2 className="td-panel-title">Starts tomorrow · {formatDateShort(planStart)}</h2>
+            <span className="td-panel-meta">
+              {startLectures.length} lecture{startLectures.length === 1 ? '' : 's'}
+            </span>
+          </div>
+          <div className="td-list td-list-compact">
+            {startLectures.slice(0, 3).map((l) => (
+              <LectureCard key={l.id} lecture={l} compact onAdjust={(lec) => setAdjustLecture(lec)} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {preStart && dayAfterLectures.length > 0 && (
+        <section className="td-panel td-tomorrow">
+          <div className="td-panel-head">
+            <h2 className="td-panel-title">{weekdayShort(dayAfter)} {formatDateShort(dayAfter)}</h2>
+            <span className="td-panel-meta">
+              {dayAfterLectures.length} lecture{dayAfterLectures.length === 1 ? '' : 's'}
+            </span>
+          </div>
+          <div className="td-list td-list-compact">
+            {dayAfterLectures.slice(0, 3).map((l) => (
               <LectureCard key={l.id} lecture={l} compact onAdjust={(lec) => setAdjustLecture(lec)} />
             ))}
           </div>

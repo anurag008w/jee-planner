@@ -143,8 +143,9 @@
    "marks_observed": [
     1
    ],
-   "priority": "Must practice",
-   "priority_reason": "asked in 1 of 11 checked papers; foundational for later chapters, kept in Must practice regardless of count"
+   "priority": "Learn",
+   "priority_reason": "asked in 1 of 11 checked papers",
+   "foundational": false
   },
   {
    "id": "P2-2.4",

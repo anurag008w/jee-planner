@@ -113,7 +113,7 @@ function TopicCard({ topic, open, onToggle }) {
             <span className="tp-topic-name">{topic.name}</span>
           </span>
           <span className="tp-topic-meta tnum">
-            <span>{topic.frequency}</span>
+            <span className={topic.basisReason ? 'tp-basis' : undefined}>{topic.frequency}</span>
             {topic.marksObserved.length > 0 && (
               <><span className="tp-dot" aria-hidden="true" /><span>{marksRange(topic.marksObserved)}</span></>
             )}
@@ -143,8 +143,8 @@ function TopicCard({ topic, open, onToggle }) {
               <a href={topic.textbookUrl} target="_blank" rel="noreferrer">{topic.locator}</a>
             ) : topic.locator}
           </p>
-          <p className="tp-reason tnum">{topic.frequencyLong}</p>
-          {topic.reason && <p className="tp-reason">Why this priority: {topic.reason}.</p>}
+          {topic.frequencyLong && <p className="tp-reason tnum">{topic.frequencyLong}</p>}
+          {topic.reason && !topic.basisReason && <p className="tp-reason">Why this priority: {topic.reason}.</p>}
 
           {topic.patterns.length > 0 && (
             <div className="tp-block">

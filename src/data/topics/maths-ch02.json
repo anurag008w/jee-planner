@@ -123,14 +123,15 @@
    "textbook_pdf_page": 46,
    "marks_observed": [],
    "priority": "Must practice",
-   "priority_reason": "not seen in the 10 checked papers; foundational for later work: the inverse-by-elementary-transformation method (2.2.1) is carried out entirely with these row operations",
+   "priority_reason": "kept in Must practice as a building block, not on frequency: no separate question in the 10 checked papers, because the inverse-by-elementary-transformation method (2.2.1) is carried out entirely with these row operations",
    "questions_primary": 0,
    "questions_secondary": 0,
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
    "foundational": true,
-   "foundational_reason": "the inverse-by-elementary-transformation method (2.2.1) is carried out entirely with these row operations"
+   "foundational_reason": "the inverse-by-elementary-transformation method (2.2.1) is carried out entirely with these row operations",
+   "priority_basis": "foundational"
   },
   {
    "id": "M1-2.2",
@@ -148,7 +149,8 @@
    "papers_primary": 2,
    "papers_secondary": 0,
    "papers_any": 2,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-2.2.1",
@@ -166,7 +168,8 @@
    "papers_primary": 3,
    "papers_secondary": 0,
    "papers_any": 3,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-2.2.2",
@@ -184,7 +187,8 @@
    "papers_primary": 9,
    "papers_secondary": 0,
    "papers_any": 9,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-2.3.1",
@@ -201,7 +205,8 @@
    "papers_primary": 4,
    "papers_secondary": 0,
    "papers_any": 4,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-2.3.2",
@@ -218,7 +223,8 @@
    "papers_primary": 1,
    "papers_secondary": 0,
    "papers_any": 1,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   }
  ],
  "questions": [
@@ -234,6 +240,7 @@
    "primary": "M1-2.2.2",
    "secondary": [],
    "text_verbatim": "Find the cofactors of the elements of the matrix [[-1, 2], [-3, 4]].",
+   "app_text": "Find the cofactors of a 2x2 matrix",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -250,6 +257,7 @@
    "primary": "M1-2.3.1",
    "secondary": [],
    "text_verbatim": "Solve the following system of equations by the method of inversion: x - y + z = 4, 2x + y - 3z = 0, x + y + z = 2.",
+   "app_text": "Solve three equations by matrix inversion",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -266,6 +274,7 @@
    "primary": "M1-2.2.2",
    "secondary": [],
    "text_verbatim": "Find the inverse of the matrix A = [[1, 3], [2, 7]].",
+   "app_text": "Inverse of a 2x2 matrix by the adjoint method",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -282,6 +291,7 @@
    "primary": "M1-2.3.1",
    "secondary": [],
    "text_verbatim": "Solve the following system of equations by method of inversion: x + y + z = \u22121, y + z = 2, x + y \u2212 z = 3.",
+   "app_text": "Solve a linear system by matrix inversion",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -298,6 +308,7 @@
    "primary": "M1-2.2.1",
    "secondary": [],
    "text_verbatim": "If A = diag(x, y, z) is a non singular matrix, then find A^-1 by elementary row transformations. Hence write the inverse of diag(2, 1, -1).",
+   "app_text": "Inverse of a diagonal matrix and an application",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -314,6 +325,7 @@
    "primary": "M1-2.2.2",
    "secondary": [],
    "text_verbatim": "If A = [[1,2],[3,4]] verify that A(adj A) = (adj A)A = |A|I.",
+   "app_text": "Verify the adjoint identity for a 2x2 matrix",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -330,6 +342,7 @@
    "primary": "M1-2.2.2",
    "secondary": [],
    "text_verbatim": "Find the co-factors of the elements a\u2081\u2081 and a\u2082\u2081 of matrix A = [[1, 2], [3, 4]].",
+   "app_text": "Cofactors of two elements of a matrix",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=23",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -346,6 +359,7 @@
    "primary": "M1-2.3.1",
    "secondary": [],
    "text_verbatim": "Solve the following equations by using method of inversion: x \u2212 y + z = 4, 2x + y \u2212 3z = 0, x + y + z = 2",
+   "app_text": "Solve a linear system by matrix inversion",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=24",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -362,6 +376,7 @@
    "primary": "M1-2.2",
    "secondary": [],
    "text_verbatim": "Check whether the matrix [[cos \u03b8, sin \u03b8], [-sin \u03b8, cos \u03b8]] is invertible or not.",
+   "app_text": "Decide whether a given matrix is invertible",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -378,6 +393,7 @@
    "primary": "M1-2.3.2",
    "secondary": [],
    "text_verbatim": "Solve the following system of equations by the method of reduction: x + y + z = 6, y + 3z = 11, x + z = 2y.",
+   "app_text": "Solve three simultaneous equations by reduction",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -394,6 +410,7 @@
    "primary": "M1-2.2.1",
    "secondary": [],
    "text_verbatim": "Find the inverse of matrix A by elementary row transformations, where A = [[2, -3], [-1, 2]].",
+   "app_text": "Inverse of a 2x2 matrix by row operations",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -410,6 +427,7 @@
    "primary": "M1-2.2.2",
    "secondary": [],
    "text_verbatim": "If A = [[2,-1,1],[-1,2,-1],[1,-1,2]] then find A^-1 by Adjoint method.",
+   "app_text": "Inverse of a 3x3 matrix by the adjoint method",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -426,6 +444,7 @@
    "primary": "M1-2.2.2",
    "secondary": [],
    "text_verbatim": "Find the adjoint of the matrix [[2, \u22122], [4, 3]].",
+   "app_text": "Adjoint of a 2x2 matrix",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -442,6 +461,7 @@
    "primary": "M1-2.2.1",
    "secondary": [],
    "text_verbatim": "Find the inverse of [[cos\u03b8, \u2212sin\u03b8, 0], [sin\u03b8, cos\u03b8, 0], [0, 0, 1]] by elementary row transformations.",
+   "app_text": "Inverse of a 3x3 matrix by elementary row transformations",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -458,6 +478,7 @@
    "primary": "M1-2.2.2",
    "secondary": [],
    "text_verbatim": "Find the cofactors of the elements of the matrix [[2, \u22123], [3, 5]]",
+   "app_text": "Cofactors of the four elements of a 2x2 matrix",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -474,6 +495,7 @@
    "primary": "M1-2.3.1",
    "secondary": [],
    "text_verbatim": "The sum of three numbers is 2. If twice of the second number is added to the sum of first and third number we get 0. Adding five times the first number to twice the sum of second and third number we get 7. Find the numbers using matrix method.",
+   "app_text": "Set up and solve a three variable system by the matrix method",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -490,6 +512,7 @@
    "primary": "M1-2.2.2",
    "secondary": [],
    "text_verbatim": "If A = [[2, \u22124], [3, 1]], then the adjoint of matrix A is ______. (a) [[1, 3], [4, \u22122]] (b) [[\u22121, 3], [\u22124, 1]] (c) [[\u22121, \u22123], [\u22124, 2]] (d) [[1, 4], [\u22123, 2]]",
+   "app_text": "Adjoint of a 2x2 matrix as an MCQ",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=2",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -508,6 +531,7 @@
    "primary": "M1-2.2.2",
    "secondary": [],
    "text_verbatim": "If A = [[1, 2], [3, 4]], prove that A \u00b7 (adj A) = (adj A) \u00b7 A = |A| \u00b7 I",
+   "app_text": "Verify the adjoint identity for a 2x2 matrix",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -524,6 +548,7 @@
    "primary": "M1-2.2.2",
    "secondary": [],
    "text_verbatim": "Find the matrix of cofactors of matrix [[5, 2], [\u22121, 6]].",
+   "app_text": "Matrix of cofactors of a 2x2 matrix",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -540,6 +565,7 @@
    "primary": "M1-2.2",
    "secondary": [],
    "text_verbatim": "Find the inverse of matrix [[\u22124, \u22123, \u22123], [1, 0, 1], [4, 4, 3]]",
+   "app_text": "Inverse of a 3x3 matrix",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null

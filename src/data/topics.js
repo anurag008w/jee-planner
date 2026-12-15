@@ -123,6 +123,14 @@ const buildChapter = (raw, row) => {
     }, {})).sort((a, b) => b.count - a.count);
 
     const seen = st.papers_any ?? 0;
+    // A Must chip sitting above "not seen in N papers" reads as a contradiction.
+    // The bundle now says why a subtopic is prioritised: `foundational` means it
+    // is a building block, so the card shows the research's reason instead of a
+    // frequency line. `frequency` keeps the appearance line unchanged.
+    const basis = st.priority_basis || null;
+    const buildingBlock = basis === 'foundational' && seen === 0;
+    const contradiction = priority === 'must' && seen === 0;
+    const basisReason = (buildingBlock || contradiction) && st.priority_reason ? st.priority_reason : '';
     return {
       id: st.id,
       name: st.name,
@@ -133,18 +141,25 @@ const buildChapter = (raw, row) => {
       textbookUrl: raw.chapter?.textbook?.url || null,
       priority,
       priorityLabel: PRIORITY_LABEL[priority],
+      priorityBasis: basis,
+      buildingBlock: !!buildingBlock,
+      basisReason,
       reason: st.priority_reason,
       checkedPapers: papersChecked,
       papersSeen: seen,
       questionsPrimary: st.questions_primary ?? 0,
       questionsSecondary: st.questions_secondary ?? 0,
       sessions: [...new Set(linked.map((q) => q.session))],
-      frequency: seen
-        ? `seen in ${seen} of ${papersChecked} papers`
-        : `not seen in ${papersChecked} papers`,
-      frequencyLong: seen
-        ? `Seen in ${seen} of ${papersChecked} papers checked, ${coverage.coverage_range || status.coverage_range}.`
-        : `Not seen in the ${papersChecked} papers checked, ${coverage.coverage_range || status.coverage_range}.`,
+      frequency: basisReason
+        ? basisReason
+        : (seen
+          ? `seen in ${seen} of ${papersChecked} papers`
+          : `not seen in ${papersChecked} papers`),
+      frequencyLong: basisReason
+        ? ''
+        : (seen
+          ? `Seen in ${seen} of ${papersChecked} papers checked, ${coverage.coverage_range || status.coverage_range}.`
+          : `Not seen in the ${papersChecked} papers checked, ${coverage.coverage_range || status.coverage_range}.`),
       marksObserved: st.marks_observed || [],
       patterns,
       questions: linked,

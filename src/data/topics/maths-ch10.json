@@ -133,7 +133,8 @@
    "papers_primary": 6,
    "papers_secondary": 1,
    "papers_any": 6,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-3.2.1",
@@ -153,7 +154,8 @@
    "papers_primary": 7,
    "papers_secondary": 1,
    "papers_any": 7,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-3.2.2",
@@ -171,7 +173,8 @@
    "papers_primary": 5,
    "papers_secondary": 0,
    "papers_any": 5,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-3.2.3",
@@ -191,7 +194,8 @@
    "papers_primary": 5,
    "papers_secondary": 0,
    "papers_any": 5,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-3.2.6",
@@ -206,7 +210,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-3.3",
@@ -225,7 +230,8 @@
    "papers_primary": 6,
    "papers_secondary": 0,
    "papers_any": 6,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-3.4",
@@ -242,7 +248,8 @@
    "papers_primary": 4,
    "papers_secondary": 0,
    "papers_any": 4,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-3.5",
@@ -257,7 +264,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   }
  ],
  "questions": [
@@ -273,6 +281,7 @@
    "primary": "M2-3.2.3",
    "secondary": [],
    "text_verbatim": "If integral of dx/(4x^2 - 1) = A log((2x - 1)/(2x + 1)) + c, then A = ______.",
+   "app_text": "Identify the constant in a standard integral",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=1",
    "provenance": "publisher_reprint",
    "parent_printed_total": 16,
@@ -291,6 +300,7 @@
    "primary": "M2-3.1.1",
    "secondary": [],
    "text_verbatim": "If f'(x) = x^-1, then find f(x).",
+   "app_text": "Integrate 1/x",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=2",
    "provenance": "publisher_reprint",
    "parent_printed_total": 4,
@@ -309,6 +319,7 @@
    "primary": "M2-3.2.2",
    "secondary": [],
    "text_verbatim": "Evaluate: integral of dx/(2 + cos x - sin x).",
+   "app_text": "Integrate a rational function of sine and cosine",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -325,6 +336,7 @@
    "primary": "M2-3.3",
    "secondary": [],
    "text_verbatim": "If u and v are differentiable functions of x, then prove that integral of uv dx = u integral of v dx - integral of (du/dx)(integral of v dx) dx. Hence evaluate integral of log x dx.",
+   "app_text": "Prove integration by parts and evaluate log x",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -341,6 +353,7 @@
    "primary": "M2-3.2.1",
    "secondary": [],
    "text_verbatim": "Evaluate: \u222b 1/(x log x) dx.",
+   "app_text": "Integrate by substituting for log x",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=2",
    "provenance": "publisher_reprint",
    "parent_printed_total": 4,
@@ -359,6 +372,7 @@
    "primary": "M2-3.1.1",
    "secondary": [],
    "text_verbatim": "Evaluate: \u222b 1/(25 \u2212 9x\u00b2) dx.",
+   "app_text": "Standard integral of a quadratic denominator",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -375,6 +389,7 @@
    "primary": "M2-3.2.1",
    "secondary": [],
    "text_verbatim": "Evaluate: \u222b x\u00b3/(9 \u2212 x\u2078) dx.",
+   "app_text": "Integrate by substituting for x\u2074",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -393,6 +408,7 @@
     "M2-3.2.1"
    ],
    "text_verbatim": "Evaluate: \u222b e^(sin\u207b\u00b9x) ((x + \u221a(1 \u2212 x\u00b2))/\u221a(1 \u2212 x\u00b2)) dx",
+   "app_text": "Integrate a product built around an exponential by parts",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -409,6 +425,7 @@
    "primary": "M2-3.1.1",
    "secondary": [],
    "text_verbatim": "Prove that: \u222b \u221a(a\u00b2 \u2212 x\u00b2) dx = (x/2)\u221a(a\u00b2 \u2212 x\u00b2) + (a\u00b2/2) sin\u207b\u00b9(x/a) + c",
+   "app_text": "Prove the standard integral of a square root of a squared difference",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=4",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -425,6 +442,7 @@
    "primary": "M2-3.2.2",
    "secondary": [],
    "text_verbatim": "Integral of cos^3 x dx = ______.",
+   "app_text": "Integrate cos^3 x",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=1",
    "provenance": "publisher_reprint",
    "parent_printed_total": 16,
@@ -443,6 +461,7 @@
    "primary": "M2-3.1.1",
    "secondary": [],
    "text_verbatim": "Write integral of cot x dx.",
+   "app_text": "Integrate cot x",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
    "provenance": "publisher_reprint",
    "parent_printed_total": 4,
@@ -461,6 +480,7 @@
    "primary": "M2-3.3",
    "secondary": [],
    "text_verbatim": "Evaluate integral of x tan^-1 x dx.",
+   "app_text": "Integrate x tan inverse x",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -477,6 +497,7 @@
    "primary": "M2-3.4",
    "secondary": [],
    "text_verbatim": "Evaluate: integral of (2x^2 - 3)/((x^2 - 5)(x^2 + 4)) dx.",
+   "app_text": "Integrate a rational function by partial fractions",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=4",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -493,6 +514,7 @@
    "primary": "M2-3.2.1",
    "secondary": [],
    "text_verbatim": "Evaluate: \u222b 1/(x\u221a(log x)) dx.",
+   "app_text": "Integrate by substituting for log x",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=23",
    "provenance": "third_party_compilation",
    "parent_printed_total": 4,
@@ -511,6 +533,7 @@
    "primary": "M2-3.1.1",
    "secondary": [],
    "text_verbatim": "Evaluate: \u222b (3\u02e3 \u2212 4\u02e3)/5\u02e3 dx",
+   "app_text": "Integrate a difference of exponential terms",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=23",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -527,6 +550,7 @@
    "primary": "M2-3.2.1",
    "secondary": [],
    "text_verbatim": "Evaluate: \u222b e\u02e3/(1 + e\u02e3) dx",
+   "app_text": "Integrate by substituting for 1 + e\u02e3",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=24",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -545,6 +569,7 @@
     "M2-3.1.1"
    ],
    "text_verbatim": "Prove that: \u222b 1/(x\u00b2 \u2212 a\u00b2) dx = (1/2a) log|(x \u2212 a)/(x + a)| + c. Hence evaluate: \u222b 1/(x\u00b2 \u2212 3) dx",
+   "app_text": "Prove a standard integral by partial fractions and apply it",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=25",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -561,6 +586,7 @@
    "primary": "M2-3.2.3",
    "secondary": [],
    "text_verbatim": "Evaluate: integral of 1/(x^2+25) dx.",
+   "app_text": "Standard integral of 1/(x^2+a^2)",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=3",
    "provenance": "board_published_pdf",
    "parent_printed_total": 4,
@@ -579,6 +605,7 @@
    "primary": "M2-3.3",
    "secondary": [],
    "text_verbatim": "Evaluate: integral of log x dx.",
+   "app_text": "Integrate log x",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -595,6 +622,7 @@
    "primary": "M2-3.2.3",
    "secondary": [],
    "text_verbatim": "Prove that: integral of 1/(a^2 - x^2) dx = 1/(2a) log((a + x)/(a - x)) + c.",
+   "app_text": "Prove the standard integral of 1/(a^2 - x^2)",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -611,6 +639,7 @@
    "primary": "M2-3.4",
    "secondary": [],
    "text_verbatim": "Evaluate: integral of 5e^x/((e^x + 1)(e^(2x) + 9)) dx.",
+   "app_text": "Integrate a rational function of e^x by partial fractions",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -627,6 +656,7 @@
    "primary": "M2-3.1.1",
    "secondary": [],
    "text_verbatim": "Evaluate: integral of 5^x/3^x dx.",
+   "app_text": "Integrate a ratio of exponentials",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=4",
    "provenance": "board_published_pdf",
    "parent_printed_total": 4,
@@ -645,6 +675,7 @@
    "primary": "M2-3.2.1",
    "secondary": [],
    "text_verbatim": "Evaluate: integral of e^x(1 + x)/sin^2(x e^x) dx.",
+   "app_text": "Integrate by substituting for x e^x",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -661,6 +692,7 @@
    "primary": "M2-3.2.2",
    "secondary": [],
    "text_verbatim": "Evaluate: integral of sin(x + a)/cos(x - b) dx.",
+   "app_text": "Integrate a ratio of sine and cosine with shifts",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -677,6 +709,7 @@
    "primary": "M2-3.3",
    "secondary": [],
    "text_verbatim": "Evaluate: integral of x^2 sin 3x dx.",
+   "app_text": "Integrate x^2 sin 3x by parts",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -693,6 +726,7 @@
    "primary": "M2-3.2.1",
    "secondary": [],
    "text_verbatim": "The value of \u222b x\u02e3 (1 + log x) dx is equal to ______. (a) 1/2 (1 + log x)\u00b2 + c (b) x^(2x) + c (c) x\u02e3 \u00b7 log x + c (d) x\u02e3 + c",
+   "app_text": "Substitution recognising x\u02e3(1 + log x) as the derivative of x\u02e3",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=3",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -711,6 +745,7 @@
    "primary": "M2-3.2.1",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b x\u2079 \u00b7 sec\u00b2 (x\u00b9\u2070) dx",
+   "app_text": "Substitution u = x\u00b9\u2070",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -727,6 +762,7 @@
    "primary": "M2-3.2.3",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b 1/(25 \u2212 9x\u00b2) dx",
+   "app_text": "Standard integral giving an inverse sine",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -743,6 +779,7 @@
    "primary": "M2-3.2.1",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b e^(sin\u207b\u00b9x) ((x + \u221a(1 \u2212 x\u00b2)) / \u221a(1 \u2212 x\u00b2)) dx",
+   "app_text": "Substitution t = sin\u207b\u00b9x on an exponential integrand",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -759,6 +796,7 @@
    "primary": "M2-3.1.1",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b 1/\u221ax dx.",
+   "app_text": "Integrate a power of x",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=4",
    "provenance": "board_published_pdf",
    "parent_printed_total": 4,
@@ -777,6 +815,7 @@
    "primary": "M2-3.2.1",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b dx/(x + x\u207b\u00b9\u2070)",
+   "app_text": "Rewrite the integrand and substitute to integrate",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -793,6 +832,7 @@
    "primary": "M2-3.2.2",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b sin(x + a)/cos(x \u2212 b) dx",
+   "app_text": "Integrate a quotient of sine and cosine with phase shifts",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -809,6 +849,7 @@
    "primary": "M2-3.2.3",
    "secondary": [],
    "text_verbatim": "Prove that : \u222b \u221a(a\u00b2 \u2212 x\u00b2) dx = x/2 \u221a(a\u00b2 \u2212 x\u00b2) + a\u00b2/2 sin\u207b\u00b9(x/a) + c",
+   "app_text": "Derive the standard integral of a quadratic surd",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -825,6 +866,7 @@
    "primary": "M2-3.2.3",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b from 0 to 1/2 of dx/((1 \u2212 2x\u00b2) \u221a(1 \u2212 x\u00b2))",
+   "app_text": "Evaluate a definite integral needing a trigonometric substitution",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -841,6 +883,7 @@
    "primary": "M2-3.2.1",
    "secondary": [],
    "text_verbatim": "\u222b from 1 to 2 of (1/x\u00b2) \u00b7 e^(1/x) dx = ______. (a) \u221ae + 1 (b) \u221ae \u2212 1 (c) \u221ae(\u221ae \u2212 1) (d) (\u221ae \u2212 1)/e",
+   "app_text": "Definite integral by substituting u = 1/x",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=3",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -859,6 +902,7 @@
    "primary": "M2-3.2.1",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b 2x/(1 + x\u00b2) dx",
+   "app_text": "Substitution giving a logarithmic integral",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=4",
    "provenance": "board_published_pdf",
    "parent_printed_total": 4,
@@ -877,6 +921,7 @@
    "primary": "M2-3.2.2",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b \u221a(1 + sin 2x) dx",
+   "app_text": "Simplify a surd of a trigonometric identity before integrating",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -893,6 +938,7 @@
    "primary": "M2-3.2.2",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b sin x/sin 3x dx",
+   "app_text": "Reduce a ratio of sines to a manageable integrand",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -909,6 +955,7 @@
    "primary": "M2-3.4",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b (3x\u00b2 + 4x \u2212 5)/((x\u00b2 \u2212 1)(x + 2)) dx",
+   "app_text": "Partial fractions on a rational integrand",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -925,6 +972,7 @@
    "primary": "M2-3.3",
    "secondary": [],
    "text_verbatim": "If f(x) = sin\u207b\u00b9x/\u221a(1 \u2212 x\u00b2) and g(x) = e^(sin\u207b\u00b9x) then \u222b f(x) \u00b7 g(x) dx = ______. (a) e^(sin\u207b\u00b9x)(1 \u2212 sin\u207b\u00b9x) + c (b) e^(sin\u207b\u00b9x)(sin\u207b\u00b9x \u2212 1) + c (c) e^(sin\u207b\u00b9x)(sin\u207b\u00b9x + 1) + c (d) e^(cos\u207b\u00b9x)(cos\u207b\u00b9x \u2212 1) + c",
+   "app_text": "Integration by parts on a product built around an exponential",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=3",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -943,6 +991,7 @@
    "primary": "M2-3.3",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b x log x dx",
+   "app_text": "Integration by parts with a logarithm",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -959,6 +1008,7 @@
    "primary": "M2-3.2.1",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b e\u02e3(1 + x)/cos\u00b2(xe\u02e3) dx",
+   "app_text": "Substitution u = xe\u02e3 on a secant squared integrand",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -975,6 +1025,7 @@
    "primary": "M2-3.2.3",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b 2/(3 + 2sin\u00b2x + 5cos\u00b2x) dx",
+   "app_text": "Integrate a rational function of sine squared and cosine squared",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null

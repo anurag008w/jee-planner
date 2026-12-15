@@ -129,7 +129,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-7.1.2",
@@ -144,7 +145,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-7.1.3",
@@ -155,14 +157,15 @@
     2
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 1 of 10 checked papers; foundational for later work: the graphical L.P.P. method (7.2.3, asked in 8 of 8 checked papers) is solved exactly by this construction",
+   "priority_reason": "asked in 1 of the 10 checked papers, and kept in Must practice because the graphical L.P.P. method (7.2.3) is solved exactly by this construction",
    "questions_primary": 1,
    "questions_secondary": 0,
    "papers_primary": 1,
    "papers_secondary": 0,
    "papers_any": 1,
    "foundational": true,
-   "foundational_reason": "the graphical L.P.P. method (7.2.3, asked in 8 of 8 checked papers) is solved exactly by this construction"
+   "foundational_reason": "the graphical L.P.P. method (7.2.3, asked in 8 of 8 checked papers) is solved exactly by this construction",
+   "priority_basis": "foundational"
   },
   {
    "id": "M1-7.2.1",
@@ -177,7 +180,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-7.2.2",
@@ -192,7 +196,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-7.2.3",
@@ -210,7 +215,8 @@
    "papers_primary": 10,
    "papers_secondary": 0,
    "papers_any": 10,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   }
  ],
  "questions": [
@@ -226,6 +232,7 @@
    "primary": "M1-7.2.3",
    "secondary": [],
    "text_verbatim": "Solve the L.P.P. by graphical method: Minimize z = 8x + 10y subject to 2x + y >= 7, 2x + 3y >= 15, y >= 2, x >= 0.",
+   "app_text": "Minimise an objective under linear constraints",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -242,6 +249,7 @@
    "primary": "M1-7.2.3",
    "secondary": [],
    "text_verbatim": "Solve the following L.P.P. graphically: Maximize z = 4x + 3y, Subject to 3x + y \u2264 15, 3x + 4y \u2264 24, x \u2265 0, y \u2265 0",
+   "app_text": "Graphical solution of a maximisation LPP",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -258,6 +266,7 @@
    "primary": "M1-7.2.3",
    "secondary": [],
    "text_verbatim": "If the corner points of the feasible solution are (0,10), (2,2) and (4,0) then the point of minimum z = 3x + 2y is ______.",
+   "app_text": "Locate the minimum at a corner point",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=1",
    "provenance": "publisher_reprint",
    "parent_printed_total": 16,
@@ -276,6 +285,7 @@
    "primary": "M1-7.1.3",
    "secondary": [],
    "text_verbatim": "Solve the following inequalities graphically and write the corner points of the feasible region: 2x + 3y <= 6, x + y >= 2, x >= 0, y >= 0.",
+   "app_text": "Graph a feasible region and name its corner points",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -292,6 +302,7 @@
    "primary": "M1-7.2.3",
    "secondary": [],
    "text_verbatim": "Solve the linear programming problem by graphical method: Maximize z = 3x + 5y, Subject to x + 4y \u2264 24, 3x + y \u2264 21, x + y \u2264 9 and x \u2265 0, y \u2265 0. Also find maximum value of z.",
+   "app_text": "Graphical solution of a maximisation LPP",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=24",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -308,6 +319,7 @@
    "primary": "M1-7.2.3",
    "secondary": [],
    "text_verbatim": "Solve the following L.P.P. by graphical method: Maximize z = 10x + 25y subject to 0 <= x <= 3, 0 <= y <= 3, x + y <= 5. Also find the maximum value of z.",
+   "app_text": "LPP by graphical method, find the maximum",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -324,6 +336,7 @@
    "primary": "M1-7.2.3",
    "secondary": [],
    "text_verbatim": "A firm manufactures two products A and B on which profit earned per unit are Rs 3 and Rs 4 respectively. Each product is processed on two machines M1 and M2. The product A requires one minute of processing time on M1 and two minutes on M2, while product B requires one minute on M1 and one minute on M2. Machine M1 is available for use not more than 450 minutes, while M2 is available for 600 minutes during any working day. Find the number of units of products A and B to be manufactured to get maximum profit.",
+   "app_text": "Word-problem LPP on two machines, maximise profit",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -340,6 +353,7 @@
    "primary": "M1-7.2.3",
    "secondary": [],
    "text_verbatim": "Solve the linear programming problem graphically. Maximize : z = 3x + 5y Subject to : x + 4y \u2264 24, 3x + y \u2264 21, x + y \u2264 9, x \u2265 0, y \u2265 0. Also find the maximum value of z.",
+   "app_text": "Graphical solution of a two variable LPP",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -356,6 +370,7 @@
    "primary": "M1-7.2.3",
    "secondary": [],
    "text_verbatim": "Solve the following L.P.P. using graphical method : Maximize, z = 9x + 13y Subject to, 2x + 3y \u2264 18, 2x + y \u2264 10, x \u2265 0, y \u2265 0",
+   "app_text": "Graphical solution of a two variable LPP",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -372,6 +387,7 @@
    "primary": "M1-7.2.3",
    "secondary": [],
    "text_verbatim": "Solve the L.P.P. graphically : Minimize : z = 5x + 2y, Subject to, 5x + y \u2265 10, x + y \u2265 6, x \u2265 0, y \u2265 0",
+   "app_text": "Graphical solution of a minimisation LPP",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -388,6 +404,7 @@
    "primary": "M1-7.2.3",
    "secondary": [],
    "text_verbatim": "Solve the linear programming problem (L.P.P.) by graphical method. Minimize : z = 8x + 10y Subject to, 2x + y \u2265 7, 2x + 3y \u2265 15, x \u2265 0, y \u2265 2",
+   "app_text": "Graphical solution of a minimisation LPP",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null

@@ -129,7 +129,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "not_a_topic"
   },
   {
    "id": "M1-1.1.2",
@@ -144,7 +145,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-1.1.3",
@@ -159,7 +161,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-1.1.4",
@@ -177,7 +180,8 @@
    "papers_primary": 5,
    "papers_secondary": 0,
    "papers_any": 5,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-1.2.1",
@@ -195,7 +199,8 @@
    "papers_primary": 4,
    "papers_secondary": 0,
    "papers_any": 4,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-1.2.3",
@@ -214,7 +219,8 @@
    "papers_primary": 5,
    "papers_secondary": 0,
    "papers_any": 5,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-1.3.1",
@@ -231,7 +237,8 @@
    "papers_primary": 2,
    "papers_secondary": 0,
    "papers_any": 2,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-1.3.2",
@@ -249,7 +256,8 @@
    "papers_primary": 4,
    "papers_secondary": 0,
    "papers_any": 4,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-1.3.3",
@@ -267,7 +275,8 @@
    "papers_primary": 3,
    "papers_secondary": 0,
    "papers_any": 3,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-1.3.4",
@@ -284,7 +293,8 @@
    "papers_primary": 3,
    "papers_secondary": 0,
    "papers_any": 3,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-1.4",
@@ -301,7 +311,8 @@
    "papers_primary": 1,
    "papers_secondary": 0,
    "papers_any": 1,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-1.5.2",
@@ -320,7 +331,8 @@
    "papers_primary": 7,
    "papers_secondary": 0,
    "papers_any": 7,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   }
  ],
  "questions": [
@@ -336,6 +348,7 @@
    "primary": "M1-1.3.3",
    "secondary": [],
    "text_verbatim": "The negation of p ^ (q -> r) is ______.",
+   "app_text": "Negate a compound statement",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=1",
    "provenance": "publisher_reprint",
    "parent_printed_total": 16,
@@ -354,6 +367,7 @@
    "primary": "M1-1.2.1",
    "secondary": [],
    "text_verbatim": "Using truth table verify that: (p ^ q) v ~q = p v ~q.",
+   "app_text": "Verify an equivalence by truth table",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -370,6 +384,7 @@
    "primary": "M1-1.2.1",
    "secondary": [],
    "text_verbatim": "Without using truth table prove that (p ^ q) v (~p ^ q) v (p ^ ~q) = p v q.",
+   "app_text": "Prove a logical equivalence without a truth table",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -386,6 +401,7 @@
    "primary": "M1-1.3.3",
    "secondary": [],
    "text_verbatim": "The negation of (p \u2228 ~q) \u2227 r is ______. (a) (~p \u2227 q) \u2227 r (b) (~p \u2227 q) \u2228 ~r (c) (~p \u2227 q) \u2228 r (d) (~p \u2228 q) \u2227 ~r",
+   "app_text": "Negation of a compound statement",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=1",
    "provenance": "publisher_reprint",
    "parent_printed_total": 16,
@@ -404,6 +420,7 @@
    "primary": "M1-1.1.4",
    "secondary": [],
    "text_verbatim": "If the statement p, q are true statements and r, s are false then determine the truth value of (p \u2192 q) \u2228 (r \u2192 s).",
+   "app_text": "Truth value of a compound statement built from given truth values",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=2",
    "provenance": "publisher_reprint",
    "parent_printed_total": 4,
@@ -422,6 +439,7 @@
    "primary": "M1-1.4",
    "secondary": [],
    "text_verbatim": "Without using truth table prove that: ~(p \u2228 q) \u2228 (~p \u2227 q) \u2261 ~p",
+   "app_text": "Prove an equivalence with the algebra of statements",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -438,6 +456,7 @@
    "primary": "M1-1.2.3",
    "secondary": [],
    "text_verbatim": "Examine whether the statement pattern (p \u2192 q) \u2194 (~p \u2228 q) is a tautology, contradiction or contingency.",
+   "app_text": "Classify a statement pattern",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -454,6 +473,7 @@
    "primary": "M1-1.1.4",
    "secondary": [],
    "text_verbatim": "If p ^ q is F, p -> q is F then the truth values of p and q are ______ respectively.",
+   "app_text": "Recover truth values from two compound statements",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=1",
    "provenance": "publisher_reprint",
    "parent_printed_total": 16,
@@ -472,6 +492,7 @@
    "primary": "M1-1.3.4",
    "secondary": [],
    "text_verbatim": "Write inverse and contrapositive of the following statement: If x < y then x^2 < y^2.",
+   "app_text": "Write the inverse and contrapositive",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -488,6 +509,7 @@
    "primary": "M1-1.5.2",
    "secondary": [],
    "text_verbatim": "Simplify the given circuit by writing its logical expression. Also write your conclusion.",
+   "app_text": "Simplify a switching circuit and state the conclusion",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -504,6 +526,7 @@
    "primary": "M1-1.3.2",
    "secondary": [],
    "text_verbatim": "The dual of statement p \u2227 ~q is equivalent to ______. (a) ~p \u2227 q (b) p \u2194 q (c) ~p \u2228 q (d) ~p \u2192 ~q",
+   "app_text": "Dual of a statement with a negation",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=22",
    "provenance": "third_party_compilation",
    "parent_printed_total": 16,
@@ -522,6 +545,7 @@
    "primary": "M1-1.1.4",
    "secondary": [],
    "text_verbatim": "Write the following compound statements symbolically: (i) Nagpur is in Maharashtra and Chennai is in Tamilnadu. (ii) If \u2206ABC is right angled at B, then m\u2220A + m\u2220C = 90\u00b0.",
+   "app_text": "Write compound statements in symbolic form",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=23",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -538,6 +562,7 @@
    "primary": "M1-1.2.3",
    "secondary": [],
    "text_verbatim": "Construct the truth table for the statement pattern (p \u2192 q) \u2227 [(q \u2192 r) \u2192 (p \u2192 r)] and interpret your result.",
+   "app_text": "Truth table of a nested implication pattern",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=24",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -554,6 +579,7 @@
    "primary": "M1-1.3.2",
    "secondary": [],
    "text_verbatim": "The dual of statement t v (p v q) is ______.",
+   "app_text": "Dual of t or (p or q); pick the option",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=2",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -572,6 +598,7 @@
    "primary": "M1-1.1.4",
    "secondary": [],
    "text_verbatim": "Write the compound statement 'Nagpur is in Maharashtra and Chennai is in Tamilnadu' symbolically.",
+   "app_text": "Write a compound statement in symbolic form",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=3",
    "provenance": "board_published_pdf",
    "parent_printed_total": 4,
@@ -590,6 +617,7 @@
    "primary": "M1-1.2.1",
    "secondary": [],
    "text_verbatim": "Construct the truth table for the statement pattern [(p -> q) ^ q] -> p.",
+   "app_text": "Truth table for a given statement pattern",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -606,6 +634,7 @@
    "primary": "M1-1.5.2",
    "secondary": [],
    "text_verbatim": "Express the following switching circuit in the symbolic form of logic. Construct the switching table.",
+   "app_text": "Switching circuit to symbolic form and switching table",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -622,6 +651,7 @@
    "primary": "M1-1.1.4",
    "secondary": [],
    "text_verbatim": "If the statements p, q are true statements and r, s are false statements, then determine the truth value of the statement pattern (q ^ r) v (~p ^ s).",
+   "app_text": "Truth value of a compound statement from given values",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -638,6 +668,7 @@
    "primary": "M1-1.2.3",
    "secondary": [],
    "text_verbatim": "Using the truth table, show that the statement pattern p -> (q -> p) is a tautology.",
+   "app_text": "Show a statement pattern is a tautology",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -654,6 +685,7 @@
    "primary": "M1-1.5.2",
    "secondary": [],
    "text_verbatim": "Give an alternative arrangement for the following circuit, so that new circuit has minimum switches.",
+   "app_text": "Simplify a switching circuit to minimum switches",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -670,6 +702,7 @@
    "primary": "M1-1.3.1",
    "secondary": [],
    "text_verbatim": "If A = {1, 2, 3, 4, 5} then which of the following is not true ? (a) \u2203x \u2208 A such that x + 3 = 8 (b) \u2203x \u2208 A such that x + 2 < 9 (c) \u2200x \u2208 A, x + 6 \u2265 9 (d) \u2203x \u2208 A such that x + 6 < 10",
+   "app_text": "Test the truth value of four quantified statements over a finite set",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=2",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -688,6 +721,7 @@
    "primary": "M1-1.3.3",
    "secondary": [],
    "text_verbatim": "Write the negation of the statement : \u2018\u2203n \u2208 N such that n + 8 > 11\u2019",
+   "app_text": "Negate an existential statement",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=4",
    "provenance": "board_published_pdf",
    "parent_printed_total": 4,
@@ -706,6 +740,7 @@
    "primary": "M1-1.2.1",
    "secondary": [],
    "text_verbatim": "Using truth table, prove that the statement patterns p \u2194 q and (p \u2227 q) \u2228 ( ~ p \u2227 ~ q) are logically equivalent.",
+   "app_text": "Truth table proof of logical equivalence",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -722,6 +757,7 @@
    "primary": "M1-1.5.2",
    "secondary": [],
    "text_verbatim": "Express the following switching circuit in the symbolic form of logic. Construct the switching table and interpret it : (circuit diagram: switches S\u2081 and S\u2082 in parallel, in series with switches S\u2081\u2032 and S\u2082\u2032)",
+   "app_text": "Switching circuit to symbolic form, switching table and interpretation",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -738,6 +774,7 @@
    "primary": "M1-1.3.4",
    "secondary": [],
    "text_verbatim": "The inverse of statement pattern (p \u2228 q) \u2192 (p \u2227 q) is ______ (a) (p \u2227 q) \u2192 (p \u2228 q) (b) ~(p \u2228 q) \u2192 (p \u2227 q) (c) (~ p \u2227 ~ q) \u2192 (~ p \u2228 ~ q) (d) (~ p \u2228 ~ q) \u2192 (~ p \u2227 ~ q)",
+   "app_text": "Write the inverse of a compound statement pattern",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=2",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -756,6 +793,7 @@
    "primary": "M1-1.2.1",
    "secondary": [],
    "text_verbatim": "Using truth table, prove that ~ p \u2227 q \u2261 (p \u2228 q) \u2227 ~ p",
+   "app_text": "Truth table proof of logical equivalence",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -772,6 +810,7 @@
    "primary": "M1-1.5.2",
    "secondary": [],
    "text_verbatim": "Give an alternative equivalent simple circuit for the following switching circuit : (circuit diagram: switch S\u2081 in series with a parallel block of S\u2081 and S\u2082)",
+   "app_text": "Simplify a switching circuit to an equivalent simple circuit",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -788,6 +827,7 @@
    "primary": "M1-1.3.4",
    "secondary": [],
    "text_verbatim": "The converse of contrapositive of ~ p \u2192 q is ______. (a) q \u2192 p (b) ~ q \u2192 p (c) p \u2192 ~ q (d) ~ q \u2192 ~ p",
+   "app_text": "Apply contrapositive and converse in sequence to a conditional",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=2",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -806,6 +846,7 @@
    "primary": "M1-1.3.2",
    "secondary": [],
    "text_verbatim": "Write the dual of (p \u2228 q) \u2228 r \u2261 p \u2228 (q \u2228 r)",
+   "app_text": "Write the dual of an identity",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=4",
    "provenance": "board_published_pdf",
    "parent_printed_total": 4,
@@ -824,6 +865,7 @@
    "primary": "M1-1.5.2",
    "secondary": [],
    "text_verbatim": "Construct the switching circuit of the statement pattern (~ p \u2227 q) \u2228 (p \u2227 ~ r).",
+   "app_text": "Draw a switching circuit for a statement pattern",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -840,6 +882,7 @@
    "primary": "M1-1.2.3",
    "secondary": [],
    "text_verbatim": "Examine whether the statement pattern (p \u2227 q) \u2227 (~ p \u2228 ~ q) is a tautology or contradiction or contingency.",
+   "app_text": "Classify a statement pattern using a truth table",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -856,6 +899,7 @@
    "primary": "M1-1.3.1",
    "secondary": [],
    "text_verbatim": "If A = {1, 2, 3, 4, 5} then which of the following is not true? (a) \u2203 x \u2208 A such that x + 3 = 8 (b) \u2203 x \u2208 A such that x + 2 < 9 (c) \u2200 x \u2208 A, x + 6 \u2265 9 (d) \u2200 x \u2208 A, x + 5 \u2264 10",
+   "app_text": "Test the truth value of four quantified statements over a finite set",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=2",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -874,6 +918,7 @@
    "primary": "M1-1.3.2",
    "secondary": [],
    "text_verbatim": "Write the dual of p \u2227 t",
+   "app_text": "Write the dual of a statement using the tautology constant",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=3",
    "provenance": "board_published_pdf",
    "parent_printed_total": 4,
@@ -892,6 +937,7 @@
    "primary": "M1-1.5.2",
    "secondary": [],
    "text_verbatim": "Construct the switching circuit for the statement (~ p \u2227 q) \u2228 (p \u2227 ~ r).",
+   "app_text": "Draw a switching circuit for a statement pattern",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -908,6 +954,7 @@
    "primary": "M1-1.2.3",
    "secondary": [],
    "text_verbatim": "Using truth table, determine whether statement pattern [(p \u2228 q) \u2227 ~ p] \u2227 ~ q is a tautology or a contradiction or a contingency.",
+   "app_text": "Classify a statement pattern using a truth table",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null

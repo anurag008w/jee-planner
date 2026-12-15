@@ -37,6 +37,13 @@ export default function LectureCard({ lecture, compact = false, showDate = false
   const customTitle = (lectureTitles || {})[lecture.id];
   const [open, setOpen] = useState(false);
   const status = completions[lecture.id] || 'not_started';
+  // The meta line exists to add something the headline does not say. On board
+  // lectures the parsed source is the headline verbatim, so printing it again
+  // reads as a stutter; only show it when it carries new information.
+  const headlineText = lectureHeadline(lecture, customTitle);
+  const sourceText = lectureSource(lecture);
+  const sourceAdds = !!sourceText
+    && !headlineText.toLowerCase().replace(/[^a-z0-9]/g, '').includes(sourceText.toLowerCase().replace(/[^a-z0-9]/g, ''));
   const isCompleted = status === 'completed';
   const isBacklog = !!lecture.isBacklog && !isCompleted;
   const isOneShot = !isCompleted && getLectureLoad(lecture) < 1;
@@ -83,10 +90,10 @@ export default function LectureCard({ lecture, compact = false, showDate = false
         label={isCompleted ? 'Mark incomplete' : 'Mark attended'}
       />
         <div className="ui-row-main">
-          <p className="ui-row-title !text-[12.5px]">{lectureHeadline(lecture, customTitle)}</p>
+          <p className="ui-row-title !text-[12.5px]">{headlineText}</p>
           <p className="ui-row-sub">
             <span style={{ color: tone }} className="font-semibold">{lecture.subject}</span>
-            <span className="truncate">{lectureSource(lecture)}</span>
+            {sourceAdds && <span className="truncate">{sourceText}</span>}
           </p>
           {lectureChips(lecture).length > 0 && (
             <div className="lec-chips">
@@ -133,10 +140,12 @@ export default function LectureCard({ lecture, compact = false, showDate = false
           {isBacklog && <span className="pill !h-[17px] !text-[9px] backlog-chip">Overdue</span>}
           {isOneShot && <span className="pill !h-[17px] !text-[9px]">One shot</span>}
         </div>
-        <p className="ui-row-title mt-0.5">{lectureHeadline(lecture, customTitle)}</p>
-        <p className="ui-row-sub ui-row-sub-stacked">
-          <span className="ui-row-faculty">{lectureSource(lecture)}</span>
-        </p>
+        <p className="ui-row-title mt-0.5">{headlineText}</p>
+        {sourceAdds && (
+          <p className="ui-row-sub ui-row-sub-stacked">
+            <span className="ui-row-faculty">{sourceText}</span>
+          </p>
+        )}
         {lectureChips(lecture).length > 0 && (
           <div className="lec-chips">
             {lectureChips(lecture).map((c) => (

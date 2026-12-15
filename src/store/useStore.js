@@ -2023,6 +2023,22 @@ const useStore = create(
               mh34.chapterProgress = initialMhBoard34Batch.chapterProgress;
             }
           }
+          // Preview date is a testing switch, not a setting that should survive a
+          // restart: a stale one silently holds the whole app on another day.
+          // Cleared once per app start, before the schedule is recomputed.
+          let previewCleared = false;
+          Object.values(state.batches || {}).forEach((b) => {
+            if (b && b.settings && b.settings.previewDate) {
+              b.settings.previewDate = '';
+              previewCleared = true;
+            }
+          });
+          if (state.settings && state.settings.previewDate) {
+            state.settings = { ...state.settings, previewDate: '' };
+            previewCleared = true;
+          }
+          if (previewCleared) state.previewClearedOnStart = true;
+
           // On fresh load, if user set a default batch, open that default batch
           const target = state.defaultBatchId || state.activeBatchId || DEFAULT_BATCH_ID;
           if (state.batches && state.batches[target]) {
