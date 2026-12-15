@@ -6,7 +6,7 @@ import mhBoardDataset from '../data/mhBoardDataset.json' with { type: 'json' };
 import mhBoard34Dataset from '../data/mhBoard34Dataset.json' with { type: 'json' };
 import { computeResolvedSchedule, getSundaysBetween, getSaturdaysBetween, COMMON_HOLIDAYS } from './scheduleEngine.js';
 import { getToday, detectChapterClass } from '../utils/helpers.js';
-import { datasetStamp, reconcileDatasetChange } from './datasetSync.js';
+import { datasetStamp, reconcileDatasetChange, consolidateBoardBatches, isBoardFamilyBatch } from './datasetSync.js';
 import { DEFAULT_ROUTINE, DEFAULT_SUNDAY_ROUTINE, buildRoutineForHours, buildSundayRoutineForHours, enrichRoutine, removeAutoClassBlock, rebuildAroundLectures } from './routine.js';
 import { DEFAULT_ADAPTIVE } from './adaptive.js';
 import { shiftLecturesToStartDate, shiftSundayOffDays, getNextStudyDate } from './scheduleDateUtils.js';
@@ -587,6 +587,9 @@ const useStore = create(
       ), initialDefaultBatch);
 
       return {
+        // Which dataset version the stored batches were last consolidated against.
+        boardConsolidatedFor: null,
+        boardConsolidationReport: null,
         // Multi-batch state
         batches: {
           [DEFAULT_BATCH_ID]: initialDefaultBatch,
@@ -1088,11 +1091,37 @@ const useStore = create(
         // -------------------------------------------------------------------
         recompute: (opts = {}) => {
           const s = get();
-          const activeBatch =
-            s.batches[s.activeBatchId] ||
-            s.batches[s.defaultBatchId] ||
-            Object.values(s.batches)[0] ||
+          let batches = s.batches;
+          let consolidationReport = s.boardConsolidationReport || null;
+          let survivorId = null;
+
+          // One plan, one batch, one dataset. This runs on every recompute, not
+          // only on rehydrate, so a device that already stored the old plan and
+          // its duplicate copies heals on its next render instead of needing a
+          // fresh install. Every tab reads the projection built below.
+          if (s.boardConsolidatedFor !== mhBoard34Dataset.datasetVersion) {
+            const consolidated = consolidateBoardBatches(batches, mhBoard34Dataset, initialMhBoard34Batch);
+            batches = consolidated.batches;
+            survivorId = consolidated.survivorId;
+            consolidationReport = consolidated.report;
+          }
+
+          const activeId = batches[s.activeBatchId] ? s.activeBatchId : survivorId;
+          const defaultId = batches[s.defaultBatchId] ? s.defaultBatchId : activeId;
+          let activeBatch =
+            batches[activeId] ||
+            batches[defaultId] ||
+            Object.values(batches)[0] ||
             initialDefaultBatch;
+
+          // A batch that still carries an older plan must never be drawn.
+          if (isBoardFamilyBatch(activeBatch)) {
+            const healed = reconcileDatasetChange(activeBatch, mhBoard34Dataset, initialMhBoard34Batch);
+            if (healed.changed) {
+              activeBatch = healed.batch;
+              batches = { ...batches, [activeBatch.id]: activeBatch };
+            }
+          }
 
           const today = activeBatch.settings?.previewDate || getToday();
           const schedule = mergePlanItems(computeBatchSchedule(
@@ -1132,12 +1161,16 @@ const useStore = create(
 
           set({
             batches: {
-              ...s.batches,
+              ...batches,
               [activeBatch.id]: {
                 ...activeBatch,
                 todayAssignments: activeBatch.todayAssignments,
               },
             },
+            activeBatchId: activeBatch.id,
+            defaultBatchId: defaultId,
+            boardConsolidatedFor: mhBoard34Dataset.datasetVersion,
+            boardConsolidationReport: consolidationReport,
             schedule: { ...schedule, today },
             lectures,
             dashboard: activeBatch.dashboard,
@@ -1808,6 +1841,8 @@ const useStore = create(
         appSplash: state.appSplash,
         lectureTitles: state.lectureTitles,
         setupDone: state.setupDone,
+        boardConsolidatedFor: state.boardConsolidatedFor,
+        boardConsolidationReport: state.boardConsolidationReport,
         dayStartOverrides: state.dayStartOverrides,
         routineAnchoredTwelve: state.routineAnchoredTwelve,
         routineLunchMorning: state.routineLunchMorning,
