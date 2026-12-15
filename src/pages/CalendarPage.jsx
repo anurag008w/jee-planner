@@ -27,9 +27,9 @@ export default function CalendarPage() {
   const offSet = new Set(settings.offDays || []);
   const missedSet = new Set(schedule.missedDates || []);
 
-  const sundaysOff = settings.offDays.some((d) => new Date(d).getDay() === 0);
+  const sundaysOff = (settings.offDays || []).some((d) => new Date(d).getDay() === 0);
   const saturdaysOff = (settings.offDays || []).some((d) => new Date(d).getDay() === 6);
-  const allHolidaysOff = commonHolidays.every((h) => settings.offDays.includes(h.date));
+  const allHolidaysOff = commonHolidays.every((h) => (settings.offDays || []).includes(h.date));
 
   const [viewDate, setViewDate] = useState(() => {
     const dStr = schedule.today || settings.startDate || '2026-09-11';
