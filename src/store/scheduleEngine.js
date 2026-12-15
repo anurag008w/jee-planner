@@ -369,10 +369,7 @@ export function computeResolvedSchedule(args = {}) {
     selected.forEach((lecture) => {
       resolved[lecture.id] = {
         resolvedDate: date,
-        // A card sitting on today or later is never overdue, whatever date the
-        // dataset gave it. Without this a stale original date labels a future
-        // day "overdue" and the plan looks broken.
-        isBacklog: lecture.newStudyDate < today && date < today,
+        isBacklog: lecture.newStudyDate < today,
       };
     });
   }
@@ -416,7 +413,7 @@ export function computeResolvedSchedule(args = {}) {
       counts.subjects[candidate.subject] = (counts.subjects[candidate.subject] || 0) + 1;
       resolved[candidate.id] = {
         resolvedDate: overflowDate,
-        isBacklog: candidate.newStudyDate < today && overflowDate < today,
+        isBacklog: candidate.newStudyDate < today,
       };
       advanceSeries(candidate);
     }
