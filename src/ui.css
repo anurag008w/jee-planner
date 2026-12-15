@@ -1746,7 +1746,9 @@ body, .ui-row-sub, .td-panel-meta, .td-sub { font-family: var(--font-ui); }
   border-top: 1px solid var(--line) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 14px 0 0 !important;
+  /* The last row is the subject line; without bottom padding it lands on the
+     panel's bottom edge. Keep 12px of air under it in every theme. */
+  padding: 14px 0 12px !important;
 }
 .td-pace-track { background: var(--surface-3); }
 
