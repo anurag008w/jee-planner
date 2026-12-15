@@ -2189,3 +2189,20 @@ html:not(.dark) .tab-item.is-active {
 .more-sheet { background: var(--bg-elev); }
 .more-sheet:focus { outline: none; }
 .tp-page { gap: 8px; }
+
+/* Breadcrumb: the last crumb is a span, and without this its text sits at the
+   top of the 44px box while the buttons centre theirs. */
+.tp-crumb { display: inline-flex; align-items: center; }
+.tp-crumb.is-current { justify-content: flex-start; }
+
+/* Header: the shared .ui-head carries 18px top and bottom padding plus the
+   breadcrumb's own 16px margin, which together read as a dead band on phone. */
+.tp-page .ui-head { padding-top: 0; padding-bottom: 0; margin-bottom: 0; }
+.tp-page .tp-crumbs { margin-top: 0; }
+
+/* mobile.css sets .ui-head padding with !important; on this page that band is
+   pure dead space above the breadcrumb. */
+@media (max-width: 767px) {
+  .tp-page .ui-head { padding: 0 !important; gap: 4px !important; }
+}
+.tp-page .tp-crumbs { margin-top: 0 !important; }
