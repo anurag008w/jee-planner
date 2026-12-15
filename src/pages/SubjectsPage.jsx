@@ -20,7 +20,7 @@ const getSubjectIcon = (name) => {
 };
 
 export default function SubjectsPage() {
-  const { lectures, completions, setPage } = useStore();
+  const { lectures, completions, setPage, chapterProgress } = useStore();
   const totalCompleted = Object.values(completions).filter(v => v === 'completed').length;
   const grandPct = Math.round((totalCompleted / Math.max(1, lectures.length)) * 100);
 
@@ -111,7 +111,9 @@ export default function SubjectsPage() {
                     </span>
                     <h3 className="text-[15px] font-semibold text-[var(--text)] truncate">{subjName}</h3>
                   </div>
-                  <p className="text-[10.5px] text-[var(--text-3)] tnum mt-1">{total} lectures · {chapters.length} chapters</p>
+                  <p className="text-[10.5px] text-[var(--text-3)] tnum mt-1">
+                    {total} lectures · {chapters.length} with lectures · {Math.max(chapters.length, (chapterProgress || []).filter((cp) => cp.subject === subjName).length)} chapters
+                  </p>
                   <div className="flex items-center gap-3.5 mt-2 text-[11px] tnum text-[var(--text-3)]">
                     <span><b className="text-[var(--text)] font-bold">{completed}</b> done</span>
                     <span><b className="text-[var(--text)] font-bold">{remaining}</b> left</span>
