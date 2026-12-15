@@ -4,6 +4,7 @@ import { shiftLecturesToStartDate } from '../store/scheduleDateUtils';
 import LectureCard from '../components/LectureCard';
 import LectureAdjustModal from '../components/LectureAdjustModal';
 import { formatDate } from '../utils/helpers';
+import { buildExtras } from '../store/extras';
 import { Filter, Search, X, Inbox, SlidersHorizontal, ChevronRight } from 'lucide-react';
 
 const weekdayOf = (dateStr) => {
@@ -21,6 +22,11 @@ export default function MasterSchedulePage() {
   const [allOpen, setAllOpen] = useState(false);
   const [pastOpen, setPastOpen] = useState(false);
   const [dayLimit, setDayLimit] = useState(10);
+
+  // The Sunday mock papers and the 7:30-9:00 revision blocks. Not lectures: they
+  // never count toward lecture totals, progress or the backlog.
+  const extras = useMemo(() => buildExtras(schedule.dayMap, settings), [schedule.dayMap, settings]);
+  const extrasFor = (date) => (extras.byDate && extras.byDate[date]) || [];
 
   const batchOriginalStartDate = useMemo(() => {
     const dates = [...new Set(lectures.map((l) => l.newStudyDate))].filter(Boolean).sort();
@@ -83,7 +89,10 @@ export default function MasterSchedulePage() {
     return map;
   }, [viewLectures]);
 
-  const sortedDates = Object.keys(groupedByDate).sort();
+  const sortedDates = useMemo(
+    () => Array.from(new Set([...Object.keys(groupedByDate), ...Object.keys(extras.byDate || {})])).sort(),
+    [groupedByDate, extras]
+  );
   const activeFilterCount = Object.values(filters).filter((v) => v).length;
   const overdueCount = sortedDates.filter((d) => d < schedule.today).length;
   const backlogItems = viewLectures.filter((l) => l.isBacklog).length;
@@ -91,7 +100,7 @@ export default function MasterSchedulePage() {
 
   const pastDates = sortedDates.filter((d) => d < schedule.today);
   const futureDates = sortedDates.filter((d) => d >= schedule.today);
-  const pastLectureCount = pastDates.reduce((n, d) => n + groupedByDate[d].length, 0);
+  const pastLectureCount = pastDates.reduce((n, d) => n + (groupedByDate[d] || []).length, 0);
 
   const defaultOpen = useMemo(() => {
     const set = new Set();
@@ -121,9 +130,10 @@ export default function MasterSchedulePage() {
   };
 
   const renderDay = (date) => {
-    const rows = groupedByDate[date];
+    const rows = groupedByDate[date] || [];
+    const dayExtras = extrasFor(date);
     const open = isOpen(date);
-    const doneAll = rows.every((l) => completions[l.id] === 'completed');
+    const doneAll = rows.length > 0 && rows.every((l) => completions[l.id] === 'completed');
     const isToday = date === schedule.today;
     const missed = date < schedule.today && rows.some((l) => l.isBacklog);
     const doneCount = rows.filter((l) => completions[l.id] === 'completed').length;
@@ -140,11 +150,12 @@ export default function MasterSchedulePage() {
           <span className="text-[12.5px] font-semibold text-[var(--text)] tnum shrink-0">{formatDate(date)}</span>
           <span className="text-[10.5px] text-[var(--text-3)] shrink-0">{weekdayOf(date)}</span>
           {isToday && <span className="pill !bg-[var(--accent-soft)] !text-[var(--accent-ink)]">Today</span>}
+          {dayExtras.some((x) => x.kind === 'mock') && <span className="pill">Mock test</span>}
           {dayBacklog > 0 && <span className="day-overdue text-[10.5px] font-semibold text-[var(--bad)] tnum">{dayBacklog} overdue</span>}
           {doneAll && rows.length > 0 && <span className="w-1.5 h-1.5 rounded-full bg-[var(--ok)] shrink-0" />}
           <span className="ml-auto flex items-center gap-2 min-w-0">
             <span className="day-count text-[10.5px] text-[var(--text-3)] tnum">
-              {rows.length} lecture{rows.length > 1 ? 's' : ''}{doneCount > 0 ? ` · ${doneCount} done` : ''}
+              {rows.length > 0 ? `${rows.length} lecture${rows.length > 1 ? 's' : ''}${doneCount > 0 ? ` · ${doneCount} done` : ''}` : dayExtras.length ? 'Mock test day' : 'No lectures'}
             </span>
             <ChevronRight size={14} className={`shrink-0 text-[var(--text-3)] transition-transform ${open ? 'rotate-90' : ''}`} />
           </span>
@@ -172,6 +183,18 @@ export default function MasterSchedulePage() {
                   showOriginal={view === 'resolved'}
                   onAdjust={(lec) => setAdjustingLecture(lec)}
                 />
+              ))}
+              {dayExtras.map((x) => (
+                <div
+                  key={x.id}
+                  className="rounded-[var(--r-sm)] border border-dashed border-[var(--line)] px-2.5 py-2"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="pill !text-[10px]">{x.kind === 'mock' ? 'Mock' : 'Revision'}</span>
+                    <span className="text-[11.5px] font-semibold text-[var(--text)]">{x.title}</span>
+                  </div>
+                  <p className="mt-1 text-[11px] leading-snug text-[var(--text-3)]">{x.detail}</p>
+                </div>
               ))}
             </div>
           </div>
