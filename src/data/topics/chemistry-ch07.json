@@ -37,11 +37,11 @@
    "syllabus_era": "current"
   },
   {
-   "id": "chem-2023-07",
-   "session": "July 2023",
-   "paper_code": "CHEM-2307",
-   "provenance": "publisher_reprint",
-   "url": "https://static.collegedekho.com/media/uploads/2024/02/27/chemistry-board-question-paper-july-2023_64c25246346c8.pdf",
+   "id": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "provenance": "third_party_compilation",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf",
    "syllabus_era": "current"
   },
   {
@@ -50,6 +50,14 @@
    "paper_code": "CHEM-2303",
    "provenance": "publisher_reprint",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/06/03-01-2023_050515-mar-2023.pdf",
+   "syllabus_era": "current"
+  },
+  {
+   "id": "chem-2023-07",
+   "session": "July 2023",
+   "paper_code": "CHEM-2307",
+   "provenance": "publisher_reprint",
+   "url": "https://static.collegedekho.com/media/uploads/2024/02/27/chemistry-board-question-paper-july-2023_64c25246346c8.pdf",
    "syllabus_era": "current"
   },
   {
@@ -102,16 +110,11 @@
   }
  ],
  "corpus_status": {
-  "papers_checked": 10,
+  "papers_checked": 11,
   "known_sessions": 11,
-  "label": "10 of 11 known sessions checked",
+  "label": "11 papers checked",
   "coverage_range": "September 2021 to June 2026",
-  "gap_sessions": [
-   {
-    "session": "July 2022",
-    "status": "paper_exists_copy_not_found"
-   }
-  ],
+  "gap_sessions": [],
   "unverified_sessions": [],
   "gaps_ref": "corpus_gaps.json"
  },
@@ -142,7 +145,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C7-7.3",
@@ -155,7 +158,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C7-7.4.1",
@@ -171,7 +174,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 3 of 10 checked papers"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "C7-7.4.2",
@@ -184,7 +187,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C7-7.5.1",
@@ -200,7 +203,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 4 of 10 checked papers"
+   "priority_reason": "seen in 4 of 11 checked papers"
   },
   {
    "id": "C7-7.5.2",
@@ -215,7 +218,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C7-7.6.1",
@@ -230,7 +233,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C7-7.6.2",
@@ -243,7 +246,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C7-7.6.3",
@@ -256,7 +259,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C7-7.7.1",
@@ -269,7 +272,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C7-7.8.1",
@@ -285,23 +288,23 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C7-7.8.2",
    "name": "Oxoacids of halogens",
    "textbook_section": "7.8.2",
-   "questions_primary": 2,
+   "questions_primary": 3,
    "questions_secondary": 0,
-   "papers_primary": 2,
+   "papers_primary": 3,
    "papers_secondary": 0,
-   "papers_any": 2,
+   "papers_any": 3,
    "marks_observed": [
     1,
     3
    ],
-   "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority": "Must practice",
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "C7-7.9.2",
@@ -316,7 +319,7 @@
     4
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C7-7.9.3",
@@ -331,7 +334,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C7-7.10.1",
@@ -346,37 +349,40 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C7-7.10.2",
    "name": "Sulfuric acid",
    "textbook_section": "7.10.2",
-   "questions_primary": 3,
+   "questions_primary": 4,
    "questions_secondary": 1,
-   "papers_primary": 2,
+   "papers_primary": 3,
    "papers_secondary": 1,
-   "papers_any": 2,
+   "papers_any": 3,
    "marks_observed": [
     2,
+    3,
     4
    ],
-   "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers",
+   "priority": "Must practice",
+   "priority_reason": "seen in 3 of 11 checked papers",
    "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch7, Ch14, Ch15). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
   },
   {
    "id": "C7-7.11.1",
    "name": "Chlorine",
    "textbook_section": "7.11.1",
-   "questions_primary": 0,
+   "questions_primary": 1,
    "questions_secondary": 0,
-   "papers_primary": 0,
+   "papers_primary": 1,
    "papers_secondary": 0,
-   "papers_any": 0,
-   "marks_observed": [],
-   "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "papers_any": 1,
+   "marks_observed": [
+    2
+   ],
+   "priority": "Learn",
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C7-7.11.2",
@@ -389,17 +395,17 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C7-7.12",
    "name": "Interhalogen compounds",
    "textbook_section": "7.12",
-   "questions_primary": 5,
-   "questions_secondary": 0,
-   "papers_primary": 5,
-   "papers_secondary": 0,
-   "papers_any": 5,
+   "questions_primary": 6,
+   "questions_secondary": 1,
+   "papers_primary": 6,
+   "papers_secondary": 1,
+   "papers_any": 6,
    "marks_observed": [
     1,
     2,
@@ -407,7 +413,7 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 5 of 10 checked papers"
+   "priority_reason": "seen in 6 of 11 checked papers"
   },
   {
    "id": "C7-7.13.1",
@@ -422,7 +428,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C7-7.13.3",
@@ -435,7 +441,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   }
  ],
  "questions": [
@@ -986,17 +992,123 @@
    "needs_page_confirmation": false,
    "verification": "page image read",
    "counts_toward_marks_reason": "the only copy of this question in the package, so its marks are counted here; the earlier reference flag left them counted nowhere"
+  },
+  {
+   "qid": "CHEM-2207-Q.1(v)",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.1 (v)",
+   "printed_marks": 1,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": 1,
+   "format": "MCQ",
+   "primary": "C7-7.8.2",
+   "secondary": [],
+   "text_verbatim": "In the following oxyacid, chlorine has +7 oxidation state: (a) HOCl (b) HClO\u2082 (c) HClO\u2083 (d) HClO\u2084",
+   "app_text": "Oxidation state of chlorine in its oxoacids",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=6",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic"
+  },
+  {
+   "qid": "CHEM-2207-Q.8",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.8",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Short answer",
+   "primary": "C7-7.11.1",
+   "secondary": [],
+   "text_verbatim": "What is the action of chlorine on the following: (i) NH\u2083 (excess) (ii) phosphorous?",
+   "app_text": "Reaction of chlorine with excess ammonia and with phosphorus",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=7",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic"
+  },
+  {
+   "qid": "CHEM-2207-Q.18",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.18",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Short answer",
+   "primary": "C7-7.10.2",
+   "secondary": [
+    "C7-7.12"
+   ],
+   "text_verbatim": "What happens when: (i) Ethene reacts with iodine monochloride. (ii) Sulphur dioxide is oxidised in presence of V\u2082O\u2085. (iii) Cu heated with concentrated H\u2082SO\u2084",
+   "app_text": "Three reactions involving sulphuric acid and an interhalogen",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=8",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic",
+   "printed_marks_total": 3,
+   "marks_allocated": null,
+   "shared_with": [
+    7
+   ],
+   "marks_note": "Printed question carries the stated marks in total and its subparts span more than one chapter; subpart marks are not printed, so the split is unknown. The marks are counted once, here."
+  },
+  {
+   "qid": "CHEM-2207-Q.29",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.29",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Long answer",
+   "primary": "C7-7.12",
+   "secondary": [
+    "C4-4.10"
+   ],
+   "text_verbatim": "State and explain Hess's law of constant heat summation. What are interhalogen compounds? Write two uses of neon.",
+   "app_text": "Hess's law, interhalogen compounds and uses of neon",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=9",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": false,
+   "marks_counted_in_chapter": "chemistry-ch04",
+   "counts_toward_marks_reason": "shared question; its marks are counted once, in chemistry-ch04",
+   "printed_marks_total": 4,
+   "marks_allocated": null,
+   "shared_with": [
+    4
+   ],
+   "marks_note": "Printed question carries the stated marks in total and its subparts span more than one chapter. The marks are counted once, in chemistry-ch04."
   }
  ],
  "coverage": {
-  "papers_checked": 10,
-  "questions_assigned": 22,
+  "papers_checked": 11,
+  "questions_assigned": 31,
   "coverage_range": "September 2021 to June 2026",
   "corpus_provenance": {
    "board_paper_scan_third_party_host": 1,
    "board_published_pdf": 6,
-   "publisher_reprint": 3
+   "publisher_reprint": 3,
+   "third_party_compilation": 1
   },
-  "note": "Every question in every checked paper was read and assigned to a chapter; multi-topic items carry a primary and secondary subtopic, and a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once."
+  "note": "Every printed question number in each of the 11 checked papers (September 2021 to June 2026) was read and assigned to a chapter; multi-topic items carry a primary and secondary subtopic, and a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once."
  }
 }

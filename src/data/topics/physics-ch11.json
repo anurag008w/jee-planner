@@ -406,7 +406,9 @@
    "cross_reference": true,
    "marks_allocated": null,
    "printed_marks_total": 2,
-   "marks_note": "Printed question carries 2 marks in total. Its marks are counted once, in Ch5 section 5.13.1, where the period of a magnet vibrating in a uniform field is derived; this Ch11 row is a cross-reference so the question is visible under both chapters."
+   "marks_note": "Printed question carries 2 marks in total. Its marks are counted once, in Ch5 section 5.13.1, where the period of a magnet vibrating in a uniform field is derived; this Ch11 row is a cross-reference so the question is visible under both chapters.",
+   "marks_counted_in_chapter": "physics-ch05",
+   "counts_toward_marks_reason": "shared question; its 2 marks are counted once, in physics-ch05 (5.13.1)"
   },
   {
    "qid": "j-129-Q.18",

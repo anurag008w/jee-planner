@@ -37,11 +37,11 @@
    "syllabus_era": "current"
   },
   {
-   "id": "chem-2023-07",
-   "session": "July 2023",
-   "paper_code": "CHEM-2307",
-   "provenance": "publisher_reprint",
-   "url": "https://static.collegedekho.com/media/uploads/2024/02/27/chemistry-board-question-paper-july-2023_64c25246346c8.pdf",
+   "id": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "provenance": "third_party_compilation",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf",
    "syllabus_era": "current"
   },
   {
@@ -50,6 +50,14 @@
    "paper_code": "CHEM-2303",
    "provenance": "publisher_reprint",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/06/03-01-2023_050515-mar-2023.pdf",
+   "syllabus_era": "current"
+  },
+  {
+   "id": "chem-2023-07",
+   "session": "July 2023",
+   "paper_code": "CHEM-2307",
+   "provenance": "publisher_reprint",
+   "url": "https://static.collegedekho.com/media/uploads/2024/02/27/chemistry-board-question-paper-july-2023_64c25246346c8.pdf",
    "syllabus_era": "current"
   },
   {
@@ -102,16 +110,11 @@
   }
  ],
  "corpus_status": {
-  "papers_checked": 10,
+  "papers_checked": 11,
   "known_sessions": 11,
-  "label": "10 of 11 known sessions checked",
+  "label": "11 papers checked",
   "coverage_range": "September 2021 to June 2026",
-  "gap_sessions": [
-   {
-    "session": "July 2022",
-    "status": "paper_exists_copy_not_found"
-   }
-  ],
+  "gap_sessions": [],
   "unverified_sessions": [],
   "gaps_ref": "corpus_gaps.json"
  },
@@ -142,7 +145,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C2-2.3",
@@ -159,7 +162,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 7 of 10 checked papers"
+   "priority_reason": "seen in 7 of 11 checked papers"
   },
   {
    "id": "C2-2.4",
@@ -175,7 +178,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 3 of 10 checked papers"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "C2-2.5",
@@ -190,7 +193,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C2-2.6",
@@ -205,7 +208,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C2-2.6.1",
@@ -220,56 +223,58 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C2-2.6.2",
    "name": "Elevation of boiling point",
    "textbook_section": "2.6.2",
-   "questions_primary": 5,
-   "questions_secondary": 0,
-   "papers_primary": 4,
-   "papers_secondary": 0,
-   "papers_any": 4,
+   "questions_primary": 6,
+   "questions_secondary": 1,
+   "papers_primary": 5,
+   "papers_secondary": 1,
+   "papers_any": 5,
    "marks_observed": [
     2,
-    3
+    3,
+    4
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 4 of 10 checked papers"
+   "priority_reason": "seen in 5 of 11 checked papers"
   },
   {
    "id": "C2-2.6.3",
    "name": "Depression of freezing point",
    "textbook_section": "2.6.3",
-   "questions_primary": 4,
-   "questions_secondary": 2,
-   "papers_primary": 3,
-   "papers_secondary": 2,
-   "papers_any": 5,
-   "marks_observed": [
-    1,
-    4
-   ],
-   "priority": "Must practice",
-   "priority_reason": "seen in 5 of 10 checked papers"
-  },
-  {
-   "id": "C2-2.6.4",
-   "name": "Osmotic pressure and isotonic solutions",
-   "textbook_section": "2.6.4",
-   "questions_primary": 6,
+   "questions_primary": 5,
    "questions_secondary": 2,
    "papers_primary": 4,
    "papers_secondary": 2,
    "papers_any": 6,
    "marks_observed": [
     1,
+    3,
+    4
+   ],
+   "priority": "Must practice",
+   "priority_reason": "seen in 6 of 11 checked papers"
+  },
+  {
+   "id": "C2-2.6.4",
+   "name": "Osmotic pressure and isotonic solutions",
+   "textbook_section": "2.6.4",
+   "questions_primary": 7,
+   "questions_secondary": 2,
+   "papers_primary": 5,
+   "papers_secondary": 2,
+   "papers_any": 7,
+   "marks_observed": [
+    1,
     2,
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 6 of 10 checked papers",
+   "priority_reason": "seen in 7 of 11 checked papers",
    "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch1, Ch2). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
   },
   {
@@ -283,7 +288,7 @@
    "papers_any": 1,
    "marks_observed": [],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   }
  ],
  "questions": [
@@ -861,17 +866,108 @@
    "url": "https://static.collegedekho.com/media/uploads/2025/02/06/03-01-2023_050515-mar-2023.pdf",
    "provenance": "publisher_reprint",
    "needs_page_confirmation": false
+  },
+  {
+   "qid": "CHEM-2207-Q.3",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.3",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Short answer",
+   "primary": "C2-2.6.4",
+   "secondary": [
+    "C2-2.6.2"
+   ],
+   "text_verbatim": "Define: (i) Osmotic pressure (ii) Ebullioscopic constant",
+   "app_text": "Define osmotic pressure and the ebullioscopic constant",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=7",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic",
+   "printed_marks_total": 2,
+   "marks_allocated": null,
+   "shared_with": [
+    2
+   ],
+   "marks_note": "Printed question carries the stated marks in total and its subparts span more than one chapter; subpart marks are not printed, so the split is unknown. The marks are counted once, here."
+  },
+  {
+   "qid": "CHEM-2207-Q.21",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.21",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Short answer",
+   "primary": "C2-2.6.3",
+   "secondary": [
+    "C13-13.3.2"
+   ],
+   "text_verbatim": "5% aqueous solution of cane sugar has freezing point of 271 K. Calculate freezing point of 5% glucose solution. [Molar mass of cane sugar = 342 g mol\u207b\u00b9] Complete the reaction R'\u2013NO\u2082 --Sn/HCl--> ?",
+   "app_text": "Freezing point of a glucose solution, then reduction of a nitro compound",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=8",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic",
+   "printed_marks_total": 3,
+   "marks_allocated": null,
+   "shared_with": [
+    13
+   ],
+   "marks_note": "Printed question carries the stated marks in total and its subparts span more than one chapter; subpart marks are not printed, so the split is unknown. The marks are counted once, here."
+  },
+  {
+   "qid": "CHEM-2207-Q.27",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.27",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Long answer",
+   "primary": "C2-2.6.2",
+   "secondary": [
+    "C6-6.5.9"
+   ],
+   "text_verbatim": "The normal boiling point of ethyl acetate is 77.06\u00b0C. A solution of 50 g of non-volatile solute in 150 g of ethyl acetate boils at 84.27\u00b0C. Evaluate the molar mass of solute if K\u1d47 for ethyl acetate is 2.77 K kg mol\u207b\u00b9. Explain pseudo first order reaction with suitable example.",
+   "app_text": "Molar mass from boiling point elevation, then a pseudo first order reaction",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=9",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic",
+   "printed_marks_total": 4,
+   "marks_allocated": null,
+   "shared_with": [
+    6
+   ],
+   "marks_note": "Printed question carries the stated marks in total and its subparts span more than one chapter; subpart marks are not printed, so the split is unknown. The marks are counted once, here."
   }
  ],
  "coverage": {
-  "papers_checked": 10,
-  "questions_assigned": 28,
+  "papers_checked": 11,
+  "questions_assigned": 32,
   "coverage_range": "September 2021 to June 2026",
   "corpus_provenance": {
    "board_paper_scan_third_party_host": 1,
    "board_published_pdf": 6,
-   "publisher_reprint": 3
+   "publisher_reprint": 3,
+   "third_party_compilation": 1
   },
-  "note": "Every question in every checked paper was read and assigned to exactly one chapter; multi-topic items carry a primary and secondary subtopic."
+  "note": "Every printed question number in each of the 11 checked papers (September 2021 to June 2026) was read and assigned to a chapter; multi-topic items carry a primary and secondary subtopic, and a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once."
  }
 }

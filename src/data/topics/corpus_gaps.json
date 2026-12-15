@@ -46,31 +46,19 @@
   },
   "Chemistry": {
    "known_sessions": 11,
-   "checked": 10,
-   "gaps": [
-    {
-     "session": "July 2022",
-     "status": "paper_exists_copy_not_found"
-    }
-   ]
+   "checked": 11,
+   "gaps": [],
+   "unverified": []
   },
   "Mathematics & Statistics": {
    "known_sessions": 10,
-   "checked": 8,
-   "gaps": [
-    {
-     "session": "July 2022",
-     "status": "paper_exists_copy_not_found"
-    },
-    {
-     "session": "July 2023",
-     "status": "paper_exists_copy_not_found"
-    }
-   ],
+   "checked": 10,
+   "gaps": [],
    "unverified": [
     {
      "session": "September 2021",
-     "status": "not_found_existence_unverified"
+     "status": "session_ran_and_the_subject_was_examined_but_the_arts_and_science_paper_40_copy_was_not_found",
+     "note": "A September 2021 session ran and Mathematics & Statistics (88) Commerce was examined (code J-582, 27 September 2021, seen in a third-party compilation). The Arts & Science paper (code 40) is not published on the board archive and no copy was found."
     }
    ]
   }

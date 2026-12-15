@@ -37,11 +37,11 @@
    "syllabus_era": "current"
   },
   {
-   "id": "chem-2023-07",
-   "session": "July 2023",
-   "paper_code": "CHEM-2307",
-   "provenance": "publisher_reprint",
-   "url": "https://static.collegedekho.com/media/uploads/2024/02/27/chemistry-board-question-paper-july-2023_64c25246346c8.pdf",
+   "id": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "provenance": "third_party_compilation",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf",
    "syllabus_era": "current"
   },
   {
@@ -50,6 +50,14 @@
    "paper_code": "CHEM-2303",
    "provenance": "publisher_reprint",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/06/03-01-2023_050515-mar-2023.pdf",
+   "syllabus_era": "current"
+  },
+  {
+   "id": "chem-2023-07",
+   "session": "July 2023",
+   "paper_code": "CHEM-2307",
+   "provenance": "publisher_reprint",
+   "url": "https://static.collegedekho.com/media/uploads/2024/02/27/chemistry-board-question-paper-july-2023_64c25246346c8.pdf",
    "syllabus_era": "current"
   },
   {
@@ -102,16 +110,11 @@
   }
  ],
  "corpus_status": {
-  "papers_checked": 10,
+  "papers_checked": 11,
   "known_sessions": 11,
-  "label": "10 of 11 known sessions checked",
+  "label": "11 papers checked",
   "coverage_range": "September 2021 to June 2026",
-  "gap_sessions": [
-   {
-    "session": "July 2022",
-    "status": "paper_exists_copy_not_found"
-   }
-  ],
+  "gap_sessions": [],
   "unverified_sessions": [],
   "gaps_ref": "corpus_gaps.json"
  },
@@ -120,17 +123,19 @@
    "id": "C16-16.1",
    "name": "Introduction and definition of green chemistry",
    "textbook_section": "16.1",
-   "questions_primary": 3,
+   "questions_primary": 5,
    "questions_secondary": 1,
-   "papers_primary": 3,
+   "papers_primary": 4,
    "papers_secondary": 1,
-   "papers_any": 4,
+   "papers_any": 5,
    "marks_observed": [
+    1,
     2,
-    3
+    3,
+    4
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 4 of 10 checked papers"
+   "priority_reason": "seen in 5 of 11 checked papers"
   },
   {
    "id": "C16-16.2",
@@ -145,7 +150,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C16-16.3",
@@ -161,7 +166,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 3 of 10 checked papers"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "C16-16.4",
@@ -177,22 +182,23 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 3 of 10 checked papers"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "C16-16.5",
    "name": "Introduction to nanochemistry",
    "textbook_section": "16.5",
-   "questions_primary": 1,
+   "questions_primary": 3,
    "questions_secondary": 0,
-   "papers_primary": 1,
+   "papers_primary": 2,
    "papers_secondary": 0,
-   "papers_any": 1,
+   "papers_any": 2,
    "marks_observed": [
-    2
+    2,
+    3
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C16-16.6",
@@ -208,7 +214,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 5 of 10 checked papers"
+   "priority_reason": "seen in 5 of 11 checked papers"
   },
   {
    "id": "C16-16.6.1",
@@ -221,7 +227,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C16-16.6.2",
@@ -234,7 +240,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C16-16.6.3",
@@ -249,7 +255,7 @@
     1
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 3 of 10 checked papers"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "C16-16.6.4",
@@ -262,7 +268,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C16-16.6.5",
@@ -275,7 +281,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C16-16.6.6",
@@ -288,7 +294,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C16-16.7.2",
@@ -301,7 +307,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C16-16.7.3",
@@ -316,7 +322,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C16-16.15",
@@ -331,7 +337,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   }
  ],
  "questions": [
@@ -685,17 +691,130 @@
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_852_b020614673.pdf#page=4",
    "provenance": "board_published_pdf",
    "needs_page_confirmation": false
+  },
+  {
+   "qid": "CHEM-2207-Q.1(ix)",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.1 (ix)",
+   "printed_marks": 1,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": 1,
+   "format": "MCQ",
+   "primary": "C16-16.1",
+   "secondary": [],
+   "text_verbatim": "ZWT in green chemistry stands for: (a) zero waiting time (b) zero waste technology (c) zubl water technology (d) zhen wu tang",
+   "app_text": "Meaning of the green-chemistry abbreviation ZWT",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=7",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic"
+  },
+  {
+   "qid": "CHEM-2207-Q.20",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.20",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Short answer",
+   "primary": "C16-16.5",
+   "secondary": [
+    "C11-11.4.4"
+   ],
+   "text_verbatim": "Define: Nanochemistry. What happens when vapours of 1\u00b0 and 2\u00b0 alcohols are passed over hot Cu metal?",
+   "app_text": "Definition of nanochemistry, then dehydrogenation of alcohols over hot copper",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=8",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic",
+   "printed_marks_total": 3,
+   "marks_allocated": null,
+   "shared_with": [
+    11
+   ],
+   "marks_note": "Printed question carries the stated marks in total and its subparts span more than one chapter; subpart marks are not printed, so the split is unknown. The marks are counted once, here."
+  },
+  {
+   "qid": "CHEM-2207-Q.23",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.23",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Short answer",
+   "primary": "C16-16.5",
+   "secondary": [
+    "C5-5.12"
+   ],
+   "text_verbatim": "Define: Nanotechnology. Write any two applications of electrochemical series.",
+   "app_text": "Definition of nanotechnology and two uses of the electrochemical series",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=8",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic",
+   "printed_marks_total": 3,
+   "marks_allocated": null,
+   "shared_with": [
+    5
+   ],
+   "marks_note": "Printed question carries the stated marks in total and its subparts span more than one chapter; subpart marks are not printed, so the split is unknown. The marks are counted once, here."
+  },
+  {
+   "qid": "CHEM-2207-Q.31",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.31",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Long answer",
+   "primary": "C16-16.1",
+   "secondary": [
+    "C11-11.4.4"
+   ],
+   "text_verbatim": "Define: Green chemistry. Complete the following reaction and identify A and B. Isopropyl alcohol --PBr\u2083--> A --NH\u2083 excess--> B. What is the action of hot HI on glucose?",
+   "app_text": "Definition of green chemistry, an alcohol reaction sequence, and hot HI on glucose",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=9",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic",
+   "printed_marks_total": 4,
+   "marks_allocated": null,
+   "shared_with": [
+    11
+   ],
+   "marks_note": "Printed question carries the stated marks in total and its subparts span more than one chapter; subpart marks are not printed, so the split is unknown. The marks are counted once, here."
   }
  ],
  "coverage": {
-  "papers_checked": 10,
-  "questions_assigned": 17,
+  "papers_checked": 11,
+  "questions_assigned": 22,
   "coverage_range": "September 2021 to June 2026",
   "corpus_provenance": {
    "board_paper_scan_third_party_host": 1,
    "board_published_pdf": 6,
-   "publisher_reprint": 3
+   "publisher_reprint": 3,
+   "third_party_compilation": 1
   },
-  "note": "Every question in every checked paper was read and assigned to a chapter; multi-topic items carry a primary and secondary subtopic, and a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once."
+  "note": "Every printed question number in each of the 11 checked papers (September 2021 to June 2026) was read and assigned to a chapter; multi-topic items carry a primary and secondary subtopic, and a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once."
  }
 }

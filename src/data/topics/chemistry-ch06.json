@@ -37,11 +37,11 @@
    "syllabus_era": "current"
   },
   {
-   "id": "chem-2023-07",
-   "session": "July 2023",
-   "paper_code": "CHEM-2307",
-   "provenance": "publisher_reprint",
-   "url": "https://static.collegedekho.com/media/uploads/2024/02/27/chemistry-board-question-paper-july-2023_64c25246346c8.pdf",
+   "id": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "provenance": "third_party_compilation",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf",
    "syllabus_era": "current"
   },
   {
@@ -50,6 +50,14 @@
    "paper_code": "CHEM-2303",
    "provenance": "publisher_reprint",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/06/03-01-2023_050515-mar-2023.pdf",
+   "syllabus_era": "current"
+  },
+  {
+   "id": "chem-2023-07",
+   "session": "July 2023",
+   "paper_code": "CHEM-2307",
+   "provenance": "publisher_reprint",
+   "url": "https://static.collegedekho.com/media/uploads/2024/02/27/chemistry-board-question-paper-july-2023_64c25246346c8.pdf",
    "syllabus_era": "current"
   },
   {
@@ -102,16 +110,11 @@
   }
  ],
  "corpus_status": {
-  "papers_checked": 10,
+  "papers_checked": 11,
   "known_sessions": 11,
-  "label": "10 of 11 known sessions checked",
+  "label": "11 papers checked",
   "coverage_range": "September 2021 to June 2026",
-  "gap_sessions": [
-   {
-    "session": "July 2022",
-    "status": "paper_exists_copy_not_found"
-   }
-  ],
+  "gap_sessions": [],
   "unverified_sessions": [],
   "gaps_ref": "corpus_gaps.json"
  },
@@ -140,7 +143,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C6-6.2.2",
@@ -153,22 +156,23 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C6-6.3.1",
    "name": "Rate law",
    "textbook_section": "6.3.1",
-   "questions_primary": 1,
+   "questions_primary": 2,
    "questions_secondary": 0,
-   "papers_primary": 1,
+   "papers_primary": 2,
    "papers_secondary": 0,
-   "papers_any": 1,
+   "papers_any": 2,
    "marks_observed": [
-    1
+    1,
+    3
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C6-6.3.2",
@@ -183,7 +187,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C6-6.3.3",
@@ -198,7 +202,7 @@
     1
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 4 of 10 checked papers"
+   "priority_reason": "seen in 4 of 11 checked papers"
   },
   {
    "id": "C6-6.4.2",
@@ -214,7 +218,7 @@
     4
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C6-6.4.3",
@@ -230,7 +234,7 @@
     4
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C6-6.4.4",
@@ -245,24 +249,24 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C6-6.5.1",
    "name": "Integrated rate law for the first order reaction",
    "textbook_section": "6.5.1",
-   "questions_primary": 3,
+   "questions_primary": 4,
    "questions_secondary": 0,
-   "papers_primary": 3,
+   "papers_primary": 4,
    "papers_secondary": 0,
-   "papers_any": 3,
+   "papers_any": 4,
    "marks_observed": [
     2,
     3,
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 3 of 10 checked papers",
+   "priority_reason": "seen in 4 of 11 checked papers",
    "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch1, Ch6). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
   },
   {
@@ -276,7 +280,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C6-6.5.3",
@@ -292,7 +296,7 @@
     4
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C6-6.5.4",
@@ -309,7 +313,7 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 3 of 10 checked papers"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "C6-6.5.5",
@@ -322,7 +326,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C6-6.5.7",
@@ -335,7 +339,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C6-6.5.8",
@@ -352,23 +356,23 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 6 of 10 checked papers"
+   "priority_reason": "seen in 6 of 11 checked papers"
   },
   {
    "id": "C6-6.5.9",
    "name": "Pseudo-first order reactions",
    "textbook_section": "6.5.9",
-   "questions_primary": 3,
+   "questions_primary": 4,
    "questions_secondary": 1,
-   "papers_primary": 3,
+   "papers_primary": 4,
    "papers_secondary": 1,
-   "papers_any": 4,
+   "papers_any": 5,
    "marks_observed": [
     2,
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 4 of 10 checked papers"
+   "priority_reason": "seen in 5 of 11 checked papers"
   },
   {
    "id": "C6-6.6.1",
@@ -381,7 +385,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C6-6.6.2",
@@ -394,7 +398,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C6-6.6.3",
@@ -407,7 +411,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C6-6.7.1",
@@ -422,7 +426,7 @@
     4
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers",
+   "priority_reason": "seen in 1 of 11 checked papers",
    "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch1, Ch6). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
   },
   {
@@ -436,7 +440,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C6-6.7.3",
@@ -451,7 +455,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C6-6.8",
@@ -464,7 +468,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   }
  ],
  "questions": [
@@ -1078,17 +1082,101 @@
    "source_note": "",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J261_548107cdc9.pdf#page=6",
    "provenance": "board_published_pdf"
+  },
+  {
+   "qid": "CHEM-2207-Q.10",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.10",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Short answer",
+   "primary": "C6-6.5.1",
+   "secondary": [],
+   "text_verbatim": "Show that time required for 99.9% completion of a first order reaction is three times the time required for 90% completion.",
+   "app_text": "Compare times for 99.9% and 90% completion of a first order reaction",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=7",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic"
+  },
+  {
+   "qid": "CHEM-2207-Q.24",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.24",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Short answer",
+   "primary": "C6-6.3.1",
+   "secondary": [
+    "C15-15.3.3"
+   ],
+   "text_verbatim": "A chemical reaction occurs in the following steps: (i) NO\u2082(g) + F\u2082(g) \u2192 NO\u2082F(g) + F(g) (slow) (ii) F(g) + NO\u2082(g) \u2192 NO\u2082F(g) (fast). (a) Write the equation of overall reaction. (b) Write down rate law. (c) Identify the reaction intermediate. Write chemical reaction for preparation of teflon.",
+   "app_text": "Overall reaction, rate law and intermediate, then preparation of teflon",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=8",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic",
+   "printed_marks_total": 3,
+   "marks_allocated": null,
+   "shared_with": [
+    15
+   ],
+   "marks_note": "Printed question carries the stated marks in total and its subparts span more than one chapter; subpart marks are not printed, so the split is unknown. The marks are counted once, here."
+  },
+  {
+   "qid": "CHEM-2207-Q.27",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.27",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Long answer",
+   "primary": "C6-6.5.9",
+   "secondary": [
+    "C2-2.6.2"
+   ],
+   "text_verbatim": "The normal boiling point of ethyl acetate is 77.06\u00b0C. A solution of 50 g of non-volatile solute in 150 g of ethyl acetate boils at 84.27\u00b0C. Evaluate the molar mass of solute if K\u1d47 for ethyl acetate is 2.77 K kg mol\u207b\u00b9. Explain pseudo first order reaction with suitable example.",
+   "app_text": "Molar mass from boiling point elevation, then a pseudo first order reaction",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=9",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": false,
+   "marks_counted_in_chapter": "chemistry-ch02",
+   "counts_toward_marks_reason": "shared question; its marks are counted once, in chemistry-ch02",
+   "printed_marks_total": 4,
+   "marks_allocated": null,
+   "shared_with": [
+    2
+   ],
+   "marks_note": "Printed question carries the stated marks in total and its subparts span more than one chapter. The marks are counted once, in chemistry-ch02."
   }
  ],
  "coverage": {
-  "papers_checked": 10,
-  "questions_assigned": 31,
+  "papers_checked": 11,
+  "questions_assigned": 34,
   "coverage_range": "September 2021 to June 2026",
   "corpus_provenance": {
    "board_paper_scan_third_party_host": 1,
    "board_published_pdf": 6,
-   "publisher_reprint": 3
+   "publisher_reprint": 3,
+   "third_party_compilation": 1
   },
-  "note": "Every question in every checked paper was read and assigned to a chapter; multi-topic items carry a primary and secondary subtopic, and a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once."
+  "note": "Every printed question number in each of the 11 checked papers (September 2021 to June 2026) was read and assigned to a chapter; multi-topic items carry a primary and secondary subtopic, and a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once."
  }
 }
