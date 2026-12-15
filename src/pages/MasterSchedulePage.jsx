@@ -101,7 +101,7 @@ export default function MasterSchedulePage() {
 
   const pastDates = sortedDates.filter((d) => d < schedule.today);
   const futureDates = sortedDates.filter((d) => d >= schedule.today);
-  const pastLectureCount = pastDates.reduce((n, d) => n + (groupedByDate[d] || []).filter((l) => !isPracticeItem(l)).length, 0);
+  const pastLectureCount = pastDates.reduce((n, d) => n + (groupedByDate[d] || []).filter((l) => (l.kind || "lecture") === "lecture").length, 0);
 
   const defaultOpen = useMemo(() => {
     const set = new Set();
