@@ -35,8 +35,7 @@ export default function MobileNav() {
     if (!moreOpen) return undefined;
     const onKey = (e) => { if (e.key === 'Escape') setMoreOpen(false); };
     window.addEventListener('keydown', onKey);
-    const first = panelRef.current && panelRef.current.querySelector('button');
-    if (first) first.focus();
+    if (panelRef.current) panelRef.current.focus();
     return () => window.removeEventListener('keydown', onKey);
   }, [moreOpen]);
 
@@ -44,7 +43,11 @@ export default function MobileNav() {
 
   return (
     <>
-      <nav aria-label="Primary" className="tabbar lg:hidden fixed bottom-0 left-0 right-0 z-40">
+      <nav
+        aria-label="Primary"
+        className="tabbar lg:hidden fixed bottom-0 left-0 right-0 z-40"
+        style={moreOpen ? { display: 'none' } : undefined}
+      >
         <div className="tabbar-inner">
           {primary.map((item) => {
             const Icon = item.icon;
@@ -85,6 +88,7 @@ export default function MobileNav() {
             aria-modal="true"
             aria-label="All pages"
             className="more-sheet"
+            tabIndex={-1}
           >
             <p className="more-sheet-title">All pages</p>
             <div className="more-sheet-grid">

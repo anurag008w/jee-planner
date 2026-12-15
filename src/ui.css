@@ -2186,3 +2186,6 @@ html:not(.dark) .tab-item.is-active {
 .tp-toggle { min-height: 44px; }
 .tp-loc a { display: inline-flex; align-items: center; min-height: 44px; }
 .tp-ev-link { min-height: 44px; }
+.more-sheet { background: var(--bg-elev); }
+.more-sheet:focus { outline: none; }
+.tp-page { gap: 8px; }
