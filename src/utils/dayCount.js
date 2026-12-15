@@ -1,14 +1,26 @@
-// A study day holds lectures and practice blocks. Only a lecture is a lecture:
-// counting practice as one makes a day with two lectures and two practices read
-// as "4 lectures", which makes a consistent plan look inconsistent.
-export const isPracticeItem = (item) => Boolean(item) && item.kind === 'practice';
+// A study day holds lectures and other blocks: practice, textbook and revision.
+// Only a lecture is a lecture. Counting the rest as lectures makes a day with two
+// lectures and two practices read as "4 lectures", and the plan look inconsistent.
+const kindOf = (item) => (item && item.kind) || 'lecture';
+
+const LABELS = {
+  practice: ['practice', 'practices'],
+  study: ['textbook', 'textbook'],
+  revision: ['revision', 'revision'],
+};
+
+export const isPracticeItem = (item) => kindOf(item) === 'practice';
 
 export const dayCountParts = (rows = []) => {
-  const lectures = rows.filter((row) => !isPracticeItem(row)).length;
-  const practices = rows.filter(isPracticeItem).length;
+  const counts = {};
+  rows.forEach((row) => { const k = kindOf(row); counts[k] = (counts[k] || 0) + 1; });
   const parts = [];
-  if (lectures) parts.push(`${lectures} lecture${lectures === 1 ? '' : 's'}`);
-  if (practices) parts.push(`${practices} practice${practices === 1 ? '' : 's'}`);
+  if (counts.lecture) parts.push(`${counts.lecture} lecture${counts.lecture === 1 ? '' : 's'}`);
+  ['practice', 'study', 'revision'].forEach((k) => {
+    if (!counts[k]) return;
+    const [one, many] = LABELS[k];
+    parts.push(`${counts[k]} ${counts[k] === 1 ? one : many}`);
+  });
   return parts;
 };
 
