@@ -375,19 +375,15 @@
      "file": "chemistry-ch01.json",
      "complete": true,
      "validated": true,
-     "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
-     "questions": 30,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 33,
      "subtopics": 22,
      "must_practice": 4,
-     "corpus_label": "10 of 11 known sessions checked",
+     "corpus_label": "11 papers checked",
      "coverage_range": "September 2021 to June 2026",
-     "gap_sessions": [
-      "July 2022"
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
-     "missing": [
-      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
-     ]
+     "missing": []
     },
     {
      "chapter_no": 2,
@@ -395,19 +391,15 @@
      "file": "chemistry-ch02.json",
      "complete": true,
      "validated": true,
-     "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
-     "questions": 29,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 32,
      "subtopics": 11,
      "must_practice": 5,
-     "corpus_label": "10 of 11 known sessions checked",
+     "corpus_label": "11 papers checked",
      "coverage_range": "September 2021 to June 2026",
-     "gap_sessions": [
-      "July 2022"
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
-     "missing": [
-      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
-     ]
+     "missing": []
     },
     {
      "chapter_no": 3,
@@ -415,19 +407,15 @@
      "file": "chemistry-ch03.json",
      "complete": true,
      "validated": true,
-     "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
-     "questions": 25,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 28,
      "subtopics": 18,
      "must_practice": 5,
-     "corpus_label": "10 of 11 known sessions checked",
+     "corpus_label": "11 papers checked",
      "coverage_range": "September 2021 to June 2026",
-     "gap_sessions": [
-      "July 2022"
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
-     "missing": [
-      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
-     ]
+     "missing": []
     },
     {
      "chapter_no": 4,
@@ -435,19 +423,15 @@
      "file": "chemistry-ch04.json",
      "complete": true,
      "validated": true,
-     "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
-     "questions": 39,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 43,
      "subtopics": 21,
      "must_practice": 6,
-     "corpus_label": "10 of 11 known sessions checked",
+     "corpus_label": "11 papers checked",
      "coverage_range": "September 2021 to June 2026",
-     "gap_sessions": [
-      "July 2022"
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
-     "missing": [
-      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
-     ]
+     "missing": []
     },
     {
      "chapter_no": 5,
@@ -455,19 +439,15 @@
      "file": "chemistry-ch05.json",
      "complete": true,
      "validated": true,
-     "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
-     "questions": 33,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 38,
      "subtopics": 32,
-     "must_practice": 6,
-     "corpus_label": "10 of 11 known sessions checked",
+     "must_practice": 9,
+     "corpus_label": "11 papers checked",
      "coverage_range": "September 2021 to June 2026",
-     "gap_sessions": [
-      "July 2022"
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
-     "missing": [
-      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
-     ]
+     "missing": []
     },
     {
      "chapter_no": 6,
@@ -475,19 +455,15 @@
      "file": "chemistry-ch06.json",
      "complete": true,
      "validated": true,
-     "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
-     "questions": 31,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 34,
      "subtopics": 24,
      "must_practice": 5,
-     "corpus_label": "10 of 11 known sessions checked",
+     "corpus_label": "11 papers checked",
      "coverage_range": "September 2021 to June 2026",
-     "gap_sessions": [
-      "July 2022"
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
-     "missing": [
-      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
-     ]
+     "missing": []
     },
     {
      "chapter_no": 7,
@@ -495,19 +471,15 @@
      "file": "chemistry-ch07.json",
      "complete": true,
      "validated": true,
-     "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
-     "questions": 27,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 31,
      "subtopics": 22,
-     "must_practice": 3,
-     "corpus_label": "10 of 11 known sessions checked",
+     "must_practice": 5,
+     "corpus_label": "11 papers checked",
      "coverage_range": "September 2021 to June 2026",
-     "gap_sessions": [
-      "July 2022"
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
-     "missing": [
-      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
-     ]
+     "missing": []
     },
     {
      "chapter_no": 8,
@@ -515,19 +487,15 @@
      "file": "chemistry-ch08.json",
      "complete": true,
      "validated": true,
-     "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
-     "questions": 36,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 40,
      "subtopics": 24,
-     "must_practice": 7,
-     "corpus_label": "10 of 11 known sessions checked",
+     "must_practice": 8,
+     "corpus_label": "11 papers checked",
      "coverage_range": "September 2021 to June 2026",
-     "gap_sessions": [
-      "July 2022"
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
-     "missing": [
-      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
-     ]
+     "missing": []
     },
     {
      "chapter_no": 9,
@@ -535,19 +503,15 @@
      "file": "chemistry-ch09.json",
      "complete": true,
      "validated": true,
-     "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
-     "questions": 41,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 45,
      "subtopics": 24,
      "must_practice": 8,
-     "corpus_label": "10 of 11 known sessions checked",
+     "corpus_label": "11 papers checked",
      "coverage_range": "September 2021 to June 2026",
-     "gap_sessions": [
-      "July 2022"
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
-     "missing": [
-      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
-     ]
+     "missing": []
     },
     {
      "chapter_no": 10,
@@ -555,19 +519,15 @@
      "file": "chemistry-ch10.json",
      "complete": true,
      "validated": true,
-     "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
-     "questions": 26,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 29,
      "subtopics": 24,
      "must_practice": 4,
-     "corpus_label": "10 of 11 known sessions checked",
+     "corpus_label": "11 papers checked",
      "coverage_range": "September 2021 to June 2026",
-     "gap_sessions": [
-      "July 2022"
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
-     "missing": [
-      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
-     ]
+     "missing": []
     },
     {
      "chapter_no": 11,
@@ -575,19 +535,15 @@
      "file": "chemistry-ch11.json",
      "complete": true,
      "validated": true,
-     "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
-     "questions": 28,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 33,
      "subtopics": 14,
      "must_practice": 4,
-     "corpus_label": "10 of 11 known sessions checked",
+     "corpus_label": "11 papers checked",
      "coverage_range": "September 2021 to June 2026",
-     "gap_sessions": [
-      "July 2022"
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
-     "missing": [
-      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
-     ]
+     "missing": []
     },
     {
      "chapter_no": 12,
@@ -595,19 +551,15 @@
      "file": "chemistry-ch12.json",
      "complete": true,
      "validated": true,
-     "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
-     "questions": 38,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 42,
      "subtopics": 20,
-     "must_practice": 5,
-     "corpus_label": "10 of 11 known sessions checked",
+     "must_practice": 6,
+     "corpus_label": "11 papers checked",
      "coverage_range": "September 2021 to June 2026",
-     "gap_sessions": [
-      "July 2022"
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
-     "missing": [
-      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
-     ]
+     "missing": []
     },
     {
      "chapter_no": 13,
@@ -615,19 +567,15 @@
      "file": "chemistry-ch13.json",
      "complete": true,
      "validated": true,
-     "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
-     "questions": 22,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 26,
      "subtopics": 19,
-     "must_practice": 2,
-     "corpus_label": "10 of 11 known sessions checked",
+     "must_practice": 5,
+     "corpus_label": "11 papers checked",
      "coverage_range": "September 2021 to June 2026",
-     "gap_sessions": [
-      "July 2022"
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
-     "missing": [
-      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
-     ]
+     "missing": []
     },
     {
      "chapter_no": 14,
@@ -635,19 +583,15 @@
      "file": "chemistry-ch14.json",
      "complete": true,
      "validated": true,
-     "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
-     "questions": 23,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 26,
      "subtopics": 19,
      "must_practice": 4,
-     "corpus_label": "10 of 11 known sessions checked",
+     "corpus_label": "11 papers checked",
      "coverage_range": "September 2021 to June 2026",
-     "gap_sessions": [
-      "July 2022"
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
-     "missing": [
-      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
-     ]
+     "missing": []
     },
     {
      "chapter_no": 15,
@@ -655,19 +599,15 @@
      "file": "chemistry-ch15.json",
      "complete": true,
      "validated": true,
-     "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
-     "questions": 22,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 26,
      "subtopics": 21,
      "must_practice": 3,
-     "corpus_label": "10 of 11 known sessions checked",
+     "corpus_label": "11 papers checked",
      "coverage_range": "September 2021 to June 2026",
-     "gap_sessions": [
-      "July 2022"
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
-     "missing": [
-      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
-     ]
+     "missing": []
     },
     {
      "chapter_no": 16,
@@ -675,40 +615,31 @@
      "file": "chemistry-ch16.json",
      "complete": true,
      "validated": true,
-     "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
-     "questions": 18,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 22,
      "subtopics": 15,
      "must_practice": 5,
-     "corpus_label": "10 of 11 known sessions checked",
+     "corpus_label": "11 papers checked",
      "coverage_range": "September 2021 to June 2026",
-     "gap_sessions": [
-      "July 2022"
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
-     "missing": [
-      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
-     ]
+     "missing": []
     }
    ],
    "corpus_status": {
-    "papers_checked": 10,
+    "papers_checked": 11,
     "known_sessions": 11,
-    "label": "10 of 11 known sessions checked",
+    "label": "11 papers checked",
     "coverage_range": "September 2021 to June 2026",
-    "gap_sessions": [
-     {
-      "session": "July 2022",
-      "status": "paper_exists_copy_not_found"
-     }
-    ],
+    "gap_sessions": [],
     "unverified_sessions": [],
     "gaps_ref": "corpus_gaps.json"
    },
    "paper_completeness": {
     "test": "question-number completeness, keyword-free",
     "audit_provenance": "Every printed question number in each checked paper, taken from that paper's own parsed question list, must appear in a chapter ledger; the test is keyword-free, so a question cannot be missed because of its wording, and a paper counts as fully covered only when expected equals assigned.",
-    "papers_checked": 10,
-    "papers_fully_covered": 10,
+    "papers_checked": 11,
+    "papers_fully_covered": 11,
     "unassigned_total": 0,
     "gaps": [],
     "per_paper": [
@@ -727,8 +658,8 @@
       "status": "fully covered"
      },
      {
-      "paper": "chem-2023-07",
-      "session": "July 2023",
+      "paper": "chem-2022-07",
+      "session": "July 2022",
       "expected": 31,
       "assigned": 31,
       "status": "fully covered"
@@ -736,6 +667,13 @@
      {
       "paper": "chem-2023-03",
       "session": "March 2023",
+      "expected": 31,
+      "assigned": 31,
+      "status": "fully covered"
+     },
+     {
+      "paper": "chem-2023-07",
+      "session": "July 2023",
       "expected": 31,
       "assigned": 31,
       "status": "fully covered"
@@ -782,8 +720,7 @@
       "assigned": 31,
       "status": "fully covered"
      }
-    ],
-    "report_file": "completeness-chemistry.json"
+    ]
    },
    "chapters_validated": 16
   },
@@ -791,24 +728,16 @@
    "chapters_total": 15,
    "chapters_complete": 15,
    "corpus_status": {
-    "papers_checked": 8,
+    "papers_checked": 10,
     "known_sessions": 10,
-    "label": "8 of 10 known sessions checked",
+    "label": "10 of 10 known sessions checked",
     "coverage_range": "March 2022 to June 2026",
-    "gap_sessions": [
-     {
-      "session": "July 2022",
-      "status": "paper_exists_copy_not_found"
-     },
-     {
-      "session": "July 2023",
-      "status": "paper_exists_copy_not_found"
-     }
-    ],
+    "gap_sessions": [],
     "unverified_sessions": [
      {
       "session": "September 2021",
-      "status": "existence_unverified"
+      "status": "session_ran_and_the_subject_was_examined_but_the_arts_and_science_paper_40_copy_was_not_found",
+      "note": "A September 2021 session ran and Mathematics & Statistics (88) Commerce was examined (code J-582, 27 September 2021, seen in a third-party compilation). The Arts & Science paper (code 40) is not published on the board archive and no copy was found."
      }
     ],
     "gaps_ref": "corpus_gaps.json"
@@ -822,22 +751,13 @@
      "file": "maths-ch01.json",
      "complete": true,
      "validated": true,
-     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
-     "questions": 28,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 35,
      "subtopics": 12,
-     "must_practice": 6,
-     "corpus_label": "8 of 10 known sessions checked",
+     "must_practice": 7,
+     "corpus_label": "10 of 10 known sessions checked",
      "coverage_range": "March 2022 to June 2026",
-     "gap_sessions": [
-      {
-       "session": "July 2022",
-       "status": "paper_exists_copy_not_found"
-      },
-      {
-       "session": "July 2023",
-       "status": "paper_exists_copy_not_found"
-      }
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
      "missing": [],
      "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf",
@@ -851,22 +771,13 @@
      "file": "maths-ch02.json",
      "complete": true,
      "validated": true,
-     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
-     "questions": 16,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 20,
      "subtopics": 6,
-     "must_practice": 3,
-     "corpus_label": "8 of 10 known sessions checked",
+     "must_practice": 4,
+     "corpus_label": "10 of 10 known sessions checked",
      "coverage_range": "March 2022 to June 2026",
-     "gap_sessions": [
-      {
-       "session": "July 2022",
-       "status": "paper_exists_copy_not_found"
-      },
-      {
-       "session": "July 2023",
-       "status": "paper_exists_copy_not_found"
-      }
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
      "missing": [],
      "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf",
@@ -880,22 +791,13 @@
      "file": "maths-ch03.json",
      "complete": true,
      "validated": true,
-     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
-     "questions": 36,
-     "subtopics": 13,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 44,
+     "subtopics": 14,
      "must_practice": 6,
-     "corpus_label": "8 of 10 known sessions checked",
+     "corpus_label": "10 of 10 known sessions checked",
      "coverage_range": "March 2022 to June 2026",
-     "gap_sessions": [
-      {
-       "session": "July 2022",
-       "status": "paper_exists_copy_not_found"
-      },
-      {
-       "session": "July 2023",
-       "status": "paper_exists_copy_not_found"
-      }
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
      "missing": [],
      "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf",
@@ -909,22 +811,13 @@
      "file": "maths-ch04.json",
      "complete": true,
      "validated": true,
-     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
-     "questions": 19,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 24,
      "subtopics": 4,
      "must_practice": 3,
-     "corpus_label": "8 of 10 known sessions checked",
+     "corpus_label": "10 of 10 known sessions checked",
      "coverage_range": "March 2022 to June 2026",
-     "gap_sessions": [
-      {
-       "session": "July 2022",
-       "status": "paper_exists_copy_not_found"
-      },
-      {
-       "session": "July 2023",
-       "status": "paper_exists_copy_not_found"
-      }
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
      "missing": [],
      "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf",
@@ -938,22 +831,13 @@
      "file": "maths-ch05.json",
      "complete": true,
      "validated": true,
-     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
-     "questions": 39,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 51,
      "subtopics": 18,
-     "must_practice": 8,
-     "corpus_label": "8 of 10 known sessions checked",
+     "must_practice": 9,
+     "corpus_label": "10 of 10 known sessions checked",
      "coverage_range": "March 2022 to June 2026",
-     "gap_sessions": [
-      {
-       "session": "July 2022",
-       "status": "paper_exists_copy_not_found"
-      },
-      {
-       "session": "July 2023",
-       "status": "paper_exists_copy_not_found"
-      }
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
      "missing": [],
      "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf",
@@ -967,22 +851,13 @@
      "file": "maths-ch06.json",
      "complete": true,
      "validated": true,
-     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
-     "questions": 29,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 35,
      "subtopics": 15,
      "must_practice": 5,
-     "corpus_label": "8 of 10 known sessions checked",
+     "corpus_label": "10 of 10 known sessions checked",
      "coverage_range": "March 2022 to June 2026",
-     "gap_sessions": [
-      {
-       "session": "July 2022",
-       "status": "paper_exists_copy_not_found"
-      },
-      {
-       "session": "July 2023",
-       "status": "paper_exists_copy_not_found"
-      }
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
      "missing": [],
      "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf",
@@ -996,22 +871,13 @@
      "file": "maths-ch07.json",
      "complete": true,
      "validated": true,
-     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
-     "questions": 9,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 11,
      "subtopics": 6,
      "must_practice": 2,
-     "corpus_label": "8 of 10 known sessions checked",
+     "corpus_label": "10 of 10 known sessions checked",
      "coverage_range": "March 2022 to June 2026",
-     "gap_sessions": [
-      {
-       "session": "July 2022",
-       "status": "paper_exists_copy_not_found"
-      },
-      {
-       "session": "July 2023",
-       "status": "paper_exists_copy_not_found"
-      }
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
      "missing": [],
      "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf",
@@ -1025,22 +891,13 @@
      "file": "maths-ch08.json",
      "complete": true,
      "validated": true,
-     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
-     "questions": 26,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 32,
      "subtopics": 13,
-     "must_practice": 7,
-     "corpus_label": "8 of 10 known sessions checked",
+     "must_practice": 8,
+     "corpus_label": "10 of 10 known sessions checked",
      "coverage_range": "March 2022 to June 2026",
-     "gap_sessions": [
-      {
-       "session": "July 2022",
-       "status": "paper_exists_copy_not_found"
-      },
-      {
-       "session": "July 2023",
-       "status": "paper_exists_copy_not_found"
-      }
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
      "missing": [],
      "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf",
@@ -1054,22 +911,13 @@
      "file": "maths-ch09.json",
      "complete": true,
      "validated": true,
-     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
-     "questions": 30,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 36,
      "subtopics": 11,
-     "must_practice": 5,
-     "corpus_label": "8 of 10 known sessions checked",
+     "must_practice": 6,
+     "corpus_label": "10 of 10 known sessions checked",
      "coverage_range": "March 2022 to June 2026",
-     "gap_sessions": [
-      {
-       "session": "July 2022",
-       "status": "paper_exists_copy_not_found"
-      },
-      {
-       "session": "July 2023",
-       "status": "paper_exists_copy_not_found"
-      }
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
      "missing": [],
      "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf",
@@ -1083,22 +931,13 @@
      "file": "maths-ch10.json",
      "complete": true,
      "validated": true,
-     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
-     "questions": 34,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 43,
      "subtopics": 8,
      "must_practice": 6,
-     "corpus_label": "8 of 10 known sessions checked",
+     "corpus_label": "10 of 10 known sessions checked",
      "coverage_range": "March 2022 to June 2026",
-     "gap_sessions": [
-      {
-       "session": "July 2022",
-       "status": "paper_exists_copy_not_found"
-      },
-      {
-       "session": "July 2023",
-       "status": "paper_exists_copy_not_found"
-      }
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
      "missing": [],
      "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf",
@@ -1112,22 +951,13 @@
      "file": "maths-ch11.json",
      "complete": true,
      "validated": true,
-     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
-     "questions": 15,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 18,
      "subtopics": 2,
      "must_practice": 1,
-     "corpus_label": "8 of 10 known sessions checked",
+     "corpus_label": "10 of 10 known sessions checked",
      "coverage_range": "March 2022 to June 2026",
-     "gap_sessions": [
-      {
-       "session": "July 2022",
-       "status": "paper_exists_copy_not_found"
-      },
-      {
-       "session": "July 2023",
-       "status": "paper_exists_copy_not_found"
-      }
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
      "missing": [],
      "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf",
@@ -1141,22 +971,13 @@
      "file": "maths-ch12.json",
      "complete": true,
      "validated": true,
-     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
-     "questions": 11,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 15,
      "subtopics": 2,
      "must_practice": 2,
-     "corpus_label": "8 of 10 known sessions checked",
+     "corpus_label": "10 of 10 known sessions checked",
      "coverage_range": "March 2022 to June 2026",
-     "gap_sessions": [
-      {
-       "session": "July 2022",
-       "status": "paper_exists_copy_not_found"
-      },
-      {
-       "session": "July 2023",
-       "status": "paper_exists_copy_not_found"
-      }
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
      "missing": [],
      "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf",
@@ -1170,22 +991,13 @@
      "file": "maths-ch13.json",
      "complete": true,
      "validated": true,
-     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
-     "questions": 28,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 36,
      "subtopics": 11,
      "must_practice": 5,
-     "corpus_label": "8 of 10 known sessions checked",
+     "corpus_label": "10 of 10 known sessions checked",
      "coverage_range": "March 2022 to June 2026",
-     "gap_sessions": [
-      {
-       "session": "July 2022",
-       "status": "paper_exists_copy_not_found"
-      },
-      {
-       "session": "July 2023",
-       "status": "paper_exists_copy_not_found"
-      }
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
      "missing": [],
      "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf",
@@ -1199,22 +1011,13 @@
      "file": "maths-ch14.json",
      "complete": true,
      "validated": true,
-     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
-     "questions": 16,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 20,
      "subtopics": 9,
-     "must_practice": 2,
-     "corpus_label": "8 of 10 known sessions checked",
+     "must_practice": 3,
+     "corpus_label": "10 of 10 known sessions checked",
      "coverage_range": "March 2022 to June 2026",
-     "gap_sessions": [
-      {
-       "session": "July 2022",
-       "status": "paper_exists_copy_not_found"
-      },
-      {
-       "session": "July 2023",
-       "status": "paper_exists_copy_not_found"
-      }
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
      "missing": [],
      "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf",
@@ -1228,22 +1031,13 @@
      "file": "maths-ch15.json",
      "complete": true,
      "validated": true,
-     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
-     "questions": 16,
+     "validated_by": "every question in every checked paper read off the page image; keyword-free completeness test clean (expected = assigned on every paper); marks counted exactly once per paper",
+     "questions": 20,
      "subtopics": 3,
      "must_practice": 3,
-     "corpus_label": "8 of 10 known sessions checked",
+     "corpus_label": "10 of 10 known sessions checked",
      "coverage_range": "March 2022 to June 2026",
-     "gap_sessions": [
-      {
-       "session": "July 2022",
-       "status": "paper_exists_copy_not_found"
-      },
-      {
-       "session": "July 2023",
-       "status": "paper_exists_copy_not_found"
-      }
-     ],
+     "gap_sessions": [],
      "board_weight_present": false,
      "missing": [],
      "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf",
@@ -1253,8 +1047,8 @@
    "paper_completeness": {
     "test": "question-number completeness, keyword-free",
     "audit_provenance": "Every printed question number in each checked paper, taken from that paper's own parsed question list, must appear in a chapter ledger; the test is keyword-free, so a question cannot be missed because of its wording, and a paper counts as fully covered only when expected equals assigned.",
-    "papers_checked": 8,
-    "papers_fully_covered": 8,
+    "papers_checked": 10,
+    "papers_fully_covered": 10,
     "unassigned_total": 0,
     "gaps": [],
     "per_paper": [
@@ -1266,8 +1060,22 @@
       "status": "fully covered"
      },
      {
+      "paper": "math-2022-07",
+      "session": "July 2022",
+      "expected": 34,
+      "assigned": 34,
+      "status": "fully covered"
+     },
+     {
       "paper": "math-2023-03",
       "session": "March 2023",
+      "expected": 34,
+      "assigned": 34,
+      "status": "fully covered"
+     },
+     {
+      "paper": "math-2023-07",
+      "session": "July 2023",
       "expected": 34,
       "assigned": 34,
       "status": "fully covered"

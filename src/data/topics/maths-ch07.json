@@ -28,11 +28,27 @@
    "syllabus_era": "current (2020-21 syllabus)"
   },
   {
+   "id": "math-2022-07",
+   "session": "July 2022",
+   "paper_code": "MATH-2207",
+   "provenance": "publisher_reprint",
+   "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
    "id": "math-2023-03",
    "session": "March 2023",
    "paper_code": "MATH-2303",
    "provenance": "publisher_reprint",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2023-07",
+   "session": "July 2023",
+   "paper_code": "MATH-2307",
+   "provenance": "third_party_compilation",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf",
    "syllabus_era": "current (2020-21 syllabus)"
   },
   {
@@ -85,24 +101,16 @@
   }
  ],
  "corpus_status": {
-  "papers_checked": 8,
+  "papers_checked": 10,
   "known_sessions": 10,
-  "label": "8 of 10 known sessions checked",
+  "label": "10 of 10 known sessions checked",
   "coverage_range": "March 2022 to June 2026",
-  "gap_sessions": [
-   {
-    "session": "July 2022",
-    "status": "paper_exists_copy_not_found"
-   },
-   {
-    "session": "July 2023",
-    "status": "paper_exists_copy_not_found"
-   }
-  ],
+  "gap_sessions": [],
   "unverified_sessions": [
    {
     "session": "September 2021",
-    "status": "not_found_existence_unverified"
+    "status": "session_ran_and_the_subject_was_examined_but_the_arts_and_science_paper_40_copy_was_not_found",
+    "note": "A September 2021 session ran and Mathematics & Statistics (88) Commerce was examined (code J-582, 27 September 2021, seen in a third-party compilation). The Arts & Science paper (code 40) is not published on the board archive and no copy was found."
    }
   ],
   "gaps_ref": "corpus_gaps.json"
@@ -115,7 +123,7 @@
    "textbook_pdf_page": 237,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 8 checked papers",
+   "priority_reason": "not seen in the 10 checked papers",
    "questions_primary": 0,
    "questions_secondary": 0,
    "papers_primary": 0,
@@ -130,7 +138,7 @@
    "textbook_pdf_page": 237,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 8 checked papers",
+   "priority_reason": "not seen in the 10 checked papers",
    "questions_primary": 0,
    "questions_secondary": 0,
    "papers_primary": 0,
@@ -147,7 +155,7 @@
     2
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 1 of 8 checked papers; foundational for later work: the graphical L.P.P. method (7.2.3, asked in 8 of 8 checked papers) is solved exactly by this construction",
+   "priority_reason": "asked in 1 of 10 checked papers; foundational for later work: the graphical L.P.P. method (7.2.3, asked in 8 of 8 checked papers) is solved exactly by this construction",
    "questions_primary": 1,
    "questions_secondary": 0,
    "papers_primary": 1,
@@ -163,7 +171,7 @@
    "textbook_pdf_page": 237,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 8 checked papers",
+   "priority_reason": "not seen in the 10 checked papers",
    "questions_primary": 0,
    "questions_secondary": 0,
    "papers_primary": 0,
@@ -178,7 +186,7 @@
    "textbook_pdf_page": 237,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 8 checked papers",
+   "priority_reason": "not seen in the 10 checked papers",
    "questions_primary": 0,
    "questions_secondary": 0,
    "papers_primary": 0,
@@ -196,12 +204,12 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 8 of 8 checked papers (8 questions)",
-   "questions_primary": 8,
+   "priority_reason": "asked in 10 of 10 checked papers (10 questions)",
+   "questions_primary": 10,
    "questions_secondary": 0,
-   "papers_primary": 8,
+   "papers_primary": 10,
    "papers_secondary": 0,
-   "papers_any": 8,
+   "papers_any": 10,
    "foundational": false
   }
  ],
@@ -219,6 +227,22 @@
    "secondary": [],
    "text_verbatim": "Solve the L.P.P. by graphical method: Minimize z = 8x + 10y subject to 2x + y >= 7, 2x + 3y >= 15, y >= 2, x >= 0.",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=3",
+   "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2207-Q.30",
+   "paper": "math-2022-07",
+   "session": "July 2022",
+   "paper_code": "MATH-2207",
+   "question": "Q.30",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "format": "Long answer",
+   "primary": "M1-7.2.3",
+   "secondary": [],
+   "text_verbatim": "Solve the following L.P.P. graphically: Maximize z = 4x + 3y, Subject to 3x + y \u2264 15, 3x + 4y \u2264 24, x \u2265 0, y \u2265 0",
+   "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
   },
@@ -254,6 +278,22 @@
    "text_verbatim": "Solve the following inequalities graphically and write the corner points of the feasible region: 2x + 3y <= 6, x + y >= 2, x >= 0, y >= 0.",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
    "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2307-Q.30",
+   "paper": "math-2023-07",
+   "session": "July 2023",
+   "paper_code": "MATH-2307",
+   "question": "Q.30",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "format": "Long answer",
+   "primary": "M1-7.2.3",
+   "secondary": [],
+   "text_verbatim": "Solve the linear programming problem by graphical method: Maximize z = 3x + 5y, Subject to x + 4y \u2264 24, 3x + y \u2264 21, x + y \u2264 9 and x \u2265 0, y \u2265 0. Also find maximum value of z.",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=24",
+   "provenance": "third_party_compilation",
    "subpart_marks": null
   },
   {
@@ -355,14 +395,15 @@
  ],
  "subtopic_notes": [],
  "coverage": {
-  "papers_checked": 8,
-  "questions_assigned": 9,
+  "papers_checked": 10,
+  "questions_assigned": 11,
   "coverage_range": "March 2022 to June 2026",
   "corpus_provenance": {
    "board_published_pdf": 6,
-   "publisher_reprint": 2
+   "publisher_reprint": 3,
+   "third_party_compilation": 1
   },
-  "note": "Every printed question number in each of the 8 checked papers (March 2022 to June 2026) was read off the page image and assigned to a chapter; a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once. The maths PDFs have no usable text layer, so the verbatim text of every row was transcribed from the page image and the url anchor is the page that was read."
+  "note": "Every printed question number in each of the 10 checked papers (March 2022 to June 2026) was read off the page image and assigned to a chapter; a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once. The maths PDFs have no usable text layer, so the verbatim text of every row was transcribed from the page image and the url anchor is the page that was read."
  },
  "verification_note": "Each row was confirmed by reading the page image of the paper, not the extracted text; the url page anchor is the page that was read."
 }

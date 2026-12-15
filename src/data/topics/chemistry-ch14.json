@@ -37,11 +37,11 @@
    "syllabus_era": "current"
   },
   {
-   "id": "chem-2023-07",
-   "session": "July 2023",
-   "paper_code": "CHEM-2307",
-   "provenance": "publisher_reprint",
-   "url": "https://static.collegedekho.com/media/uploads/2024/02/27/chemistry-board-question-paper-july-2023_64c25246346c8.pdf",
+   "id": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "provenance": "third_party_compilation",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf",
    "syllabus_era": "current"
   },
   {
@@ -50,6 +50,14 @@
    "paper_code": "CHEM-2303",
    "provenance": "publisher_reprint",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/06/03-01-2023_050515-mar-2023.pdf",
+   "syllabus_era": "current"
+  },
+  {
+   "id": "chem-2023-07",
+   "session": "July 2023",
+   "paper_code": "CHEM-2307",
+   "provenance": "publisher_reprint",
+   "url": "https://static.collegedekho.com/media/uploads/2024/02/27/chemistry-board-question-paper-july-2023_64c25246346c8.pdf",
    "syllabus_era": "current"
   },
   {
@@ -102,16 +110,11 @@
   }
  ],
  "corpus_status": {
-  "papers_checked": 10,
+  "papers_checked": 11,
   "known_sessions": 11,
-  "label": "10 of 11 known sessions checked",
+  "label": "11 papers checked",
   "coverage_range": "September 2021 to June 2026",
-  "gap_sessions": [
-   {
-    "session": "July 2022",
-    "status": "paper_exists_copy_not_found"
-   }
-  ],
+  "gap_sessions": [],
   "unverified_sessions": [],
   "gaps_ref": "corpus_gaps.json"
  },
@@ -142,7 +145,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C14-14.2.2",
@@ -155,23 +158,23 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C14-14.2.3",
    "name": "Glucose: preparation",
    "textbook_section": "14.2.3",
-   "questions_primary": 5,
+   "questions_primary": 6,
    "questions_secondary": 0,
-   "papers_primary": 5,
+   "papers_primary": 6,
    "papers_secondary": 0,
-   "papers_any": 5,
+   "papers_any": 6,
    "marks_observed": [
     2,
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 5 of 10 checked papers"
+   "priority_reason": "seen in 6 of 11 checked papers"
   },
   {
    "id": "C14-14.2.4",
@@ -184,7 +187,7 @@
    "papers_any": 1,
    "marks_observed": [],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C14-14.2.5",
@@ -199,7 +202,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C14-14.2.6",
@@ -212,7 +215,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C14-14.2.7",
@@ -227,7 +230,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C14-14.2.8",
@@ -240,22 +243,22 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C14-14.2.9",
    "name": "Disaccharides and glycosidic linkage",
    "textbook_section": "14.2.9",
-   "questions_primary": 3,
+   "questions_primary": 4,
    "questions_secondary": 0,
-   "papers_primary": 3,
+   "papers_primary": 4,
    "papers_secondary": 0,
-   "papers_any": 3,
+   "papers_any": 4,
    "marks_observed": [
     1
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 3 of 10 checked papers"
+   "priority_reason": "seen in 4 of 11 checked papers"
   },
   {
    "id": "C14-14.2.10",
@@ -268,7 +271,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C14-14.3.2",
@@ -285,7 +288,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 5 of 10 checked papers"
+   "priority_reason": "seen in 5 of 11 checked papers"
   },
   {
    "id": "C14-14.3.3",
@@ -300,7 +303,7 @@
     2
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 3 of 10 checked papers"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "C14-14.3.4",
@@ -313,22 +316,23 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C14-14.3.5",
    "name": "Denaturation of proteins",
    "textbook_section": "14.3.5",
-   "questions_primary": 1,
+   "questions_primary": 2,
    "questions_secondary": 0,
-   "papers_primary": 1,
+   "papers_primary": 2,
    "papers_secondary": 0,
-   "papers_any": 1,
+   "papers_any": 2,
    "marks_observed": [
-    2
+    2,
+    3
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C14-14.3.6",
@@ -343,7 +347,7 @@
     4
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C14-14.4.1",
@@ -356,7 +360,7 @@
    "papers_any": 2,
    "marks_observed": [],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers",
+   "priority_reason": "seen in 2 of 11 checked papers",
    "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch7, Ch14, Ch15). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
   },
   {
@@ -372,7 +376,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C14-14.4.3",
@@ -385,7 +389,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   }
  ],
  "questions": [
@@ -853,17 +857,101 @@
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J261_548107cdc9.pdf#page=4",
    "provenance": "board_published_pdf",
    "needs_page_confirmation": false
+  },
+  {
+   "qid": "CHEM-2207-Q.1(viii)",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.1 (viii)",
+   "printed_marks": 1,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": 1,
+   "format": "MCQ",
+   "primary": "C14-14.2.9",
+   "secondary": [],
+   "text_verbatim": "Lactose on hydrolysis gives ______. (a) galactose + glucose (b) 2 molecules of glucose (c) fructose + glucose (d) fructose + galactose",
+   "app_text": "Products of lactose hydrolysis",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=7",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic"
+  },
+  {
+   "qid": "CHEM-2207-Q.19",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.19",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Short answer",
+   "primary": "C14-14.2.3",
+   "secondary": [
+    "C1-1.4.3"
+   ],
+   "text_verbatim": "Calculate the number of atoms and unit cell present in 0.5 g of Niobium if it forms body centred cubic structure. The density of Niobium is 8.55 g cm\u207b\u00b3 and edge length of unit cell is 330.6 pm. Write preparation of glucose from sucrose.",
+   "app_text": "Atoms and unit cells in a bcc metal, then glucose from sucrose",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=8",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": false,
+   "marks_counted_in_chapter": "chemistry-ch01",
+   "counts_toward_marks_reason": "shared question; its marks are counted once, in chemistry-ch01",
+   "printed_marks_total": 3,
+   "marks_allocated": null,
+   "shared_with": [
+    1
+   ],
+   "marks_note": "Printed question carries the stated marks in total and its subparts span more than one chapter. The marks are counted once, in chemistry-ch01."
+  },
+  {
+   "qid": "CHEM-2207-Q.22",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.22",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Short answer",
+   "primary": "C14-14.3.5",
+   "secondary": [
+    "C3-3.4.2"
+   ],
+   "text_verbatim": "What is denaturation of protein? Derive an expression of Ostwald's dilution law for weak acid.",
+   "app_text": "Denaturation of proteins and Ostwald's dilution law",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=8",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic",
+   "printed_marks_total": 3,
+   "marks_allocated": null,
+   "shared_with": [
+    3
+   ],
+   "marks_note": "Printed question carries the stated marks in total and its subparts span more than one chapter; subpart marks are not printed, so the split is unknown. The marks are counted once, here."
   }
  ],
  "coverage": {
-  "papers_checked": 10,
-  "questions_assigned": 22,
+  "papers_checked": 11,
+  "questions_assigned": 26,
   "coverage_range": "September 2021 to June 2026",
   "corpus_provenance": {
    "board_paper_scan_third_party_host": 1,
    "board_published_pdf": 6,
-   "publisher_reprint": 3
+   "publisher_reprint": 3,
+   "third_party_compilation": 1
   },
-  "note": "Every question in every checked paper was read and assigned to a chapter; multi-topic items carry a primary and secondary subtopic, and a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once."
+  "note": "Every printed question number in each of the 11 checked papers (September 2021 to June 2026) was read and assigned to a chapter; multi-topic items carry a primary and secondary subtopic, and a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once."
  }
 }

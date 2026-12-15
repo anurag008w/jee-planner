@@ -6,9 +6,15 @@ import { getToday, formatDateFull } from '../utils/helpers';
 const shortTitles = {
   today: 'Today',
   routine: 'Routine',
+  calendar: 'Calendar',
   schedule: 'Schedule',
+  subjects: 'Subjects',
   arena: 'Arena',
+  chemistry: 'Arena',
   chapters: 'Chapters',
+  topics: 'Topics',
+  stats: 'Stats',
+  settings: 'Settings',
 };
 
 const pageTitles = {
@@ -20,6 +26,7 @@ const pageTitles = {
   arena: 'Study Arena',
   chemistry: 'Study Arena',
   chapters: 'Chapter Progress',
+  topics: 'Topics',
   stats: 'Statistics',
   settings: 'Settings',
 };
@@ -64,10 +71,8 @@ export default function Header() {
             <span className="sm:hidden">{shortTitles[currentPage] || pageTitles[currentPage] || 'RankUp'}</span>
             <span className="hidden sm:inline">{pageTitles[currentPage] || 'RankUp'}</span>
           </h2>
-          <span className="hidden md:block text-[11.5px] text-[var(--text-3)] truncate">{formatDateFull(today)}</span>
+          <span className="hidden xl:block text-[11.5px] text-[var(--text-3)] truncate">{formatDateFull(today)}</span>
         </div>
-
-        <div className="flex-1" />
 
         <button
           onClick={() => setBatchModalOpen(true)}

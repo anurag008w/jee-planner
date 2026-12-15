@@ -28,11 +28,27 @@
    "syllabus_era": "current (2020-21 syllabus)"
   },
   {
+   "id": "math-2022-07",
+   "session": "July 2022",
+   "paper_code": "MATH-2207",
+   "provenance": "publisher_reprint",
+   "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
    "id": "math-2023-03",
    "session": "March 2023",
    "paper_code": "MATH-2303",
    "provenance": "publisher_reprint",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2023-07",
+   "session": "July 2023",
+   "paper_code": "MATH-2307",
+   "provenance": "third_party_compilation",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf",
    "syllabus_era": "current (2020-21 syllabus)"
   },
   {
@@ -85,24 +101,16 @@
   }
  ],
  "corpus_status": {
-  "papers_checked": 8,
+  "papers_checked": 10,
   "known_sessions": 10,
-  "label": "8 of 10 known sessions checked",
+  "label": "10 of 10 known sessions checked",
   "coverage_range": "March 2022 to June 2026",
-  "gap_sessions": [
-   {
-    "session": "July 2022",
-    "status": "paper_exists_copy_not_found"
-   },
-   {
-    "session": "July 2023",
-    "status": "paper_exists_copy_not_found"
-   }
-  ],
+  "gap_sessions": [],
   "unverified_sessions": [
    {
     "session": "September 2021",
-    "status": "not_found_existence_unverified"
+    "status": "session_ran_and_the_subject_was_examined_but_the_arts_and_science_paper_40_copy_was_not_found",
+    "note": "A September 2021 session ran and Mathematics & Statistics (88) Commerce was examined (code J-582, 27 September 2021, seen in a third-party compilation). The Arts & Science paper (code 40) is not published on the board archive and no copy was found."
    }
   ],
   "gaps_ref": "corpus_gaps.json"
@@ -117,7 +125,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 8 checked papers (2 questions)",
+   "priority_reason": "asked in 2 of 10 checked papers (2 questions)",
    "questions_primary": 2,
    "questions_secondary": 0,
    "papers_primary": 2,
@@ -134,7 +142,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 8 checked papers",
+   "priority_reason": "asked in 1 of 10 checked papers",
    "questions_primary": 1,
    "questions_secondary": 0,
    "papers_primary": 1,
@@ -151,7 +159,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 8 checked papers",
+   "priority_reason": "asked in 1 of 10 checked papers",
    "questions_primary": 1,
    "questions_secondary": 0,
    "papers_primary": 1,
@@ -168,7 +176,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 8 checked papers",
+   "priority_reason": "asked in 1 of 10 checked papers",
    "questions_primary": 1,
    "questions_secondary": 0,
    "papers_primary": 1,
@@ -182,16 +190,17 @@
    "textbook_section": "5.1.6",
    "textbook_pdf_page": 148,
    "marks_observed": [
+    2,
     3,
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 8 checked papers (3 questions)",
-   "questions_primary": 3,
+   "priority_reason": "asked in 5 of 10 checked papers (5 questions)",
+   "questions_primary": 5,
    "questions_secondary": 0,
-   "papers_primary": 3,
+   "papers_primary": 5,
    "papers_secondary": 0,
-   "papers_any": 3,
+   "papers_any": 5,
    "foundational": false
   },
   {
@@ -201,7 +210,7 @@
    "textbook_pdf_page": 150,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 8 checked papers",
+   "priority_reason": "not seen in the 10 checked papers",
    "questions_primary": 0,
    "questions_secondary": 0,
    "papers_primary": 0,
@@ -218,7 +227,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 8 checked papers",
+   "priority_reason": "asked in 1 of 10 checked papers",
    "questions_primary": 1,
    "questions_secondary": 0,
    "papers_primary": 1,
@@ -233,7 +242,7 @@
    "textbook_pdf_page": 152,
    "marks_observed": [],
    "priority": "Must practice",
-   "priority_reason": "not seen in the 8 checked papers; foundational for later work: component form is the starting point for the section formula, the scalar and vector products, and the whole of chapter 6",
+   "priority_reason": "not seen in the 10 checked papers; foundational for later work: component form is the starting point for the section formula, the scalar and vector products, and the whole of chapter 6",
    "questions_primary": 0,
    "questions_secondary": 0,
    "papers_primary": 0,
@@ -249,7 +258,7 @@
    "textbook_pdf_page": 153,
    "marks_observed": [],
    "priority": "Must practice",
-   "priority_reason": "not seen in the 8 checked papers; foundational for later work: a position vector is how every point is written in the section formula, the vector product and the line and plane equations",
+   "priority_reason": "not seen in the 10 checked papers; foundational for later work: a position vector is how every point is written in the section formula, the vector product and the line and plane equations",
    "questions_primary": 0,
    "questions_secondary": 0,
    "papers_primary": 0,
@@ -265,7 +274,7 @@
    "textbook_pdf_page": 154,
    "marks_observed": [],
    "priority": "Must practice",
-   "priority_reason": "not seen in the 8 checked papers; foundational for later work: component form of a position vector is used in every vector product and in every line and plane equation",
+   "priority_reason": "not seen in the 10 checked papers; foundational for later work: component form of a position vector is used in every vector product and in every line and plane equation",
    "questions_primary": 0,
    "questions_secondary": 0,
    "papers_primary": 0,
@@ -283,12 +292,12 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 8 checked papers",
-   "questions_primary": 1,
+   "priority_reason": "asked in 2 of 10 checked papers (2 questions)",
+   "questions_primary": 2,
    "questions_secondary": 0,
-   "papers_primary": 1,
+   "papers_primary": 2,
    "papers_secondary": 0,
-   "papers_any": 1,
+   "papers_any": 2,
    "foundational": false
   },
   {
@@ -302,12 +311,12 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 7 of 8 checked papers (9 questions)",
-   "questions_primary": 9,
+   "priority_reason": "asked in 8 of 10 checked papers (10 questions)",
+   "questions_primary": 10,
    "questions_secondary": 0,
-   "papers_primary": 7,
+   "papers_primary": 8,
    "papers_secondary": 0,
-   "papers_any": 7,
+   "papers_any": 8,
    "foundational": false
   },
   {
@@ -321,12 +330,12 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 8 checked papers (4 questions)",
-   "questions_primary": 4,
+   "priority_reason": "asked in 6 of 10 checked papers (6 questions)",
+   "questions_primary": 6,
    "questions_secondary": 0,
-   "papers_primary": 4,
+   "papers_primary": 6,
    "papers_secondary": 0,
-   "papers_any": 4,
+   "papers_any": 6,
    "foundational": false
   },
   {
@@ -335,15 +344,16 @@
    "textbook_section": "5.3.2",
    "textbook_pdf_page": 171,
    "marks_observed": [
-    2
+    2,
+    3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 8 checked papers (4 questions)",
-   "questions_primary": 4,
+   "priority_reason": "asked in 5 of 10 checked papers (6 questions)",
+   "questions_primary": 6,
    "questions_secondary": 0,
-   "papers_primary": 3,
+   "papers_primary": 5,
    "papers_secondary": 0,
-   "papers_any": 3,
+   "papers_any": 5,
    "foundational": false
   },
   {
@@ -353,7 +363,7 @@
    "textbook_pdf_page": 172,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 8 checked papers",
+   "priority_reason": "not seen in the 10 checked papers",
    "questions_primary": 0,
    "questions_secondary": 0,
    "papers_primary": 0,
@@ -367,15 +377,17 @@
    "textbook_section": "5.3.4",
    "textbook_pdf_page": 173,
    "marks_observed": [
-    2
+    1,
+    2,
+    3
    ],
-   "priority": "Learn",
-   "priority_reason": "asked in 2 of 8 checked papers (2 questions)",
-   "questions_primary": 2,
+   "priority": "Must practice",
+   "priority_reason": "asked in 4 of 10 checked papers (5 questions)",
+   "questions_primary": 5,
    "questions_secondary": 0,
-   "papers_primary": 2,
+   "papers_primary": 4,
    "papers_secondary": 0,
-   "papers_any": 2,
+   "papers_any": 4,
    "foundational": false
   },
   {
@@ -388,7 +400,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 8 checked papers (3 questions)",
+   "priority_reason": "asked in 2 of 10 checked papers (3 questions)",
    "questions_primary": 3,
    "questions_secondary": 0,
    "papers_primary": 2,
@@ -407,12 +419,12 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 6 of 8 checked papers (7 questions)",
-   "questions_primary": 7,
+   "priority_reason": "asked in 7 of 10 checked papers (8 questions)",
+   "questions_primary": 8,
    "questions_secondary": 0,
-   "papers_primary": 6,
+   "papers_primary": 7,
    "papers_secondary": 0,
-   "papers_any": 6,
+   "papers_any": 7,
    "foundational": false
   }
  ],
@@ -480,6 +492,106 @@
    "secondary": [],
    "text_verbatim": "Using vectors prove that the altitudes of a triangle are concurrent.",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=3",
+   "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2207-Q.1(iii)",
+   "paper": "math-2022-07",
+   "session": "July 2022",
+   "paper_code": "MATH-2207",
+   "question": "Q.1 (iii)",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "MCQ",
+   "primary": "M1-5.3.1",
+   "secondary": [],
+   "text_verbatim": "If |a\u0304| = 3 and |b\u0304| = 4, then value of \u03bb for which a\u0304 + \u03bbb\u0304 is perpendicular to a\u0304 \u2212 \u03bbb\u0304 is ______. (a) \u00b1 9/16 (b) \u00b1 3/4 (c) \u00b1 16/9 (d) \u00b1 4/3",
+   "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=1",
+   "provenance": "publisher_reprint",
+   "parent_printed_total": 16,
+   "marks_note": "Q.1 is printed as one question worth 16 marks; the paper prints the allocation for each subpart, and the subparts sum to that total.",
+   "subpart_marks": 2
+  },
+  {
+   "qid": "MATH-2207-Q.2(ii)",
+   "paper": "math-2022-07",
+   "session": "July 2022",
+   "paper_code": "MATH-2207",
+   "question": "Q.2 (ii)",
+   "printed_marks": 1,
+   "marks_basis": "printed on question paper",
+   "format": "Very short answer",
+   "primary": "M1-5.3.4",
+   "secondary": [],
+   "text_verbatim": "Find the direction cosines of the vector \u00ee + 2\u0135\u0302 \u2212 2k\u0302.",
+   "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=2",
+   "provenance": "publisher_reprint",
+   "parent_printed_total": 4,
+   "marks_note": "Q.2 is printed as one question worth 4 marks; the paper prints the allocation for each subpart, and the subparts sum to that total.",
+   "subpart_marks": 1
+  },
+  {
+   "qid": "MATH-2207-Q.7",
+   "paper": "math-2022-07",
+   "session": "July 2022",
+   "paper_code": "MATH-2207",
+   "question": "Q.7",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M1-5.1.12",
+   "secondary": [],
+   "text_verbatim": "Show that the points A(4, 5, 2), B(3, 2, 4) and C(5, 8, 0) are collinear.",
+   "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=2",
+   "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2207-Q.18",
+   "paper": "math-2022-07",
+   "session": "July 2022",
+   "paper_code": "MATH-2207",
+   "question": "Q.18",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M1-5.5.1",
+   "secondary": [],
+   "text_verbatim": "Find the volume of the tetrahedron whose vertices are A(\u22121, 2, 3), B(3, \u22122, 1), C(2, 1, 3) and D(\u22121, \u22122, 4).",
+   "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=3",
+   "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2207-Q.19",
+   "paper": "math-2022-07",
+   "session": "July 2022",
+   "paper_code": "MATH-2207",
+   "question": "Q.19",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M1-5.3.2",
+   "secondary": [],
+   "text_verbatim": "Find the angle between two lines: r\u0304 = (\u00ee + 2\u0135\u0302 + 3k\u0302) + \u03bb(2\u00ee + 2\u0135\u0302 + k\u0302) and r\u0304 = (\u00ee + 2\u0135\u0302 + 3k\u0302) + \u03bb'(\u00ee + 2\u0135\u0302 + 2k\u0302)",
+   "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=3",
+   "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2207-Q.29",
+   "paper": "math-2022-07",
+   "session": "July 2022",
+   "paper_code": "MATH-2207",
+   "question": "Q.29",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "format": "Long answer",
+   "primary": "M1-5.1.6",
+   "secondary": [],
+   "text_verbatim": "If a\u0304, b\u0304, c\u0304 are three non coplanar vectors, then prove that any vector r\u0304 in the space can be uniquely expressed as a linear combination of a\u0304, b\u0304, c\u0304.",
+   "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
   },
@@ -565,6 +677,106 @@
    "text_verbatim": "Prove that the volume of a tetrahedron with coterminus edges a, b and c is (1/6)[a b c]. Hence find the volume of tetrahedron whose coterminus edges are a = i + 2j + 3k, b = -i + j + 2k and c = 2i + j + 4k.",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=4",
    "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2307-Q.1(ii)",
+   "paper": "math-2023-07",
+   "session": "July 2023",
+   "paper_code": "MATH-2307",
+   "question": "Q.1 (ii)",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "MCQ",
+   "primary": "M1-5.3.1",
+   "secondary": [],
+   "text_verbatim": "If |a\u0304| = 3, |b\u0304| = 4, then a value of \u03bb for which a\u0304 + \u03bbb\u0304 is perpendicular to a\u0304 \u2212 \u03bbb\u0304 is ______. (a) 9/16 (b) 3/4 (c) 3/2 (d) 4/3",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=22",
+   "provenance": "third_party_compilation",
+   "parent_printed_total": 16,
+   "marks_note": "Q.1 is printed as one question worth 16 marks; the paper prints the allocation for each subpart, and the subparts sum to that total.",
+   "subpart_marks": 2
+  },
+  {
+   "qid": "MATH-2307-Q.1(iii)",
+   "paper": "math-2023-07",
+   "session": "July 2023",
+   "paper_code": "MATH-2307",
+   "question": "Q.1 (iii)",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "MCQ",
+   "primary": "M1-5.3.2",
+   "secondary": [],
+   "text_verbatim": "The acute angle between the lines (x\u22121)/1 = (y\u22122)/\u22121 = (z\u22123)/2 and (x\u22121)/1 = (y\u22122)/1 = (z\u22123)/1 is ______. (a) 60\u00b0 (b) 30\u00b0 (c) 45\u00b0 (d) 90\u00b0",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=22",
+   "provenance": "third_party_compilation",
+   "parent_printed_total": 16,
+   "marks_note": "Q.1 is printed as one question worth 16 marks; the paper prints the allocation for each subpart, and the subparts sum to that total.",
+   "subpart_marks": 2
+  },
+  {
+   "qid": "MATH-2307-Q.7",
+   "paper": "math-2023-07",
+   "session": "July 2023",
+   "paper_code": "MATH-2307",
+   "question": "Q.7",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M1-5.1.6",
+   "secondary": [],
+   "text_verbatim": "If the vectors \u22123\u00ee + 4\u0135\u0302 \u2212 2k\u0302, \u00ee + 2k\u0302 and \u00ee \u2212 p\u0135\u0302 are coplanar, then find the value of p.",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=23",
+   "provenance": "third_party_compilation",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2307-Q.8",
+   "paper": "math-2023-07",
+   "session": "July 2023",
+   "paper_code": "MATH-2307",
+   "question": "Q.8",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M1-5.3.4",
+   "secondary": [],
+   "text_verbatim": "Find the direction cosines of the vector 2\u00ee + 2\u0135\u0302 \u2212 k\u0302.",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=23",
+   "provenance": "third_party_compilation",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2307-Q.17",
+   "paper": "math-2023-07",
+   "session": "July 2023",
+   "paper_code": "MATH-2307",
+   "question": "Q.17",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M1-5.2.1",
+   "secondary": [],
+   "text_verbatim": "Let A(a\u0304) and B(b\u0304) be any two points in the space and R(r\u0304) be the third point on the line AB dividing the segment AB externally in the ratio m : n. Then prove that r\u0304 = (mb\u0304 \u2212 na\u0304)/(m \u2212 n)",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=24",
+   "provenance": "third_party_compilation",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2307-Q.18",
+   "paper": "math-2023-07",
+   "session": "July 2023",
+   "paper_code": "MATH-2307",
+   "question": "Q.18",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M1-5.3.4",
+   "secondary": [],
+   "text_verbatim": "Find the position vector of point P such that OP is inclined to X-axis at 45\u00b0 and to Y-axis at 60\u00b0 and OP = 12 units.",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=24",
+   "provenance": "third_party_compilation",
    "subpart_marks": null
   },
   {
@@ -1072,14 +1284,15 @@
  ],
  "subtopic_notes": [],
  "coverage": {
-  "papers_checked": 8,
-  "questions_assigned": 39,
+  "papers_checked": 10,
+  "questions_assigned": 51,
   "coverage_range": "March 2022 to June 2026",
   "corpus_provenance": {
    "board_published_pdf": 6,
-   "publisher_reprint": 2
+   "publisher_reprint": 3,
+   "third_party_compilation": 1
   },
-  "note": "Every printed question number in each of the 8 checked papers (March 2022 to June 2026) was read off the page image and assigned to a chapter; a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once. The maths PDFs have no usable text layer, so the verbatim text of every row was transcribed from the page image and the url anchor is the page that was read."
+  "note": "Every printed question number in each of the 10 checked papers (March 2022 to June 2026) was read off the page image and assigned to a chapter; a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once. The maths PDFs have no usable text layer, so the verbatim text of every row was transcribed from the page image and the url anchor is the page that was read."
  },
  "verification_note": "Each row was confirmed by reading the page image of the paper, not the extracted text; the url page anchor is the page that was read."
 }

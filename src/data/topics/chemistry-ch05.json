@@ -37,11 +37,11 @@
    "syllabus_era": "current"
   },
   {
-   "id": "chem-2023-07",
-   "session": "July 2023",
-   "paper_code": "CHEM-2307",
-   "provenance": "publisher_reprint",
-   "url": "https://static.collegedekho.com/media/uploads/2024/02/27/chemistry-board-question-paper-july-2023_64c25246346c8.pdf",
+   "id": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "provenance": "third_party_compilation",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf",
    "syllabus_era": "current"
   },
   {
@@ -50,6 +50,14 @@
    "paper_code": "CHEM-2303",
    "provenance": "publisher_reprint",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/06/03-01-2023_050515-mar-2023.pdf",
+   "syllabus_era": "current"
+  },
+  {
+   "id": "chem-2023-07",
+   "session": "July 2023",
+   "paper_code": "CHEM-2307",
+   "provenance": "publisher_reprint",
+   "url": "https://static.collegedekho.com/media/uploads/2024/02/27/chemistry-board-question-paper-july-2023_64c25246346c8.pdf",
    "syllabus_era": "current"
   },
   {
@@ -102,16 +110,11 @@
   }
  ],
  "corpus_status": {
-  "papers_checked": 10,
+  "papers_checked": 11,
   "known_sessions": 11,
-  "label": "10 of 11 known sessions checked",
+  "label": "11 papers checked",
   "coverage_range": "September 2021 to June 2026",
-  "gap_sessions": [
-   {
-    "session": "July 2022",
-    "status": "paper_exists_copy_not_found"
-   }
-  ],
+  "gap_sessions": [],
   "unverified_sessions": [],
   "gaps_ref": "corpus_gaps.json"
  },
@@ -140,7 +143,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C5-5.2.2",
@@ -153,7 +156,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C5-5.3.1",
@@ -168,7 +171,7 @@
     1
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 3 of 10 checked papers"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "C5-5.3.2",
@@ -183,22 +186,22 @@
     1
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 3 of 10 checked papers"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "C5-5.3.3",
    "name": "Relation between conductivity and molar conductivity",
    "textbook_section": "5.3.3",
-   "questions_primary": 1,
+   "questions_primary": 2,
    "questions_secondary": 0,
-   "papers_primary": 1,
+   "papers_primary": 2,
    "papers_secondary": 0,
-   "papers_any": 1,
+   "papers_any": 2,
    "marks_observed": [
     1
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C5-5.3.4",
@@ -211,7 +214,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C5-5.3.5",
@@ -224,7 +227,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C5-5.3.6",
@@ -237,23 +240,23 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C5-5.3.7",
    "name": "Kohlrausch law of independent migration of ions",
    "textbook_section": "5.3.7",
-   "questions_primary": 2,
+   "questions_primary": 3,
    "questions_secondary": 0,
-   "papers_primary": 2,
+   "papers_primary": 3,
    "papers_secondary": 0,
-   "papers_any": 2,
+   "papers_any": 3,
    "marks_observed": [
     2,
     4
    ],
-   "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority": "Must practice",
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "C5-5.3.8",
@@ -269,7 +272,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C5-5.3.9",
@@ -282,7 +285,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C5-5.4.1",
@@ -295,7 +298,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C5-5.4.2",
@@ -308,7 +311,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C5-5.4.3",
@@ -321,7 +324,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C5-5.5.1",
@@ -334,7 +337,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C5-5.5.2",
@@ -349,7 +352,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C5-5.5.3",
@@ -364,7 +367,7 @@
     2
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 5 of 10 checked papers"
+   "priority_reason": "seen in 5 of 11 checked papers"
   },
   {
    "id": "C5-5.6.1",
@@ -380,7 +383,7 @@
     4
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C5-5.6.2",
@@ -393,7 +396,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C5-5.6.3",
@@ -406,22 +409,22 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C5-5.7.1",
    "name": "Standard electrode and cell potentials",
    "textbook_section": "5.7.1",
-   "questions_primary": 2,
+   "questions_primary": 3,
    "questions_secondary": 0,
-   "papers_primary": 2,
+   "papers_primary": 3,
    "papers_secondary": 0,
-   "papers_any": 2,
+   "papers_any": 3,
    "marks_observed": [
     1
    ],
-   "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority": "Must practice",
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "C5-5.7.2",
@@ -437,7 +440,7 @@
     2
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 3 of 10 checked papers"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "C5-5.8.1",
@@ -452,7 +455,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C5-5.8.2",
@@ -467,23 +470,24 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "C5-5.9.1",
    "name": "Standard hydrogen electrode",
    "textbook_section": "5.9.1",
-   "questions_primary": 3,
+   "questions_primary": 4,
    "questions_secondary": 1,
-   "papers_primary": 3,
+   "papers_primary": 4,
    "papers_secondary": 1,
-   "papers_any": 4,
+   "papers_any": 5,
    "marks_observed": [
+    1,
     3,
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 4 of 10 checked papers"
+   "priority_reason": "seen in 5 of 11 checked papers"
   },
   {
    "id": "C5-5.10.1",
@@ -496,7 +500,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C5-5.10.2",
@@ -511,7 +515,7 @@
     4
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "C5-5.10.3",
@@ -524,7 +528,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C5-5.10.4",
@@ -537,7 +541,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "seen in 0 of 10 checked papers"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "C5-5.11.1",
@@ -553,22 +557,22 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 3 of 10 checked papers"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "C5-5.12",
    "name": "Electrochemical series and its applications",
    "textbook_section": "5.12",
-   "questions_primary": 1,
+   "questions_primary": 2,
    "questions_secondary": 1,
-   "papers_primary": 1,
+   "papers_primary": 2,
    "papers_secondary": 1,
-   "papers_any": 2,
+   "papers_any": 3,
    "marks_observed": [
     3
    ],
-   "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority": "Must practice",
+   "priority_reason": "seen in 3 of 11 checked papers"
   }
  ],
  "questions": [
@@ -1211,17 +1215,137 @@
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_302_2de44977f4.pdf#page=5",
    "provenance": "board_published_pdf",
    "needs_page_confirmation": false
+  },
+  {
+   "qid": "CHEM-2207-Q.1(iv)",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.1 (iv)",
+   "printed_marks": 1,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": 1,
+   "format": "MCQ",
+   "primary": "C5-5.7.1",
+   "secondary": [],
+   "text_verbatim": "The standard emf of the following cell at 298K is ______. Zn(s) | Zn\u00b2\u207a(1M) || Cr\u00b3\u207a(0.1M) | Cr(s); E\u00b0Zn = \u22120.76V, E\u00b0Cr = \u22120.74V. (a) \u22120.02V (b) +0.02V (c) \u22120.2V (d) +0.2 V",
+   "app_text": "Standard emf of a zinc-chromium cell",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=6",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic"
+  },
+  {
+   "qid": "CHEM-2207-Q.2(i)",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.2 (i)",
+   "printed_marks": 1,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": 1,
+   "format": "Very short answer",
+   "primary": "C5-5.3.3",
+   "secondary": [],
+   "text_verbatim": "Write relation between molar conductivity and conductivity of solution.",
+   "app_text": "Relation between molar conductivity and conductivity",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=7",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic"
+  },
+  {
+   "qid": "CHEM-2207-Q.2(vii)",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.2 (vii)",
+   "printed_marks": 1,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": 1,
+   "format": "Very short answer",
+   "primary": "C5-5.9.1",
+   "secondary": [],
+   "text_verbatim": "Write cell representation of standard hydrogen electrode.",
+   "app_text": "Cell representation of the standard hydrogen electrode",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=7",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic"
+  },
+  {
+   "qid": "CHEM-2207-Q.5",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.5",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Short answer",
+   "primary": "C5-5.3.7",
+   "secondary": [],
+   "text_verbatim": "State Kohlrausch Law of independent migration of ions. Write one application of Kohlrausch Law of independent migration of ions.",
+   "app_text": "Kohlrausch law and one application",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=7",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here, in the chapter of the question's primary topic"
+  },
+  {
+   "qid": "CHEM-2207-Q.23",
+   "paper": "chem-2022-07",
+   "session": "July 2022",
+   "paper_code": "CHEM-2207",
+   "question": "Q.23",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Short answer",
+   "primary": "C5-5.12",
+   "secondary": [
+    "C16-16.5"
+   ],
+   "text_verbatim": "Define: Nanotechnology. Write any two applications of electrochemical series.",
+   "app_text": "Definition of nanotechnology and two uses of the electrochemical series",
+   "verification": "page image read",
+   "url": "https://saiphy.com/wp-content/uploads/2024/12/4.PCMB-July-2022.pdf#page=8",
+   "provenance": "third_party_compilation",
+   "research_only_verbatim": true,
+   "source_note": "third-party compilation scan; text transcribed from the page image",
+   "counts_toward_marks": false,
+   "marks_counted_in_chapter": "chemistry-ch16",
+   "counts_toward_marks_reason": "shared question; its marks are counted once, in chemistry-ch16",
+   "printed_marks_total": 3,
+   "marks_allocated": null,
+   "shared_with": [
+    16
+   ],
+   "marks_note": "Printed question carries the stated marks in total and its subparts span more than one chapter. The marks are counted once, in chemistry-ch16."
   }
  ],
  "coverage": {
-  "papers_checked": 10,
-  "questions_assigned": 29,
+  "papers_checked": 11,
+  "questions_assigned": 38,
   "coverage_range": "September 2021 to June 2026",
   "corpus_provenance": {
    "board_paper_scan_third_party_host": 1,
    "board_published_pdf": 6,
-   "publisher_reprint": 3
+   "publisher_reprint": 3,
+   "third_party_compilation": 1
   },
-  "note": "Every question in every checked paper was read and assigned to exactly one chapter; multi-topic items carry a primary and secondary subtopic."
+  "note": "Every printed question number in each of the 11 checked papers (September 2021 to June 2026) was read and assigned to a chapter; multi-topic items carry a primary and secondary subtopic, and a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once."
  }
 }

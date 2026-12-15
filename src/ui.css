@@ -1889,7 +1889,9 @@ html:not(.dark) .check-dot { background: color-mix(in srgb, var(--tone, var(--ac
 .ms-search-row { margin-top: 10px; }
 .ms-search-row > div { height: 34px !important; border-radius: 11px !important; }
 
-/* ── Routine: the pace numbers are facts on the page, not four cards ──── */
+/* ── Routine: the pace facts row. Aurora paints each cell as a card, so the
+   cells carry their own padding; without it the last line ("lectures
+   pending") sits on the border and its descenders fall outside the box. ──── */
 .routine-facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(148px, 100%), 1fr));
@@ -1902,7 +1904,7 @@ html:not(.dark) .check-dot { background: color-mix(in srgb, var(--tone, var(--ac
   box-shadow: none !important;
 }
 @media (min-width: 640px) { .routine-facts { grid-template-columns: repeat(auto-fit, minmax(min(148px, 100%), 1fr)); } }
-.routine-facts .ui-metric { background: transparent !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+.routine-facts .ui-metric { background: var(--surface) !important; border: 1px solid var(--line) !important; border-radius: 16px !important; padding: 12px 14px 11px !important; box-shadow: none !important; }
 .routine-facts .ui-metric .k { font-family: var(--font-ui); font-size: 9.5px !important; font-weight: 700 !important; letter-spacing: .12em !important; color: var(--text-3) !important; }
 .routine-facts .ui-metric .v { font-family: var(--font-display) !important; font-size: 25px !important; font-weight: 600 !important; letter-spacing: -.035em !important; color: var(--text) !important; margin-top: 2px; }
 .routine-facts .ui-metric[data-tone="bad"] .v { color: var(--bad) !important; }

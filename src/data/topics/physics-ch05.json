@@ -809,7 +809,9 @@
    "provenance": "board_published_pdf",
    "source_note": "completeness repair row confirmed from the page",
    "verification": "page image read",
-   "secondary_note": "the same relation is derived again in Ch11 section 11.2 as the principle of the vibration magnetometer"
+   "secondary_note": "the same relation is derived again in Ch11 section 11.2 as the principle of the vibration magnetometer",
+   "counts_toward_marks": true,
+   "counts_toward_marks_reason": "the marks are counted here: the textbook derives T = 2*pi*sqrt(I/mB) for a magnet vibrating in a uniform field in 5.13.1, and chapter 11 section 11.2 restates the same relation for the vibration magnetometer"
   }
  ],
  "coverage": {
