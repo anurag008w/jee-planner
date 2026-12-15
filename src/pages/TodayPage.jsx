@@ -6,6 +6,7 @@ import OffDayCatchUp from '../components/OffDayCatchUp';
 import ProgressBar from '../components/ProgressBar';
 import { getToday, formatDateFull, getGreeting, formatDateShort, getSubjectColor } from '../utils/helpers';
 import { computePace } from '../store/pace';
+import { buildExtras } from '../store/extras';
 import { resolveDesign } from '../theme/designs';
 import { lectureHeadline, lectureSource, lectureChips } from '../lib/lectureTitle';
 import { ChevronRight, CheckCircle2, Sun, Moon, Sunset, PartyPopper } from 'lucide-react';
@@ -45,6 +46,12 @@ export default function TodayPage() {
   const GreetingIcon = hour < 12 ? Sun : hour < 17 ? Sunset : Moon;
   const isPreviewing = settings.previewDate && settings.previewDate !== getToday();
   const backlogInToday = todayPlan.filter((l) => l.isBacklog).length;
+
+  // Sunday mock papers and the 7:30-9:00 revision block: scheduled items, not lectures.
+  const todayExtras = useMemo(() => {
+    const all = buildExtras(schedule.dayMap, settings);
+    return (all.byDate && all.byDate[today]) || [];
+  }, [schedule.dayMap, settings, today]);
 
   const nextLecture = todayPlan.find((l) => (completions[l.id] || 'not_started') !== 'completed') || null;
   const designDefault = useStore((st) => st.designDefault);
@@ -240,6 +247,28 @@ export default function TodayPage() {
             </div>
 
       <div className="td-col-main">
+      {todayExtras.length > 0 && (
+        <section className="td-panel">
+          <div className="td-panel-head">
+            <h2 className="td-panel-title"><span className="pt-plain">Also today</span><span className="pt-cine">Also today</span></h2>
+          </div>
+          <div className="td-list">
+            {todayExtras.map((x) => (
+              <div
+                key={x.id}
+                className="rounded-[var(--r-sm)] border border-dashed border-[var(--line)] px-3 py-2.5"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="pill !text-[10px]">{x.kind === 'mock' ? 'Mock' : 'Revision'}</span>
+                  <span className="text-[12.5px] font-semibold text-[var(--text)]">{x.title}</span>
+                </div>
+                <p className="mt-1 text-[11.5px] leading-snug text-[var(--text-3)]">{x.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
 {!isOffDay && todayPlan.length > 0 && (
         <section className="td-panel td-today">
           <div className="td-panel-head">
