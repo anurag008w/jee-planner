@@ -2206,3 +2206,14 @@ html:not(.dark) .tab-item.is-active {
   .tp-page .ui-head { padding: 0 !important; gap: 4px !important; }
 }
 .tp-page .tp-crumbs { margin-top: 0 !important; }
+
+/* The bar must not read through: an opaque fill, not a translucent gradient
+   with blur (content was legible behind the labels in both themes). */
+/* Opaque: --bg-elev can carry alpha in light mode, which let card text read
+   through the labels. --bg is the page fill and is solid in both themes. */
+.tabbar { background: var(--bg); }
+html:not(.dark) .tabbar { background: var(--bg); }
+.tabbar::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 1px;
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
