@@ -6,6 +6,7 @@ import mhBoardDataset from '../data/mhBoardDataset.json' with { type: 'json' };
 import mhBoard34Dataset from '../data/mhBoard34Dataset.json' with { type: 'json' };
 import { computeResolvedSchedule, getSundaysBetween, getSaturdaysBetween, COMMON_HOLIDAYS } from './scheduleEngine.js';
 import { getToday, detectChapterClass } from '../utils/helpers.js';
+import { datasetStamp, reconcileDatasetChange } from './datasetSync.js';
 import { DEFAULT_ROUTINE, DEFAULT_SUNDAY_ROUTINE, buildRoutineForHours, buildSundayRoutineForHours, enrichRoutine, removeAutoClassBlock, rebuildAroundLectures } from './routine.js';
 import { DEFAULT_ADAPTIVE } from './adaptive.js';
 import { shiftLecturesToStartDate, shiftSundayOffDays, getNextStudyDate } from './scheduleDateUtils.js';
@@ -558,6 +559,7 @@ const initialMhBoard34Batch = {
   name: mhBoard34Dataset.name,
   isInbuilt: true,
   datasetVersion: mhBoard34Dataset.datasetVersion,
+  datasetStamp: datasetStamp(mhBoard34Dataset),
   planItems: mhBoard34Dataset.planItems,
   chapters: mhBoard34Dataset.chapters,
   dashboard: deriveDashboard(mhBoard34Dataset.name, mhBoard34Dataset.lectures),
@@ -1811,6 +1813,19 @@ const useStore = create(
         routineLunchMorning: state.routineLunchMorning,
       }),
       version: 11,
+      // Runs on every rehydrate, not only when the persist version bumps: a
+      // dataset change is not a storage-version change, and the old plan's
+      // resolution must never survive one.
+      merge: (persisted, current) => {
+        const base = { ...current, ...(persisted || {}) };
+        if (base.batches && typeof base.batches === 'object' && base.batches[MHBOARD34_BATCH_ID]) {
+          const reconciled = reconcileDatasetChange(base.batches[MHBOARD34_BATCH_ID], mhBoard34Dataset);
+          if (reconciled.changed) {
+            base.batches = { ...base.batches, [MHBOARD34_BATCH_ID]: reconciled.batch };
+          }
+        }
+        return base;
+      },
       migrate: (persisted) => {
         const base = persisted || {};
         // v11: flat icon ids replaced by the cinematic set
