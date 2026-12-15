@@ -16,6 +16,9 @@
 //   - Priority words are Must practice / Learn / Later if short on time.
 //   - Zero appearances means "not seen in the N checked papers", never "never asked".
 //   - Old-syllabus papers stay out of current-syllabus counts.
+//   - Coverage gaps are optional and data-driven: coverage.known_sessions,
+//     coverage.checked_sessions and coverage.gaps[].session/.status. When a
+//     subject has no gaps the header says nothing about gaps at all.
 //   - Questions show a paraphrase plus a citation; the verbatim text is not
 //     bulk-rendered here.
 
@@ -132,6 +135,9 @@ const buildChapter = (raw) => {
     mustCount: topics.filter((t) => t.priority === 'must').length,
     context: {
       papersChecked: papers.checked,
+      knownSessions: raw.coverage.known_sessions ?? null,
+      checkedSessions: raw.coverage.checked_sessions ?? null,
+      gaps: Array.isArray(raw.coverage.gaps) ? raw.coverage.gaps : [],
       oldExcluded: papers.oldExcluded,
       range: papers.range,
       provenance: papers.provenance,

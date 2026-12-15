@@ -47,14 +47,36 @@ function Skeleton({ rows = 3 }) {
   );
 }
 
+// "9 of 11 known sessions checked" when the subject reports gaps, plain
+// "11 papers checked" when it does not. Both come from the data, never from a
+// constant here.
+const countLine = (context) => {
+  const known = context.knownSessions;
+  const checked = context.checkedSessions ?? context.papersChecked;
+  if (known && known !== checked) return `${checked} of ${known} known sessions checked`;
+  return `${context.papersChecked} papers checked`;
+};
+
+const gapLine = (gaps) => {
+  if (!gaps || gaps.length === 0) return null;
+  const missing = gaps.filter((g) => /not obtained|missing|unobtained/i.test(g.status || '')).map((g) => g.session);
+  const unverified = gaps.filter((g) => /unverified|unconfirmed/i.test(g.status || '')).map((g) => g.session);
+  const parts = [];
+  if (missing.length) parts.push(`Not yet obtained: ${missing.join(', ')}`);
+  if (unverified.length) parts.push(`${unverified.join(', ')}: existence unverified`);
+  return parts.length ? `${parts.join(' · ')}.` : null;
+};
+
 function ChapterContext({ context }) {
   const prov = context.provenance || {};
+  const gap = gapLine(context.gaps);
   return (
     <div className="tp-ctx">
       <p className="tp-ctx-line tnum">
-        <b>{context.papersChecked} papers checked</b> · {context.range} · current syllabus
+        <b>{countLine(context)}</b> · {context.range} · current syllabus
         {context.oldExcluded ? ` · ${context.oldExcluded} old-syllabus papers kept out` : ''}
       </p>
+      {gap && <p className="tp-ctx-line tnum">{gap}</p>}
       <p className="tp-ctx-line">
         SCERT chapter weight {context.boardWeight.marks} marks ({context.boardWeight.marks_with_option} with option). Chapter-level context, not a per-topic promise.
       </p>
