@@ -18,7 +18,7 @@ export default function TodayPage() {
   const today = schedule.today;
   const todayPlan = (schedule.dayMap && schedule.dayMap[today]) || [];
   const backlog = schedule.backlogList || [];
-  const isOffDay = settings.offDays.includes(today);
+  const isOffDay = (settings?.offDays || []).includes(today);
   const isSunday = new Date(today).getDay() === 0;
   const todayCompleted = todayPlan.filter((l) => completions[l.id] === 'completed').length;
   const totalCompleted = Object.values(completions).filter((v) => v === 'completed').length;
