@@ -71,7 +71,7 @@ export default function Header() {
             <span className="sm:hidden">{shortTitles[currentPage] || pageTitles[currentPage] || 'RankUp'}</span>
             <span className="hidden sm:inline">{pageTitles[currentPage] || 'RankUp'}</span>
           </h2>
-          <span className="hidden md:block text-[11.5px] text-[var(--text-3)] truncate">{formatDateFull(today)}</span>
+          <span className="hidden xl:block text-[11.5px] text-[var(--text-3)] truncate">{formatDateFull(today)}</span>
         </div>
 
         <button
