@@ -1,0 +1,538 @@
+{
+ "schema_version": "0.1-draft",
+ "subject": "Mathematics & Statistics",
+ "subject_code": "40",
+ "chapter": {
+  "no": 14,
+  "part": "II",
+  "part_chapter_no": 7,
+  "title": "Probability Distributions",
+  "textbook": {
+   "title": "Mathematics and Statistics Part II, Standard XII, Balbharati (2020 edition, in use for 2020-21 onwards)",
+   "printed_pages": "219-244",
+   "url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
+  },
+  "board_weight": {
+   "marks": null,
+   "note": "SCERT Maths question bank chapter marks have not been extracted, so no chapter weight is shown rather than an approximate one"
+  },
+  "syllabus_era": "current (2020-21 syllabus)"
+ },
+ "corpus": [
+  {
+   "id": "math-2022-03",
+   "session": "March 2022",
+   "paper_code": "MATH-2203",
+   "provenance": "publisher_reprint",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2023-03",
+   "session": "March 2023",
+   "paper_code": "MATH-2303",
+   "provenance": "publisher_reprint",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2024-03",
+   "session": "March 2024",
+   "paper_code": "J-862",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2024-07",
+   "session": "July 2024",
+   "paper_code": "j-174",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2025-03",
+   "session": "March 2025",
+   "paper_code": "J-312",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2025-07",
+   "session": "July 2025",
+   "paper_code": "j-384",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2026-03",
+   "session": "March 2026",
+   "paper_code": "J-165",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2026-06",
+   "session": "June 2026",
+   "paper_code": "J276",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  }
+ ],
+ "corpus_status": {
+  "papers_checked": 8,
+  "known_sessions": 10,
+  "label": "8 of 10 known sessions checked",
+  "coverage_range": "March 2022 to June 2026",
+  "gap_sessions": [
+   {
+    "session": "July 2022",
+    "status": "paper_exists_copy_not_found"
+   },
+   {
+    "session": "July 2023",
+    "status": "paper_exists_copy_not_found"
+   }
+  ],
+  "unverified_sessions": [
+   {
+    "session": "September 2021",
+    "status": "not_found_existence_unverified"
+   }
+  ],
+  "gaps_ref": "corpus_gaps.json"
+ },
+ "subtopics": [
+  {
+   "id": "M2-7.1",
+   "name": "Random variables",
+   "textbook_section": "7.1",
+   "textbook_pdf_page": 229,
+   "marks_observed": [],
+   "priority": "Later if short on time",
+   "priority_reason": "not seen in the 8 checked papers (March 2022 to June 2026)",
+   "questions_primary": 0,
+   "questions_secondary": 0,
+   "papers_primary": 0,
+   "papers_secondary": 0,
+   "papers_any": 0,
+   "foundational": false
+  },
+  {
+   "id": "M2-7.2.1",
+   "name": "Discrete random variables",
+   "textbook_section": "7.2.1",
+   "textbook_pdf_page": 231,
+   "marks_observed": [],
+   "priority": "Later if short on time",
+   "priority_reason": "not seen in the 8 checked papers (March 2022 to June 2026)",
+   "questions_primary": 0,
+   "questions_secondary": 0,
+   "papers_primary": 0,
+   "papers_secondary": 0,
+   "papers_any": 0,
+   "foundational": false
+  },
+  {
+   "id": "M2-7.2.2",
+   "name": "Continuous random variable",
+   "textbook_section": "7.2.2",
+   "textbook_pdf_page": 231,
+   "marks_observed": [],
+   "priority": "Later if short on time",
+   "priority_reason": "not seen in the 8 checked papers (March 2022 to June 2026)",
+   "questions_primary": 0,
+   "questions_secondary": 0,
+   "papers_primary": 0,
+   "papers_secondary": 0,
+   "papers_any": 0,
+   "foundational": false
+  },
+  {
+   "id": "M2-7.3",
+   "name": "Probability distribution of a discrete random variable",
+   "textbook_section": "7.3",
+   "textbook_pdf_page": 232,
+   "marks_observed": [
+    2
+   ],
+   "priority": "Learn",
+   "priority_reason": "asked in 1 of 8 checked papers",
+   "questions_primary": 1,
+   "questions_secondary": 0,
+   "papers_primary": 1,
+   "papers_secondary": 0,
+   "papers_any": 1,
+   "foundational": false
+  },
+  {
+   "id": "M2-7.3.1",
+   "name": "Probability mass function (p.m.f.)",
+   "textbook_section": "7.3.1",
+   "textbook_pdf_page": 233,
+   "marks_observed": [
+    2,
+    3
+   ],
+   "priority": "Learn",
+   "priority_reason": "asked in 2 of 8 checked papers (2 questions)",
+   "questions_primary": 2,
+   "questions_secondary": 0,
+   "papers_primary": 2,
+   "papers_secondary": 0,
+   "papers_any": 2,
+   "foundational": false
+  },
+  {
+   "id": "M2-7.3.2",
+   "name": "Cumulative distribution function (c.d.f.)",
+   "textbook_section": "7.3.2",
+   "textbook_pdf_page": 234,
+   "marks_observed": [
+    2
+   ],
+   "priority": "Learn",
+   "priority_reason": "asked in 1 of 8 checked papers",
+   "questions_primary": 1,
+   "questions_secondary": 0,
+   "papers_primary": 1,
+   "papers_secondary": 0,
+   "papers_any": 1,
+   "foundational": false
+  },
+  {
+   "id": "M2-7.3.3",
+   "name": "Expected value and variance of a random variable",
+   "textbook_section": "7.3.3",
+   "textbook_pdf_page": 238,
+   "marks_observed": [
+    2,
+    3
+   ],
+   "priority": "Must practice",
+   "priority_reason": "asked in 5 of 8 checked papers (6 questions)",
+   "questions_primary": 6,
+   "questions_secondary": 0,
+   "papers_primary": 5,
+   "papers_secondary": 0,
+   "papers_any": 5,
+   "foundational": false
+  },
+  {
+   "id": "M2-7.4.1",
+   "name": "Probability density function (p.d.f.)",
+   "textbook_section": "7.4.1",
+   "textbook_pdf_page": 244,
+   "marks_observed": [
+    2,
+    3
+   ],
+   "priority": "Must practice",
+   "priority_reason": "asked in 5 of 8 checked papers (5 questions)",
+   "questions_primary": 5,
+   "questions_secondary": 0,
+   "papers_primary": 5,
+   "papers_secondary": 0,
+   "papers_any": 5,
+   "foundational": false
+  },
+  {
+   "id": "M2-7.4.2",
+   "name": "Cumulative distribution function (continuous)",
+   "textbook_section": "7.4.2",
+   "textbook_pdf_page": 244,
+   "marks_observed": [
+    3
+   ],
+   "priority": "Learn",
+   "priority_reason": "asked in 1 of 8 checked papers",
+   "questions_primary": 1,
+   "questions_secondary": 0,
+   "papers_primary": 1,
+   "papers_secondary": 0,
+   "papers_any": 1,
+   "foundational": false
+  }
+ ],
+ "questions": [
+  {
+   "qid": "MATH-2203-Q.1(viii)",
+   "paper": "math-2022-03",
+   "session": "March 2022",
+   "paper_code": "MATH-2203",
+   "question": "Q.1 (viii)",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "MCQ",
+   "primary": "M2-7.3.3",
+   "secondary": [],
+   "text_verbatim": "If the p.m.f. of a r.v. X is P(x) = c/x^3 for x = 1, 2, 3 and 0 otherwise, then E(X) = ______.",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=2",
+   "provenance": "publisher_reprint",
+   "parent_printed_total": 16,
+   "marks_note": "Q.1 is printed as one question worth 16 marks; the paper prints the allocation for each subpart, and the subparts sum to that total.",
+   "subpart_marks": 2
+  },
+  {
+   "qid": "MATH-2203-Q.25",
+   "paper": "math-2022-03",
+   "session": "March 2022",
+   "paper_code": "MATH-2203",
+   "question": "Q.25",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-7.3.3",
+   "secondary": [],
+   "text_verbatim": "Two dice are thrown simultaneously. If X denotes the number of sixes, find the expectation of X.",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=3",
+   "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2303-Q.13",
+   "paper": "math-2023-03",
+   "session": "March 2023",
+   "paper_code": "MATH-2303",
+   "question": "Q.13",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-7.3.3",
+   "secondary": [],
+   "text_verbatim": "Find the mean of number randomly selected from 1 to 15.",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
+   "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2303-Q.25",
+   "paper": "math-2023-03",
+   "session": "March 2023",
+   "paper_code": "MATH-2303",
+   "question": "Q.25",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-7.4.1",
+   "secondary": [],
+   "text_verbatim": "For the probability density function f(x) = (x + 2)/18 for -2 < x < 4 and 0 otherwise, find (a) P(X < 1) and (b) P(|X| < 1).",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=3",
+   "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J-862-Q.14",
+   "paper": "math-2024-03",
+   "session": "March 2024",
+   "paper_code": "J-862",
+   "question": "Q.14",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-7.3",
+   "secondary": [],
+   "text_verbatim": "If two coins are tossed simultaneously, write the probability distribution of the number of heads.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J-862-Q.25",
+   "paper": "math-2024-03",
+   "session": "March 2024",
+   "paper_code": "J-862",
+   "question": "Q.25",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-7.4.1",
+   "secondary": [],
+   "text_verbatim": "Find k, if f(x) = kx^2(1 - x) for 0 < x < 1 and 0 otherwise, is the p.d.f. of random variable X.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=6",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "j-174-Q.13",
+   "paper": "math-2024-07",
+   "session": "July 2024",
+   "paper_code": "j-174",
+   "question": "Q.13",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-7.3.1",
+   "secondary": [],
+   "text_verbatim": "The probability distribution of X is as follows: X = 0,1,2,3,4 with P(X = x) = 0.1, k, 2k, 2k, k. Find (a) k (b) P(X < 2).",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "j-174-Q.26",
+   "paper": "math-2024-07",
+   "session": "July 2024",
+   "paper_code": "j-174",
+   "question": "Q.26",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-7.3.3",
+   "secondary": [],
+   "text_verbatim": "Find the expected value, variance and standard deviation of r.v. X whose p.m.f. is given as X = 1,2,3 with P(X) = 1/5, 2/5, 2/5.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=6",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J-312-Q.14",
+   "paper": "math-2025-03",
+   "session": "March 2025",
+   "paper_code": "J-312",
+   "question": "Q.14",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-7.4.1",
+   "secondary": [],
+   "text_verbatim": "Suppose that X is waiting time in minutes for a bus and its p.d.f. is given by : f(x) = 1/5, for 0 \u2264 x \u2264 5 = 0, otherwise. Find the probability that : (i) waiting time is between 1 to 3 minutes. (ii) waiting time is more than 4 minutes.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J-312-Q.24",
+   "paper": "math-2025-03",
+   "session": "March 2025",
+   "paper_code": "J-312",
+   "question": "Q.24",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-7.3.3",
+   "secondary": [],
+   "text_verbatim": "Three coins are tossed simultaneously, X is the number of heads. Find the expected value and variance of X.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=7",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "j-384-Q.1(viii)",
+   "paper": "math-2025-07",
+   "session": "July 2025",
+   "paper_code": "j-384",
+   "question": "Q.1 (viii)",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "MCQ",
+   "primary": "M2-7.4.1",
+   "secondary": [],
+   "text_verbatim": "If X is waiting time in minutes for a bus and its p.d.f. is given by f(x) = 1/5, for 0 \u2264 x \u2264 5, = 0, otherwise then the probability that waiting time is between 1 and 3 is ______ (a) 1/5 (b) 2/5 (c) 3/5 (d) 4/5",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=3",
+   "provenance": "board_published_pdf",
+   "parent_printed_total": 16,
+   "marks_note": "Q.1 is printed as one question worth 16 marks; the paper prints the allocation for each subpart, and the subparts sum to that total.",
+   "subpart_marks": 2
+  },
+  {
+   "qid": "j-384-Q.25",
+   "paper": "math-2025-07",
+   "session": "July 2025",
+   "paper_code": "j-384",
+   "question": "Q.25",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-7.3.1",
+   "secondary": [],
+   "text_verbatim": "The probability distribution of X is as follows : x = 0, 1, 2, 3, 4 with P[X = x] = 0.1, k, 2k, 2k, k. Find (i) k, (ii) P(X < 2), (iii) P[1 \u2264 X < 4]",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=6",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J-165-Q.1(viii)",
+   "paper": "math-2026-03",
+   "session": "March 2026",
+   "paper_code": "J-165",
+   "question": "Q.1 (viii)",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "MCQ",
+   "primary": "M2-7.4.1",
+   "secondary": [],
+   "text_verbatim": "If the p.d.f. of a continuous r.v. X is f(x) = (x + 2)/18, for \u22122 < x < 4 = 0, otherwise then P(|X| < 1) = ______. (a) 1/9 (b) 2/9 (c) 1/27 (d) 2/27",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=4",
+   "provenance": "board_published_pdf",
+   "parent_printed_total": 16,
+   "marks_note": "Q.1 is printed as one question worth 16 marks; the paper prints the allocation for each subpart, and the subparts sum to that total.",
+   "subpart_marks": 2
+  },
+  {
+   "qid": "J-165-Q.25",
+   "paper": "math-2026-03",
+   "session": "March 2026",
+   "paper_code": "J-165",
+   "question": "Q.25",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-7.3.3",
+   "secondary": [],
+   "text_verbatim": "Find E(X) and V(X), where X is the number obtained on uppermost face, when a fair die is thrown.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=7",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J276-Q.13",
+   "paper": "math-2026-06",
+   "session": "June 2026",
+   "paper_code": "J276",
+   "question": "Q.13",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-7.3.2",
+   "secondary": [],
+   "text_verbatim": "The probability distribution of r.v. X is as follows: X = 0, 1, 2, 3, 4 with P(X = x) = 0.1, k, 2k, 2k, k. Find : (i) k (ii) F(2)",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J276-Q.25",
+   "paper": "math-2026-06",
+   "session": "June 2026",
+   "paper_code": "J276",
+   "question": "Q.25",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-7.4.2",
+   "secondary": [],
+   "text_verbatim": "The following is the p.d.f. of continuous r.v. f(x) = x/8; 0 < x < 4, = 0, Otherwise. Find (i) expression for c.d.f of X. (ii) F(x) at 0.5 and 5",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=6",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  }
+ ],
+ "subtopic_notes": [],
+ "coverage": {
+  "papers_checked": 8,
+  "questions_assigned": 16,
+  "coverage_range": "March 2022 to June 2026",
+  "corpus_provenance": {
+   "board_published_pdf": 6,
+   "publisher_reprint": 2
+  },
+  "note": "Every printed question number in each of the 8 checked papers (March 2022 to June 2026) was read off the page image and assigned to a chapter; a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once. The maths PDFs have no usable text layer, so the verbatim text of every row was transcribed from the page image and the url anchor is the page that was read."
+ },
+ "verification_note": "Each row was confirmed by reading the page image of the paper, not the extracted text; the url page anchor is the page that was read."
+}

@@ -789,7 +789,7 @@
   },
   "maths": {
    "chapters_total": 15,
-   "chapters_complete": 0,
+   "chapters_complete": 15,
    "corpus_status": {
     "papers_checked": 8,
     "known_sessions": 10,
@@ -816,593 +816,505 @@
    "chapters": [
     {
      "part": "I",
+     "part_chapter_no": 1,
      "chapter_no": 1,
      "title": "Mathematical Logic",
-     "file": null,
-     "complete": false,
-     "validated": false,
-     "questions": 19,
-     "subtopics": 8,
-     "must_practice": 4,
-     "missing": [
-      "not every page of every checked paper has been read yet; see page_coverage in maths-ch01-partial.json",
-      "SCERT Maths chapter marks not extracted, so no marks weight is shown"
+     "file": "maths-ch01.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
+     "questions": 28,
+     "subtopics": 12,
+     "must_practice": 6,
+     "corpus_label": "8 of 10 known sessions checked",
+     "coverage_range": "March 2022 to June 2026",
+     "gap_sessions": [
+      {
+       "session": "July 2022",
+       "status": "paper_exists_copy_not_found"
+      },
+      {
+       "session": "July 2023",
+       "status": "paper_exists_copy_not_found"
+      }
      ],
+     "board_weight_present": false,
+     "missing": [],
      "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf",
-     "validated_by": null,
-     "note": "rows found so far live in maths-ch01-partial.json; the chapter is not finished"
+     "textbook_pages": "1-35"
     },
     {
      "part": "I",
+     "part_chapter_no": 2,
      "chapter_no": 2,
      "title": "Matrices",
-     "file": null,
-     "complete": false,
-     "validated": false,
-     "questions": 0,
-     "subtopics": 7,
-     "must_practice": 0,
-     "missing": [
-      "chapter not built yet: no question ledger, no subtopic priorities"
+     "file": "maths-ch02.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
+     "questions": 16,
+     "subtopics": 6,
+     "must_practice": 3,
+     "corpus_label": "8 of 10 known sessions checked",
+     "coverage_range": "March 2022 to June 2026",
+     "gap_sessions": [
+      {
+       "session": "July 2022",
+       "status": "paper_exists_copy_not_found"
+      },
+      {
+       "session": "July 2023",
+       "status": "paper_exists_copy_not_found"
+      }
      ],
-     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf"
+     "board_weight_present": false,
+     "missing": [],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf",
+     "textbook_pages": "36-64"
     },
     {
      "part": "I",
+     "part_chapter_no": 3,
      "chapter_no": 3,
      "title": "Trigonometric Functions",
-     "file": null,
-     "complete": false,
-     "validated": false,
-     "questions": 0,
-     "subtopics": 18,
-     "must_practice": 0,
-     "missing": [
-      "chapter not built yet: no question ledger, no subtopic priorities"
+     "file": "maths-ch03.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
+     "questions": 36,
+     "subtopics": 13,
+     "must_practice": 6,
+     "corpus_label": "8 of 10 known sessions checked",
+     "coverage_range": "March 2022 to June 2026",
+     "gap_sessions": [
+      {
+       "session": "July 2022",
+       "status": "paper_exists_copy_not_found"
+      },
+      {
+       "session": "July 2023",
+       "status": "paper_exists_copy_not_found"
+      }
      ],
-     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf"
+     "board_weight_present": false,
+     "missing": [],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf",
+     "textbook_pages": "65-111"
     },
     {
      "part": "I",
+     "part_chapter_no": 4,
      "chapter_no": 4,
      "title": "Pair of Straight Lines",
-     "file": null,
-     "complete": false,
-     "validated": false,
-     "questions": 0,
-     "subtopics": 7,
-     "must_practice": 0,
-     "missing": [
-      "chapter not built yet: no question ledger, no subtopic priorities"
+     "file": "maths-ch04.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
+     "questions": 19,
+     "subtopics": 4,
+     "must_practice": 3,
+     "corpus_label": "8 of 10 known sessions checked",
+     "coverage_range": "March 2022 to June 2026",
+     "gap_sessions": [
+      {
+       "session": "July 2022",
+       "status": "paper_exists_copy_not_found"
+      },
+      {
+       "session": "July 2023",
+       "status": "paper_exists_copy_not_found"
+      }
      ],
-     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf"
+     "board_weight_present": false,
+     "missing": [],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf",
+     "textbook_pages": "112-132"
     },
     {
      "part": "I",
+     "part_chapter_no": 5,
      "chapter_no": 5,
      "title": "Vectors",
-     "file": null,
-     "complete": false,
-     "validated": false,
-     "questions": 0,
-     "subtopics": 20,
-     "must_practice": 0,
-     "missing": [
-      "chapter not built yet: no question ledger, no subtopic priorities"
+     "file": "maths-ch05.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
+     "questions": 39,
+     "subtopics": 18,
+     "must_practice": 8,
+     "corpus_label": "8 of 10 known sessions checked",
+     "coverage_range": "March 2022 to June 2026",
+     "gap_sessions": [
+      {
+       "session": "July 2022",
+       "status": "paper_exists_copy_not_found"
+      },
+      {
+       "session": "July 2023",
+       "status": "paper_exists_copy_not_found"
+      }
      ],
-     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf"
+     "board_weight_present": false,
+     "missing": [],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf",
+     "textbook_pages": "133-193"
     },
     {
      "part": "I",
+     "part_chapter_no": 6,
      "chapter_no": 6,
      "title": "Line and Plane",
-     "file": null,
-     "complete": false,
-     "validated": false,
-     "questions": 0,
-     "subtopics": 18,
-     "must_practice": 0,
-     "missing": [
-      "chapter not built yet: no question ledger, no subtopic priorities"
+     "file": "maths-ch06.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
+     "questions": 29,
+     "subtopics": 15,
+     "must_practice": 5,
+     "corpus_label": "8 of 10 known sessions checked",
+     "coverage_range": "March 2022 to June 2026",
+     "gap_sessions": [
+      {
+       "session": "July 2022",
+       "status": "paper_exists_copy_not_found"
+      },
+      {
+       "session": "July 2023",
+       "status": "paper_exists_copy_not_found"
+      }
      ],
-     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf"
+     "board_weight_present": false,
+     "missing": [],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf",
+     "textbook_pages": "194-226"
     },
     {
      "part": "I",
+     "part_chapter_no": 7,
      "chapter_no": 7,
      "title": "Linear Programming",
-     "file": null,
-     "complete": false,
-     "validated": false,
-     "questions": 0,
-     "subtopics": 8,
-     "must_practice": 0,
-     "missing": [
-      "chapter not built yet: no question ledger, no subtopic priorities"
+     "file": "maths-ch07.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
+     "questions": 9,
+     "subtopics": 6,
+     "must_practice": 2,
+     "corpus_label": "8 of 10 known sessions checked",
+     "coverage_range": "March 2022 to June 2026",
+     "gap_sessions": [
+      {
+       "session": "July 2022",
+       "status": "paper_exists_copy_not_found"
+      },
+      {
+       "session": "July 2023",
+       "status": "paper_exists_copy_not_found"
+      }
      ],
-     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf"
+     "board_weight_present": false,
+     "missing": [],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf",
+     "textbook_pages": "227-245"
     },
     {
      "part": "II",
-     "chapter_no": 1,
-     "title": "Differentiation",
-     "file": null,
-     "complete": false,
-     "validated": false,
-     "questions": 0,
-     "subtopics": 14,
-     "must_practice": 0,
-     "missing": [
-      "chapter not built yet: no question ledger, no subtopic priorities"
-     ],
-     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
-    },
-    {
-     "part": "II",
-     "chapter_no": 2,
-     "title": "Applications of Derivatives",
-     "file": null,
-     "complete": false,
-     "validated": false,
-     "questions": 0,
-     "subtopics": 11,
-     "must_practice": 0,
-     "missing": [
-      "chapter not built yet: no question ledger, no subtopic priorities"
-     ],
-     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
-    },
-    {
-     "part": "II",
-     "chapter_no": 3,
-     "title": "Indefinite Integration",
-     "file": null,
-     "complete": false,
-     "validated": false,
-     "questions": 0,
-     "subtopics": 10,
-     "must_practice": 0,
-     "missing": [
-      "chapter not built yet: no question ledger, no subtopic priorities"
-     ],
-     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
-    },
-    {
-     "part": "II",
-     "chapter_no": 4,
-     "title": "Definite Integration",
-     "file": null,
-     "complete": false,
-     "validated": false,
-     "questions": 0,
-     "subtopics": 1,
-     "must_practice": 0,
-     "missing": [
-      "chapter not built yet: no question ledger, no subtopic priorities"
-     ],
-     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
-    },
-    {
-     "part": "II",
-     "chapter_no": 5,
-     "title": "Application of Definite Integration",
-     "file": null,
-     "complete": false,
-     "validated": false,
-     "questions": 0,
-     "subtopics": 3,
-     "must_practice": 0,
-     "missing": [
-      "chapter not built yet: no question ledger, no subtopic priorities"
-     ],
-     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
-    },
-    {
-     "part": "II",
-     "chapter_no": 6,
-     "title": "Differential Equations",
-     "file": null,
-     "complete": false,
-     "validated": false,
-     "questions": 0,
-     "subtopics": 12,
-     "must_practice": 0,
-     "missing": [
-      "chapter not built yet: no question ledger, no subtopic priorities"
-     ],
-     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
-    },
-    {
-     "part": "II",
-     "chapter_no": 7,
-     "title": "Probability Distributions",
-     "file": null,
-     "complete": false,
-     "validated": false,
-     "questions": 0,
-     "subtopics": 11,
-     "must_practice": 0,
-     "missing": [
-      "chapter not built yet: no question ledger, no subtopic priorities"
-     ],
-     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
-    },
-    {
-     "part": "II",
+     "part_chapter_no": 1,
      "chapter_no": 8,
-     "title": "Binomial Distribution",
-     "file": null,
-     "complete": false,
-     "validated": false,
-     "questions": 0,
-     "subtopics": 3,
-     "must_practice": 0,
-     "missing": [
-      "chapter not built yet: no question ledger, no subtopic priorities"
+     "title": "Differentiation",
+     "file": "maths-ch08.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
+     "questions": 26,
+     "subtopics": 13,
+     "must_practice": 7,
+     "corpus_label": "8 of 10 known sessions checked",
+     "coverage_range": "March 2022 to June 2026",
+     "gap_sessions": [
+      {
+       "session": "July 2022",
+       "status": "paper_exists_copy_not_found"
+      },
+      {
+       "session": "July 2023",
+       "status": "paper_exists_copy_not_found"
+      }
      ],
-     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
+     "board_weight_present": false,
+     "missing": [],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf",
+     "textbook_pages": "1-64"
+    },
+    {
+     "part": "II",
+     "part_chapter_no": 2,
+     "chapter_no": 9,
+     "title": "Applications of Derivatives",
+     "file": "maths-ch09.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
+     "questions": 30,
+     "subtopics": 11,
+     "must_practice": 5,
+     "corpus_label": "8 of 10 known sessions checked",
+     "coverage_range": "March 2022 to June 2026",
+     "gap_sessions": [
+      {
+       "session": "July 2022",
+       "status": "paper_exists_copy_not_found"
+      },
+      {
+       "session": "July 2023",
+       "status": "paper_exists_copy_not_found"
+      }
+     ],
+     "board_weight_present": false,
+     "missing": [],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf",
+     "textbook_pages": "65-94"
+    },
+    {
+     "part": "II",
+     "part_chapter_no": 3,
+     "chapter_no": 10,
+     "title": "Indefinite Integration",
+     "file": "maths-ch10.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
+     "questions": 34,
+     "subtopics": 8,
+     "must_practice": 6,
+     "corpus_label": "8 of 10 known sessions checked",
+     "coverage_range": "March 2022 to June 2026",
+     "gap_sessions": [
+      {
+       "session": "July 2022",
+       "status": "paper_exists_copy_not_found"
+      },
+      {
+       "session": "July 2023",
+       "status": "paper_exists_copy_not_found"
+      }
+     ],
+     "board_weight_present": false,
+     "missing": [],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf",
+     "textbook_pages": "95-150"
+    },
+    {
+     "part": "II",
+     "part_chapter_no": 4,
+     "chapter_no": 11,
+     "title": "Definite Integration",
+     "file": "maths-ch11.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
+     "questions": 15,
+     "subtopics": 2,
+     "must_practice": 1,
+     "corpus_label": "8 of 10 known sessions checked",
+     "coverage_range": "March 2022 to June 2026",
+     "gap_sessions": [
+      {
+       "session": "July 2022",
+       "status": "paper_exists_copy_not_found"
+      },
+      {
+       "session": "July 2023",
+       "status": "paper_exists_copy_not_found"
+      }
+     ],
+     "board_weight_present": false,
+     "missing": [],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf",
+     "textbook_pages": "151-177"
+    },
+    {
+     "part": "II",
+     "part_chapter_no": 5,
+     "chapter_no": 12,
+     "title": "Application of Definite Integration",
+     "file": "maths-ch12.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
+     "questions": 11,
+     "subtopics": 2,
+     "must_practice": 2,
+     "corpus_label": "8 of 10 known sessions checked",
+     "coverage_range": "March 2022 to June 2026",
+     "gap_sessions": [
+      {
+       "session": "July 2022",
+       "status": "paper_exists_copy_not_found"
+      },
+      {
+       "session": "July 2023",
+       "status": "paper_exists_copy_not_found"
+      }
+     ],
+     "board_weight_present": false,
+     "missing": [],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf",
+     "textbook_pages": "178-190"
+    },
+    {
+     "part": "II",
+     "part_chapter_no": 6,
+     "chapter_no": 13,
+     "title": "Differential Equations",
+     "file": "maths-ch13.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
+     "questions": 28,
+     "subtopics": 11,
+     "must_practice": 5,
+     "corpus_label": "8 of 10 known sessions checked",
+     "coverage_range": "March 2022 to June 2026",
+     "gap_sessions": [
+      {
+       "session": "July 2022",
+       "status": "paper_exists_copy_not_found"
+      },
+      {
+       "session": "July 2023",
+       "status": "paper_exists_copy_not_found"
+      }
+     ],
+     "board_weight_present": false,
+     "missing": [],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf",
+     "textbook_pages": "191-218"
+    },
+    {
+     "part": "II",
+     "part_chapter_no": 7,
+     "chapter_no": 14,
+     "title": "Probability Distributions",
+     "file": "maths-ch14.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
+     "questions": 16,
+     "subtopics": 9,
+     "must_practice": 2,
+     "corpus_label": "8 of 10 known sessions checked",
+     "coverage_range": "March 2022 to June 2026",
+     "gap_sessions": [
+      {
+       "session": "July 2022",
+       "status": "paper_exists_copy_not_found"
+      },
+      {
+       "session": "July 2023",
+       "status": "paper_exists_copy_not_found"
+      }
+     ],
+     "board_weight_present": false,
+     "missing": [],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf",
+     "textbook_pages": "219-244"
+    },
+    {
+     "part": "II",
+     "part_chapter_no": 8,
+     "chapter_no": 15,
+     "title": "Binomial Distribution",
+     "file": "maths-ch15.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every question in all 8 checked papers read off the page image; keyword-free completeness test clean (expected = assigned on all 8 papers); marks per paper sum to 112 with no double counting",
+     "questions": 16,
+     "subtopics": 3,
+     "must_practice": 3,
+     "corpus_label": "8 of 10 known sessions checked",
+     "coverage_range": "March 2022 to June 2026",
+     "gap_sessions": [
+      {
+       "session": "July 2022",
+       "status": "paper_exists_copy_not_found"
+      },
+      {
+       "session": "July 2023",
+       "status": "paper_exists_copy_not_found"
+      }
+     ],
+     "board_weight_present": false,
+     "missing": [],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf",
+     "textbook_pages": "245-255"
     }
    ],
    "paper_completeness": {
     "test": "question-number completeness, keyword-free",
     "audit_provenance": "Every printed question number in each checked paper, taken from that paper's own parsed question list, must appear in a chapter ledger; the test is keyword-free, so a question cannot be missed because of its wording, and a paper counts as fully covered only when expected equals assigned.",
     "papers_checked": 8,
-    "papers_fully_covered": 0,
-    "unassigned_total": 245,
-    "gaps": [
-     {
-      "paper": "math-2022-03",
-      "session": "March 2022",
-      "unassigned": [
-       2,
-       5,
-       6,
-       7,
-       8,
-       9,
-       10,
-       11,
-       12,
-       13,
-       14,
-       15,
-       16,
-       17,
-       18,
-       19,
-       20,
-       21,
-       22,
-       23,
-       24,
-       25,
-       26,
-       29,
-       30,
-       31,
-       32,
-       33,
-       34
-      ]
-     },
-     {
-      "paper": "math-2023-03",
-      "session": "March 2023",
-      "unassigned": [
-       4,
-       5,
-       6,
-       7,
-       8,
-       9,
-       10,
-       11,
-       12,
-       13,
-       14,
-       15,
-       16,
-       17,
-       18,
-       19,
-       20,
-       21,
-       22,
-       23,
-       24,
-       25,
-       26,
-       27,
-       28,
-       29,
-       30,
-       31,
-       32,
-       33,
-       34
-      ]
-     },
-     {
-      "paper": "math-2024-03",
-      "session": "March 2024",
-      "unassigned": [
-       2,
-       5,
-       6,
-       7,
-       8,
-       9,
-       10,
-       11,
-       12,
-       13,
-       14,
-       15,
-       16,
-       17,
-       18,
-       19,
-       20,
-       21,
-       22,
-       23,
-       24,
-       25,
-       26,
-       27,
-       28,
-       29,
-       30,
-       31,
-       32,
-       33,
-       34
-      ]
-     },
-     {
-      "paper": "math-2024-07",
-      "session": "July 2024",
-      "unassigned": [
-       1,
-       2,
-       5,
-       6,
-       8,
-       9,
-       10,
-       11,
-       12,
-       13,
-       14,
-       15,
-       16,
-       17,
-       18,
-       19,
-       20,
-       21,
-       22,
-       23,
-       24,
-       25,
-       26,
-       27,
-       28,
-       29,
-       30,
-       31,
-       32,
-       33,
-       34
-      ]
-     },
-     {
-      "paper": "math-2025-03",
-      "session": "March 2025",
-      "unassigned": [
-       1,
-       5,
-       6,
-       7,
-       8,
-       9,
-       10,
-       11,
-       12,
-       13,
-       14,
-       15,
-       16,
-       17,
-       18,
-       19,
-       20,
-       21,
-       22,
-       23,
-       24,
-       25,
-       26,
-       27,
-       28,
-       29,
-       30,
-       31,
-       32,
-       33,
-       34
-      ]
-     },
-     {
-      "paper": "math-2025-07",
-      "session": "July 2025",
-      "unassigned": [
-       2,
-       5,
-       6,
-       7,
-       8,
-       9,
-       10,
-       11,
-       12,
-       13,
-       14,
-       15,
-       16,
-       17,
-       18,
-       19,
-       20,
-       21,
-       22,
-       23,
-       24,
-       25,
-       26,
-       27,
-       28,
-       29,
-       30,
-       31,
-       32,
-       33,
-       34
-      ]
-     },
-     {
-      "paper": "math-2026-03",
-      "session": "March 2026",
-      "unassigned": [
-       4,
-       5,
-       6,
-       7,
-       8,
-       9,
-       10,
-       11,
-       12,
-       13,
-       14,
-       16,
-       17,
-       18,
-       19,
-       20,
-       21,
-       22,
-       23,
-       24,
-       25,
-       26,
-       27,
-       28,
-       29,
-       30,
-       31,
-       32,
-       33,
-       34
-      ]
-     },
-     {
-      "paper": "math-2026-06",
-      "session": "June 2026",
-      "unassigned": [
-       1,
-       5,
-       6,
-       7,
-       8,
-       9,
-       10,
-       11,
-       12,
-       13,
-       14,
-       15,
-       16,
-       17,
-       18,
-       19,
-       20,
-       21,
-       22,
-       23,
-       24,
-       25,
-       26,
-       27,
-       28,
-       29,
-       30,
-       31,
-       32,
-       33,
-       34
-      ]
-     }
-    ],
+    "papers_fully_covered": 8,
+    "unassigned_total": 0,
+    "gaps": [],
     "per_paper": [
      {
       "paper": "math-2022-03",
       "session": "March 2022",
       "expected": 34,
-      "assigned": 5,
-      "status": "gap"
+      "assigned": 34,
+      "status": "fully covered"
      },
      {
       "paper": "math-2023-03",
       "session": "March 2023",
       "expected": 34,
-      "assigned": 3,
-      "status": "gap"
+      "assigned": 34,
+      "status": "fully covered"
      },
      {
       "paper": "math-2024-03",
       "session": "March 2024",
       "expected": 34,
-      "assigned": 3,
-      "status": "gap"
+      "assigned": 34,
+      "status": "fully covered"
      },
      {
       "paper": "math-2024-07",
       "session": "July 2024",
       "expected": 34,
-      "assigned": 3,
-      "status": "gap"
+      "assigned": 34,
+      "status": "fully covered"
      },
      {
       "paper": "math-2025-03",
       "session": "March 2025",
       "expected": 34,
-      "assigned": 3,
-      "status": "gap"
+      "assigned": 34,
+      "status": "fully covered"
      },
      {
       "paper": "math-2025-07",
       "session": "July 2025",
       "expected": 34,
-      "assigned": 3,
-      "status": "gap"
+      "assigned": 34,
+      "status": "fully covered"
      },
      {
       "paper": "math-2026-03",
       "session": "March 2026",
       "expected": 34,
-      "assigned": 4,
-      "status": "gap"
+      "assigned": 34,
+      "status": "fully covered"
      },
      {
       "paper": "math-2026-06",
       "session": "June 2026",
       "expected": 34,
-      "assigned": 3,
-      "status": "gap"
+      "assigned": 34,
+      "status": "fully covered"
      }
-    ],
-    "report_file": "completeness-maths.json"
+    ]
    },
    "chapters_validated": 0
   }

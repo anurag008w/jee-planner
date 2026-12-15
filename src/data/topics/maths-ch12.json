@@ -1,0 +1,342 @@
+{
+ "schema_version": "0.1-draft",
+ "subject": "Mathematics & Statistics",
+ "subject_code": "40",
+ "chapter": {
+  "no": 12,
+  "part": "II",
+  "part_chapter_no": 5,
+  "title": "Application of Definite Integration",
+  "textbook": {
+   "title": "Mathematics and Statistics Part II, Standard XII, Balbharati (2020 edition, in use for 2020-21 onwards)",
+   "printed_pages": "178-190",
+   "url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
+  },
+  "board_weight": {
+   "marks": null,
+   "note": "SCERT Maths question bank chapter marks have not been extracted, so no chapter weight is shown rather than an approximate one"
+  },
+  "syllabus_era": "current (2020-21 syllabus)"
+ },
+ "corpus": [
+  {
+   "id": "math-2022-03",
+   "session": "March 2022",
+   "paper_code": "MATH-2203",
+   "provenance": "publisher_reprint",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2023-03",
+   "session": "March 2023",
+   "paper_code": "MATH-2303",
+   "provenance": "publisher_reprint",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2024-03",
+   "session": "March 2024",
+   "paper_code": "J-862",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2024-07",
+   "session": "July 2024",
+   "paper_code": "j-174",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2025-03",
+   "session": "March 2025",
+   "paper_code": "J-312",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2025-07",
+   "session": "July 2025",
+   "paper_code": "j-384",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2026-03",
+   "session": "March 2026",
+   "paper_code": "J-165",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2026-06",
+   "session": "June 2026",
+   "paper_code": "J276",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  }
+ ],
+ "corpus_status": {
+  "papers_checked": 8,
+  "known_sessions": 10,
+  "label": "8 of 10 known sessions checked",
+  "coverage_range": "March 2022 to June 2026",
+  "gap_sessions": [
+   {
+    "session": "July 2022",
+    "status": "paper_exists_copy_not_found"
+   },
+   {
+    "session": "July 2023",
+    "status": "paper_exists_copy_not_found"
+   }
+  ],
+  "unverified_sessions": [
+   {
+    "session": "September 2021",
+    "status": "not_found_existence_unverified"
+   }
+  ],
+  "gaps_ref": "corpus_gaps.json"
+ },
+ "subtopics": [
+  {
+   "id": "M2-5.1.1",
+   "name": "Area under a curve",
+   "textbook_section": "5.1.1",
+   "textbook_pdf_page": 188,
+   "marks_observed": [
+    2,
+    4
+   ],
+   "priority": "Must practice",
+   "priority_reason": "asked in 5 of 8 checked papers (7 questions)",
+   "questions_primary": 7,
+   "questions_secondary": 0,
+   "papers_primary": 5,
+   "papers_secondary": 0,
+   "papers_any": 5,
+   "foundational": false
+  },
+  {
+   "id": "M2-5.1.2",
+   "name": "Area between two curves",
+   "textbook_section": "5.1.2",
+   "textbook_pdf_page": 189,
+   "marks_observed": [
+    2,
+    4
+   ],
+   "priority": "Must practice",
+   "priority_reason": "asked in 4 of 8 checked papers (4 questions)",
+   "questions_primary": 4,
+   "questions_secondary": 0,
+   "papers_primary": 4,
+   "papers_secondary": 0,
+   "papers_any": 4,
+   "foundational": false
+  }
+ ],
+ "questions": [
+  {
+   "qid": "MATH-2203-Q.33",
+   "paper": "math-2022-03",
+   "session": "March 2022",
+   "paper_code": "MATH-2203",
+   "question": "Q.33",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "format": "Long answer",
+   "primary": "M2-5.1.2",
+   "secondary": [],
+   "text_verbatim": "Find the area of region between parabolas y^2 = 4ax and x^2 = 4ay.",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=3",
+   "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2303-Q.11",
+   "paper": "math-2023-03",
+   "session": "March 2023",
+   "paper_code": "MATH-2303",
+   "question": "Q.11",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-5.1.1",
+   "secondary": [],
+   "text_verbatim": "Find the area of the region bounded by the curve y^2 = 4x, the X-axis and the lines x = 1, x = 4 for y >= 0.",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
+   "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2303-Q.14",
+   "paper": "math-2023-03",
+   "session": "March 2023",
+   "paper_code": "MATH-2303",
+   "question": "Q.14",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-5.1.2",
+   "secondary": [],
+   "text_verbatim": "Find the area of the region bounded by the curve y = x^2 and the line y = 4.",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
+   "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J-862-Q.12",
+   "paper": "math-2024-03",
+   "session": "March 2024",
+   "paper_code": "J-862",
+   "question": "Q.12",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-5.1.1",
+   "secondary": [],
+   "text_verbatim": "Find the area of the region bounded by the curve y = x^2, and the lines x = 1, x = 2 and y = 0.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "j-174-Q.34",
+   "paper": "math-2024-07",
+   "session": "July 2024",
+   "paper_code": "j-174",
+   "question": "Q.34",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "format": "Long answer",
+   "primary": "M2-5.1.1",
+   "secondary": [],
+   "text_verbatim": "Find the area of the ellipse x^2/a^2 + y^2/b^2 = 1. Hence write area of x^2/25 + y^2/16 = 1.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=8",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J-312-Q.1(viii)",
+   "paper": "math-2025-03",
+   "session": "March 2025",
+   "paper_code": "J-312",
+   "question": "Q.1 (viii)",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "MCQ",
+   "primary": "M2-5.1.1",
+   "secondary": [],
+   "text_verbatim": "The area bounded by the line y = x, X-axis and the lines x = \u22121 and x = 4 is equal to ______. (in square units) (a) 2/17 (b) 8 (c) 17/2 (d) 1/2",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=3",
+   "provenance": "board_published_pdf",
+   "parent_printed_total": 16,
+   "marks_note": "Q.1 is printed as one question worth 16 marks; the paper prints the allocation for each subpart, and the subparts sum to that total.",
+   "subpart_marks": 2
+  },
+  {
+   "qid": "J-312-Q.13",
+   "paper": "math-2025-03",
+   "session": "March 2025",
+   "paper_code": "J-312",
+   "question": "Q.13",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-5.1.1",
+   "secondary": [],
+   "text_verbatim": "Find the area of the region bounded by the parabola y\u00b2 = 16x and its latus rectum.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "j-384-Q.34",
+   "paper": "math-2025-07",
+   "session": "July 2025",
+   "paper_code": "j-384",
+   "question": "Q.34",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "format": "Long answer",
+   "primary": "M2-5.1.2",
+   "secondary": [],
+   "text_verbatim": "Find the area of the region lying between the parabolas y\u00b2 = 4x and x\u00b2 = 4y.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=8",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J-165-Q.33",
+   "paper": "math-2026-03",
+   "session": "March 2026",
+   "paper_code": "J-165",
+   "question": "Q.33",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "format": "Long answer",
+   "primary": "M2-5.1.2",
+   "secondary": [],
+   "text_verbatim": "Find the area enclosed between the circle x\u00b2 + y\u00b2 = 1 and the line x + y = 1 lying in the first quadrant.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=8",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J276-Q.1(vii)",
+   "paper": "math-2026-06",
+   "session": "June 2026",
+   "paper_code": "J276",
+   "question": "Q.1 (vii)",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "MCQ",
+   "primary": "M2-5.1.1",
+   "secondary": [],
+   "text_verbatim": "The area bounded by the line y = 2x, X-axis and the lines x = \u22121, x = 4 is ______ sq. units. (a) 15 (b) 17 (c) 16 (d) 14",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=3",
+   "provenance": "board_published_pdf",
+   "parent_printed_total": 16,
+   "marks_note": "Q.1 is printed as one question worth 16 marks; the paper prints the allocation for each subpart, and the subparts sum to that total.",
+   "subpart_marks": 2
+  },
+  {
+   "qid": "J276-Q.12",
+   "paper": "math-2026-06",
+   "session": "June 2026",
+   "paper_code": "J276",
+   "question": "Q.12",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-5.1.1",
+   "secondary": [],
+   "text_verbatim": "Find the area bounded by curve x\u00b2 + y = 0, X-axis and lines x = 1 and x = 4.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  }
+ ],
+ "subtopic_notes": [],
+ "coverage": {
+  "papers_checked": 8,
+  "questions_assigned": 11,
+  "coverage_range": "March 2022 to June 2026",
+  "corpus_provenance": {
+   "board_published_pdf": 6,
+   "publisher_reprint": 2
+  },
+  "note": "Every printed question number in each of the 8 checked papers (March 2022 to June 2026) was read off the page image and assigned to a chapter; a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once. The maths PDFs have no usable text layer, so the verbatim text of every row was transcribed from the page image and the url anchor is the page that was read."
+ },
+ "verification_note": "Each row was confirmed by reading the page image of the paper, not the extracted text; the url page anchor is the page that was read."
+}

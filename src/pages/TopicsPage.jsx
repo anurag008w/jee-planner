@@ -122,7 +122,7 @@ function TopicCard({ topic, open, onToggle }) {
             <span className="tp-reps">
               {topic.reps.map((q) => (
                 <span key={q.id} className="tp-rep">
-                  <span className="tp-rep-label">{q.text}</span>
+                  {q.text && <span className="tp-rep-label">{q.text}</span>}
                   <span className="tp-rep-meta tnum">{q.session} · {q.question} · {q.printedMarks}m</span>
                 </span>
               ))}
@@ -196,7 +196,7 @@ function TopicCard({ topic, open, onToggle }) {
                   {(seeAll ? shown : topic.questions.slice(0, 2)).map((q) => (
                     <li key={q.id} className="tp-ev">
                       <span className="tp-ev-main">
-                        <span className="tp-ev-title">{q.text}</span>
+                        {q.text && <span className="tp-ev-title">{q.text}</span>}
                         <span className="tp-ev-meta tnum">{q.session} · {q.paperCode} · {q.question} · {q.format} · {marksText(q)}</span>
                       </span>
                       {q.url ? (

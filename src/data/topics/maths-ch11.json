@@ -1,0 +1,403 @@
+{
+ "schema_version": "0.1-draft",
+ "subject": "Mathematics & Statistics",
+ "subject_code": "40",
+ "chapter": {
+  "no": 11,
+  "part": "II",
+  "part_chapter_no": 4,
+  "title": "Definite Integration",
+  "textbook": {
+   "title": "Mathematics and Statistics Part II, Standard XII, Balbharati (2020 edition, in use for 2020-21 onwards)",
+   "printed_pages": "151-177",
+   "url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
+  },
+  "board_weight": {
+   "marks": null,
+   "note": "SCERT Maths question bank chapter marks have not been extracted, so no chapter weight is shown rather than an approximate one"
+  },
+  "syllabus_era": "current (2020-21 syllabus)"
+ },
+ "corpus": [
+  {
+   "id": "math-2022-03",
+   "session": "March 2022",
+   "paper_code": "MATH-2203",
+   "provenance": "publisher_reprint",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2023-03",
+   "session": "March 2023",
+   "paper_code": "MATH-2303",
+   "provenance": "publisher_reprint",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2024-03",
+   "session": "March 2024",
+   "paper_code": "J-862",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2024-07",
+   "session": "July 2024",
+   "paper_code": "j-174",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2025-03",
+   "session": "March 2025",
+   "paper_code": "J-312",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2025-07",
+   "session": "July 2025",
+   "paper_code": "j-384",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2026-03",
+   "session": "March 2026",
+   "paper_code": "J-165",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "math-2026-06",
+   "session": "June 2026",
+   "paper_code": "J276",
+   "provenance": "board_published_pdf",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf",
+   "syllabus_era": "current (2020-21 syllabus)"
+  }
+ ],
+ "corpus_status": {
+  "papers_checked": 8,
+  "known_sessions": 10,
+  "label": "8 of 10 known sessions checked",
+  "coverage_range": "March 2022 to June 2026",
+  "gap_sessions": [
+   {
+    "session": "July 2022",
+    "status": "paper_exists_copy_not_found"
+   },
+   {
+    "session": "July 2023",
+    "status": "paper_exists_copy_not_found"
+   }
+  ],
+  "unverified_sessions": [
+   {
+    "session": "September 2021",
+    "status": "not_found_existence_unverified"
+   }
+  ],
+  "gaps_ref": "corpus_gaps.json"
+ },
+ "subtopics": [
+  {
+   "id": "M2-4.1",
+   "name": "Definite integral as limit of sum",
+   "textbook_section": "4.1",
+   "textbook_pdf_page": 161,
+   "marks_observed": [],
+   "priority": "Later if short on time",
+   "priority_reason": "not seen in the 8 checked papers (March 2022 to June 2026)",
+   "questions_primary": 0,
+   "questions_secondary": 0,
+   "papers_primary": 0,
+   "papers_secondary": 0,
+   "papers_any": 0,
+   "foundational": false
+  },
+  {
+   "id": "M2-4.2",
+   "name": "Fundamental theorem of integral calculus",
+   "textbook_section": "4.2",
+   "textbook_pdf_page": 167,
+   "marks_observed": [
+    2,
+    4
+   ],
+   "priority": "Must practice",
+   "priority_reason": "asked in 8 of 8 checked papers (15 questions)",
+   "questions_primary": 15,
+   "questions_secondary": 0,
+   "papers_primary": 8,
+   "papers_secondary": 0,
+   "papers_any": 8,
+   "foundational": false
+  }
+ ],
+ "questions": [
+  {
+   "qid": "MATH-2203-Q.10",
+   "paper": "math-2022-03",
+   "session": "March 2022",
+   "paper_code": "MATH-2203",
+   "question": "Q.10",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-4.2",
+   "secondary": [],
+   "text_verbatim": "Evaluate: integral from 0 to pi/4 of sec^4 x dx.",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=2",
+   "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2203-Q.34",
+   "paper": "math-2022-03",
+   "session": "March 2022",
+   "paper_code": "MATH-2203",
+   "question": "Q.34",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "format": "Long answer",
+   "primary": "M2-4.2",
+   "secondary": [],
+   "text_verbatim": "Show that integral from 0 to pi/4 of log(1 + tan x) dx = (pi/8) log 2.",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=3",
+   "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2303-Q.10",
+   "paper": "math-2023-03",
+   "session": "March 2023",
+   "paper_code": "MATH-2303",
+   "question": "Q.10",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-4.2",
+   "secondary": [],
+   "text_verbatim": "Evaluate: integral from 0 to pi/3 of sqrt(1 - cos 4x) dx.",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
+   "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "MATH-2303-Q.34",
+   "paper": "math-2023-03",
+   "session": "March 2023",
+   "paper_code": "MATH-2303",
+   "question": "Q.34",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "format": "Long answer",
+   "primary": "M2-4.2",
+   "secondary": [],
+   "text_verbatim": "Prove that: integral from 0 to 2a of f(x) dx = integral from 0 to a of f(x) dx + integral from 0 to a of f(2a - x) dx.",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=4",
+   "provenance": "publisher_reprint",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J-862-Q.1(vi)",
+   "paper": "math-2024-03",
+   "session": "March 2024",
+   "paper_code": "J-862",
+   "question": "Q.1 (vi)",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "MCQ",
+   "primary": "M2-4.2",
+   "secondary": [],
+   "text_verbatim": "If the integral from -pi/4 to pi/4 of x^3 sin^4 x dx = k, then k = ______.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=3",
+   "provenance": "board_published_pdf",
+   "parent_printed_total": 16,
+   "marks_note": "Q.1 is printed as one question worth 16 marks; the paper prints the allocation for each subpart, and the subparts sum to that total.",
+   "subpart_marks": 2
+  },
+  {
+   "qid": "J-862-Q.11",
+   "paper": "math-2024-03",
+   "session": "March 2024",
+   "paper_code": "J-862",
+   "question": "Q.11",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-4.2",
+   "secondary": [],
+   "text_verbatim": "Evaluate: integral from 0 to pi/2 of cos^2 x dx.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=4",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J-862-Q.34",
+   "paper": "math-2024-03",
+   "session": "March 2024",
+   "paper_code": "J-862",
+   "question": "Q.34",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "format": "Long answer",
+   "primary": "M2-4.2",
+   "secondary": [],
+   "text_verbatim": "Prove that integral from 0 to 2a of f(x) dx = integral from 0 to a of f(x) dx + integral from 0 to a of f(2a - x) dx. Hence show that integral from 0 to pi of sin x dx = 2 integral from 0 to pi/2 of sin x dx.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=8",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "j-174-Q.12",
+   "paper": "math-2024-07",
+   "session": "July 2024",
+   "paper_code": "j-174",
+   "question": "Q.12",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-4.2",
+   "secondary": [],
+   "text_verbatim": "Evaluate: integral from 0 to pi/4 of sqrt(1 + sin 2x) dx.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "j-174-Q.33",
+   "paper": "math-2024-07",
+   "session": "July 2024",
+   "paper_code": "j-174",
+   "question": "Q.33",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "format": "Long answer",
+   "primary": "M2-4.2",
+   "secondary": [],
+   "text_verbatim": "Prove that integral from -a to a of f(x) dx = 2 integral from 0 to a of f(x) dx if f is even and = 0 if f is odd. Hence find the value of integral from -1 to 1 of tan^-1 x dx.",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=8",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J-312-Q.12",
+   "paper": "math-2025-03",
+   "session": "March 2025",
+   "paper_code": "J-312",
+   "question": "Q.12",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-4.2",
+   "secondary": [],
+   "text_verbatim": "Evaluate : \u222b from \u2212\u03c0/4 to \u03c0/4 of 1/(1 \u2212 sin x) dx",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J-312-Q.33",
+   "paper": "math-2025-03",
+   "session": "March 2025",
+   "paper_code": "J-312",
+   "question": "Q.33",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "format": "Long answer",
+   "primary": "M2-4.2",
+   "secondary": [],
+   "text_verbatim": "Prove that : \u222b from a to b f(x)dx = \u222b from a to b f(a + b \u2212 x)dx. Hence evaluate : \u222b from 0 to 3 \u221ax/(\u221ax + \u221a(3 \u2212 x)) dx",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=8",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "j-384-Q.13",
+   "paper": "math-2025-07",
+   "session": "July 2025",
+   "paper_code": "j-384",
+   "question": "Q.13",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-4.2",
+   "secondary": [],
+   "text_verbatim": "Evaluate : \u222b from \u22121 to 0 e\u207b\u02e3 dx",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J-165-Q.32",
+   "paper": "math-2026-03",
+   "session": "March 2026",
+   "paper_code": "J-165",
+   "question": "Q.32",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "format": "Long answer",
+   "primary": "M2-4.2",
+   "secondary": [],
+   "text_verbatim": "Prove that : \u222b from a to b f(x)dx = \u222b from a to b f(a + b \u2212 x)dx. Hence, find \u222b from \u03c0/6 to \u03c0/3 sin\u00b2x \u00b7 dx",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=8",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J276-Q.10",
+   "paper": "math-2026-06",
+   "session": "June 2026",
+   "paper_code": "J276",
+   "question": "Q.10",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "format": "Short answer",
+   "primary": "M2-4.2",
+   "secondary": [],
+   "text_verbatim": "Evaluate : \u222b from \u22121 to 1 |x| dx",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  },
+  {
+   "qid": "J276-Q.33",
+   "paper": "math-2026-06",
+   "session": "June 2026",
+   "paper_code": "J276",
+   "question": "Q.33",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "format": "Long answer",
+   "primary": "M2-4.2",
+   "secondary": [],
+   "text_verbatim": "Prove that, \u222b from \u2212a to a f(x)dx = 2 \u222b from 0 to a f(x)dx, if f(x) is even = 0, if f(x) is odd",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=8",
+   "provenance": "board_published_pdf",
+   "subpart_marks": null
+  }
+ ],
+ "subtopic_notes": [
+  "4.1 (definite integral as limit of sum) was missing from the parsed textbook section map and was added from the chapter opening page (printed page 151); no question in the 8 checked papers is filed under it."
+ ],
+ "coverage": {
+  "papers_checked": 8,
+  "questions_assigned": 15,
+  "coverage_range": "March 2022 to June 2026",
+  "corpus_provenance": {
+   "board_published_pdf": 6,
+   "publisher_reprint": 2
+  },
+  "note": "Every printed question number in each of the 8 checked papers (March 2022 to June 2026) was read off the page image and assigned to a chapter; a printed question whose subparts span two chapters is recorded in each chapter with its marks counted once. The maths PDFs have no usable text layer, so the verbatim text of every row was transcribed from the page image and the url anchor is the page that was read."
+ },
+ "verification_note": "Each row was confirmed by reading the page image of the paper, not the extracted text; the url page anchor is the page that was read."
+}
