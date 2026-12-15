@@ -336,6 +336,58 @@ export function applyManualOverrides(schedule, manualOverrides = {}, lectures = 
   return schedule;
 }
 
+// Non-lecture plan items (practice, textbook session, mixed set) live on the batch as planItems.
+// They are merged into the day map so the day shows them, but they are NOT lectures:
+// `lectures` comes from batch.lectures only, so totals, progress and pace never count them.
+const withPlanChapters = (progress, datasetLike) => {
+  const have = new Set(progress.map((p) => p.chapter));
+  const extra = ((datasetLike && datasetLike.chapters) || [])
+    .filter((c) => !have.has(c.chapter))
+    .map((c) => ({
+      chapter: c.chapter,
+      subject: c.subject,
+      chemistryBranch: '',
+      classLevel: '12th',
+      totalLectures: 0,
+      startDate: '',
+      endDate: '',
+      base: '',
+      treatment: '',
+      sessions: '',
+      planOnly: true,
+      marks: c.marks,
+    }));
+  return [...progress, ...extra];
+};
+
+const mergePlanItems = (schedule, batch) => {
+  const items = (batch && batch.planItems) || [];
+  if (!items.length || !schedule || !schedule.dayMap) return schedule;
+  const today = schedule.today || getToday();
+  const dayMap = schedule.dayMap;
+  const resolved = { ...(schedule.resolved || {}) };
+  items.forEach((it) => {
+    const date = it.newStudyDate;
+    if (!date) return;
+    if (!dayMap[date]) dayMap[date] = [];
+    const isBacklog = date < today;
+    dayMap[date].push({
+      ...it,
+      kind: it.kind || 'practice',
+      isPlanItem: true,
+      resolvedDate: date,
+      isBacklog,
+      phase: it.phase || 'Phase 1',
+    });
+    resolved[it.id] = { resolvedDate: date, isBacklog };
+  });
+  const rank = (x) => (x.kind && x.kind !== 'lecture' ? 1 : 0);
+  Object.values(dayMap).forEach((list) => list.sort((a, b) => (rank(a) - rank(b)) || ((Number(a.slot) || 0) - (Number(b.slot) || 0))));
+  let lastPlanDate = schedule.estimatedEndDate || '';
+  items.forEach((it) => { if (it.newStudyDate > lastPlanDate) lastPlanDate = it.newStudyDate; });
+  return { ...schedule, dayMap, resolved, estimatedEndDate: lastPlanDate || schedule.estimatedEndDate };
+};
+
 const computeBatchSchedule = (
   batch,
   completions = {},
@@ -505,9 +557,12 @@ const initialMhBoard34Batch = {
   id: MHBOARD34_BATCH_ID,
   name: mhBoard34Dataset.name,
   isInbuilt: true,
+  datasetVersion: mhBoard34Dataset.datasetVersion,
+  planItems: mhBoard34Dataset.planItems,
+  chapters: mhBoard34Dataset.chapters,
   dashboard: deriveDashboard(mhBoard34Dataset.name, mhBoard34Dataset.lectures),
   lectures: mhBoard34Dataset.lectures,
-  chapterProgress: deriveChapterProgress(mhBoard34Dataset.lectures),
+  chapterProgress: withPlanChapters(deriveChapterProgress(mhBoard34Dataset.lectures), mhBoard34Dataset),
   completions: {},
   extraLectureCounts: {},
   settings: {
@@ -522,12 +577,12 @@ const initialMhBoard34Batch = {
 const useStore = create(
   persist(
     (set, get) => {
-      const initialSchedule = computeBatchSchedule(
+      const initialSchedule = mergePlanItems(computeBatchSchedule(
         initialDefaultBatch,
         initialDefaultBatch.completions,
         initialDefaultBatch.settings,
         initialDefaultBatch.extraLectureCounts
-      );
+      ), initialDefaultBatch);
 
       return {
         // Multi-batch state
@@ -537,8 +592,8 @@ const useStore = create(
           [MHBOARD_BATCH_ID]: initialMhBoardBatch,
           [MHBOARD34_BATCH_ID]: initialMhBoard34Batch,
         },
-        activeBatchId: DEFAULT_BATCH_ID,
-        defaultBatchId: DEFAULT_BATCH_ID,
+        activeBatchId: MHBOARD34_BATCH_ID,
+        defaultBatchId: MHBOARD34_BATCH_ID,
         batchModalOpen: false,
 
         // Active batch projection for direct backwards compatibility
@@ -1038,12 +1093,12 @@ const useStore = create(
             initialDefaultBatch;
 
           const today = activeBatch.settings?.previewDate || getToday();
-          const schedule = computeBatchSchedule(
+          const schedule = mergePlanItems(computeBatchSchedule(
             activeBatch,
             activeBatch.completions,
             activeBatch.settings,
             activeBatch.extraLectureCounts
-          );
+          ), activeBatch);
           const baseLectures = buildLecturesWithExtras(
             activeBatch.lectures || [],
             activeBatch.extraLectureCounts || {}
@@ -1052,7 +1107,7 @@ const useStore = create(
             baseLectures,
             activeBatch.settings?.chapterOrder
           );
-          const chapterProgress = deriveChapterProgress(lectures);
+          const chapterProgress = withPlanChapters(deriveChapterProgress(lectures), activeBatch);
 
           if (opts.freezeToday) {
             const prevPlan =
@@ -1804,6 +1859,13 @@ const useStore = create(
             const mh34 = base.batches[MHBOARD34_BATCH_ID];
             mh34.isInbuilt = true;
             if (!mh34.settings) mh34.settings = initialMhBoard34Batch.settings;
+            if (!mh34.datasetVersion || mh34.datasetVersion !== initialMhBoard34Batch.datasetVersion) {
+              mh34.datasetVersion = initialMhBoard34Batch.datasetVersion;
+              mh34.lectures = initialMhBoard34Batch.lectures;
+              mh34.planItems = initialMhBoard34Batch.planItems;
+              mh34.dashboard = initialMhBoard34Batch.dashboard;
+              mh34.chapterProgress = initialMhBoard34Batch.chapterProgress;
+            }
             if (!mh34.lectures || mh34.lectures.length < initialMhBoard34Batch.lectures.length) {
               mh34.lectures = initialMhBoard34Batch.lectures;
               mh34.dashboard = initialMhBoard34Batch.dashboard;
@@ -1948,6 +2010,13 @@ const useStore = create(
             const mh34 = state.batches[MHBOARD34_BATCH_ID];
             mh34.isInbuilt = true;
             if (!mh34.settings) mh34.settings = JSON.parse(JSON.stringify(initialMhBoard34Batch.settings));
+            if (!mh34.datasetVersion || mh34.datasetVersion !== initialMhBoard34Batch.datasetVersion) {
+              mh34.datasetVersion = initialMhBoard34Batch.datasetVersion;
+              mh34.lectures = JSON.parse(JSON.stringify(initialMhBoard34Batch.lectures));
+              mh34.planItems = JSON.parse(JSON.stringify(initialMhBoard34Batch.planItems));
+              mh34.dashboard = initialMhBoard34Batch.dashboard;
+              mh34.chapterProgress = initialMhBoard34Batch.chapterProgress;
+            }
             if (!mh34.lectures || mh34.lectures.length < initialMhBoard34Batch.lectures.length) {
               mh34.lectures = initialMhBoard34Batch.lectures;
               mh34.dashboard = initialMhBoard34Batch.dashboard;
