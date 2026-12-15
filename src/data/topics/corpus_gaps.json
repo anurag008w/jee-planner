@@ -1,0 +1,78 @@
+{
+ "note": "Session existence is decided board-wide, not per subject. The 2021 supplementary is one sitting, labelled Sept 2021 in the Chemistry compilation and Oct 2021 in the Physics one; count it once.",
+ "sittings": [
+  {
+   "sitting": "2021 supplementary",
+   "labels": [
+    "September 2021",
+    "October 2021"
+   ],
+   "status": "held",
+   "held_by": [
+    "Physics",
+    "Chemistry"
+   ],
+   "verified": "Chemistry J-565 header 2021 IX 24 read on the scan"
+  },
+  {
+   "sitting": "July 2022",
+   "labels": [
+    "July 2022"
+   ],
+   "status": "held",
+   "held_by": [
+    "Physics"
+   ],
+   "verified": "Physics July 2022 paper in hand"
+  },
+  {
+   "sitting": "July 2023",
+   "labels": [
+    "July 2023"
+   ],
+   "status": "held",
+   "held_by": [
+    "Physics",
+    "Chemistry"
+   ],
+   "verified": "Physics and Chemistry July 2023 papers in hand"
+  }
+ ],
+ "subjects": {
+  "Physics": {
+   "known_sessions": 11,
+   "checked": 11,
+   "gaps": []
+  },
+  "Chemistry": {
+   "known_sessions": 11,
+   "checked": 10,
+   "gaps": [
+    {
+     "session": "July 2022",
+     "status": "paper_exists_copy_not_found"
+    }
+   ]
+  },
+  "Mathematics & Statistics": {
+   "known_sessions": 10,
+   "checked": 8,
+   "gaps": [
+    {
+     "session": "July 2022",
+     "status": "paper_exists_copy_not_found"
+    },
+    {
+     "session": "July 2023",
+     "status": "paper_exists_copy_not_found"
+    }
+   ],
+   "unverified": [
+    {
+     "session": "September 2021",
+     "status": "not_found_existence_unverified"
+    }
+   ]
+  }
+ }
+}

@@ -468,7 +468,7 @@ export default function BatchModal() {
                           </div>
                         ) : (
                           <div className="flex items-center gap-2 flex-wrap mb-1">
-                            <h3 className="text-sm sm:text-base font-bold text-gray-900 dark:text-white truncate">
+                            <h3 className="text-sm sm:text-base font-bold text-gray-900 dark:text-white break-words leading-snug">
                               {batch.name}
                             </h3>
                             {isActive && (

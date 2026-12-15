@@ -24,3 +24,6 @@ Thumbs.db
 
 # signing key — decoded per-build in CI, never committed
 jee-planner.keystore
+
+# local dev symlink (not a directory, so the trailing-slash rule misses it)
+node_modules

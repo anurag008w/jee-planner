@@ -2026,3 +2026,199 @@ html, body { max-width: 100%; overflow-x: clip; }
   .tab-label { display: none; }
   .tab-item { height: 44px; gap: 0; }
 }
+/* ---------- Topics tab: Subject -> Chapter -> Topic ---------- */
+.tp-page { display: flex; flex-direction: column; gap: 12px; }
+.tp-sample { padding: 10px 12px; border-radius: var(--r-sm); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--text-2); font-size: 11.5px; line-height: 1.45; }
+.tp-sample b { color: var(--text); }
+
+.tp-crumbs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-height: 28px; }
+.tp-crumb { min-height: 28px; padding: 0 6px; border: 0; background: none; color: var(--text-3); font-size: 12px; font-weight: 600; border-radius: 8px; }
+.tp-crumb:hover { color: var(--text); }
+.tp-crumb.is-current { color: var(--text); }
+.tp-crumb-sep { color: var(--text-3); flex-shrink: 0; }
+
+.tp-tools { display: flex; gap: 8px; align-items: center; }
+.tp-search { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+.tp-search:focus-within { border-color: var(--accent); }
+.tp-search-icon { color: var(--text-3); flex-shrink: 0; }
+.tp-search-input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--text); font-size: 13px; }
+.tp-search-input::placeholder { color: var(--text-3); }
+.tp-toggle { flex-shrink: 0; height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); font-size: 12px; font-weight: 600; }
+.tp-toggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+
+.tp-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 640px) { .tp-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .tp-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.tp-card { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 14px; text-align: left; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.tp-card:hover { border-color: var(--line-strong); }
+.tp-card-bar { width: 3px; align-self: stretch; border-radius: 999px; flex-shrink: 0; }
+.tp-card-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.tp-card-title { font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+.tp-card-meta { font-size: 11.5px; color: var(--text-2); }
+.tp-card-sub { font-size: 10.5px; color: var(--text-3); }
+.tp-chev { color: var(--text-3); flex-shrink: 0; transition: transform .16s ease; }
+.tp-chev.is-open { transform: rotate(90deg); }
+
+.tp-list { display: flex; flex-direction: column; gap: 8px; }
+.tp-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 12px; text-align: left; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.tp-row:hover { border-color: var(--line-strong); }
+.tp-row[data-pending] { border-style: dashed; }
+.tp-row-num { width: 22px; flex-shrink: 0; text-align: center; font-size: 11.5px; font-weight: 700; color: var(--text-3); }
+.tp-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tp-row-title { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tp-row-meta { font-size: 11px; color: var(--text-3); }
+
+.tp-topic { border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+.tp-topic[data-open] { border-color: var(--line-strong); }
+.tp-topic-head { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px; text-align: left; background: none; border: 0; color: var(--text); }
+.tp-topic-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.tp-topic-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.tp-topic-name { font-size: 14px; font-weight: 600; line-height: 1.3; min-width: 0; }
+.tp-topic-meta { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-3); flex-wrap: wrap; }
+.tp-dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .6; }
+.tp-chip { flex-shrink: 0; padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 700; letter-spacing: .02em; }
+.tp-chip[data-tone="must"] { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent-ink); }
+.tp-chip[data-tone="learn"] { background: var(--surface-3); color: var(--text-2); }
+.tp-chip[data-tone="lower"] { background: transparent; color: var(--text-3); border: 1px solid var(--line-strong); }
+
+.tp-topic-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); margin-top: 0; padding-top: 10px; }
+.tp-block-k { font-size: 10px; font-weight: 700; color: var(--text-3); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
+.tp-formats { display: flex; flex-direction: column; gap: 4px; }
+.tp-format { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text-2); }
+.tp-format-meta { color: var(--text-3); font-size: 11px; }
+.tp-evidence { display: flex; flex-direction: column; gap: 6px; }
+.tp-ev { display: flex; align-items: center; gap: 8px; }
+.tp-ev-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tp-ev-title { font-size: 12px; color: var(--text); }
+.tp-ev-meta { font-size: 10.5px; color: var(--text-3); }
+.tp-ev-link { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--line); font-size: 11px; font-weight: 600; color: var(--accent-ink); }
+.tp-ev-link.is-muted { color: var(--text-3); border-style: dashed; }
+.tp-block-empty { font-size: 11.5px; color: var(--text-3); line-height: 1.45; }
+.tp-note { font-size: 11.5px; color: var(--text-2); line-height: 1.45; padding: 8px 10px; border-radius: var(--r-sm); background: var(--surface-2); }
+
+.tp-empty { padding: 18px; border-radius: var(--r); border: 1px dashed var(--line-strong); background: var(--surface); text-align: center; }
+.tp-empty-icon { color: var(--text-3); margin: 0 auto 6px; }
+.tp-empty-title { font-size: 13.5px; font-weight: 650; color: var(--text); }
+.tp-empty-body { margin-top: 4px; font-size: 11.5px; color: var(--text-3); line-height: 1.45; }
+
+.tp-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; align-self: flex-start; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); font-size: 12px; font-weight: 600; }
+
+/* Topics: representative questions, filters, see-all, skeleton */
+.tp-reps { display: flex; flex-direction: column; gap: 2px; margin-top: 2px; }
+.tp-rep { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 11px; color: var(--text-2); }
+.tp-rep-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tp-rep-meta { flex-shrink: 0; color: var(--text-3); font-size: 10.5px; }
+.tp-rep-more { font-size: 10.5px; color: var(--text-3); }
+.tp-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tp-filter-group { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.tp-filter { min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); font-size: 11px; font-weight: 600; }
+.tp-filter[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.tp-seeall { margin-top: 10px; min-height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 650; }
+.tp-count { font-size: 10.5px; color: var(--text-3); margin-top: 6px; }
+.tp-count-top { margin: 0 0 2px; }
+.tp-skel { height: 64px; border-radius: var(--r); border: 1px solid var(--line); background: linear-gradient(90deg, var(--surface) 0%, var(--surface-2) 50%, var(--surface) 100%); background-size: 200% 100%; animation: tp-shimmer 1.4s ease-in-out infinite; }
+@keyframes tp-shimmer { 0% { background-position: 0% 0; } 100% { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .tp-skel { animation: none; } }
+.tp-crumb { min-height: 36px; }
+.tp-ev-link { min-height: 40px; }
+.tp-page :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+
+/* Topics: subtopics with textbook locators */
+.tp-subs { display: flex; flex-direction: column; gap: 4px; }
+.tp-sub { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 10px; text-align: left; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); }
+.tp-sub[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.tp-sub-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.tp-sub-name { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+.tp-sub-loc { font-size: 10.5px; color: var(--text-3); }
+.tp-sub-count { flex-shrink: 0; font-size: 10.5px; color: var(--text-3); }
+.tp-block-hint { font-size: 10.5px; color: var(--text-3); line-height: 1.4; margin: -2px 0 6px; }
+/* Representative questions may run to two lines: the shape is the useful part. */
+.tp-rep-label { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; overflow: hidden; }
+.tp-crumb { min-height: 40px; }
+.tp-seeall { min-height: 44px; }
+.tp-crumb { padding: 0 4px; }
+.tp-crumbs { column-gap: 2px; }
+/* Light mode: the tinted chip and the sample banner need real ink on pale
+   fills (measured 2.51 and 2.39 before this). */
+html:not(.dark) .tp-chip[data-tone="must"] { background: color-mix(in srgb, var(--accent) 16%, #FFFFFF); color: #2A2A6B; }
+html:not(.dark) .tp-sample { color: #3A2A00; background: color-mix(in srgb, var(--warn) 16%, #FFFFFF); border-color: color-mix(in srgb, var(--warn) 55%, #000000); }
+
+/* Topics: chapter context, textbook locator, priority reason */
+.tp-ctx { padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.tp-ctx-line { font-size: 10.5px; line-height: 1.45; color: var(--text-3); }
+.tp-ctx-line b { color: var(--text-2); }
+.tp-pending-note { font-size: 10.5px; line-height: 1.45; color: var(--text-3); padding: 2px 2px 0; }
+.tp-loc { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-3); }
+.tp-loc a { color: var(--accent-ink); text-decoration: underline; }
+.tp-reason { font-size: 11px; color: var(--text-2); line-height: 1.45; }
+.tp-chip[data-tone="none"] { background: transparent; color: var(--text-3); border: 1px solid var(--line-strong); }
+
+/* Five tabs plus More. The sheet is the full menu for everything else. */
+.more-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: var(--bg-elev);
+  border-top-left-radius: 20px; border-top-right-radius: 20px;
+  padding: 16px 16px max(env(safe-area-inset-bottom), 16px);
+  box-shadow: 0 -20px 40px -20px rgba(0,0,0,.6);
+}
+.more-sheet-title { font-size: var(--t-card, 15px); font-weight: 650; color: var(--text); margin-bottom: 12px; }
+.more-sheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.more-item { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; text-align: left; }
+.more-item.is-active { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+.more-close { margin-top: 12px; width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text-2); font-size: 13px; font-weight: 650; }
+
+/* Light mode: the active tab was white on #8F8FF8, which measured 2.4:1.
+   A deeper fill keeps white text legible. */
+html:not(.dark) .tab-item.is-active {
+  background: linear-gradient(180deg, #5B5BE0 0%, #4343C8 100%);
+  color: #FFFFFF;
+}
+
+/* 44px hit areas for the Topics controls that were 32-40px. */
+.tp-filter { min-height: 44px; padding: 0 14px; }
+.tp-crumb { min-height: 44px; }
+.tp-seeall { min-height: 44px; }
+
+/* The page header does not need its own gap plus the page gap. */
+.tp-page .ui-head { margin-bottom: 0; }
+/* Remaining Topics controls up to 44px */
+.tp-toggle { min-height: 44px; }
+.tp-loc a { display: inline-flex; align-items: center; min-height: 44px; }
+.tp-ev-link { min-height: 44px; }
+.more-sheet { background: var(--bg-elev); }
+.more-sheet:focus { outline: none; }
+.tp-page { gap: 8px; }
+
+/* Breadcrumb: the last crumb is a span, and without this its text sits at the
+   top of the 44px box while the buttons centre theirs. */
+.tp-crumb { display: inline-flex; align-items: center; }
+.tp-crumb.is-current { justify-content: flex-start; }
+
+/* Header: the shared .ui-head carries 18px top and bottom padding plus the
+   breadcrumb's own 16px margin, which together read as a dead band on phone. */
+.tp-page .ui-head { padding-top: 0; padding-bottom: 0; margin-bottom: 0; }
+.tp-page .tp-crumbs { margin-top: 0; }
+
+/* mobile.css sets .ui-head padding with !important; on this page that band is
+   pure dead space above the breadcrumb. */
+@media (max-width: 767px) {
+  .tp-page .ui-head { padding: 0 !important; gap: 4px !important; }
+}
+.tp-page .tp-crumbs { margin-top: 0 !important; }
+
+/* The bar must not read through: an opaque fill, not a translucent gradient
+   with blur (content was legible behind the labels in both themes). */
+/* Opaque: --bg-elev can carry alpha in light mode, which let card text read
+   through the labels. --bg is the page fill and is solid in both themes. */
+.tabbar { background: var(--bg); }
+html:not(.dark) .tabbar { background: var(--bg); }
+.tabbar::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 1px;
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+/* A chapter row that is not checked yet: visible, not openable. */
+.tp-row:disabled { cursor: default; opacity: .72; }
+.tp-row:disabled:hover { border-color: var(--line); }
+.tp-chev-spacer { width: 16px; flex-shrink: 0; }

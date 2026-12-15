@@ -20,6 +20,7 @@ import StudyArenaPage from './pages/StudyArenaPage';
 import ChapterProgressPage from './pages/ChapterProgressPage';
 import StatisticsPage from './pages/StatisticsPage';
 import SettingsPage from './pages/SettingsPage';
+import TopicsPage from './pages/TopicsPage';
 import ClassicTodayPage from './legacy/TodayPageClassic';
 import UndoToast from './components/UndoToast';
 
@@ -29,6 +30,7 @@ const pages = {
   calendar: CalendarPage,
   schedule: MasterSchedulePage,
   subjects: SubjectsPage,
+  topics: TopicsPage,
   arena: StudyArenaPage,
   chemistry: StudyArenaPage,
   chapters: ChapterProgressPage,
@@ -81,7 +83,7 @@ export default function App() {
         )}
         <div className={`flex-1 flex flex-col min-w-0 min-h-screen transition-[margin] duration-200 ${desktopOffset}`}>
           <Header />
-          <main className="flex-1 px-4 pb-28 md:px-6 lg:px-8 pt-4 max-w-[1280px] w-full mx-auto"><PageComponent /></main>
+          <main className="flex-1 px-4 pb-[calc(7rem+env(safe-area-inset-bottom,0px))] md:px-6 lg:px-8 pt-4 max-w-[1280px] w-full mx-auto"><PageComponent /></main>
           <UndoToast />
         </div>
       </div>
