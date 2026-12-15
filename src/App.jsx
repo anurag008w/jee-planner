@@ -20,6 +20,7 @@ import StudyArenaPage from './pages/StudyArenaPage';
 import ChapterProgressPage from './pages/ChapterProgressPage';
 import StatisticsPage from './pages/StatisticsPage';
 import SettingsPage from './pages/SettingsPage';
+import TopicsPage from './pages/TopicsPage';
 import ClassicTodayPage from './legacy/TodayPageClassic';
 import UndoToast from './components/UndoToast';
 
@@ -29,6 +30,7 @@ const pages = {
   calendar: CalendarPage,
   schedule: MasterSchedulePage,
   subjects: SubjectsPage,
+  topics: TopicsPage,
   arena: StudyArenaPage,
   chemistry: StudyArenaPage,
   chapters: ChapterProgressPage,

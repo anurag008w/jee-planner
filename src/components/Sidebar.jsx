@@ -2,10 +2,7 @@ import { useEffect, useState } from 'react';
 import useStore from '../store/useStore';
 import { iconUrl } from '../lib/appIcons';
 import { formatDateShort } from '../utils/helpers';
-import {
-  Home, Calendar, BookOpen, GraduationCap, BarChart3, List, Settings2,
-  Layers, Sunrise, Sparkles, ChevronsLeft,
-} from 'lucide-react';
+import { Home, Calendar, BookOpen, GraduationCap, BarChart3, List, Settings2, Layers, Sunrise, Sparkles, ChevronsLeft } from 'lucide-react';
 
 const groups = [
   {
@@ -23,6 +20,7 @@ const groups = [
       { id: 'subjects', label: 'Subjects', icon: GraduationCap },
       { id: 'arena', label: 'Study Arena', icon: Sparkles },
       { id: 'chapters', label: 'Chapters', icon: BookOpen },
+      { id: 'topics', label: 'Topics', icon: Layers },
     ],
   },
   {
