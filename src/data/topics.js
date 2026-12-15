@@ -73,6 +73,16 @@ const subjectRows = () => Object.entries(manifest.subjects || {}).map(([id, s]) 
 const chapterId = (no) => `ch${String(no).padStart(2, '0')}`;
 const isOpenable = (row) => !!(row && row.complete && row.validated && row.file);
 
+// About 120 characters, cut at a word boundary, with an ellipsis when cut.
+const trimVerbatim = (text, limit = 120) => {
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  if (s.length <= limit) return s;
+  const cut = s.slice(0, limit);
+  const at = cut.lastIndexOf(' ');
+  return `${(at > 60 ? cut.slice(0, at) : cut).replace(/[\s,;:.\-]+$/, '')}\u2026`;
+};
+
 const buildChapter = (raw, row) => {
   const status = raw.corpus_status || {};
   const coverage = raw.coverage || {};
@@ -84,9 +94,14 @@ const buildChapter = (raw, row) => {
     paperCode: q.paper_code,
     paperId: q.paper,
     question: q.question,
-    // app_text is the app's line; paraphrase is the fallback for files that do
-    // not carry app_text. Verbatim research text is never bulk-rendered.
-    text: q.app_text || q.paraphrase || '',
+    // The line a student reads, in order of preference:
+    //   1. app_text, the research side's own app-ready sentence;
+    //   2. paraphrase, which is what Physics and Chemistry rows already show;
+    //   3. text_verbatim trimmed to ~120 characters on a word boundary, for the
+    //      Maths files that carry neither of the first two (the text was read
+    //      from the page image, so it is real, just not app-ready);
+    //   4. nothing, and the row shows its citation only.
+    text: q.app_text || q.paraphrase || trimVerbatim(q.text_verbatim) || '',
     printedMarks: q.printed_marks,
     subpartMarks: q.subpart_marks ?? null,
     marksBasis: q.marks_basis,
