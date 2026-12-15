@@ -44,6 +44,8 @@ export const ROUTINE_TYPES = [
 ];
 
 const LUNCH_MIN = 45;
+const REVISION_AM_START = 7 * 60 + 30;
+const REVISION_AM_END = 9 * 60;
 // The day has to be usable: last block (wind-down) ends by 23:30.
 const DAY_END_MIN = 23 * 60 + 30;
 
@@ -73,7 +75,20 @@ function morningBlocks(wakeMin, lectureStart = LIB_START) {
   const lunch = Math.min(LUNCH_MIN, Math.max(0, left - MORNING_READY_MIN));
   const ready = Math.min(MORNING_READY_MIN, Math.max(0, left - lunch));
   const free = Math.max(0, left - lunch - ready);
-  if (free >= 20) blocks.push({ id: 'morning-free', label: 'Morning — free / light revision', type: 'free', minutes: free });
+  // His standing request: revision sits at 7:30-9:00. The free morning time is
+  // split around that window so the timeline carries a real revision block.
+  const freeStart = wakeMin + 60;
+  const revFrom = Math.max(freeStart, REVISION_AM_START);
+  const revTo = Math.min(freeStart + free, REVISION_AM_END);
+  if (revTo - revFrom >= 30) {
+    const before = revFrom - freeStart;
+    const after = freeStart + free - revTo;
+    if (before >= 15) blocks.push({ id: 'morning-free', label: 'Morning — free', type: 'free', minutes: before });
+    blocks.push({ id: 'morning-revision', label: 'Morning revision 7:30-9:00', type: 'revision', minutes: revTo - revFrom });
+    if (after >= 15) blocks.push({ id: 'morning-free-2', label: 'Morning — free', type: 'free', minutes: after });
+  } else if (free >= 20) {
+    blocks.push({ id: 'morning-free', label: 'Morning — free / light revision', type: 'free', minutes: free });
+  }
   if (lunch >= 15) blocks.push({ id: 'lunch', label: 'Lunch & rest', type: 'meal', minutes: lunch });
   if (ready > 0) blocks.push({ id: 'get-ready', label: 'Get ready & leave for the library', type: 'custom', minutes: ready });
   return blocks;
@@ -170,7 +185,7 @@ export function buildWeekdayRoutine(wakeTime, studyMinutes, times = ROUTINE_TIME
 // Ids the rebuild owns. Anything else in a saved routine is his own block and
 // is carried through untouched.
 const GENERATED_IDS = new Set([
-  'wake', 'breakfast', 'morning-free', 'get-ready', 'lunch', 'library-free',
+  'wake', 'breakfast', 'morning-free', 'morning-free-2', 'morning-revision', 'get-ready', 'lunch', 'library-free',
   'practice-1', 'evening-free', 'dinner', 'revision', 'work-1', 'free', 'sleep',
 ]);
 
