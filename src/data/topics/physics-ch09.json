@@ -113,7 +113,7 @@
   "papers_checked": 11,
   "known_sessions": 11,
   "label": "11 papers checked",
-  "coverage_range": "March 2022 to September 2021",
+  "coverage_range": "September 2021 to June 2026",
   "gap_sessions": [],
   "unverified_sessions": [],
   "gaps_ref": "corpus_gaps.json"
@@ -130,7 +130,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Not a question topic",
-   "priority_reason": "no question in 11 checked papers"
+   "priority_reason": "section heading, not a question-bearing topic"
   },
   {
    "id": "P9-9.2",
@@ -146,7 +146,7 @@
     4
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 11 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "P9-9.2.1",
@@ -161,7 +161,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 11 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "P9-9.2.2",
@@ -174,7 +174,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "P9-9.3",
@@ -189,7 +189,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 11 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "P9-9.3.1",
@@ -205,7 +205,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 11 checked papers (4 questions)"
+   "priority_reason": "seen in 4 of 11 checked papers"
   },
   {
    "id": "P9-9.4",
@@ -221,7 +221,7 @@
     2
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 11 checked papers (4 questions)"
+   "priority_reason": "seen in 4 of 11 checked papers"
   },
   {
    "id": "P9-9.4.1",
@@ -236,7 +236,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 11 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "P9-9.4.2",
@@ -251,7 +251,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 11 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "P9-9.4.3",
@@ -266,30 +266,31 @@
     2
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 11 checked papers (3 questions)"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "P9-9.5",
    "name": "Moving coil galvanometer",
    "textbook_section": "9.5",
-   "questions_primary": 7,
+   "questions_primary": 8,
    "questions_secondary": 0,
-   "papers_primary": 6,
+   "papers_primary": 7,
    "papers_secondary": 0,
-   "papers_any": 6,
+   "papers_any": 7,
    "marks_observed": [
     1,
     2,
-    3
+    3,
+    4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 6 of 11 checked papers (7 questions)"
+   "priority_reason": "seen in 7 of 11 checked papers"
   },
   {
    "id": "P9-9.5.1",
    "name": "Galvanometer as an ammeter (shunt)",
    "textbook_section": "9.5.1",
-   "questions_primary": 4,
+   "questions_primary": 5,
    "questions_secondary": 0,
    "papers_primary": 4,
    "papers_secondary": 0,
@@ -301,23 +302,23 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 11 checked papers (4 questions)"
+   "priority_reason": "seen in 4 of 11 checked papers"
   },
   {
    "id": "P9-9.5.2",
    "name": "Galvanometer as a voltmeter",
    "textbook_section": "9.5.2",
    "questions_primary": 4,
-   "questions_secondary": 1,
+   "questions_secondary": 2,
    "papers_primary": 4,
-   "papers_secondary": 1,
+   "papers_secondary": 2,
    "papers_any": 5,
    "marks_observed": [
     1,
     2
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 5 of 11 checked papers (5 questions)"
+   "priority_reason": "seen in 5 of 11 checked papers"
   }
  ],
  "questions": [
@@ -900,12 +901,54 @@
    "app_text": "Conversion of a moving coil galvanometer into an ammeter, and advantages of a potentiometer",
    "url": "https://www.omtexclasses.com/2025/12/maharashtra-board-12th-physics-question-paper-solution-september-2021.html#page=1",
    "provenance": "third_party_transcription"
+  },
+  {
+   "qid": "PHY-2203-Q.29",
+   "paper": "phy-2022-03",
+   "session": "March 2022",
+   "paper_code": "PHY-2203",
+   "question": "Q.29",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "P9-9.5",
+   "secondary": [],
+   "text_verbatim": "Draw a neat, labelled diagram of a suspended coil type moving coil galvanometer. The initial pressure and volume of a gas enclosed in a cylinder are 2 x 10^5 N/m^2 and 6 x 10^-3 m^3 respectively. If the work done in compressing the gas at constant pressure is 150 J, find the final volume of the gas.",
+   "research_only_verbatim": true,
+   "app_text": "Suspended coil type moving coil galvanometer diagram, then a gas pressure and volume part that belongs to Thermodynamics",
+   "url": "https://static.collegedekho.com/media/uploads/2023/02/24/maharashtra-hsc-physics-pyq-2022.pdf#page=4",
+   "provenance": "publisher_reprint",
+   "source_note": "completeness repair row confirmed from the page; first part is the galvanometer diagram, second part is work done by a gas at constant pressure",
+   "verification": "page image read"
+  },
+  {
+   "qid": "J-837-Q.29",
+   "paper": "phy-2024-03",
+   "session": "March 2024",
+   "paper_code": "J-837",
+   "question": "Q.29",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "P9-9.5.1",
+   "secondary": [
+    "P9-9.5.2"
+   ],
+   "text_verbatim": "Distinguish between an ammeter and a voltmeter. (Two points each). The displacement of a particle performing simple harmonic motion is 1/3 rd of its amplitude. What fraction of total energy will be its kinetic energy?",
+   "research_only_verbatim": true,
+   "app_text": "Distinguish between an ammeter and a voltmeter, then an SHM displacement part",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_837_d7cbf5fbdd.pdf#page=8",
+   "provenance": "board_published_pdf",
+   "source_note": "completeness repair row confirmed from the page",
+   "verification": "page image read"
   }
  ],
  "coverage": {
   "papers_checked": 11,
   "questions_assigned": 32,
-  "coverage_range": "March 2022 to September 2021",
+  "coverage_range": "September 2021 to June 2026",
   "corpus_provenance": {
    "board_published_pdf": 6,
    "publisher_reprint": 4,

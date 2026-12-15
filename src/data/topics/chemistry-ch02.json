@@ -126,8 +126,8 @@
    "papers_secondary": 0,
    "papers_any": 0,
    "marks_observed": [],
-   "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority": "Not a question topic",
+   "priority_reason": "section heading, not a question-bearing topic"
   },
   {
    "id": "C2-2.2",
@@ -142,7 +142,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C2-2.3",
@@ -159,7 +159,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 7 of 10 checked papers (7 questions)"
+   "priority_reason": "seen in 7 of 10 checked papers"
   },
   {
    "id": "C2-2.4",
@@ -175,7 +175,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 10 checked papers (3 questions)"
+   "priority_reason": "seen in 3 of 10 checked papers"
   },
   {
    "id": "C2-2.5",
@@ -190,7 +190,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C2-2.6",
@@ -205,7 +205,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C2-2.6.1",
@@ -220,23 +220,23 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C2-2.6.2",
    "name": "Elevation of boiling point",
    "textbook_section": "2.6.2",
-   "questions_primary": 4,
+   "questions_primary": 5,
    "questions_secondary": 0,
-   "papers_primary": 3,
+   "papers_primary": 4,
    "papers_secondary": 0,
-   "papers_any": 3,
+   "papers_any": 4,
    "marks_observed": [
     2,
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 10 checked papers (4 questions)"
+   "priority_reason": "seen in 4 of 10 checked papers"
   },
   {
    "id": "C2-2.6.3",
@@ -252,7 +252,7 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 5 of 10 checked papers (6 questions)"
+   "priority_reason": "seen in 5 of 10 checked papers"
   },
   {
    "id": "C2-2.6.4",
@@ -266,10 +266,11 @@
    "marks_observed": [
     1,
     2,
-    3
+    3,
+    4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 6 of 10 checked papers (8 questions)",
+   "priority_reason": "seen in 6 of 10 checked papers",
    "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch1, Ch2). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
   },
   {
@@ -283,7 +284,7 @@
    "papers_any": 1,
    "marks_observed": [],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   }
  ],
  "questions": [
@@ -839,6 +840,26 @@
    "source_note": "",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J261_548107cdc9.pdf#page=7",
    "provenance": "board_published_pdf"
+  },
+  {
+   "qid": "CHEM-2303-Q.15",
+   "paper": "chem-2023-03",
+   "session": "March 2023",
+   "paper_code": "CHEM-2303",
+   "question": "Q.15",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C2-2.6.2",
+   "secondary": [],
+   "text_verbatim": "Define Osmosis. How will you determine molar mass of non volatile solute by elevation of boiling point?",
+   "research_only_verbatim": true,
+   "app_text": "Define osmosis, then find molar mass from elevation of boiling point",
+   "source_note": "added in the completeness repair pass; verbatim from the paper's text layer",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/06/03-01-2023_050515-mar-2023.pdf",
+   "provenance": "publisher_reprint",
+   "needs_page_confirmation": false
   }
  ],
  "coverage": {

@@ -113,7 +113,7 @@
   "papers_checked": 11,
   "known_sessions": 11,
   "label": "11 papers checked",
-  "coverage_range": "March 2022 to September 2021",
+  "coverage_range": "September 2021 to June 2026",
   "gap_sessions": [],
   "unverified_sessions": [],
   "gaps_ref": "corpus_gaps.json"
@@ -143,7 +143,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "not seen in the 11 checked papers (September 2021 to June 2026)"
   },
   {
    "id": "P4-4.3",
@@ -220,7 +220,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "not seen in the 11 checked papers (September 2021 to June 2026)"
   },
   {
    "id": "P4-4.6.3",
@@ -282,7 +282,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "not seen in the 11 checked papers (September 2021 to June 2026)"
   },
   {
    "id": "P4-4.8",
@@ -295,7 +295,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "not seen in the 11 checked papers (September 2021 to June 2026)"
   },
   {
    "id": "P4-4.9",
@@ -308,7 +308,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "not seen in the 11 checked papers (September 2021 to June 2026)"
   },
   {
    "id": "P4-4.10",
@@ -351,7 +351,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "not seen in the 11 checked papers (September 2021 to June 2026)"
   }
  ],
  "questions": [
@@ -1013,7 +1013,7 @@
  "coverage": {
   "papers_checked": 11,
   "questions_assigned": 36,
-  "coverage_range": "March 2022 to September 2021",
+  "coverage_range": "September 2021 to June 2026",
   "corpus_provenance": {
    "board_published_pdf": 6,
    "publisher_reprint": 4,

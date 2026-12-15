@@ -113,7 +113,7 @@
   "papers_checked": 11,
   "known_sessions": 11,
   "label": "11 papers checked",
-  "coverage_range": "March 2022 to September 2021",
+  "coverage_range": "September 2021 to June 2026",
   "gap_sessions": [],
   "unverified_sessions": [],
   "gaps_ref": "corpus_gaps.json"
@@ -130,7 +130,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Not a question topic",
-   "priority_reason": "no question in 11 checked papers"
+   "priority_reason": "section heading, not a question-bearing topic"
   },
   {
    "id": "P7-7.2",
@@ -145,7 +145,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 11 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "P7-7.3",
@@ -160,7 +160,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 11 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "P7-7.4.2",
@@ -177,22 +177,22 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 11 checked papers (3 questions)"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "P7-7.5",
    "name": "Huygens' principle and laws of reflection",
    "textbook_section": "7.5",
-   "questions_primary": 2,
+   "questions_primary": 3,
    "questions_secondary": 0,
-   "papers_primary": 2,
+   "papers_primary": 3,
    "papers_secondary": 0,
-   "papers_any": 2,
+   "papers_any": 3,
    "marks_observed": [
     3
    ],
-   "priority": "Learn",
-   "priority_reason": "asked in 2 of 11 checked papers (2 questions)"
+   "priority": "Must practice",
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "P7-7.7",
@@ -207,7 +207,7 @@
     1
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 11 checked papers (3 questions)"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "P7-7.7.1",
@@ -224,17 +224,17 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 11 checked papers (3 questions)"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "P7-7.8",
    "name": "Interference of light",
    "textbook_section": "7.8",
-   "questions_primary": 5,
+   "questions_primary": 6,
    "questions_secondary": 0,
-   "papers_primary": 4,
+   "papers_primary": 5,
    "papers_secondary": 0,
-   "papers_any": 4,
+   "papers_any": 5,
    "marks_observed": [
     1,
     2,
@@ -242,7 +242,7 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 11 checked papers (5 questions)"
+   "priority_reason": "seen in 5 of 11 checked papers"
   },
   {
    "id": "P7-7.8.1",
@@ -259,7 +259,7 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 11 checked papers (4 questions)"
+   "priority_reason": "seen in 4 of 11 checked papers"
   },
   {
    "id": "P7-7.8.5",
@@ -275,7 +275,7 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 11 checked papers (6 questions)"
+   "priority_reason": "seen in 4 of 11 checked papers"
   },
   {
    "id": "P7-7.9",
@@ -290,7 +290,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 11 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "P7-7.9.1",
@@ -305,7 +305,7 @@
     4
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 11 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "P7-7.9.3",
@@ -320,7 +320,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 11 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "P7-7.10.3",
@@ -335,7 +335,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 11 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 11 checked papers"
   }
  ],
  "questions": [
@@ -932,12 +932,52 @@
    "app_text": "Huygens' principle and construction of a plane wavefront",
    "url": "https://www.omtexclasses.com/2025/12/maharashtra-board-12th-physics-question-paper-solution-september-2021.html#page=1",
    "provenance": "third_party_transcription"
+  },
+  {
+   "qid": "PHY-2203-Q.11",
+   "paper": "phy-2022-03",
+   "session": "March 2022",
+   "paper_code": "PHY-2203",
+   "question": "Q.11",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "P7-7.8",
+   "secondary": [],
+   "text_verbatim": "Plane wavefront of light of wavelength 6000 A is incident on two slits on a screen perpendicular to the direction of light rays. If the total separation of 10 bright fringes on a screen 2 m away is 2 cm, find the distance between the slits.",
+   "research_only_verbatim": true,
+   "app_text": "Plane wavefront of given wavelength incident on two slits, interference calculation",
+   "url": "https://static.collegedekho.com/media/uploads/2023/02/24/maharashtra-hsc-physics-pyq-2022.pdf#page=3",
+   "provenance": "publisher_reprint",
+   "source_note": "completeness repair row confirmed from the page; wording and printed marks agree",
+   "verification": "page image read"
+  },
+  {
+   "qid": "PHY-2203-Q.15",
+   "paper": "phy-2022-03",
+   "session": "March 2022",
+   "paper_code": "PHY-2203",
+   "question": "Q.15",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "P7-7.5",
+   "secondary": [],
+   "text_verbatim": "With the help of a neat diagram, explain the reflection of light on a plane reflecting surface.",
+   "research_only_verbatim": true,
+   "app_text": "Reflection of light on a plane reflecting surface using Huygens principle, with diagram",
+   "url": "https://static.collegedekho.com/media/uploads/2023/02/24/maharashtra-hsc-physics-pyq-2022.pdf#page=3",
+   "provenance": "publisher_reprint",
+   "source_note": "completeness repair row confirmed from the page; wording and printed marks agree",
+   "verification": "page image read"
   }
  ],
  "coverage": {
   "papers_checked": 11,
   "questions_assigned": 33,
-  "coverage_range": "March 2022 to September 2021",
+  "coverage_range": "September 2021 to June 2026",
   "corpus_provenance": {
    "board_published_pdf": 6,
    "publisher_reprint": 4,

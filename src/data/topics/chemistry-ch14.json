@@ -126,8 +126,8 @@
    "papers_secondary": 0,
    "papers_any": 0,
    "marks_observed": [],
-   "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority": "Not a question topic",
+   "priority_reason": "section heading, not a question-bearing topic"
   },
   {
    "id": "C14-14.2.1",
@@ -142,7 +142,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C14-14.2.2",
@@ -155,7 +155,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C14-14.2.3",
@@ -171,7 +171,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 5 of 10 checked papers (5 questions)"
+   "priority_reason": "seen in 5 of 10 checked papers"
   },
   {
    "id": "C14-14.2.4",
@@ -184,7 +184,7 @@
    "papers_any": 1,
    "marks_observed": [],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C14-14.2.5",
@@ -199,7 +199,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C14-14.2.6",
@@ -212,7 +212,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C14-14.2.7",
@@ -227,7 +227,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C14-14.2.8",
@@ -240,7 +240,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C14-14.2.9",
@@ -255,7 +255,7 @@
     1
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 10 checked papers (3 questions)"
+   "priority_reason": "seen in 3 of 10 checked papers"
   },
   {
    "id": "C14-14.2.10",
@@ -268,7 +268,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C14-14.3.2",
@@ -285,22 +285,22 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 5 of 10 checked papers (5 questions)"
+   "priority_reason": "seen in 5 of 10 checked papers"
   },
   {
    "id": "C14-14.3.3",
    "name": "Types of proteins",
    "textbook_section": "14.3.3",
-   "questions_primary": 2,
+   "questions_primary": 3,
    "questions_secondary": 0,
-   "papers_primary": 2,
+   "papers_primary": 3,
    "papers_secondary": 0,
-   "papers_any": 2,
+   "papers_any": 3,
    "marks_observed": [
     2
    ],
-   "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority": "Must practice",
+   "priority_reason": "seen in 3 of 10 checked papers"
   },
   {
    "id": "C14-14.3.4",
@@ -313,7 +313,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C14-14.3.5",
@@ -328,7 +328,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C14-14.3.6",
@@ -343,7 +343,7 @@
     4
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C14-14.4.1",
@@ -354,9 +354,12 @@
    "papers_primary": 2,
    "papers_secondary": 0,
    "papers_any": 2,
-   "marks_observed": [],
+   "marks_observed": [
+    3,
+    4
+   ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)",
+   "priority_reason": "seen in 2 of 10 checked papers",
    "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch7, Ch14, Ch15). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
   },
   {
@@ -372,7 +375,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C14-14.4.3",
@@ -385,7 +388,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   }
  ],
  "questions": [
@@ -829,6 +832,26 @@
     4
    ],
    "marks_note": "Printed question carries 3 marks in total and its subparts span more than one chapter (Ch4, Ch14). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+  },
+  {
+   "qid": "J261-Q.5",
+   "paper": "chem-2026-06",
+   "session": "June 2026",
+   "paper_code": "J261",
+   "question": "Q.5",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C14-14.3.3",
+   "secondary": [],
+   "text_verbatim": "Draw the structures of two forms of alanine having pH \uf0a3 2 and pH \uf0b3 10 .",
+   "research_only_verbatim": true,
+   "app_text": "Structures of the two forms of alanine at pH 2 and pH 10",
+   "source_note": "added in the completeness repair pass; verbatim from the paper's text layer",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J261_548107cdc9.pdf#page=4",
+   "provenance": "board_published_pdf",
+   "needs_page_confirmation": false
   }
  ],
  "coverage": {

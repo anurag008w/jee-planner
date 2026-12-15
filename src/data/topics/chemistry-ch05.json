@@ -126,8 +126,8 @@
    "papers_secondary": 0,
    "papers_any": 0,
    "marks_observed": [],
-   "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority": "Not a question topic",
+   "priority_reason": "section heading, not a question-bearing topic"
   },
   {
    "id": "C5-5.2.1",
@@ -140,7 +140,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C5-5.2.2",
@@ -153,7 +153,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C5-5.3.1",
@@ -168,7 +168,7 @@
     1
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 10 checked papers (3 questions)"
+   "priority_reason": "seen in 3 of 10 checked papers"
   },
   {
    "id": "C5-5.3.2",
@@ -183,7 +183,7 @@
     1
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 10 checked papers (3 questions)"
+   "priority_reason": "seen in 3 of 10 checked papers"
   },
   {
    "id": "C5-5.3.3",
@@ -198,7 +198,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C5-5.3.4",
@@ -211,7 +211,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C5-5.3.5",
@@ -224,7 +224,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C5-5.3.6",
@@ -237,7 +237,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C5-5.3.7",
@@ -253,7 +253,7 @@
     4
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C5-5.3.8",
@@ -269,7 +269,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C5-5.3.9",
@@ -282,7 +282,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C5-5.4.1",
@@ -295,7 +295,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C5-5.4.2",
@@ -308,7 +308,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C5-5.4.3",
@@ -321,7 +321,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C5-5.5.1",
@@ -334,7 +334,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C5-5.5.2",
@@ -349,22 +349,22 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C5-5.5.3",
    "name": "Quantitative aspects of electrolysis",
    "textbook_section": "5.5.3",
-   "questions_primary": 1,
+   "questions_primary": 5,
    "questions_secondary": 0,
-   "papers_primary": 1,
+   "papers_primary": 5,
    "papers_secondary": 0,
-   "papers_any": 1,
+   "papers_any": 5,
    "marks_observed": [
     2
    ],
-   "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority": "Must practice",
+   "priority_reason": "seen in 5 of 10 checked papers"
   },
   {
    "id": "C5-5.6.1",
@@ -380,7 +380,7 @@
     4
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C5-5.6.2",
@@ -393,7 +393,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C5-5.6.3",
@@ -406,7 +406,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C5-5.7.1",
@@ -421,7 +421,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C5-5.7.2",
@@ -437,7 +437,7 @@
     2
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 10 checked papers (3 questions)"
+   "priority_reason": "seen in 3 of 10 checked papers"
   },
   {
    "id": "C5-5.8.1",
@@ -452,7 +452,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C5-5.8.2",
@@ -467,7 +467,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C5-5.9.1",
@@ -483,7 +483,7 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 10 checked papers (4 questions)"
+   "priority_reason": "seen in 4 of 10 checked papers"
   },
   {
    "id": "C5-5.10.1",
@@ -496,7 +496,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C5-5.10.2",
@@ -511,7 +511,7 @@
     4
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C5-5.10.3",
@@ -524,7 +524,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C5-5.10.4",
@@ -537,7 +537,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C5-5.11.1",
@@ -553,7 +553,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 10 checked papers (4 questions)"
+   "priority_reason": "seen in 3 of 10 checked papers"
   },
   {
    "id": "C5-5.12",
@@ -568,7 +568,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   }
  ],
  "questions": [
@@ -1131,6 +1131,86 @@
    "source_note": "",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J261_548107cdc9.pdf#page=6",
    "provenance": "board_published_pdf"
+  },
+  {
+   "qid": "CHEM-2307-Q.5",
+   "paper": "chem-2023-07",
+   "session": "July 2023",
+   "paper_code": "CHEM-2307",
+   "question": "Q.5",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C5-5.5.3",
+   "secondary": [],
+   "text_verbatim": "What is the mass of Cu metal produced at the cathode during the passage of 5 ampere current through CuSO4 solution for 6000 seconds. Molar mass of Cu is 63.5 g mol\uf02d1.",
+   "research_only_verbatim": true,
+   "app_text": "Mass of copper deposited at the cathode by a given current",
+   "source_note": "added in the completeness repair pass; verbatim from the paper's text layer",
+   "url": "https://static.collegedekho.com/media/uploads/2024/02/27/chemistry-board-question-paper-july-2023_64c25246346c8.pdf#page=2",
+   "provenance": "publisher_reprint",
+   "needs_page_confirmation": false
+  },
+  {
+   "qid": "J-852-Q.7",
+   "paper": "chem-2024-03",
+   "session": "March 2024",
+   "paper_code": "J-852",
+   "question": "Q.7",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C5-5.5.3",
+   "secondary": [],
+   "text_verbatim": "Calculate the time required to deposit 2\u00b74 g of Cu, when 2\u00b703 A of current passed through CuSO4 solution. (At. mass of Cu = 63.5 g.mol\u20131)",
+   "research_only_verbatim": true,
+   "app_text": "Time required to deposit copper with a given current",
+   "source_note": "added in the completeness repair pass; verbatim from the paper's text layer",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_852_b020614673.pdf#page=4",
+   "provenance": "board_published_pdf",
+   "needs_page_confirmation": false
+  },
+  {
+   "qid": "j-161-Q.7",
+   "paper": "chem-2024-07",
+   "session": "July 2024",
+   "paper_code": "j-161",
+   "question": "Q.7",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C5-5.5.3",
+   "secondary": [],
+   "text_verbatim": "What is the mass of Cu metal produced at the cathode during the passage of 5 ampere of current through CuSO4 solution for 100 minutes? [ Molar mass of Cu = 63.5 g mol\u20131 ]",
+   "research_only_verbatim": true,
+   "app_text": "Mass of copper deposited by a given current",
+   "source_note": "added in the completeness repair pass; verbatim from the paper's text layer",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_161_c995d8ef69.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "needs_page_confirmation": false
+  },
+  {
+   "qid": "J-302-Q.11",
+   "paper": "chem-2025-03",
+   "session": "March 2025",
+   "paper_code": "J-302",
+   "question": "Q.11",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C5-5.5.3",
+   "secondary": [],
+   "text_verbatim": "How many coulombs of electricity is required to produce 1g of sodium metal by reduction of sodium ion?",
+   "research_only_verbatim": true,
+   "app_text": "Coulombs needed to produce 1 g of sodium metal",
+   "source_note": "added in the completeness repair pass; verbatim from the paper's text layer",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_302_2de44977f4.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "needs_page_confirmation": false
   }
  ],
  "coverage": {

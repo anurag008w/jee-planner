@@ -113,7 +113,7 @@
   "papers_checked": 11,
   "known_sessions": 11,
   "label": "11 papers checked",
-  "coverage_range": "March 2022 to September 2021",
+  "coverage_range": "September 2021 to June 2026",
   "gap_sessions": [],
   "unverified_sessions": [],
   "gaps_ref": "corpus_gaps.json"
@@ -130,7 +130,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Not a question topic",
-   "priority_reason": "no question in 11 checked papers"
+   "priority_reason": "section heading, not a question-bearing topic"
   },
   {
    "id": "P5-5.2",
@@ -143,7 +143,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "P5-5.3",
@@ -159,41 +159,42 @@
     2
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 11 checked papers (4 questions)"
+   "priority_reason": "seen in 4 of 11 checked papers"
   },
   {
    "id": "P5-5.4",
    "name": "Differential equation of S.H.M.",
    "textbook_section": "5.4",
-   "questions_primary": 4,
+   "questions_primary": 5,
    "questions_secondary": 0,
-   "papers_primary": 4,
+   "papers_primary": 5,
    "papers_secondary": 0,
-   "papers_any": 4,
+   "papers_any": 5,
    "marks_observed": [
     1,
     2,
+    3,
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 11 checked papers (4 questions)"
+   "priority_reason": "seen in 5 of 11 checked papers"
   },
   {
    "id": "P5-5.5",
    "name": "Acceleration, velocity and displacement in S.H.M.",
    "textbook_section": "5.5",
    "questions_primary": 5,
-   "questions_secondary": 1,
+   "questions_secondary": 2,
    "papers_primary": 4,
-   "papers_secondary": 1,
-   "papers_any": 4,
+   "papers_secondary": 2,
+   "papers_any": 5,
    "marks_observed": [
     1,
     2,
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 11 checked papers (6 questions)"
+   "priority_reason": "seen in 5 of 11 checked papers"
   },
   {
    "id": "P5-5.6",
@@ -208,7 +209,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 11 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "P5-5.7",
@@ -221,7 +222,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "P5-5.8",
@@ -234,22 +235,23 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "P5-5.10",
    "name": "Composition of two S.H.M.s",
    "textbook_section": "5.10",
-   "questions_primary": 1,
+   "questions_primary": 2,
    "questions_secondary": 0,
-   "papers_primary": 1,
+   "papers_primary": 2,
    "papers_secondary": 0,
-   "papers_any": 1,
+   "papers_any": 2,
    "marks_observed": [
-    1
+    1,
+    4
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 11 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "P5-5.12",
@@ -264,7 +266,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 11 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "P5-5.12.1",
@@ -280,22 +282,23 @@
     4
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 11 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "P5-5.13.1",
    "name": "Magnet vibrating in a uniform magnetic field (angular S.H.M.)",
    "textbook_section": "5.13.1",
-   "questions_primary": 1,
+   "questions_primary": 2,
    "questions_secondary": 0,
-   "papers_primary": 1,
+   "papers_primary": 2,
    "papers_secondary": 0,
-   "papers_any": 1,
+   "papers_any": 2,
    "marks_observed": [
-    1
+    1,
+    2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 11 checked papers"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "P5-5.14",
@@ -308,7 +311,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "P5-5.15",
@@ -323,7 +326,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 11 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 11 checked papers"
   }
  ],
  "questions": [
@@ -742,12 +745,77 @@
    "app_text": "Period of a simple pendulum",
    "url": "https://www.omtexclasses.com/2025/12/maharashtra-board-12th-physics-question-paper-solution-september-2021.html#page=1",
    "provenance": "third_party_transcription"
+  },
+  {
+   "qid": "PHY-2207-Q.27",
+   "paper": "phy-2022-07",
+   "session": "July 2022",
+   "paper_code": "PHY-2207",
+   "question": "Q.27",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "P5-5.10",
+   "secondary": [],
+   "text_verbatim": "Discuss analytically the composition of two linear SHMs having same period and along the same path. Obtain the expression for resultant amplitude. Find the resultant amplitude when the phase difference is (i) zero radians (ii) pi/2 radians.",
+   "research_only_verbatim": true,
+   "app_text": "Analytical composition of two linear SHMs of the same period, resultant amplitude and phase",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/12/july-2022.pdf#page=4",
+   "provenance": "publisher_reprint",
+   "source_note": "completeness repair row confirmed from the page",
+   "verification": "page image read"
+  },
+  {
+   "qid": "PHY-2303-Q.21",
+   "paper": "phy-2023-03",
+   "session": "March 2023",
+   "paper_code": "PHY-2303",
+   "question": "Q.21",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "P5-5.4",
+   "secondary": [
+    "P5-5.5"
+   ],
+   "text_verbatim": "State the differential equation of linear S.H.M. Hence obtain expression for: i. acceleration ii. velocity",
+   "research_only_verbatim": true,
+   "app_text": "Differential equation of linear SHM, then expressions for acceleration and velocity",
+   "url": "https://targetpublications.org/download/hsc-physics-paper-march-2023#page=3",
+   "provenance": "publisher_reprint",
+   "source_note": "completeness repair row confirmed from the page",
+   "verification": "page image read"
+  },
+  {
+   "qid": "j-129-Q.13",
+   "paper": "phy-2024-07",
+   "session": "July 2024",
+   "paper_code": "j-129",
+   "question": "Q.13",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "P5-5.13.1",
+   "secondary": [
+    "P11-11.2"
+   ],
+   "text_verbatim": "A bar magnet of moment of inertia of 500 gcm^2 oscillates with a time period of 3.142 seconds in a horizontal plane. What is its magnetic moment if the horizontal component of earth's magnetic field is 4 x 10^-5 T ?",
+   "research_only_verbatim": true,
+   "app_text": "Bar magnet oscillating in a horizontal field, time period given, find the magnetic moment",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_129_2c5e3aec16.pdf#page=6",
+   "provenance": "board_published_pdf",
+   "source_note": "completeness repair row confirmed from the page",
+   "verification": "page image read",
+   "secondary_note": "the same relation is derived again in Ch11 section 11.2 as the principle of the vibration magnetometer"
   }
  ],
  "coverage": {
   "papers_checked": 11,
   "questions_assigned": 23,
-  "coverage_range": "March 2022 to September 2021",
+  "coverage_range": "September 2021 to June 2026",
   "corpus_provenance": {
    "board_published_pdf": 6,
    "publisher_reprint": 4,

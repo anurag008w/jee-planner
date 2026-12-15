@@ -129,7 +129,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C13-13.2.2",
@@ -144,7 +144,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C13-13.3.2",
@@ -157,13 +157,13 @@
    "papers_any": 1,
    "marks_observed": [],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C13-13.3.3",
    "name": "Reduction of alkyl cyanide",
    "textbook_section": "13.3.3",
-   "questions_primary": 4,
+   "questions_primary": 5,
    "questions_secondary": 0,
    "papers_primary": 4,
    "papers_secondary": 0,
@@ -174,7 +174,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 10 checked papers (4 questions)"
+   "priority_reason": "seen in 4 of 10 checked papers"
   },
   {
    "id": "C13-13.3.4",
@@ -187,7 +187,7 @@
    "papers_any": 1,
    "marks_observed": [],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C13-13.3.5",
@@ -200,7 +200,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C13-13.3.6",
@@ -216,7 +216,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 10 checked papers (4 questions)"
+   "priority_reason": "seen in 4 of 10 checked papers"
   },
   {
    "id": "C13-13.4.1",
@@ -227,9 +227,11 @@
    "papers_primary": 2,
    "papers_secondary": 0,
    "papers_any": 2,
-   "marks_observed": [],
+   "marks_observed": [
+    3
+   ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)",
+   "priority_reason": "seen in 2 of 10 checked papers",
    "marks_note": "Printed question carries 3 marks in total and its subparts span more than one chapter (Ch12, Ch13). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
   },
   {
@@ -246,7 +248,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C13-13.5.2",
@@ -259,7 +261,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C13-13.6.1",
@@ -272,7 +274,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C13-13.6.3",
@@ -285,7 +287,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C13-13.6.4",
@@ -300,7 +302,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C13-13.6.5",
@@ -316,7 +318,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C13-13.6.6",
@@ -331,7 +333,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C13-13.7.1",
@@ -344,7 +346,7 @@
    "papers_any": 1,
    "marks_observed": [],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C13-13.7.2",
@@ -357,7 +359,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C13-13.8",
@@ -373,7 +375,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C13-13.9",
@@ -386,7 +388,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   }
  ],
  "questions": [
@@ -800,6 +802,36 @@
    "source_note": "",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J261_548107cdc9.pdf#page=4",
    "provenance": "board_published_pdf"
+  },
+  {
+   "qid": "J-852-Q.24",
+   "paper": "chem-2024-03",
+   "session": "March 2024",
+   "paper_code": "J-852",
+   "question": "Q.24",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C13-13.3.3",
+   "secondary": [
+    "C10-10.3.1"
+   ],
+   "text_verbatim": "Identify A, B and C in following chain reaction and rewrite the chemical reactions: CH3CH2OH --red P/Br2--> A --KCN alc--> B --LiAlH4 ether--> C",
+   "research_only_verbatim": true,
+   "app_text": "Identify the three products of the chain ethanol to bromide to nitrile to amine",
+   "source_note": "repair row confirmed from the page and reassigned: the chain runs alcohol to bromide to nitrile to amine, so the amine chapter is primary",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_852_b020614673.pdf#page=6",
+   "provenance": "board_published_pdf",
+   "printed_marks_total": 1,
+   "marks_allocated": null,
+   "counts_toward_marks": false,
+   "shared_with": [
+    3
+   ],
+   "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "needs_page_confirmation": false,
+   "verification": "page image read"
   }
  ],
  "coverage": {

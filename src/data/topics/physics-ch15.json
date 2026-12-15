@@ -113,7 +113,7 @@
   "papers_checked": 11,
   "known_sessions": 11,
   "label": "11 papers checked",
-  "coverage_range": "March 2022 to September 2021",
+  "coverage_range": "September 2021 to June 2026",
   "gap_sessions": [],
   "unverified_sessions": [],
   "gaps_ref": "corpus_gaps.json"
@@ -130,7 +130,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Not a question topic",
-   "priority_reason": "no question in 11 checked papers"
+   "priority_reason": "section heading, not a question-bearing topic"
   },
   {
    "id": "P15-15.2",
@@ -143,7 +143,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "P15-15.3",
@@ -156,7 +156,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "P15-15.4",
@@ -169,7 +169,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "P15-15.5",
@@ -185,13 +185,13 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 6 of 11 checked papers (7 questions)"
+   "priority_reason": "seen in 6 of 11 checked papers"
   },
   {
    "id": "P15-15.6",
    "name": "Bohr's atomic model",
    "textbook_section": "15.6",
-   "questions_primary": 17,
+   "questions_primary": 18,
    "questions_secondary": 0,
    "papers_primary": 10,
    "papers_secondary": 0,
@@ -203,7 +203,7 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 10 of 11 checked papers (17 questions)"
+   "priority_reason": "seen in 10 of 11 checked papers"
   },
   {
    "id": "P15-15.6.4",
@@ -216,7 +216,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "P15-15.7.1",
@@ -229,7 +229,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "P15-15.7.3",
@@ -242,7 +242,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "P15-15.9",
@@ -259,7 +259,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 7 of 11 checked papers (7 questions)"
+   "priority_reason": "seen in 7 of 11 checked papers"
   },
   {
    "id": "P15-15.10.2",
@@ -272,7 +272,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "seen in 0 of 11 checked papers"
   }
  ],
  "questions": [
@@ -817,12 +817,32 @@
    "app_text": "Bohr model limitations, then decay constant from half life",
    "url": "https://www.omtexclasses.com/2025/12/maharashtra-board-12th-physics-question-paper-solution-september-2021.html#page=1",
    "provenance": "third_party_transcription"
+  },
+  {
+   "qid": "PHY-2203-Q.10",
+   "paper": "phy-2022-03",
+   "session": "March 2022",
+   "paper_code": "PHY-2203",
+   "question": "Q.10",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "P15-15.6",
+   "secondary": [],
+   "text_verbatim": "An electron in an atom is revolving round the nucleus in a circular orbit of radius 5.3 x 10^-11 m with a speed of 3 x 10^6 m/s. Find the angular momentum of electron.",
+   "research_only_verbatim": true,
+   "app_text": "Electron revolving in a circular orbit of given radius, find the current and magnetic moment",
+   "url": "https://static.collegedekho.com/media/uploads/2023/02/24/maharashtra-hsc-physics-pyq-2022.pdf#page=3",
+   "provenance": "publisher_reprint",
+   "source_note": "completeness repair row confirmed from the page; wording and printed marks agree",
+   "verification": "page image read"
   }
  ],
  "coverage": {
   "papers_checked": 11,
   "questions_assigned": 30,
-  "coverage_range": "March 2022 to September 2021",
+  "coverage_range": "September 2021 to June 2026",
   "corpus_provenance": {
    "board_published_pdf": 6,
    "publisher_reprint": 4,

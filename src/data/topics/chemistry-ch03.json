@@ -126,8 +126,8 @@
    "papers_secondary": 0,
    "papers_any": 0,
    "marks_observed": [],
-   "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority": "Not a question topic",
+   "priority_reason": "section heading, not a question-bearing topic"
   },
   {
    "id": "C3-3.2",
@@ -140,7 +140,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C3-3.2.1",
@@ -153,7 +153,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C3-3.2.2",
@@ -166,7 +166,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C3-3.2.3",
@@ -181,7 +181,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C3-3.3",
@@ -196,7 +196,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C3-3.4",
@@ -209,7 +209,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C3-3.4.1",
@@ -220,26 +220,30 @@
    "papers_primary": 3,
    "papers_secondary": 0,
    "papers_any": 3,
-   "marks_observed": [],
+   "marks_observed": [
+    1,
+    4
+   ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 10 checked papers (3 questions)",
+   "priority_reason": "seen in 3 of 10 checked papers",
    "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
   },
   {
    "id": "C3-3.4.2",
    "name": "Ostwald's dilution law",
    "textbook_section": "3.4.2",
-   "questions_primary": 3,
+   "questions_primary": 5,
    "questions_secondary": 0,
-   "papers_primary": 3,
+   "papers_primary": 4,
    "papers_secondary": 0,
-   "papers_any": 3,
+   "papers_any": 4,
    "marks_observed": [
     1,
+    2,
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 10 checked papers (3 questions)"
+   "priority_reason": "seen in 4 of 10 checked papers"
   },
   {
    "id": "C3-3.5",
@@ -252,23 +256,24 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C3-3.6.1",
    "name": "Relationship between pH and pOH",
    "textbook_section": "3.6.1",
-   "questions_primary": 5,
+   "questions_primary": 6,
    "questions_secondary": 1,
    "papers_primary": 5,
    "papers_secondary": 1,
    "papers_any": 6,
    "marks_observed": [
     1,
-    2
+    2,
+    3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 6 of 10 checked papers (6 questions)"
+   "priority_reason": "seen in 6 of 10 checked papers"
   },
   {
    "id": "C3-3.6.2",
@@ -281,7 +286,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C3-3.7",
@@ -294,24 +299,24 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C3-3.8",
    "name": "Buffer solutions",
    "textbook_section": "3.8",
-   "questions_primary": 5,
+   "questions_primary": 6,
    "questions_secondary": 0,
-   "papers_primary": 5,
+   "papers_primary": 6,
    "papers_secondary": 0,
-   "papers_any": 5,
+   "papers_any": 6,
    "marks_observed": [
     1,
     2,
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 5 of 10 checked papers (5 questions)"
+   "priority_reason": "seen in 6 of 10 checked papers"
   },
   {
    "id": "C3-3.8.4",
@@ -326,7 +331,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C3-3.9",
@@ -339,7 +344,7 @@
    "papers_any": 1,
    "marks_observed": [],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C3-3.9.2",
@@ -354,7 +359,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 10 checked papers (4 questions)"
+   "priority_reason": "seen in 4 of 10 checked papers"
   },
   {
    "id": "C3-3.10",
@@ -367,7 +372,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   }
  ],
  "questions": [
@@ -793,6 +798,114 @@
    "source_note": "",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J261_548107cdc9.pdf#page=5",
    "provenance": "board_published_pdf"
+  },
+  {
+   "qid": "CHEM-2307-Q.13",
+   "paper": "chem-2023-07",
+   "session": "July 2023",
+   "paper_code": "CHEM-2307",
+   "question": "Q.13",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C3-3.4.2",
+   "secondary": [],
+   "text_verbatim": "Derive Ostwald\u2019s dilution law equation for weak acid.",
+   "research_only_verbatim": true,
+   "app_text": "Derive Ostwald dilution law for a weak acid",
+   "source_note": "added in the completeness repair pass; verbatim from the paper's text layer",
+   "url": "https://static.collegedekho.com/media/uploads/2024/02/27/chemistry-board-question-paper-july-2023_64c25246346c8.pdf#page=2",
+   "provenance": "publisher_reprint",
+   "printed_marks_total": 1,
+   "marks_allocated": null,
+   "counts_toward_marks": false,
+   "shared_with": [
+    12
+   ],
+   "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "needs_page_confirmation": false
+  },
+  {
+   "qid": "J-852-Q.9",
+   "paper": "chem-2024-03",
+   "session": "March 2024",
+   "paper_code": "J-852",
+   "question": "Q.9",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C3-3.8",
+   "secondary": [],
+   "text_verbatim": "Explain buffer action of sodium acetate-acetic acid buffer.",
+   "research_only_verbatim": true,
+   "app_text": "Buffer action of a sodium acetate and acetic acid buffer",
+   "source_note": "added in the completeness repair pass; verbatim from the paper's text layer",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_852_b020614673.pdf#page=4",
+   "provenance": "board_published_pdf",
+   "printed_marks_total": 1,
+   "marks_allocated": null,
+   "counts_toward_marks": false,
+   "shared_with": [
+    12
+   ],
+   "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "needs_page_confirmation": false
+  },
+  {
+   "qid": "J-852-Q.25",
+   "paper": "chem-2024-03",
+   "session": "March 2024",
+   "paper_code": "J-852",
+   "question": "Q.25",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C3-3.6.1",
+   "secondary": [],
+   "text_verbatim": "Define acids and bases according to Bronsted-Lowry theory. Derive relationship between pH and pOH.",
+   "research_only_verbatim": true,
+   "app_text": "Bronsted-Lowry definitions of acids and bases, derive the pH to pOH relation",
+   "source_note": "added in the completeness repair pass; verbatim from the paper's text layer",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_852_b020614673.pdf#page=6",
+   "provenance": "board_published_pdf",
+   "printed_marks_total": 1,
+   "marks_allocated": null,
+   "counts_toward_marks": false,
+   "shared_with": [
+    12
+   ],
+   "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "needs_page_confirmation": false
+  },
+  {
+   "qid": "J261-Q.4",
+   "paper": "chem-2026-06",
+   "session": "June 2026",
+   "paper_code": "J261",
+   "question": "Q.4",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C3-3.4.2",
+   "secondary": [],
+   "text_verbatim": "Derive Ostwald\u2019s dilution law equation for a weak acid.",
+   "research_only_verbatim": true,
+   "app_text": "Derive Ostwald dilution law for a weak acid",
+   "source_note": "added in the completeness repair pass; verbatim from the paper's text layer",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J261_548107cdc9.pdf#page=4",
+   "provenance": "board_published_pdf",
+   "printed_marks_total": 1,
+   "marks_allocated": null,
+   "counts_toward_marks": false,
+   "shared_with": [
+    12
+   ],
+   "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "needs_page_confirmation": false
   }
  ],
  "coverage": {

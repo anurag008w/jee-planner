@@ -113,7 +113,7 @@
   "papers_checked": 11,
   "known_sessions": 11,
   "label": "11 papers checked",
-  "coverage_range": "March 2022 to September 2021",
+  "coverage_range": "September 2021 to June 2026",
   "gap_sessions": [],
   "unverified_sessions": [],
   "gaps_ref": "corpus_gaps.json"
@@ -130,7 +130,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Not a question topic",
-   "priority_reason": "no question in 11 checked papers"
+   "priority_reason": "section heading, not a question-bearing topic"
   },
   {
    "id": "P10-10.2",
@@ -145,7 +145,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 11 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 11 checked papers"
   },
   {
    "id": "P10-10.3",
@@ -158,7 +158,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "P10-10.3.1",
@@ -173,7 +173,7 @@
     1
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 11 checked papers (3 questions)"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "P10-10.4",
@@ -186,7 +186,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "P10-10.5",
@@ -201,7 +201,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 11 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "P10-10.6",
@@ -216,7 +216,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 11 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "P10-10.7",
@@ -231,7 +231,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 11 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "P10-10.7.1",
@@ -244,7 +244,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 11 checked papers (March 2022 to September 2021)"
+   "priority_reason": "seen in 0 of 11 checked papers"
   },
   {
    "id": "P10-10.9",
@@ -259,24 +259,24 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 11 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "P10-10.10",
    "name": "Magnetic field due to a current (Biot-Savart law)",
    "textbook_section": "10.10",
-   "questions_primary": 8,
+   "questions_primary": 9,
    "questions_secondary": 0,
-   "papers_primary": 5,
+   "papers_primary": 6,
    "papers_secondary": 0,
-   "papers_any": 5,
+   "papers_any": 6,
    "marks_observed": [
     1,
     2,
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 5 of 11 checked papers (8 questions)"
+   "priority_reason": "seen in 6 of 11 checked papers"
   },
   {
    "id": "P10-10.11",
@@ -291,7 +291,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 11 checked papers (3 questions)"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "P10-10.12",
@@ -307,7 +307,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 11 checked papers (3 questions)"
+   "priority_reason": "seen in 3 of 11 checked papers"
   },
   {
    "id": "P10-10.15",
@@ -322,7 +322,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 11 checked papers"
+   "priority_reason": "seen in 1 of 11 checked papers"
   },
   {
    "id": "P10-10.16",
@@ -339,7 +339,7 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 11 checked papers (4 questions)"
+   "priority_reason": "seen in 4 of 11 checked papers"
   }
  ],
  "questions": [
@@ -846,12 +846,32 @@
    "app_text": "Magnetic field at the centre of a 9.2 cm loop carrying 2.3 A",
    "url": "https://www.omtexclasses.com/2025/12/maharashtra-board-12th-physics-question-paper-solution-september-2021.html#page=1",
    "provenance": "third_party_transcription"
+  },
+  {
+   "qid": "PHY-2203-Q.23",
+   "paper": "phy-2022-03",
+   "session": "March 2022",
+   "paper_code": "PHY-2203",
+   "question": "Q.23",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "P10-10.10",
+   "secondary": [],
+   "text_verbatim": "Calculate the value of magnetic field at a distance of 3 cm from a very long, straight wire carrying a current of 6A.",
+   "research_only_verbatim": true,
+   "app_text": "Magnetic field at a distance from a very long straight wire carrying a current",
+   "url": "https://static.collegedekho.com/media/uploads/2023/02/24/maharashtra-hsc-physics-pyq-2022.pdf#page=3",
+   "provenance": "publisher_reprint",
+   "source_note": "completeness repair row confirmed from the page; wording and printed marks agree",
+   "verification": "page image read"
   }
  ],
  "coverage": {
   "papers_checked": 11,
   "questions_assigned": 28,
-  "coverage_range": "March 2022 to September 2021",
+  "coverage_range": "September 2021 to June 2026",
   "corpus_provenance": {
    "board_published_pdf": 6,
    "publisher_reprint": 4,

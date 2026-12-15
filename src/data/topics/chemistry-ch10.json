@@ -127,7 +127,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C10-10.2",
@@ -140,23 +140,23 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C10-10.3",
    "name": "Methods of preparation of alkyl halides and Grignard reagent",
    "textbook_section": "10.3",
-   "questions_primary": 4,
+   "questions_primary": 5,
    "questions_secondary": 0,
-   "papers_primary": 3,
+   "papers_primary": 4,
    "papers_secondary": 0,
-   "papers_any": 3,
+   "papers_any": 4,
    "marks_observed": [
     1,
     2
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 10 checked papers (4 questions)"
+   "priority_reason": "seen in 4 of 10 checked papers"
   },
   {
    "id": "C10-10.3.1",
@@ -169,20 +169,22 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C10-10.3.2",
    "name": "From hydrocarbon",
    "textbook_section": "10.3.2",
-   "questions_primary": 0,
+   "questions_primary": 2,
    "questions_secondary": 0,
-   "papers_primary": 0,
+   "papers_primary": 2,
    "papers_secondary": 0,
-   "papers_any": 0,
-   "marks_observed": [],
-   "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "papers_any": 2,
+   "marks_observed": [
+    2
+   ],
+   "priority": "Learn",
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C10-10.3.3",
@@ -195,7 +197,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C10-10.3.4",
@@ -212,7 +214,7 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 10 checked papers (5 questions)"
+   "priority_reason": "seen in 4 of 10 checked papers"
   },
   {
    "id": "C10-10.3.5",
@@ -225,7 +227,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C10-10.4.2",
@@ -238,20 +240,23 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C10-10.5",
    "name": "Optical isomerism in halogen derivatives",
    "textbook_section": "10.5",
-   "questions_primary": 0,
+   "questions_primary": 2,
    "questions_secondary": 0,
-   "papers_primary": 0,
+   "papers_primary": 2,
    "papers_secondary": 0,
-   "papers_any": 0,
-   "marks_observed": [],
-   "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "papers_any": 2,
+   "marks_observed": [
+    2,
+    3
+   ],
+   "priority": "Learn",
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C10-10.5.1",
@@ -264,7 +269,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C10-10.5.3",
@@ -277,7 +282,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C10-10.5.4",
@@ -292,7 +297,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C10-10.6.1",
@@ -307,7 +312,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C10-10.6.2",
@@ -322,7 +327,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C10-10.6.3",
@@ -339,7 +344,7 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 10 checked papers (3 questions)"
+   "priority_reason": "seen in 3 of 10 checked papers"
   },
   {
    "id": "C10-10.6.4",
@@ -352,7 +357,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C10-10.6.5",
@@ -367,7 +372,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C10-10.7.1",
@@ -380,7 +385,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C10-10.7.2",
@@ -396,7 +401,7 @@
     2
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C10-10.7.3",
@@ -409,7 +414,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C10-10.7.4",
@@ -422,7 +427,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C10-10.7.5",
@@ -435,7 +440,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C10-10.7.6",
@@ -451,7 +456,7 @@
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 10 checked papers (3 questions)"
+   "priority_reason": "seen in 3 of 10 checked papers"
   }
  ],
  "questions": [
@@ -853,6 +858,123 @@
    "source_note": "",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J261_548107cdc9.pdf#page=7",
    "provenance": "board_published_pdf"
+  },
+  {
+   "qid": "CHEM-2203-Q.5",
+   "paper": "chem-2022-03",
+   "session": "March 2022",
+   "paper_code": "CHEM-2203",
+   "question": "Q.5",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C10-10.3",
+   "secondary": [],
+   "text_verbatim": "What is the action of following on ethyl bromide: (i) Na in dry ether (ii) Mg in dry ether",
+   "research_only_verbatim": true,
+   "app_text": "Action of sodium in dry ether and magnesium in dry ether on ethyl bromide, Wurtz reaction and Grignard formation",
+   "source_note": "repair row confirmed from the page; both parts are preparation reactions of alkyl halides",
+   "url": "https://static.collegedekho.com/media/uploads/2025/02/06/03-12-2022_020301-mar-2022.pdf#page=2",
+   "provenance": "publisher_reprint",
+   "needs_page_confirmation": false,
+   "verification": "page image read"
+  },
+  {
+   "qid": "CHEM-2307-Q.19",
+   "paper": "chem-2023-07",
+   "session": "July 2023",
+   "paper_code": "CHEM-2307",
+   "question": "Q.19",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C10-10.5",
+   "secondary": [],
+   "text_verbatim": "Explain optical activity of 2-chlorobutane.",
+   "research_only_verbatim": true,
+   "app_text": "Optical activity of 2-chlorobutane",
+   "source_note": "added in the completeness repair pass; verbatim from the paper's text layer",
+   "url": "https://static.collegedekho.com/media/uploads/2024/02/27/chemistry-board-question-paper-july-2023_64c25246346c8.pdf#page=3",
+   "provenance": "publisher_reprint",
+   "needs_page_confirmation": false
+  },
+  {
+   "qid": "J261-Q.14",
+   "paper": "chem-2026-06",
+   "session": "June 2026",
+   "paper_code": "J261",
+   "question": "Q.14",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C10-10.5",
+   "secondary": [],
+   "text_verbatim": "Explain optical activity of 2-chlorobutane. SECTION - C Attempt any EIGHT of the following questions : 24",
+   "research_only_verbatim": true,
+   "app_text": "Optical activity of 2-chlorobutane",
+   "source_note": "added in the completeness repair pass; verbatim from the paper's text layer",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J261_548107cdc9.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "needs_page_confirmation": false
+  },
+  {
+   "qid": "j-371-Q.12",
+   "paper": "chem-2025-07",
+   "session": "July 2025",
+   "paper_code": "j-371",
+   "question": "Q.12",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C10-10.3.2",
+   "secondary": [],
+   "text_verbatim": "Complete the following reactions - (i) CH3-CH=CH2 + HBr -> ? (ii) C2H5OH + SOCl2 (heat) -> ?",
+   "research_only_verbatim": true,
+   "app_text": "Complete the two reactions: addition of HBr to propene, and ethanol with thionyl chloride",
+   "source_note": "repair row confirmed from the page; both parts are halogen derivative preparations",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_371_b7fb2b8a1a.pdf#page=6",
+   "provenance": "board_published_pdf",
+   "printed_marks_total": 1,
+   "marks_allocated": null,
+   "counts_toward_marks": false,
+   "shared_with": [
+    3
+   ],
+   "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "needs_page_confirmation": false,
+   "verification": "page image read"
+  },
+  {
+   "qid": "J-302-Q.13",
+   "paper": "chem-2025-03",
+   "session": "March 2025",
+   "paper_code": "J-302",
+   "question": "Q.13",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C10-10.3.2",
+   "secondary": [],
+   "text_verbatim": "Identify A and B in the following reaction and rewrite the complete reaction: CH3-CH=CH2 with HBr and peroxide -> A; A with alcoholic KCN -> B",
+   "research_only_verbatim": true,
+   "app_text": "Identify the two products when propene reacts with HBr in peroxide, then with alcoholic KCN",
+   "source_note": "repair row confirmed from the page and reassigned: peroxide effect addition to propene is a halogen derivative question",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_302_2de44977f4.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "printed_marks_total": 1,
+   "marks_allocated": null,
+   "counts_toward_marks": false,
+   "shared_with": [
+    3
+   ],
+   "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "needs_page_confirmation": false,
+   "verification": "page image read"
   }
  ],
  "coverage": {

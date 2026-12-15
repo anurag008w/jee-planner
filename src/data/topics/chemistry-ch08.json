@@ -126,8 +126,8 @@
    "papers_secondary": 0,
    "papers_any": 0,
    "marks_observed": [],
-   "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority": "Not a question topic",
+   "priority_reason": "section heading, not a question-bearing topic"
   },
   {
    "id": "C8-8.2",
@@ -140,7 +140,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C8-8.3",
@@ -156,7 +156,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 10 checked papers (3 questions)"
+   "priority_reason": "seen in 3 of 10 checked papers"
   },
   {
    "id": "C8-8.3.1",
@@ -172,7 +172,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C8-8.4",
@@ -188,7 +188,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   },
   {
    "id": "C8-8.5",
@@ -201,7 +201,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C8-8.6.1",
@@ -214,7 +214,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C8-8.6.2",
@@ -227,7 +227,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C8-8.6.4",
@@ -243,7 +243,7 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 6 of 10 checked papers (6 questions)"
+   "priority_reason": "seen in 6 of 10 checked papers"
   },
   {
    "id": "C8-8.6.5",
@@ -256,7 +256,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C8-8.6.6",
@@ -269,7 +269,7 @@
    "papers_any": 1,
    "marks_observed": [],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C8-8.6.7",
@@ -284,7 +284,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C8-8.6.8",
@@ -299,7 +299,7 @@
     1
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 10 checked papers (4 questions)"
+   "priority_reason": "seen in 3 of 10 checked papers"
   },
   {
    "id": "C8-8.7.1",
@@ -312,20 +312,22 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C8-8.7.2",
    "name": "Chemical properties of KMnO4",
    "textbook_section": "8.7.2",
-   "questions_primary": 0,
+   "questions_primary": 1,
    "questions_secondary": 0,
-   "papers_primary": 0,
+   "papers_primary": 1,
    "papers_secondary": 0,
-   "papers_any": 0,
-   "marks_observed": [],
-   "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "papers_any": 1,
+   "marks_observed": [
+    2
+   ],
+   "priority": "Learn",
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C8-8.7.4",
@@ -340,7 +342,7 @@
     3
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers"
+   "priority_reason": "seen in 1 of 10 checked papers"
   },
   {
    "id": "C8-8.8",
@@ -357,37 +359,40 @@
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 3 of 10 checked papers (3 questions)"
+   "priority_reason": "seen in 3 of 10 checked papers"
   },
   {
    "id": "C8-8.9.1",
    "name": "Metallurgy and define mineral",
    "textbook_section": "8.9.1",
-   "questions_primary": 1,
-   "questions_secondary": 0,
-   "papers_primary": 1,
-   "papers_secondary": 0,
-   "papers_any": 1,
-   "marks_observed": [],
-   "priority": "Learn",
-   "priority_reason": "asked in 1 of 10 checked papers",
-   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch8, Ch9). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
-  },
-  {
-   "id": "C8-8.9.2",
-   "name": "Extraction of iron from haematite",
-   "textbook_section": "8.9.2",
    "questions_primary": 2,
    "questions_secondary": 0,
    "papers_primary": 2,
    "papers_secondary": 0,
    "papers_any": 2,
    "marks_observed": [
+    2,
+    4
+   ],
+   "priority": "Learn",
+   "priority_reason": "seen in 2 of 10 checked papers",
+   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch8, Ch9). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+  },
+  {
+   "id": "C8-8.9.2",
+   "name": "Extraction of iron from haematite",
+   "textbook_section": "8.9.2",
+   "questions_primary": 3,
+   "questions_secondary": 0,
+   "papers_primary": 3,
+   "papers_secondary": 0,
+   "papers_any": 3,
+   "marks_observed": [
     1,
     3
    ],
-   "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority": "Must practice",
+   "priority_reason": "seen in 3 of 10 checked papers"
   },
   {
    "id": "C8-8.12.4",
@@ -399,26 +404,27 @@
    "papers_secondary": 0,
    "papers_any": 4,
    "marks_observed": [
-    2
+    2,
+    3
    ],
    "priority": "Must practice",
-   "priority_reason": "asked in 4 of 10 checked papers (4 questions)",
+   "priority_reason": "seen in 4 of 10 checked papers",
    "marks_note": "Printed question carries 3 marks in total and its subparts span more than one chapter (Ch8, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
   },
   {
    "id": "C8-8.14",
    "name": "Actinoids",
    "textbook_section": "8.14",
-   "questions_primary": 2,
+   "questions_primary": 3,
    "questions_secondary": 0,
-   "papers_primary": 2,
+   "papers_primary": 3,
    "papers_secondary": 0,
-   "papers_any": 2,
+   "papers_any": 3,
    "marks_observed": [
     2
    ],
-   "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority": "Must practice",
+   "priority_reason": "seen in 3 of 10 checked papers"
   },
   {
    "id": "C8-8.15",
@@ -431,7 +437,7 @@
    "papers_any": 0,
    "marks_observed": [],
    "priority": "Later if short on time",
-   "priority_reason": "not seen in the 10 checked papers (September 2021 to June 2026)"
+   "priority_reason": "seen in 0 of 10 checked papers"
   },
   {
    "id": "C8-8.17",
@@ -446,7 +452,7 @@
     1
    ],
    "priority": "Learn",
-   "priority_reason": "asked in 2 of 10 checked papers (2 questions)"
+   "priority_reason": "seen in 2 of 10 checked papers"
   }
  ],
  "questions": [
@@ -1077,6 +1083,87 @@
    "source_note": "",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J261_548107cdc9.pdf#page=4",
    "provenance": "board_published_pdf"
+  },
+  {
+   "qid": "j-161-Q.11",
+   "paper": "chem-2024-07",
+   "session": "July 2024",
+   "paper_code": "j-161",
+   "question": "Q.11",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C8-8.9.1",
+   "secondary": [],
+   "text_verbatim": "Define : (a) Pyrometallurgy. (b) Roasting.",
+   "research_only_verbatim": true,
+   "app_text": "Define pyrometallurgy and roasting",
+   "source_note": "added in the completeness repair pass; verbatim from the paper's text layer",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_161_c995d8ef69.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "needs_page_confirmation": false
+  },
+  {
+   "qid": "J-302-Q.5",
+   "paper": "chem-2025-03",
+   "session": "March 2025",
+   "paper_code": "J-302",
+   "question": "Q.5",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C8-8.14",
+   "secondary": [],
+   "text_verbatim": "Write the differences between lanthanoids and actinoids. 0 3 0 2 Page 4",
+   "research_only_verbatim": true,
+   "app_text": "Differences between lanthanoids and actinoids",
+   "source_note": "added in the completeness repair pass; verbatim from the paper's text layer",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_302_2de44977f4.pdf#page=4",
+   "provenance": "board_published_pdf",
+   "needs_page_confirmation": false
+  },
+  {
+   "qid": "j-371-Q.10",
+   "paper": "chem-2025-07",
+   "session": "July 2025",
+   "paper_code": "j-371",
+   "question": "Q.10",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C8-8.7.2",
+   "secondary": [],
+   "text_verbatim": "Balance the following chemical reactions. (i) K2Cr2O7 + KI + H2SO4 -> K2SO4 + Cr2(SO4)3 + H2O + I2 (ii) K2Cr2O7 + H2SO4 + H2S -> K2SO4 + Cr2(SO4)3 + H2O + 3S",
+   "research_only_verbatim": true,
+   "app_text": "Balance the given chemical reactions",
+   "source_note": "repair row confirmed from the page; both parts are dichromate redox reactions",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_371_b7fb2b8a1a.pdf#page=5",
+   "provenance": "board_published_pdf",
+   "needs_page_confirmation": false,
+   "verification": "page image read"
+  },
+  {
+   "qid": "J261-Q.25",
+   "paper": "chem-2026-06",
+   "session": "June 2026",
+   "paper_code": "J261",
+   "question": "Q.25",
+   "printed_marks": 3,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Descriptive",
+   "primary": "C8-8.9.2",
+   "secondary": [],
+   "text_verbatim": "(a) Write chemical reactions taking place during extraction of iron in zone of reduction of the blast furnace. (b) Write observed electronic configuration of gadolinium. (Z=64) End of Page 6 Page No. 7/7 Subject Code J-261 Seat No.",
+   "research_only_verbatim": true,
+   "app_text": "Reactions during extraction of iron in the zone of reduction",
+   "source_note": "added in the completeness repair pass; verbatim from the paper's text layer",
+   "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J261_548107cdc9.pdf#page=6",
+   "provenance": "board_published_pdf",
+   "needs_page_confirmation": false
   }
  ],
  "coverage": {
