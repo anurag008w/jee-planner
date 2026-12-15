@@ -67,6 +67,45 @@ assert.deepStrictEqual(Object.keys(batch.completions).sort(), ['9001', 'pi-1'], 
 // A second pass with the same dataset changes nothing.
 assert.strictEqual(reconcileDatasetChange(batch, current).changed, false, 'reconciling twice must be a no-op');
 
+// Ticks follow the sitting, not the id. Build the case that broke on the phone:
+// the same id numbers, reassigned to different sittings.
+const rotated = {
+  ...current,
+  datasetVersion: 'board-v20-renumbered',
+  lectures: current.lectures.map((l, i, all) => ({ ...l, id: all[(i + 1) % all.length].id })),
+  planItems: current.planItems.map((p, i, all) => ({ ...p, id: all[(i + 1) % all.length].id })),
+};
+const before = current.lectures[0];              // sitting S under id 9001
+const afterSameId = rotated.lectures.find((l) => l.id === before.id);
+assert.notStrictEqual(afterSameId.chapterName + afterSameId.startSec, before.chapterName + before.startSec, 'the rotation must move a different sitting onto that id');
+
+const ticked = {
+  id: 'mhboard34',
+  datasetStamp: datasetStamp(current),
+  datasetVersion: current.datasetVersion,
+  lectures: current.lectures,
+  planItems: current.planItems,
+  completions: { [before.id]: 'completed', 9002: 'completed' },
+  todayAssignments: { date: TODAY, lectureIds: [before.id] },
+};
+const swap = reconcileDatasetChange(ticked, rotated);
+assert.strictEqual(swap.changed, true);
+const keptIds = Object.keys(swap.batch.completions).map(String);
+const keptSittings = rotated.lectures
+  .filter((l) => keptIds.includes(String(l.id)))
+  .map((l) => `${l.chapterName}|${l.startSec}|${l.endSec}`);
+const originalSittings = current.lectures
+  .filter((l) => [before.id, 9002].map(String).includes(String(l.id)))
+  .map((l) => `${l.chapterName}|${l.startSec}|${l.endSec}`);
+assert.deepStrictEqual(keptSittings.sort(), originalSittings.sort(), 'a tick must stay on the sitting it was earned on');
+assert.ok(!keptIds.includes(String(before.id)) || keptSittings.includes(originalSittings[0]), 'the old id must not carry a tick onto a different sitting');
+
+// A tick on a sitting that no longer exists is dropped, not guessed.
+const gone = { ...ticked, completions: { 99999: 'completed' } };
+const goneSwap = reconcileDatasetChange(gone, rotated);
+assert.deepStrictEqual(goneSwap.batch.completions, {}, 'a completion that matches nothing is dropped');
+assert.strictEqual(goneSwap.dropped, 1);
+
 // Recompute from the new dataset: every card sits on the day the dataset gives it.
 const fresh = computeResolvedSchedule({
   lectures: current.lectures,
