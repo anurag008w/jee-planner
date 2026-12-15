@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert';
 import { computeResolvedSchedule } from './src/store/scheduleEngine.js';
-import { reconcileDatasetChange, datasetStamp } from './src/store/datasetSync.js';
+import { reconcileDatasetChange, datasetStamp, consolidateBoardBatches } from './src/store/datasetSync.js';
 
 const read = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
 const current = read('./src/data/mhBoard34Dataset.json');
@@ -63,6 +63,83 @@ assert.strictEqual(batch.datasetStamp, datasetStamp(current));
 assert.strictEqual(batch.todayAssignments, null, 'today assignments from the old plan must go');
 assert.strictEqual(batch.resolved, undefined, 'the old resolution must go');
 assert.deepStrictEqual(Object.keys(batch.completions).sort(), ['9001', 'pi-1'], 'only completions for lectures that still exist survive');
+
+// The state the broken build left on the phone: the batch already claims the
+// current dataset stamp and still carries the older plan's cards. Stamping
+// without replacing the plan is what kept a 26-minute lecture on screen, so the
+// content decides, not only the stamp.
+const v18Stuck = {
+  ...current,
+  datasetVersion: 'board-v18-2026-12-14',
+  lectures: current.lectures.map((l) => ({ ...l, id: l.id + 1000, timings: '0:00:00 to 0:26:31' })),
+};
+const stuck = {
+  id: 'mhboard34',
+  datasetStamp: datasetStamp(current),
+  datasetVersion: current.datasetVersion,
+  lectures: v18Stuck.lectures,
+  planItems: v18Stuck.planItems,
+  completions: {},
+};
+const healedStuck = reconcileDatasetChange(stuck, current);
+assert.strictEqual(healedStuck.changed, true, 'a batch stamped as current but holding an older plan must still heal');
+assert.deepStrictEqual(healedStuck.batch.lectures.map((l) => l.id), current.lectures.map((l) => l.id), 'the healed batch must carry the shipped lectures');
+assert.ok(!JSON.stringify(healedStuck.batch.lectures).includes('0:26:31'), 'no sitting from the old plan may survive');
+assert.strictEqual(reconcileDatasetChange(healedStuck.batch, current).changed, false, 'the healed batch is stable');
+
+// The device state that shipped: the inbuilt plan plus three copies of it, all
+// carrying the older plan, with a tick in one copy. After the heal there is one
+// board batch, named for the current plan, holding that tick, and the other
+// named plans are untouched.
+const v18Like = {
+  ...current,
+  datasetVersion: 'board-v18-2026-12-14',
+  lectures: current.lectures.map((l) => ({ ...l, id: l.id + 1000, timings: '0:00:00 to 0:26:31' })),
+};
+const otherPlans = {
+  default: { id: 'default', name: 'JEE Master 2026', isInbuilt: true, lectures: current.lectures.map((l) => ({ ...l, id: l.id + 500 })), completions: {} },
+  'mission-100-2027': { id: 'mission-100-2027', name: 'Mission 100 JEE 2027', isInbuilt: true, lectures: [], completions: {} },
+  'mh-board-12th-dec-2026': { id: 'mh-board-12th-dec-2026', name: 'MH Board 12th (8 Dec - 25 Jan)', isInbuilt: true, lectures: [], completions: {} },
+};
+const copyOf = (id, name) => ({
+  id, name, isInbuilt: false,
+  lectures: v18Like.lectures,
+  planItems: v18Like.planItems,
+  settings: { ...current.settings },
+  completions: {},
+  createdAt: '2026-12-14',
+});
+const tickedCopy = copyOf('batch-1765000000001', 'MH Board 12th - 3-4 day plan (16 Dec - 28 Jan) (Copy)');
+tickedCopy.completions = { [v18Like.lectures[3].id]: 'completed' };
+tickedCopy.completionDates = { [v18Like.lectures[3].id]: '2026-12-14' };
+const device = {
+  ...otherPlans,
+  'mh-board-34day-2026': {
+    id: 'mh-board-34day-2026',
+    name: 'MH Board 12th - 3-4 day plan (16 Dec - 28 Jan)',
+    isInbuilt: true,
+    lectures: v18Like.lectures,
+    planItems: v18Like.planItems,
+    completions: {},
+    createdAt: '2026-12-08',
+  },
+  'batch-1765000000002': copyOf('batch-1765000000002', 'MH Board 12th - 3-4 day plan (16 Dec - 28 Jan) (Copy) (Copy)'),
+  'batch-1765000000003': copyOf('batch-1765000000003', 'MH Board 12th - 3-4 day plan (16 Dec - 28 Jan) (Copy) (Copy) (Copy)'),
+  'batch-1765000000001': tickedCopy,
+};
+const consolidated = consolidateBoardBatches(device, current);
+assert.deepStrictEqual(Object.keys(consolidated.batches).sort(), ['default', 'mh-board-12th-dec-2026', 'mh-board-34day-2026', 'mission-100-2027'], 'exactly one board batch survives, next to the other plans');
+assert.strictEqual(consolidated.report.merged, 3, 'three copies are folded in');
+const survivor = consolidated.batches['mh-board-34day-2026'];
+assert.strictEqual(survivor.lectures.length, current.lectures.length, 'the survivor carries the shipped plan');
+assert.strictEqual(survivor.name, current.name, 'the survivor is named for the current plan range');
+const carriedIds = Object.keys(survivor.completions);
+assert.strictEqual(carriedIds.length, 1, 'the tick from the copy is carried over');
+const carriedLecture = current.lectures.find((l) => String(l.id) === carriedIds[0]);
+assert.strictEqual(carriedLecture.chapterName, v18Like.lectures[3].chapterName, 'the tick stays on the sitting it was earned on');
+assert.strictEqual(survivor.completionDates[carriedIds[0]], '2026-12-14', 'its date comes with it');
+assert.strictEqual(consolidated.batches['default'].lectures.length, current.lectures.length, 'the other named plans keep their lectures');
+assert.strictEqual(consolidated.batches['default'].name, 'JEE Master 2026', 'the other named plans keep their names');
 
 // A second pass with the same dataset changes nothing.
 assert.strictEqual(reconcileDatasetChange(batch, current).changed, false, 'reconciling twice must be a no-op');
