@@ -180,8 +180,7 @@
    "papers_secondary": 0,
    "papers_any": 3,
    "marks_observed": [
-    2,
-    4
+    2
    ],
    "priority": "Must practice",
    "priority_reason": "seen in 3 of 10 checked papers",
@@ -489,7 +488,9 @@
    "shared_with": [
     6
    ],
-   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch1, Ch6). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch1, Ch6). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "marks_counted_in_chapter": "chemistry-ch06",
+   "counts_toward_marks_reason": "shared question; its marks are counted once, in chemistry-ch06 (the 4 marks are the integrated rate law for a first order reaction; the isomorphism definition is one line)"
   },
   {
    "qid": "CHEM-2203-Q.1(i)",
@@ -551,11 +552,12 @@
    "provenance": "publisher_reprint",
    "printed_marks_total": 4,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     2
    ],
-   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch1, Ch2). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch1, Ch2). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "counts_toward_marks_reason": "the marks are counted here: the marks are the gold fcc unit-cell density calculation; the isotonic-solution definition is one line"
   },
   {
    "qid": "CHEM-2203-Q.30",
@@ -699,7 +701,9 @@
    "shared_with": [
     6
    ],
-   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch1, Ch6). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch1, Ch6). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "marks_counted_in_chapter": "chemistry-ch06",
+   "counts_toward_marks_reason": "shared question; its marks are counted once, in chemistry-ch06 (the marks are the Arrhenius equation and the activation-energy derivation)"
   },
   {
    "qid": "J-852-Q.1(vi)",

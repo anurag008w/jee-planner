@@ -517,7 +517,7 @@
      "validated": true,
      "validated_by": "paper-completeness clean on all 10 papers; repair rows confirmed from the page; shared-question pass reconciled",
      "questions": 36,
-     "subtopics": 23,
+     "subtopics": 24,
      "must_practice": 7,
      "corpus_label": "10 of 11 known sessions checked",
      "coverage_range": "September 2021 to June 2026",

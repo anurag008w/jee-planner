@@ -266,8 +266,7 @@
    "marks_observed": [
     1,
     2,
-    3,
-    4
+    3
    ],
    "priority": "Must practice",
    "priority_reason": "seen in 6 of 10 checked papers",
@@ -428,7 +427,9 @@
    "shared_with": [
     1
    ],
-   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch1, Ch2). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch1, Ch2). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "marks_counted_in_chapter": "chemistry-ch01",
+   "counts_toward_marks_reason": "shared question; its marks are counted once, in chemistry-ch01 (the marks are the gold fcc unit-cell density calculation; the isotonic-solution definition is one line)"
   },
   {
    "qid": "CHEM-2303-Q.2(vi)",

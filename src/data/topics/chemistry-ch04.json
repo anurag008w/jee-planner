@@ -1088,11 +1088,12 @@
    "provenance": "board_published_pdf",
    "printed_marks_total": 3,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     14
    ],
-   "marks_note": "Printed question carries 3 marks in total and its subparts span more than one chapter (Ch4, Ch14). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 3 marks in total and its subparts span more than one chapter (Ch4, Ch14). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "counts_toward_marks_reason": "the marks are counted here: the printed parts sit in chapters 4, 14 and 12; the first part is the second law of thermodynamics"
   },
   {
    "qid": "J261-Q.29",

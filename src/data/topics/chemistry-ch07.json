@@ -518,12 +518,13 @@
    "provenance": "board_paper_scan_third_party_host",
    "printed_marks_total": 4,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     14,
     15
    ],
-   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch7, Ch14, Ch15). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch7, Ch14, Ch15). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "counts_toward_marks_reason": "the marks are counted here: the printed parts sit in chapters 7, 14 and 15; the first part is concentrated sulphuric acid on calcium fluoride and cane sugar"
   },
   {
    "qid": "CHEM-2203-Q.9",
@@ -927,13 +928,14 @@
    "provenance": "board_published_pdf",
    "printed_marks_total": 1,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     3
    ],
    "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
    "needs_page_confirmation": false,
-   "verification": "page image read"
+   "verification": "page image read",
+   "counts_toward_marks_reason": "the only copy of this question in the package, so its marks are counted here; the earlier reference flag left them counted nowhere"
   },
   {
    "qid": "J-852-Q.20",
@@ -976,13 +978,14 @@
    "provenance": "board_published_pdf",
    "printed_marks_total": 1,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     3
    ],
    "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
    "needs_page_confirmation": false,
-   "verification": "page image read"
+   "verification": "page image read",
+   "counts_toward_marks_reason": "the only copy of this question in the package, so its marks are counted here; the earlier reference flag left them counted nowhere"
   }
  ],
  "coverage": {

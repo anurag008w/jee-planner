@@ -282,9 +282,7 @@
    "papers_primary": 1,
    "papers_secondary": 0,
    "papers_any": 1,
-   "marks_observed": [
-    4
-   ],
+   "marks_observed": [],
    "priority": "Learn",
    "priority_reason": "seen in 1 of 10 checked papers",
    "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch7, Ch14, Ch15). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
@@ -481,7 +479,9 @@
     7,
     14
    ],
-   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch7, Ch14, Ch15). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch7, Ch14, Ch15). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "marks_counted_in_chapter": "chemistry-ch07",
+   "counts_toward_marks_reason": "shared question; its marks are counted once, in chemistry-ch07 (the printed parts sit in chapters 7, 14 and 15; the first part is concentrated sulphuric acid on calcium fluoride and cane sugar)"
   },
   {
    "qid": "CHEM-2203-Q.2(iii)",

@@ -115,7 +115,7 @@
    "textbook_pdf_page": 255,
    "marks_observed": [],
    "priority": "Must practice",
-   "priority_reason": "not seen in the 8 checked papers (March 2022 to June 2026); foundational for later work: the binomial distribution (8.2, 8.3) is built on the Bernoulli trial",
+   "priority_reason": "not seen in the 8 checked papers; foundational for later work: the binomial distribution (8.2, 8.3) is built on the Bernoulli trial",
    "questions_primary": 0,
    "questions_secondary": 0,
    "papers_primary": 0,

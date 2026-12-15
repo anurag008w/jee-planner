@@ -556,11 +556,12 @@
    "provenance": "board_published_pdf",
    "printed_marks_total": 1,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     12
    ],
-   "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch11, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch11, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "counts_toward_marks_reason": "the marks are counted here: the reagent that converts a primary alcohol to an aldehyde belongs to the alcohols chapter"
   },
   {
    "qid": "J-302-Q.7(i)",
@@ -738,7 +739,9 @@
    "shared_with": [
     12
    ],
-   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch11, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch11, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "marks_counted_in_chapter": "chemistry-ch12",
+   "counts_toward_marks_reason": "shared question; its marks are counted once, in chemistry-ch12 (the conversion starts from ethanoic acid, a carboxylic acid)"
   },
   {
    "qid": "J261-Q.1(ii)",
@@ -823,7 +826,9 @@
    "shared_with": [
     12
    ],
-   "marks_note": "Printed question carries 3 marks in total and its subparts span more than one chapter (Ch11, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 3 marks in total and its subparts span more than one chapter (Ch11, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "marks_counted_in_chapter": "chemistry-ch12",
+   "counts_toward_marks_reason": "shared question; its marks are counted once, in chemistry-ch12 (the conversions are of acetic acid and its derivatives)"
   },
   {
    "qid": "J-565-Q.9",

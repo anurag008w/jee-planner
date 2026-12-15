@@ -226,9 +226,7 @@
    "papers_primary": 1,
    "papers_secondary": 0,
    "papers_any": 1,
-   "marks_observed": [
-    3
-   ],
+   "marks_observed": [],
    "priority": "Learn",
    "priority_reason": "seen in 1 of 10 checked papers",
    "marks_note": "Printed question carries 3 marks in total and its subparts span more than one chapter (Ch8, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
@@ -348,10 +346,7 @@
    "papers_primary": 2,
    "papers_secondary": 0,
    "papers_any": 2,
-   "marks_observed": [
-    1,
-    4
-   ],
+   "marks_observed": [],
    "priority": "Learn",
    "priority_reason": "seen in 2 of 10 checked papers",
    "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
@@ -443,7 +438,9 @@
    "shared_with": [
     3
    ],
-   "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "marks_counted_in_chapter": "chemistry-ch03",
+   "counts_toward_marks_reason": "shared question; its marks are counted once, in chemistry-ch03 (a pKa comparison across the chloroacetic acid series, which is ionic equilibria)"
   },
   {
    "qid": "J-565-Q.2(vi)",
@@ -566,7 +563,9 @@
    "shared_with": [
     8
    ],
-   "marks_note": "Printed question carries 3 marks in total and its subparts span more than one chapter (Ch8, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 3 marks in total and its subparts span more than one chapter (Ch8, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "marks_counted_in_chapter": "chemistry-ch08",
+   "counts_toward_marks_reason": "shared question; its marks are counted once, in chemistry-ch08 (the first printed part is lanthanoid contraction)"
   },
   {
    "qid": "CHEM-2203-Q.23",
@@ -746,7 +745,9 @@
    "shared_with": [
     11
    ],
-   "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch11, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch11, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "marks_counted_in_chapter": "chemistry-ch11",
+   "counts_toward_marks_reason": "shared question; its marks are counted once, in chemistry-ch11 (the reagent that converts a primary alcohol to an aldehyde belongs to the alcohols chapter)"
   },
   {
    "qid": "j-161-Q.23",
@@ -768,11 +769,12 @@
    "provenance": "board_published_pdf",
    "printed_marks_total": 3,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     13
    ],
-   "marks_note": "Printed question carries 3 marks in total and its subparts span more than one chapter (Ch12, Ch13). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 3 marks in total and its subparts span more than one chapter (Ch12, Ch13). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "counts_toward_marks_reason": "the marks are counted here: the first printed part is the cross Cannizzaro reaction"
   },
   {
    "qid": "j-161-Q.26",
@@ -1022,11 +1024,12 @@
    "provenance": "board_published_pdf",
    "printed_marks_total": 4,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     11
    ],
-   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch11, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch11, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "counts_toward_marks_reason": "the marks are counted here: the conversion starts from ethanoic acid, a carboxylic acid"
   },
   {
    "qid": "J-155-Q.31",
@@ -1052,7 +1055,9 @@
    "shared_with": [
     3
    ],
-   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "marks_counted_in_chapter": "chemistry-ch03",
+   "counts_toward_marks_reason": "shared question; its marks are counted once, in chemistry-ch03 (dissociation constant of a weak acid from its degree of ionisation)"
   },
   {
    "qid": "J261-Q.1(x)",
@@ -1114,11 +1119,12 @@
    "provenance": "board_published_pdf",
    "printed_marks_total": 3,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     11
    ],
-   "marks_note": "Printed question carries 3 marks in total and its subparts span more than one chapter (Ch11, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 3 marks in total and its subparts span more than one chapter (Ch11, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "counts_toward_marks_reason": "the marks are counted here: the conversions are of acetic acid and its derivatives"
   },
   {
    "qid": "J261-Q.27(ii)",
@@ -1159,13 +1165,14 @@
    "provenance": "publisher_reprint",
    "printed_marks_total": 1,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     3
    ],
    "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
    "needs_page_confirmation": false,
-   "verification": "page image read"
+   "verification": "page image read",
+   "counts_toward_marks_reason": "the only copy of this question in the package, so its marks are counted here; the earlier reference flag left them counted nowhere"
   },
   {
    "qid": "j-161-Q.24",
@@ -1189,13 +1196,14 @@
    "provenance": "board_published_pdf",
    "printed_marks_total": 1,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     3
    ],
    "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
    "needs_page_confirmation": false,
-   "verification": "page image read"
+   "verification": "page image read",
+   "counts_toward_marks_reason": "the only copy of this question in the package, so its marks are counted here; the earlier reference flag left them counted nowhere"
   },
   {
    "qid": "j-371-Q.14",
@@ -1217,12 +1225,13 @@
    "provenance": "board_published_pdf",
    "printed_marks_total": 1,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     3
    ],
    "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
-   "needs_page_confirmation": false
+   "needs_page_confirmation": false,
+   "counts_toward_marks_reason": "the only copy of this question in the package, so its marks are counted here; the earlier reference flag left them counted nowhere"
   }
  ],
  "coverage": {

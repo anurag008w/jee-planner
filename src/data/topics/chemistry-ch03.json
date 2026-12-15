@@ -396,11 +396,12 @@
    "provenance": "board_paper_scan_third_party_host",
    "printed_marks_total": 1,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     12
    ],
-   "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "counts_toward_marks_reason": "the marks are counted here: a pKa comparison across the chloroacetic acid series, which is ionic equilibria"
   },
   {
    "qid": "J-565-Q.1(ix)",
@@ -755,11 +756,12 @@
    "provenance": "board_published_pdf",
    "printed_marks_total": 4,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     12
    ],
-   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "counts_toward_marks_reason": "the marks are counted here: dissociation constant of a weak acid from its degree of ionisation"
   },
   {
    "qid": "J261-Q.1(vii)",
@@ -819,12 +821,13 @@
    "provenance": "publisher_reprint",
    "printed_marks_total": 1,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     12
    ],
    "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
-   "needs_page_confirmation": false
+   "needs_page_confirmation": false,
+   "counts_toward_marks_reason": "the only copy of this question in the package, so its marks are counted here; the earlier reference flag left them counted nowhere"
   },
   {
    "qid": "J-852-Q.9",
@@ -846,12 +849,13 @@
    "provenance": "board_published_pdf",
    "printed_marks_total": 1,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     12
    ],
    "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
-   "needs_page_confirmation": false
+   "needs_page_confirmation": false,
+   "counts_toward_marks_reason": "the only copy of this question in the package, so its marks are counted here; the earlier reference flag left them counted nowhere"
   },
   {
    "qid": "J-852-Q.25",
@@ -873,12 +877,13 @@
    "provenance": "board_published_pdf",
    "printed_marks_total": 1,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     12
    ],
    "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
-   "needs_page_confirmation": false
+   "needs_page_confirmation": false,
+   "counts_toward_marks_reason": "the only copy of this question in the package, so its marks are counted here; the earlier reference flag left them counted nowhere"
   },
   {
    "qid": "J261-Q.4",
@@ -900,12 +905,13 @@
    "provenance": "board_published_pdf",
    "printed_marks_total": 1,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     12
    ],
    "marks_note": "Printed question carries 1 marks in total and its subparts span more than one chapter (Ch3, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
-   "needs_page_confirmation": false
+   "needs_page_confirmation": false,
+   "counts_toward_marks_reason": "the only copy of this question in the package, so its marks are counted here; the earlier reference flag left them counted nowhere"
   }
  ],
  "coverage": {

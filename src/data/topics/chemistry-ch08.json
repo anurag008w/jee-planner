@@ -371,8 +371,7 @@
    "papers_secondary": 0,
    "papers_any": 2,
    "marks_observed": [
-    2,
-    4
+    2
    ],
    "priority": "Learn",
    "priority_reason": "seen in 2 of 10 checked papers",
@@ -393,6 +392,22 @@
    ],
    "priority": "Must practice",
    "priority_reason": "seen in 3 of 10 checked papers"
+  },
+  {
+   "id": "C8-8.12",
+   "name": "Properties of Lanthanoids",
+   "textbook_section": "8.12",
+   "marks_observed": [
+    1
+   ],
+   "priority": "Learn",
+   "priority_reason": "asked in 1 of 10 checked papers",
+   "questions_primary": 1,
+   "questions_secondary": 0,
+   "papers_primary": 1,
+   "papers_secondary": 0,
+   "papers_any": 1,
+   "foundational": false
   },
   {
    "id": "C8-8.12.4",
@@ -558,7 +573,9 @@
    "shared_with": [
     9
    ],
-   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch8, Ch9). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 4 marks in total and its subparts span more than one chapter (Ch8, Ch9). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "marks_counted_in_chapter": "chemistry-ch09",
+   "counts_toward_marks_reason": "shared question; its marks are counted once, in chemistry-ch09 (the marks are the IUPAC name of [Fe(CO)5] and the coordination-compound parts; the mineral definition is one line)"
   },
   {
    "qid": "CHEM-2203-Q.1(iv)",
@@ -656,11 +673,12 @@
    "provenance": "publisher_reprint",
    "printed_marks_total": 3,
    "marks_allocated": null,
-   "counts_toward_marks": false,
+   "counts_toward_marks": true,
    "shared_with": [
     12
    ],
-   "marks_note": "Printed question carries 3 marks in total and its subparts span more than one chapter (Ch8, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches."
+   "marks_note": "Printed question carries 3 marks in total and its subparts span more than one chapter (Ch8, Ch12). Subpart marks are not printed, so the split is unknown; the marks are not counted in any chapter tally. The question counts as present in each chapter it touches.",
+   "counts_toward_marks_reason": "the marks are counted here: the first printed part is lanthanoid contraction"
   },
   {
    "qid": "CHEM-2303-Q.1(iv)",
