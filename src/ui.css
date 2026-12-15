@@ -1507,6 +1507,15 @@ nav button:active { transform: scale(.94); }
 
 /* quiet panels: flat surfaces, no border noise, no radius shouting */
 .td-panel { padding: 15px 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+/* Testing mode, said plainly and quietly: the app is showing another day. */
+.td-preview-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; margin-bottom: 12px; padding: 9px 12px;
+  border-radius: 12px; border: 1px solid var(--line);
+  background: var(--surface-3); color: var(--text-2); font-size: 11.5px; line-height: 1.4;
+}
+.td-preview-text { min-width: 0; }
+.td-preview-clear { flex-shrink: 0; font-size: 11.5px; font-weight: 700; color: var(--accent); }
 .td-panel-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
 .td-panel-title { font-size: 14.5px; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
 .td-panel-meta { font-size: 11.5px; color: var(--text-3); font-weight: 600; }
@@ -1854,6 +1863,7 @@ html:not(.dark) .tabbar { box-shadow: 0 -1px 0 rgba(16, 20, 40, .07), 0 -16px 34
 /* ── Laptop Today: one rail that has a rhythm, no hole in it ─────────── */
 @media (max-width: 1023px) {
   .td-col-main, .td-col-rail { display: contents; }
+  .td-preview-bar { order: -6; }
   .td-greet { order: -5; }
   .td-next, .td-offday { order: -4; }
   .td-today { order: -3; }
