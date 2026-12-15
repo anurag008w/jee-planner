@@ -83,6 +83,7 @@ export default function StatisticsPage() {
   const totalChapters = chapterProgress.length;
   const completedChapters = chapterProgress.filter(cp => {
     const cl = lectures.filter(l => l.chapterName === cp.chapter);
+    if (!cl.length) return false; // a chapter taught from the book has no lectures to finish
     return cl.every(l => completions[l.id] === 'completed');
   }).length;
 
