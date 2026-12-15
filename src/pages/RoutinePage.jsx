@@ -163,7 +163,10 @@ export default function RoutinePage() {
     [schedule.backlogList, completions]
   );
   const revisionChapters = useMemo(() => {
-    const yesterday = chapterLines((schedule.dayMap || {})[addDays(today, -1)]);
+    // Previous study day, not the previous calendar day: Monday reaches back
+    // past the Sunday off day to Saturday.
+    const prevDate = Object.keys(schedule.dayMap || {}).filter((d) => d < today && (schedule.dayMap[d] || []).length).sort().pop();
+    const yesterday = chapterLines(prevDate ? schedule.dayMap[prevDate] : []);
     const lastWeek = chapterLines((schedule.dayMap || {})[addDays(today, -7)]);
     return [...new Set([...yesterday, ...lastWeek])];
   }, [schedule.dayMap, today]);
