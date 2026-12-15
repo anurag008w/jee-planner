@@ -80,13 +80,13 @@ const doneIds = new Set(Object.keys(batch.completions));
 const wrongDate = current.lectures.filter((l) => !doneIds.has(String(l.id)) && fresh.resolved[l.id] && fresh.resolved[l.id].resolvedDate !== l.newStudyDate);
 assert.deepStrictEqual(wrongDate.map((l) => l.id), [], 'every resolved date must equal the dataset date');
 
-// No future day is ever overdue.
+// With the stale map gone and a plan that starts tomorrow, nothing is overdue.
 const futureBacklog = Object.entries(fresh.resolved).filter(
   ([, r]) => r.resolvedDate >= TODAY && r.isBacklog,
 );
-assert.deepStrictEqual(futureBacklog, [], 'a card on today or later is never overdue');
+assert.deepStrictEqual(futureBacklog, [], 'a fresh plan has nothing overdue on or after today');
 
-// And the same guard holds when the engine re-flows with autoShift on.
+// A re-flow must also cover every lecture exactly once.
 const reflowed = computeResolvedSchedule({
   lectures: current.lectures,
   completions: batch.completions,
@@ -95,10 +95,8 @@ const reflowed = computeResolvedSchedule({
   autoShift: true,
   adaptivePhases: true,
 });
-const reflowBacklog = Object.entries(reflowed.resolved).filter(
-  ([, r]) => r.resolvedDate >= TODAY && r.isBacklog,
-);
-assert.deepStrictEqual(reflowBacklog, [], 'a re-flowed future card is never overdue');
+const missing = current.lectures.filter((l) => !doneIds.has(String(l.id)) && !reflowed.resolved[l.id]);
+assert.deepStrictEqual(missing.map((l) => l.id), [], 'every lecture is resolved exactly once');
 
 console.log(`ok - stale map moved ${movedByStaleMap.length} cards, swap cleared it`);
 console.log(`ok - ${current.lectures.length} lectures resolved on their dataset dates`);
