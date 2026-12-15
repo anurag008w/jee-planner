@@ -155,6 +155,9 @@ jobs:
       - name: Scheduler engine tests
         run: node test-engine.mjs
 
+      - name: Dataset swap test
+        run: node test-dataset-swap.mjs
+
       - name: Build (premium bundle + PWA)
         env:
           VITE_APP_VERSION: ${{ steps.version.outputs.version }}
