@@ -2153,3 +2153,36 @@ html:not(.dark) .tp-sample { color: #3A2A00; background: color-mix(in srgb, var(
 .tp-loc a { color: var(--accent-ink); text-decoration: underline; }
 .tp-reason { font-size: 11px; color: var(--text-2); line-height: 1.45; }
 .tp-chip[data-tone="none"] { background: transparent; color: var(--text-3); border: 1px solid var(--line-strong); }
+
+/* Five tabs plus More. The sheet is the full menu for everything else. */
+.more-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: var(--bg-elev);
+  border-top-left-radius: 20px; border-top-right-radius: 20px;
+  padding: 16px 16px max(env(safe-area-inset-bottom), 16px);
+  box-shadow: 0 -20px 40px -20px rgba(0,0,0,.6);
+}
+.more-sheet-title { font-size: var(--t-card, 15px); font-weight: 650; color: var(--text); margin-bottom: 12px; }
+.more-sheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.more-item { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; text-align: left; }
+.more-item.is-active { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+.more-close { margin-top: 12px; width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text-2); font-size: 13px; font-weight: 650; }
+
+/* Light mode: the active tab was white on #8F8FF8, which measured 2.4:1.
+   A deeper fill keeps white text legible. */
+html:not(.dark) .tab-item.is-active {
+  background: linear-gradient(180deg, #5B5BE0 0%, #4343C8 100%);
+  color: #FFFFFF;
+}
+
+/* 44px hit areas for the Topics controls that were 32-40px. */
+.tp-filter { min-height: 44px; padding: 0 14px; }
+.tp-crumb { min-height: 44px; }
+.tp-seeall { min-height: 44px; }
+
+/* The page header does not need its own gap plus the page gap. */
+.tp-page .ui-head { margin-bottom: 0; }
+/* Remaining Topics controls up to 44px */
+.tp-toggle { min-height: 44px; }
+.tp-loc a { display: inline-flex; align-items: center; min-height: 44px; }
+.tp-ev-link { min-height: 44px; }
