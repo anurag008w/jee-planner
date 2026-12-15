@@ -7,6 +7,7 @@ import ProgressBar from '../components/ProgressBar';
 import { getToday, formatDateFull, getGreeting, formatDateShort, getSubjectColor } from '../utils/helpers';
 import { computePace } from '../store/pace';
 import { buildExtras } from '../store/extras';
+import { dayCountLabel, dayCountPhrase } from '../utils/dayCount';
 import { resolveDesign } from '../theme/designs';
 import { lectureHeadline, lectureSource, lectureChips } from '../lib/lectureTitle';
 import { ChevronRight, CheckCircle2, Sun, Moon, Sunset, PartyPopper } from 'lucide-react';
@@ -161,7 +162,7 @@ export default function TodayPage() {
         <section className="td-next td-complete" style={{ '--subj': (tomorrowLectures[0] && getSubjectColor(tomorrowLectures[0].subject).hex) || 'var(--ok)' }}>
           <p className="td-next-eyebrow">
             {tomorrow ? formatDateShort(tomorrow) : 'Tomorrow'}
-            {tomorrowLectures.length > 0 ? ` · ${tomorrowLectures.length} lecture${tomorrowLectures.length > 1 ? 's' : ''}` : ' · nothing scheduled'}
+            {tomorrowLectures.length > 0 ? ` · ${dayCountLabel(tomorrowLectures)}` : ' · nothing scheduled'}
           </p>
           <div className="td-next-top">
             <span className="td-kicker">Day complete</span>
@@ -296,13 +297,13 @@ export default function TodayPage() {
         <section className="td-panel td-today">
           <div className="td-panel-head">
             <h2 className="td-panel-title"><span className="pt-plain">Today</span><span className="pt-cine">Tonight</span></h2>
-            <span className="td-panel-meta tnum">{todayPlan.length} lectures</span>
+            <span className="td-panel-meta tnum">{dayCountLabel(todayPlan)}</span>
             {backlogInToday > 0 && <span className="td-panel-alarm tnum">{backlogInToday} overdue</span>}
             {todayPlan.length > 0 && (
               <button
                 onClick={() => markAttended(
                   todayPlan.filter((l) => completions[l.id] !== 'completed').map((l) => l.id),
-                  `Marked ${todayPlan.filter((l) => completions[l.id] !== 'completed').length} lectures attended`,
+                  `Marked ${dayCountPhrase(todayPlan.filter((l) => completions[l.id] !== 'completed'))} attended`,
                 )}
                 className={`td-mark-all${todayPlan.some((l) => completions[l.id] !== 'completed') ? '' : ' is-hidden'}`}
                 aria-hidden={todayPlan.some((l) => completions[l.id] !== 'completed') ? undefined : 'true'}
