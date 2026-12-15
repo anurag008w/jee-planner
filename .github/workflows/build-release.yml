@@ -199,7 +199,7 @@ jobs:
         run: |
           set -e
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-            VERSION_NAME="$RELEASE_TAG"
+            VERSION_NAME="${RELEASE_TAG#v}"
           else
             VERSION_NAME="dev"
           fi
@@ -348,4 +348,3 @@ jobs:
             git commit -m "chore(apk): prune old mirror copies [skip ci]"
             git push origin HEAD:main || (git fetch origin main && git rebase origin/main && git push origin HEAD:main)
           fi
-
