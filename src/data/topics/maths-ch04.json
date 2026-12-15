@@ -133,7 +133,8 @@
    "papers_primary": 7,
    "papers_secondary": 0,
    "papers_any": 7,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-4.2",
@@ -151,7 +152,8 @@
    "papers_primary": 7,
    "papers_secondary": 0,
    "papers_any": 7,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-4.3",
@@ -171,7 +173,8 @@
    "papers_primary": 7,
    "papers_secondary": 1,
    "papers_any": 8,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-4.4",
@@ -188,7 +191,8 @@
    "papers_primary": 1,
    "papers_secondary": 0,
    "papers_any": 1,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   }
  ],
  "questions": [
@@ -204,6 +208,7 @@
    "primary": "M1-4.1",
    "secondary": [],
    "text_verbatim": "Write the separate equations of lines represented by the equation 5x^2 - 9y^2 = 0.",
+   "app_text": "Separate equations from a combined equation",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=2",
    "provenance": "publisher_reprint",
    "parent_printed_total": 4,
@@ -222,6 +227,7 @@
    "primary": "M1-4.2",
    "secondary": [],
    "text_verbatim": "Find the value of k, if 2x + y = 0 is one of the lines represented by 3x^2 + kxy + 2y^2 = 0.",
+   "app_text": "Find k from one known line of a pair",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -238,6 +244,7 @@
    "primary": "M1-4.3",
    "secondary": [],
    "text_verbatim": "If angle between the lines represented by ax^2 + 2hxy + by^2 = 0 is equal to the angle between the lines represented by 2x^2 - 5xy + 3y^2 = 0, then show that 100(h^2 - ab) = (a + b)^2.",
+   "app_text": "Equal angles between two pairs of lines",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -254,6 +261,7 @@
    "primary": "M1-4.1",
    "secondary": [],
    "text_verbatim": "Find k if one of the lines given by 6x\u00b2 + kxy + y\u00b2 = 0 is 2x + y = 0.",
+   "app_text": "Use a known line factor to find the missing coefficient",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -272,6 +280,7 @@
     "M1-4.3"
    ],
    "text_verbatim": "\u2206OAB is formed by the lines x\u00b2 \u2212 4xy + y\u00b2 = 0 and the line 2x + 3y \u2212 1 = 0. Find the equation of the median of the triangle drawn from origin O.",
+   "app_text": "Median of a triangle formed by a pair of lines and a line",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -288,6 +297,7 @@
    "primary": "M1-4.1",
    "secondary": [],
    "text_verbatim": "Write the joint equation of co-ordinate axes.",
+   "app_text": "Joint equation of the two axes",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
    "provenance": "publisher_reprint",
    "parent_printed_total": 4,
@@ -306,6 +316,7 @@
    "primary": "M1-4.2",
    "secondary": [],
    "text_verbatim": "If ax^2 + 2hxy + by^2 = 0 represents a pair of lines and h^2 = ab != 0 then find the ratio of their slopes.",
+   "app_text": "Ratio of slopes when the lines coincide in direction",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -322,6 +333,7 @@
    "primary": "M1-4.3",
    "secondary": [],
    "text_verbatim": "If \u03b8 is the acute angle between the lines represented by ax^2 + 2hxy + by^2 = 0 then prove that tan \u03b8 = |2 sqrt(h^2 - ab)/(a + b)|.",
+   "app_text": "Prove the angle formula for a pair of lines",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -338,6 +350,7 @@
    "primary": "M1-4.3",
    "secondary": [],
    "text_verbatim": "Find the value of k, if lines represented by kx\u00b2 + 4xy \u2212 4y\u00b2 = 0 are perpendicular to each other.",
+   "app_text": "Perpendicularity condition for a pair of lines",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=23",
    "provenance": "third_party_compilation",
    "parent_printed_total": 4,
@@ -356,6 +369,7 @@
    "primary": "M1-4.1",
    "secondary": [],
    "text_verbatim": "Find the joint equation of lines passing through the origin having slopes, 2 and 3.",
+   "app_text": "Joint equation of two lines through the origin",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=23",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -372,6 +386,7 @@
    "primary": "M1-4.3",
    "secondary": [],
    "text_verbatim": "If one of the lines given by ax\u00b2 + 2hxy + by\u00b2 = 0 bisects an angle between the co-ordinate axes then show that (a + b)\u00b2 = 4h\u00b2",
+   "app_text": "Condition for a line of a pair to bisect the axes",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=23",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -388,6 +403,7 @@
    "primary": "M1-4.2",
    "secondary": [],
    "text_verbatim": "Find k, if the sum of the slopes of the lines represented by x^2 + kxy - 3y^2 = 0 is twice their product.",
+   "app_text": "Sum and product of slopes of a pair of lines",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -404,6 +420,7 @@
    "primary": "M1-4.3",
    "secondary": [],
    "text_verbatim": "Prove that the acute angle \u03b8 between the lines represented by ax^2 + 2hxy + by^2 = 0 is tan \u03b8 = |2 sqrt(h^2 - ab)/(a + b)|. Hence find the condition that the lines are coincident.",
+   "app_text": "Prove the angle formula for a pair of lines and the coincidence condition",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -420,6 +437,7 @@
    "primary": "M1-4.1",
    "secondary": [],
    "text_verbatim": "Find the combined equation of the pair of lines 2x + y = 0 and 3x - y = 0.",
+   "app_text": "Combined equation of two given lines",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=4",
    "provenance": "board_published_pdf",
    "parent_printed_total": 4,
@@ -438,6 +456,7 @@
    "primary": "M1-4.3",
    "secondary": [],
    "text_verbatim": "Find the acute angle between the lines represented by xy + y^2 = 0.",
+   "app_text": "Acute angle between a pair of lines",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -454,6 +473,7 @@
    "primary": "M1-4.3",
    "secondary": [],
    "text_verbatim": "Find the difference between the slopes of the lines given by (tan^2 \u03b8 + cos^2 \u03b8)x^2 - 2xy tan \u03b8 + (sin^2 \u03b8)y^2 = 0.",
+   "app_text": "Difference between the slopes of a pair of lines",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -470,6 +490,7 @@
    "primary": "M1-4.4",
    "secondary": [],
    "text_verbatim": "Find the co-ordinates of the points of intersection of the lines represented by x\u00b2 \u2212 y\u00b2 \u2212 2x + 1 = 0.",
+   "app_text": "Factor a pair of lines and find their intersection point",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -486,6 +507,7 @@
    "primary": "M1-4.2",
    "secondary": [],
    "text_verbatim": "Prove that homogeneous equation of degree two in x and y, ax\u00b2 + 2hxy + by\u00b2 = 0 represents a pair of lines passing through the origin if h\u00b2 \u2212 ab \u2265 0. Hence show that equation x\u00b2 + y\u00b2 = 0 does not represent a pair of lines.",
+   "app_text": "Prove the condition for a homogeneous second degree equation to split into real lines",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -502,6 +524,7 @@
    "primary": "M1-4.1",
    "secondary": [],
    "text_verbatim": "Find the combined equation of pair of lines passing through (2, 3) and perpendicular to the lines 3x + 2y \u2212 1 = 0 and x \u2212 3y + 2 = 0.",
+   "app_text": "Combined equation of two perpendicular lines through a given point",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -518,6 +541,7 @@
    "primary": "M1-4.3",
    "secondary": [],
    "text_verbatim": "Show that the acute angle \u03b8 between the lines represented by ax\u00b2 + 2hxy + by\u00b2 = 0 is given by, tan \u03b8 = |2\u221a(h\u00b2 \u2212 ab)/(a + b)|",
+   "app_text": "Derive the formula for the angle between a pair of lines",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -534,6 +558,7 @@
    "primary": "M1-4.3",
    "secondary": [],
    "text_verbatim": "Find k, if the sum of the slopes of the lines represented by x\u00b2 + kxy \u2212 3y\u00b2 = 0 is twice their product.",
+   "app_text": "Use the sum and product of slopes of a pair of lines",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -550,6 +575,7 @@
    "primary": "M1-4.2",
    "secondary": [],
    "text_verbatim": "Show that every homogeneous equation of degree two in x and y i.e. ax\u00b2 + 2hxy + by\u00b2 = 0, represents a pair of lines passing through the origin, if h\u00b2 \u2212 ab \u2265 0",
+   "app_text": "Prove the condition for a pair of lines through the origin",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -566,6 +592,7 @@
    "primary": "M1-4.1",
    "secondary": [],
    "text_verbatim": "Find the value of k, if 2x + y = 0 is one of the lines represented by 3x\u00b2 + kxy + 2y\u00b2 = 0.",
+   "app_text": "Use a known line factor to find the missing coefficient",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -582,6 +609,7 @@
    "primary": "M1-4.2",
    "secondary": [],
    "text_verbatim": "Prove that the homogeneous equation of degree two in x and y, ax\u00b2 + 2hxy + by\u00b2 = 0 represents a pair of lines passing through the origin if h\u00b2 \u2212 ab \u2265 0",
+   "app_text": "Prove the condition for a pair of lines through the origin",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null

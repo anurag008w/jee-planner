@@ -129,7 +129,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-4.2",
@@ -147,7 +148,8 @@
    "papers_primary": 10,
    "papers_secondary": 0,
    "papers_any": 10,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   }
  ],
  "questions": [
@@ -163,6 +165,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Evaluate: integral from 0 to pi/4 of sec^4 x dx.",
+   "app_text": "Definite integral of sec^4 x",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -179,6 +182,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Show that integral from 0 to pi/4 of log(1 + tan x) dx = (pi/8) log 2.",
+   "app_text": "Prove a definite integral using a property",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -195,6 +199,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Evaluate: \u222b from 0 to a 1/(x + \u221a(a\u00b2 \u2212 x\u00b2)) dx",
+   "app_text": "Definite integral after a trigonometric substitution",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=4",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -211,6 +216,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Evaluate: integral from 0 to pi/3 of sqrt(1 - cos 4x) dx.",
+   "app_text": "Definite integral involving sqrt(1 - cos 4x)",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -227,6 +233,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Prove that: integral from 0 to 2a of f(x) dx = integral from 0 to a of f(x) dx + integral from 0 to a of f(2a - x) dx.",
+   "app_text": "Prove a property of definite integrals",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=4",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -243,6 +250,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Evaluate: \u222b from \u03c0/6 to \u03c0/3 cos x dx",
+   "app_text": "Definite integral of cosine",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=23",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -259,6 +267,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Evaluate: \u222b from 0 to \u03c0/2 cos\u00b3x dx",
+   "app_text": "Definite integral of a power of cosine",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=25",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -275,6 +284,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "If the integral from -pi/4 to pi/4 of x^3 sin^4 x dx = k, then k = ______.",
+   "app_text": "Definite integral of an odd function over symmetric limits",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=3",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -293,6 +303,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Evaluate: integral from 0 to pi/2 of cos^2 x dx.",
+   "app_text": "Definite integral of cos^2 x",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -309,6 +320,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Prove that integral from 0 to 2a of f(x) dx = integral from 0 to a of f(x) dx + integral from 0 to a of f(2a - x) dx. Hence show that integral from 0 to pi of sin x dx = 2 integral from 0 to pi/2 of sin x dx.",
+   "app_text": "Prove a property of definite integrals and apply it",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -325,6 +337,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Evaluate: integral from 0 to pi/4 of sqrt(1 + sin 2x) dx.",
+   "app_text": "Definite integral involving sqrt(1 + sin 2x)",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -341,6 +354,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Prove that integral from -a to a of f(x) dx = 2 integral from 0 to a of f(x) dx if f is even and = 0 if f is odd. Hence find the value of integral from -1 to 1 of tan^-1 x dx.",
+   "app_text": "Even and odd property of definite integrals, with an application",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -357,6 +371,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b from \u2212\u03c0/4 to \u03c0/4 of 1/(1 \u2212 sin x) dx",
+   "app_text": "Definite integral with a rational trigonometric integrand",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -373,6 +388,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Prove that : \u222b from a to b f(x)dx = \u222b from a to b f(a + b \u2212 x)dx. Hence evaluate : \u222b from 0 to 3 \u221ax/(\u221ax + \u221a(3 \u2212 x)) dx",
+   "app_text": "Prove the reflection property of definite integrals and use it",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -389,6 +405,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b from \u22121 to 0 e\u207b\u02e3 dx",
+   "app_text": "Definite integral of an exponential",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -405,6 +422,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Prove that : \u222b from a to b f(x)dx = \u222b from a to b f(a + b \u2212 x)dx. Hence, find \u222b from \u03c0/6 to \u03c0/3 sin\u00b2x \u00b7 dx",
+   "app_text": "Prove the reflection property of definite integrals and apply it",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -421,6 +439,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Evaluate : \u222b from \u22121 to 1 |x| dx",
+   "app_text": "Definite integral of a modulus function",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -437,6 +456,7 @@
    "primary": "M2-4.2",
    "secondary": [],
    "text_verbatim": "Prove that, \u222b from \u2212a to a f(x)dx = 2 \u222b from 0 to a f(x)dx, if f(x) is even = 0, if f(x) is odd",
+   "app_text": "Prove the symmetry property of definite integrals",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null

@@ -132,7 +132,8 @@
    "papers_primary": 5,
    "papers_secondary": 0,
    "papers_any": 5,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-6.1.2",
@@ -150,7 +151,8 @@
    "papers_primary": 4,
    "papers_secondary": 0,
    "papers_any": 4,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-6.2",
@@ -167,7 +169,8 @@
    "papers_primary": 1,
    "papers_secondary": 0,
    "papers_any": 1,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-6.3",
@@ -184,7 +187,8 @@
    "papers_primary": 1,
    "papers_secondary": 0,
    "papers_any": 1,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-6.3.1",
@@ -201,7 +205,8 @@
    "papers_primary": 3,
    "papers_secondary": 0,
    "papers_any": 3,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-6.3.2",
@@ -218,7 +223,8 @@
    "papers_primary": 2,
    "papers_secondary": 0,
    "papers_any": 2,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-6.4.1",
@@ -235,7 +241,8 @@
    "papers_primary": 4,
    "papers_secondary": 0,
    "papers_any": 4,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-6.4.2",
@@ -253,7 +260,8 @@
    "papers_primary": 5,
    "papers_secondary": 0,
    "papers_any": 5,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-6.4.3",
@@ -270,7 +278,8 @@
    "papers_primary": 2,
    "papers_secondary": 0,
    "papers_any": 2,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-6.4.4",
@@ -287,7 +296,8 @@
    "papers_primary": 1,
    "papers_secondary": 0,
    "papers_any": 1,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-6.4.5",
@@ -304,7 +314,8 @@
    "papers_primary": 1,
    "papers_secondary": 0,
    "papers_any": 1,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-6.5.1",
@@ -319,7 +330,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-6.5.2",
@@ -337,7 +349,8 @@
    "papers_primary": 2,
    "papers_secondary": 0,
    "papers_any": 2,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-6.6",
@@ -354,7 +367,8 @@
    "papers_primary": 1,
    "papers_secondary": 0,
    "papers_any": 1,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M1-6.7",
@@ -371,7 +385,8 @@
    "papers_primary": 2,
    "papers_secondary": 0,
    "papers_any": 2,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   }
  ],
  "questions": [
@@ -387,6 +402,7 @@
    "primary": "M1-6.1.2",
    "secondary": [],
    "text_verbatim": "Equation of line passing through the points (0,0,0) and (2,1,-3) is ______.",
+   "app_text": "Line through two points, Cartesian form",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=1",
    "provenance": "publisher_reprint",
    "parent_printed_total": 16,
@@ -405,6 +421,7 @@
    "primary": "M1-6.4.1",
    "secondary": [],
    "text_verbatim": "Find the cartesian equation of the plane passing through A(1,2,3) and the direction ratios of whose normal are 3,2,5.",
+   "app_text": "Cartesian equation of a plane from point and normal",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -421,6 +438,7 @@
    "primary": "M1-6.3.2",
    "secondary": [],
    "text_verbatim": "Find the distance between the parallel lines x/2 = y/-1 = z/2 and (x-1)/2 = (y-1)/-1 = (z-1)/2.",
+   "app_text": "Distance between two parallel lines",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -437,6 +455,7 @@
    "primary": "M1-6.4.2",
    "secondary": [],
    "text_verbatim": "Find the vector equation of the plane passing through the point A(-1,2,-5) and parallel to the vectors 4i - j + 3k and i + j - k.",
+   "app_text": "Plane through a point parallel to two vectors",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -453,6 +472,7 @@
    "primary": "M1-6.4.1",
    "secondary": [],
    "text_verbatim": "The equation of plane passing through (2, \u22121, 3) and making equal intercepts on the co-ordinate axes is ______. (a) x + y + z = 1 (b) x + y + z = 2 (c) x + y + z = 3 (d) x + y + z = 4",
+   "app_text": "Plane through a point with equal intercepts",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=1",
    "provenance": "publisher_reprint",
    "parent_printed_total": 16,
@@ -471,6 +491,7 @@
    "primary": "M1-6.1.1",
    "secondary": [],
    "text_verbatim": "Find the cartesian equation of the line passing through the point A(2, 1, \u22123) and perpendicular to the vectors b\u0304 = \u00ee + \u0135\u0302 + k\u0302 and c\u0304 = \u00ee + 2\u0135\u0302 \u2212 k\u0302.",
+   "app_text": "Line through a point perpendicular to two given vectors",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -487,6 +508,7 @@
    "primary": "M1-6.4.2",
    "secondary": [],
    "text_verbatim": "Find the vector equation of the plane passing through the point A(\u22122, 7, 5) and parallel to the vectors 4\u00ee \u2212 \u0135\u0302 + 3k\u0302 and \u00ee + \u0135\u0302 + k\u0302.",
+   "app_text": "Plane through a point parallel to two vectors",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -503,6 +525,7 @@
    "primary": "M1-6.3.1",
    "secondary": [],
    "text_verbatim": "Find the shortest distance between lines (x-1)/2 = (y-2)/3 = (z-3)/4 and (x-2)/3 = (y-4)/4 = (z-5)/5.",
+   "app_text": "Shortest distance between two skew lines",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -519,6 +542,7 @@
    "primary": "M1-6.6",
    "secondary": [],
    "text_verbatim": "Lines r = (i+j-k) + \u03bb(2i-j+k) and r = (4i-3j+2k) + \u03bc(i-2j+2k) are coplanar. Find the equation of the plane determined by them.",
+   "app_text": "Plane containing two coplanar lines",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -535,6 +559,7 @@
    "primary": "M1-6.2",
    "secondary": [],
    "text_verbatim": "Find the length of the perpendicular drawn from the point P(3,2,1) to the line r = (7i+7j+6k) + \u03bb(-2i+2j+3k).",
+   "app_text": "Perpendicular distance from a point to a line",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=4",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -551,6 +576,7 @@
    "primary": "M1-6.4.2",
    "secondary": [],
    "text_verbatim": "The vector equation of the plane passing through point A(a\u0304) and parallel to b\u0304 and c\u0304 is ______. (a) (r\u0304 \u2212 a\u0304) \u00d7 (b\u0304 \u00d7 c\u0304) = 0 (b) (r\u0304 \u2212 a\u0304) \u00b7 (b\u0304 + c\u0304) = 0 (c) (r\u0304 \u2212 a\u0304) \u00b7 (b\u0304 \u00d7 c\u0304) = 0 (d) (r\u0304 \u2212 a\u0304) \u00d7 (b\u0304 \u2212 c\u0304) = 0",
+   "app_text": "Vector equation of a plane parallel to two vectors",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=22",
    "provenance": "third_party_compilation",
    "parent_printed_total": 16,
@@ -569,6 +595,7 @@
    "primary": "M1-6.1.1",
    "secondary": [],
    "text_verbatim": "Find the vector equation of the line passing through the point having position vector 2\u00ee + \u0135\u0302 \u2212 3k\u0302 and perpendicular to vectors \u00ee + \u0135\u0302 + k\u0302 and \u00ee + 2\u0135\u0302 \u2212 k\u0302.",
+   "app_text": "Line through a point perpendicular to two vectors",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=24",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -585,6 +612,7 @@
    "primary": "M1-6.4.4",
    "secondary": [],
    "text_verbatim": "The foot of perpendicular drawn from the origin to a plane is M(1, 2, 0). Find the vector equation of the plane.",
+   "app_text": "Plane in normal form from the foot of the perpendicular",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=24",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -601,6 +629,7 @@
    "primary": "M1-6.7",
    "secondary": [],
    "text_verbatim": "The perpendicular distance of the plane r.(3i+4j+12k)=78 from the origin is ______.",
+   "app_text": "Perpendicular distance of a plane from the origin",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=2",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -619,6 +648,7 @@
    "primary": "M1-6.1.1",
    "secondary": [],
    "text_verbatim": "Find the vector equation of the line passing through the point having position vector 4i - j + 2k and parallel to the vector -2i - j + k.",
+   "app_text": "Vector equation of a line through a point, parallel to a vector",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -635,6 +665,7 @@
    "primary": "M1-6.3.1",
    "secondary": [],
    "text_verbatim": "Find the shortest distance between the lines r = (4i - j) + \u03bb(i + 2j - 3k) and r = (i - j - 2k) + \u03bc(i + 4j - 5k).",
+   "app_text": "Shortest distance between two skew lines",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -651,6 +682,7 @@
    "primary": "M1-6.5.2",
    "secondary": [],
    "text_verbatim": "Find the angle between the line r = (i + 2j + k) + \u03bb(i + j + k) and the plane r.(2i + j + k) = 8.",
+   "app_text": "Angle between a line and a plane",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -667,6 +699,7 @@
    "primary": "M1-6.7",
    "secondary": [],
    "text_verbatim": "The perpendicular distance of the plane r.(2i+3j-k) = 5 from the origin is ______.",
+   "app_text": "Perpendicular distance of a plane from the origin",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=2",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -685,6 +718,7 @@
    "primary": "M1-6.1.1",
    "secondary": [],
    "text_verbatim": "Find the vector equation of the line passing through the point (i + 2j + 3k) and perpendicular to the vectors i + j + k and 2i - j + k.",
+   "app_text": "Line through a point perpendicular to two vectors",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -701,6 +735,7 @@
    "primary": "M1-6.4.5",
    "secondary": [],
    "text_verbatim": "Find the equation of the plane passing through the intersection of the planes x + 2y + 3z + 4 = 0 and 4x + 3y + 2z + 1 = 0 and the origin.",
+   "app_text": "Plane through two planes and the origin",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -717,6 +752,7 @@
    "primary": "M1-6.1.1",
    "secondary": [],
    "text_verbatim": "The vector equation of the line passing through the point having position vector 4i\u0302 \u2212 j\u0302 + 2k\u0302 and parallel to vector \u22122i\u0302 \u2212 j\u0302 + k\u0302 is given by ______.",
+   "app_text": "Write the vector equation of a line from a point and a direction vector",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=3",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -735,6 +771,7 @@
    "primary": "M1-6.4.1",
    "secondary": [],
    "text_verbatim": "Find the vector equation of the plane passing through the point having position vector 2i\u0302 + 3j\u0302 + 4k\u0302 and perpendicular to the vector 2i\u0302 + j\u0302 \u2212 2k\u0302.",
+   "app_text": "Vector equation of a plane from a point and a normal",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -751,6 +788,7 @@
    "primary": "M1-6.1.2",
    "secondary": [],
    "text_verbatim": "A line passes through the points (6, \u22127, \u22121) and (2, \u22123, 1). Find the direction ratios and the direction cosines of the line. Show that the line does not pass through the origin.",
+   "app_text": "Direction ratios and cosines of a line through two points, plus an origin test",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -767,6 +805,7 @@
    "primary": "M1-6.1.1",
    "secondary": [],
    "text_verbatim": "Find the cartesian and vector equations of the line passing through A (1, 2, 3) and having direction ratios 2, 3, 7.",
+   "app_text": "Cartesian and vector equations of a line from a point and direction ratios",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -783,6 +822,7 @@
    "primary": "M1-6.4.3",
    "secondary": [],
    "text_verbatim": "Find the vector equation of the plane passing through points A (1, 1, 2), B (0, 2, 3) and C (4, 5, 6).",
+   "app_text": "Vector equation of a plane through three points",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -799,6 +839,7 @@
    "primary": "M1-6.4.1",
    "secondary": [],
    "text_verbatim": "Find the cartesian equation of the plane passing through the point A(\u22121, 2, 3), the direction ratios of whose normal are 0, 2, 5.",
+   "app_text": "Cartesian equation of a plane from a point and a normal",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=4",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -815,6 +856,7 @@
    "primary": "M1-6.4.2",
    "secondary": [],
    "text_verbatim": "Find the vector equation of the plane passing through the point A (\u22121, 2, \u22125) and parallel to the vectors 4i\u0302 \u2212 j\u0302 + 3k\u0302 and i\u0302 + j\u0302 \u2212 k\u0302.",
+   "app_text": "Vector equation of a plane from a point and two parallel vectors",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -831,6 +873,7 @@
    "primary": "M1-6.3.1",
    "secondary": [],
    "text_verbatim": "Find the shortest distance between the lines, (x \u2212 1)/2 = (y \u2212 2)/3 = (z \u2212 3)/4 and (x \u2212 2)/3 = (y \u2212 4)/4 = (z \u2212 5)/5.",
+   "app_text": "Shortest distance between two skew lines",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -847,6 +890,7 @@
    "primary": "M1-6.5.2",
    "secondary": [],
    "text_verbatim": "The angle between the line r\u0304 = (i\u0302 + 2j\u0302 + k\u0302) + \u03bb(i\u0302 + j\u0302 + k\u0302) and the plane r\u0304 \u00b7 (2i\u0302 \u2212 j\u0302 + k\u0302) = 8 is ______. (a) sin\u207b\u00b9(\u221a2/3) (b) sin\u207b\u00b9(\u221a3/2) (c) sin\u207b\u00b9(1/2) (d) sin\u207b\u00b9(1/\u221a2)",
+   "app_text": "Angle between a line and a plane",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=3",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -865,6 +909,7 @@
    "primary": "M1-6.1.2",
    "secondary": [],
    "text_verbatim": "Find the vector equation of the line passing through the points A(1, 2, 3) and B(2, 3, 4).",
+   "app_text": "Vector equation of a line through two points",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -881,6 +926,7 @@
    "primary": "M1-6.3",
    "secondary": [],
    "text_verbatim": "Show that the lines r\u0304 = (i\u0302 + j\u0302 \u2212 k\u0302) + \u03bb(2i\u0302 \u2212 2j\u0302 + k\u0302) and r\u0304 = (4i\u0302 \u2212 3j\u0302 + 2k\u0302) + \u03bc(i\u0302 \u2212 2j\u0302 + 2k\u0302) intersect each other.",
+   "app_text": "Test whether two lines in space meet",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -897,6 +943,7 @@
    "primary": "M1-6.4.2",
    "secondary": [],
    "text_verbatim": "Find the cartesian equation of the plane r\u0304 = (i\u0302 \u2212 j\u0302) + \u03bb(i\u0302 + j\u0302 + k\u0302) + \u03bc(i\u0302 \u2212 2j\u0302 + 3k\u0302).",
+   "app_text": "Convert a plane in vector form to cartesian form",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -913,6 +960,7 @@
    "primary": "M1-6.1.2",
    "secondary": [],
    "text_verbatim": "The Cartesian equation of the line passing through the points A (3, 4, \u22121) and B (2, \u22121, 3) is ______. (a) (x+3)/1 = (y\u22124)/5 = (z+1)/\u22124 (b) (x\u22123)/\u22121 = (y\u22124)/\u22125 = (z+1)/\u22124 (c) (x\u22123)/\u22121 = (y\u22124)/\u22125 = (z+1)/4 (d) (x\u22123)/\u22121 = (y\u22124)/5 = (z+1)/\u22124",
+   "app_text": "Cartesian equation of a line through two points as an MCQ",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=2",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -931,6 +979,7 @@
    "primary": "M1-6.3.2",
    "secondary": [],
    "text_verbatim": "Find the distance between parallel lines x/2 = y/\u22121 = z/2 and (x+1)/2 = (y\u22121)/\u22121 = (z+1)/2",
+   "app_text": "Distance between two parallel lines",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -947,6 +996,7 @@
    "primary": "M1-6.4.3",
    "secondary": [],
    "text_verbatim": "Find the vector equation of the plane passing through the points A(2, 1, 1), B(0, 2, 3) and C(4, 5, 6).",
+   "app_text": "Vector equation of a plane through three points",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null

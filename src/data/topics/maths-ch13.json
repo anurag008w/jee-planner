@@ -129,7 +129,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "not_a_topic"
   },
   {
    "id": "M2-6.1.2",
@@ -144,7 +145,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-6.2",
@@ -161,7 +163,8 @@
    "papers_primary": 6,
    "papers_secondary": 0,
    "papers_any": 6,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-6.3",
@@ -180,7 +183,8 @@
    "papers_primary": 6,
    "papers_secondary": 0,
    "papers_any": 6,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-6.4",
@@ -198,7 +202,8 @@
    "papers_primary": 7,
    "papers_secondary": 0,
    "papers_any": 7,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-6.4.1",
@@ -216,7 +221,8 @@
    "papers_primary": 4,
    "papers_secondary": 1,
    "papers_any": 5,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-6.4.2",
@@ -235,7 +241,8 @@
    "papers_primary": 5,
    "papers_secondary": 0,
    "papers_any": 5,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-6.5.1",
@@ -250,7 +257,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-6.5.2",
@@ -265,7 +273,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-6.5.3",
@@ -282,7 +291,8 @@
    "papers_primary": 2,
    "papers_secondary": 0,
    "papers_any": 2,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-6.5.4",
@@ -297,7 +307,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   }
  ],
  "questions": [
@@ -313,6 +324,7 @@
    "primary": "M2-6.2",
    "secondary": [],
    "text_verbatim": "Write the degree of the differential equation (y''')^2 + 3(y'') + 3xy' + 5y = 0.",
+   "app_text": "State the degree of a differential equation",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=2",
    "provenance": "publisher_reprint",
    "parent_printed_total": 4,
@@ -331,6 +343,7 @@
    "primary": "M2-6.4",
    "secondary": [],
    "text_verbatim": "Solve the differential equation y dy/dx + x = 0.",
+   "app_text": "Solve a variable-separable differential equation",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -347,6 +360,7 @@
    "primary": "M2-6.3",
    "secondary": [],
    "text_verbatim": "Form the differential equation of all lines which make intercept 3 on x-axis.",
+   "app_text": "Form a differential equation from a family of lines",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -363,6 +377,7 @@
    "primary": "M2-6.4",
    "secondary": [],
    "text_verbatim": "Solve x + y dy/dx = sec(x^2 + y^2).",
+   "app_text": "Solve a differential equation using x^2 + y^2",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -379,6 +394,7 @@
    "primary": "M2-6.3",
    "secondary": [],
    "text_verbatim": "The differential equation of y = c\u00b2 + c/x is ______. (a) x\u2074(dy/dx)\u00b2 \u2212 x(dy/dx) = y (b) d\u00b2y/dx\u00b2 + x(dy/dx) + y = 0 (c) x\u00b3(dy/dx)\u00b2 + x(dy/dx) = y (d) d\u00b2y/dx\u00b2 + (dy/dx) \u2212 y = 0",
+   "app_text": "Form the differential equation by eliminating the constant",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=2",
    "provenance": "publisher_reprint",
    "parent_printed_total": 16,
@@ -397,6 +413,7 @@
    "primary": "M2-6.2",
    "secondary": [],
    "text_verbatim": "Write the degree of the differential equation dy/dx + 3xy/(dy/dx) = cos x.",
+   "app_text": "State the degree of a differential equation",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=2",
    "provenance": "publisher_reprint",
    "parent_printed_total": 4,
@@ -415,6 +432,7 @@
    "primary": "M2-6.3",
    "secondary": [],
    "text_verbatim": "A particle is moving along the X-axis. Its acceleration at time t is proportional to its velocity at that time. Find the differential equation of the motion of the particle.",
+   "app_text": "Form the differential equation of a motion",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -431,6 +449,7 @@
    "primary": "M2-6.4.2",
    "secondary": [],
    "text_verbatim": "Solve the differential equation (x + 1) dy/dx \u2212 1 = 2e^(\u2212y). Also find particular solution when y = 0, x = 1.",
+   "app_text": "Solve a linear differential equation and fit a particular solution",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -447,6 +466,7 @@
    "primary": "M2-6.4",
    "secondary": [],
    "text_verbatim": "The solution of the differential equation dx/dt = x log x / t is ______.",
+   "app_text": "Solve a variable-separable differential equation",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=1",
    "provenance": "publisher_reprint",
    "parent_printed_total": 16,
@@ -465,6 +485,7 @@
    "primary": "M2-6.2",
    "secondary": [],
    "text_verbatim": "Write the degree of the differential equation e^(dx/dt) + dy/dx = x.",
+   "app_text": "Degree of a differential equation with an exponential derivative",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
    "provenance": "publisher_reprint",
    "parent_printed_total": 4,
@@ -483,6 +504,7 @@
    "primary": "M2-6.4",
    "secondary": [],
    "text_verbatim": "Solve the differential equation cos x cos y dy - sin x sin y dx = 0.",
+   "app_text": "Solve a variable-separable differential equation",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -499,6 +521,7 @@
    "primary": "M2-6.4",
    "secondary": [],
    "text_verbatim": "Find the particular solution of the differential equation dy/dx = e^(2y) cos x, when x = pi/6, y = 0.",
+   "app_text": "Particular solution with an initial condition",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -515,6 +538,7 @@
    "primary": "M2-6.4",
    "secondary": [],
    "text_verbatim": "The differential equation y dy/dx + x = 0 represents family of ______. (a) circle (b) parabola (c) ellipse (d) hyperbola",
+   "app_text": "Identify the family of curves a differential equation describes",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=23",
    "provenance": "third_party_compilation",
    "parent_printed_total": 16,
@@ -533,6 +557,7 @@
    "primary": "M2-6.3",
    "secondary": [],
    "text_verbatim": "Obtain the differential equation by eliminating the arbitrary constant from the equation y\u00b2 = 4ax.",
+   "app_text": "Form a differential equation by eliminating a constant",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=23",
    "provenance": "third_party_compilation",
    "parent_printed_total": 4,
@@ -551,6 +576,7 @@
    "primary": "M2-6.4.2",
    "secondary": [],
    "text_verbatim": "Find the integrating factor (I.F.) of the differential equation: dy/dx + y = e^(\u2212x)",
+   "app_text": "Integrating factor of a linear differential equation",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=23",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -569,6 +595,7 @@
     "M2-6.4.1"
    ],
    "text_verbatim": "Solve the differential equation: dy/dx = (4x + y + 1)\u00b2",
+   "app_text": "Solve a differential equation reducible by substitution",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=24",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -585,6 +612,7 @@
    "primary": "M2-6.4.2",
    "secondary": [],
    "text_verbatim": "The integrating factor of linear differential equation x dy/dx + 2y = x^2 log x is ______.",
+   "app_text": "Integrating factor of a linear differential equation",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=3",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -603,6 +631,7 @@
    "primary": "M2-6.3",
    "secondary": [],
    "text_verbatim": "A particle is moving along X-axis. Its acceleration at time t is proportional to its velocity at that time. Find the differential equation of the motion of the particle.",
+   "app_text": "Form the differential equation from a physical statement",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=3",
    "provenance": "board_published_pdf",
    "parent_printed_total": 4,
@@ -621,6 +650,7 @@
    "primary": "M2-6.4",
    "secondary": [],
    "text_verbatim": "Solve: 1 + dy/dx = cosec(x + y); put x + y = u.",
+   "app_text": "Solve a differential equation using the given substitution",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -637,6 +667,7 @@
    "primary": "M2-6.4.1",
    "secondary": [],
    "text_verbatim": "Solve the differential equation: x dy/dx - y + x sin(y/x) = 0.",
+   "app_text": "Solve a homogeneous differential equation",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -653,6 +684,7 @@
    "primary": "M2-6.3",
    "secondary": [],
    "text_verbatim": "y = c^2 + c/x is solution of ______.",
+   "app_text": "Which differential equation does a one-constant family satisfy",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=3",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -671,6 +703,7 @@
    "primary": "M2-6.4.2",
    "secondary": [],
    "text_verbatim": "Write the integrating factor (I.F.) of the differential equation dy/dx + y = e^-x.",
+   "app_text": "Integrating factor of a linear differential equation",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=4",
    "provenance": "board_published_pdf",
    "parent_printed_total": 4,
@@ -689,6 +722,7 @@
    "primary": "M2-6.4",
    "secondary": [],
    "text_verbatim": "Find the particular solution of: r dr/d\u03b8 + cos \u03b8 = 5 at r = sqrt2 and \u03b8 = 0.",
+   "app_text": "Particular solution with an initial condition",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -705,6 +739,7 @@
    "primary": "M2-6.4.2",
    "secondary": [],
    "text_verbatim": "Solve the differential equation dr + (2r cot \u03b8 + sin 2\u03b8) d\u03b8 = 0.",
+   "app_text": "Solve a linear differential equation in r and theta",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -721,6 +756,7 @@
    "primary": "M2-6.2",
    "secondary": [],
    "text_verbatim": "Write the order of the differential equation \u221a(1 + (dy/dx)\u00b2) = (d\u00b2y/dx\u00b2)\u00b3",
+   "app_text": "State the order of a differential equation",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=4",
    "provenance": "board_published_pdf",
    "parent_printed_total": 4,
@@ -739,6 +775,7 @@
    "primary": "M2-6.4.1",
    "secondary": [],
    "text_verbatim": "Solve the differential equation : x dy/dx = x \u00b7 tan(y/x) + y.",
+   "app_text": "Solve a homogeneous first order differential equation",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -755,6 +792,7 @@
    "primary": "M2-6.5.3",
    "secondary": [],
    "text_verbatim": "If a body cools from 80\u00b0C to 50\u00b0C at room temperature of 25\u00b0C in 30 minutes, find the temperature of the body after 1 hour.",
+   "app_text": "Apply Newton's law of cooling to predict a later temperature",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -771,6 +809,7 @@
    "primary": "M2-6.4",
    "secondary": [],
    "text_verbatim": "The solution of the D.E. sec\u00b2x \u00b7 tan y dx + sec\u00b2y \u00b7 tan x dy = 0 is ______ (a) tan x \u00b7 cot y = c (b) cot x \u2212 cot y = c (c) tan x \u00b7 tan y = c (d) cot x \u2212 tan y = c",
+   "app_text": "Separate the variables and integrate to a one-line solution",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=3",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -789,6 +828,7 @@
    "primary": "M2-6.4.2",
    "secondary": [],
    "text_verbatim": "Solve the D.E. dy/dx + y/x = x\u00b3 \u2212 3",
+   "app_text": "Solve a first order linear differential equation with an integrating factor",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -805,6 +845,7 @@
    "primary": "M2-6.3",
    "secondary": [],
    "text_verbatim": "Obtain the differential equation by eliminating the arbitrary constants from y = c\u2081 cos(log x) + c\u2082 sin(log x).",
+   "app_text": "Form a second order differential equation by eliminating two constants",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -821,6 +862,7 @@
    "primary": "M2-6.2",
    "secondary": [],
    "text_verbatim": "Write the degree of the differential equation (y\u2032\u2032\u2032)\u00b2 + 3(y\u2032\u2032)\u00b3 + 3xy\u2032 + 5y = 0",
+   "app_text": "State the degree of a differential equation",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=4",
    "provenance": "board_published_pdf",
    "parent_printed_total": 4,
@@ -839,6 +881,7 @@
    "primary": "M2-6.4",
    "secondary": [],
    "text_verbatim": "Solve the D.E. 3e\u02e3 tan y dx + (1 + e\u02e3) sec\u00b2y dy = 0.",
+   "app_text": "Separate the variables in a mixed differential equation",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -855,6 +898,7 @@
    "primary": "M2-6.4.1",
    "secondary": [],
    "text_verbatim": "Solve the differential equation x\u00b2 dy/dx = x\u00b2 + xy + y\u00b2.",
+   "app_text": "Solve a homogeneous first order differential equation",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -871,6 +915,7 @@
    "primary": "M2-6.2",
    "secondary": [],
    "text_verbatim": "Write the order of differential equation (d\u00b2y/dx\u00b2)\u2075 = \u221b(dy/dx)",
+   "app_text": "State the order of a differential equation",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=4",
    "provenance": "board_published_pdf",
    "parent_printed_total": 4,
@@ -889,6 +934,7 @@
    "primary": "M2-6.4.1",
    "secondary": [],
    "text_verbatim": "Solve the differential equation x dy/dx \u2212 \u221a(x\u00b2 + y\u00b2) = y",
+   "app_text": "Solve a homogeneous differential equation",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -905,6 +951,7 @@
    "primary": "M2-6.5.3",
    "secondary": [],
    "text_verbatim": "A body cools according to Newton's law from 100\u00b0C to 60\u00b0C in 20 minutes. The temperature of the surrounding being 20\u00b0C. How long will it take to cool down to 40\u00b0C?",
+   "app_text": "Apply Newton's law of cooling to find a time",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null

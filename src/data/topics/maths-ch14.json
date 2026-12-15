@@ -129,7 +129,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-7.2.1",
@@ -144,7 +145,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-7.2.2",
@@ -159,7 +161,8 @@
    "papers_primary": 0,
    "papers_secondary": 0,
    "papers_any": 0,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-7.3",
@@ -176,7 +179,8 @@
    "papers_primary": 1,
    "papers_secondary": 0,
    "papers_any": 1,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-7.3.1",
@@ -194,7 +198,8 @@
    "papers_primary": 3,
    "papers_secondary": 0,
    "papers_any": 3,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-7.3.2",
@@ -211,7 +216,8 @@
    "papers_primary": 1,
    "papers_secondary": 0,
    "papers_any": 1,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-7.3.3",
@@ -229,7 +235,8 @@
    "papers_primary": 6,
    "papers_secondary": 0,
    "papers_any": 6,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-7.4.1",
@@ -247,7 +254,8 @@
    "papers_primary": 6,
    "papers_secondary": 0,
    "papers_any": 6,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-7.4.2",
@@ -264,7 +272,8 @@
    "papers_primary": 1,
    "papers_secondary": 0,
    "papers_any": 1,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   }
  ],
  "questions": [
@@ -280,6 +289,7 @@
    "primary": "M2-7.3.3",
    "secondary": [],
    "text_verbatim": "If the p.m.f. of a r.v. X is P(x) = c/x^3 for x = 1, 2, 3 and 0 otherwise, then E(X) = ______.",
+   "app_text": "Expectation from a p.m.f. with an unknown constant",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=2",
    "provenance": "publisher_reprint",
    "parent_printed_total": 16,
@@ -298,6 +308,7 @@
    "primary": "M2-7.3.3",
    "secondary": [],
    "text_verbatim": "Two dice are thrown simultaneously. If X denotes the number of sixes, find the expectation of X.",
+   "app_text": "Expectation of the number of sixes with two dice",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -314,6 +325,7 @@
    "primary": "M2-7.3.3",
    "secondary": [],
    "text_verbatim": "In a meeting 70% of the members favour and 30% oppose a certain proposal. A member is selected at random and we take X = 0 if he opposes, and X = 1 if he is in favour. Find E(X) and Var(X).",
+   "app_text": "Mean and variance of a two-valued random variable",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -330,6 +342,7 @@
    "primary": "M2-7.3.3",
    "secondary": [],
    "text_verbatim": "Find expected value and variance of X, where X is number obtained on the uppermost face when a fair die is thrown.",
+   "app_text": "Mean and variance of a die throw",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -346,6 +359,7 @@
    "primary": "M2-7.3.3",
    "secondary": [],
    "text_verbatim": "Find the mean of number randomly selected from 1 to 15.",
+   "app_text": "Mean of a uniformly chosen number",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -362,6 +376,7 @@
    "primary": "M2-7.4.1",
    "secondary": [],
    "text_verbatim": "For the probability density function f(x) = (x + 2)/18 for -2 < x < 4 and 0 otherwise, find (a) P(X < 1) and (b) P(|X| < 1).",
+   "app_text": "Probabilities from a continuous density",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -378,6 +393,7 @@
    "primary": "M2-7.4.1",
    "secondary": [],
    "text_verbatim": "If f(x) = kx\u00b2(1 \u2212 x), for 0 < x < 1, = 0 otherwise, is the probability distribution function of a random variable X, then the value of k is ______. (a) 12 (b) 10 (c) \u22129 (d) \u221212",
+   "app_text": "Find the constant of a probability density function",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=23",
    "provenance": "third_party_compilation",
    "parent_printed_total": 16,
@@ -396,6 +412,7 @@
    "primary": "M2-7.3.1",
    "secondary": [],
    "text_verbatim": "The probability distribution of X is as follows: X = 0, 1, 2, 3, 4 with P(X = x) = 0.1, K, 2K, 2K, K. Find: (i) K (ii) P(X < 2) (iii) P(X \u2265 3)",
+   "app_text": "Find the constant of a probability mass function and two probabilities",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=24",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -412,6 +429,7 @@
    "primary": "M2-7.3",
    "secondary": [],
    "text_verbatim": "If two coins are tossed simultaneously, write the probability distribution of the number of heads.",
+   "app_text": "Write the probability distribution for number of heads",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -428,6 +446,7 @@
    "primary": "M2-7.4.1",
    "secondary": [],
    "text_verbatim": "Find k, if f(x) = kx^2(1 - x) for 0 < x < 1 and 0 otherwise, is the p.d.f. of random variable X.",
+   "app_text": "Find k for a given probability density function",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -444,6 +463,7 @@
    "primary": "M2-7.3.1",
    "secondary": [],
    "text_verbatim": "The probability distribution of X is as follows: X = 0,1,2,3,4 with P(X = x) = 0.1, k, 2k, 2k, k. Find (a) k (b) P(X < 2).",
+   "app_text": "Find k and a probability from a distribution table",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -460,6 +480,7 @@
    "primary": "M2-7.3.3",
    "secondary": [],
    "text_verbatim": "Find the expected value, variance and standard deviation of r.v. X whose p.m.f. is given as X = 1,2,3 with P(X) = 1/5, 2/5, 2/5.",
+   "app_text": "Mean, variance and SD from a p.m.f. table",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -476,6 +497,7 @@
    "primary": "M2-7.4.1",
    "secondary": [],
    "text_verbatim": "Suppose that X is waiting time in minutes for a bus and its p.d.f. is given by : f(x) = 1/5, for 0 \u2264 x \u2264 5 = 0, otherwise. Find the probability that : (i) waiting time is between 1 to 3 minutes. (ii) waiting time is more than 4 minutes.",
+   "app_text": "Uniform continuous distribution probabilities",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -492,6 +514,7 @@
    "primary": "M2-7.3.3",
    "secondary": [],
    "text_verbatim": "Three coins are tossed simultaneously, X is the number of heads. Find the expected value and variance of X.",
+   "app_text": "Build the distribution of a count and take its mean and variance",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -508,6 +531,7 @@
    "primary": "M2-7.4.1",
    "secondary": [],
    "text_verbatim": "If X is waiting time in minutes for a bus and its p.d.f. is given by f(x) = 1/5, for 0 \u2264 x \u2264 5, = 0, otherwise then the probability that waiting time is between 1 and 3 is ______ (a) 1/5 (b) 2/5 (c) 3/5 (d) 4/5",
+   "app_text": "Uniform continuous distribution probability",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=3",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -526,6 +550,7 @@
    "primary": "M2-7.3.1",
    "secondary": [],
    "text_verbatim": "The probability distribution of X is as follows : x = 0, 1, 2, 3, 4 with P[X = x] = 0.1, k, 2k, 2k, k. Find (i) k, (ii) P(X < 2), (iii) P[1 \u2264 X < 4]",
+   "app_text": "Find the constant of a p.m.f. and evaluate probabilities",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -542,6 +567,7 @@
    "primary": "M2-7.4.1",
    "secondary": [],
    "text_verbatim": "If the p.d.f. of a continuous r.v. X is f(x) = (x + 2)/18, for \u22122 < x < 4 = 0, otherwise then P(|X| < 1) = ______. (a) 1/9 (b) 2/9 (c) 1/27 (d) 2/27",
+   "app_text": "Probability for a continuous variable with a linear density",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=4",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -560,6 +586,7 @@
    "primary": "M2-7.3.3",
    "secondary": [],
    "text_verbatim": "Find E(X) and V(X), where X is the number obtained on uppermost face, when a fair die is thrown.",
+   "app_text": "Mean and variance of a discrete uniform variable",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=7",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -576,6 +603,7 @@
    "primary": "M2-7.3.2",
    "secondary": [],
    "text_verbatim": "The probability distribution of r.v. X is as follows: X = 0, 1, 2, 3, 4 with P(X = x) = 0.1, k, 2k, 2k, k. Find : (i) k (ii) F(2)",
+   "app_text": "Find the constant of a p.m.f. and a value of the c.d.f.",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -592,6 +620,7 @@
    "primary": "M2-7.4.2",
    "secondary": [],
    "text_verbatim": "The following is the p.d.f. of continuous r.v. f(x) = x/8; 0 < x < 4, = 0, Otherwise. Find (i) expression for c.d.f of X. (ii) F(x) at 0.5 and 5",
+   "app_text": "Derive a c.d.f. from a density and evaluate it",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=6",
    "provenance": "board_published_pdf",
    "subpart_marks": null

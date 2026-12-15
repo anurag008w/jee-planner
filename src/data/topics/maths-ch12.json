@@ -132,7 +132,8 @@
    "papers_primary": 7,
    "papers_secondary": 0,
    "papers_any": 7,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   },
   {
    "id": "M2-5.1.2",
@@ -150,7 +151,8 @@
    "papers_primary": 5,
    "papers_secondary": 0,
    "papers_any": 5,
-   "foundational": false
+   "foundational": false,
+   "priority_basis": "frequency"
   }
  ],
  "questions": [
@@ -166,6 +168,7 @@
    "primary": "M2-5.1.2",
    "secondary": [],
    "text_verbatim": "Find the area of region between parabolas y^2 = 4ax and x^2 = 4ay.",
+   "app_text": "Area enclosed between two parabolas",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/03-14-2022_maths.pdf#page=3",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -182,6 +185,7 @@
    "primary": "M2-5.1.1",
    "secondary": [],
    "text_verbatim": "The area of the region bounded by the curve y = sin x, X-axis and lines x = 0, x = \u03c0/2 is ______ sq. units. (a) 2 (b) 3 (c) 4 (d) 1",
+   "app_text": "Area under one quarter of a sine curve",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=1",
    "provenance": "publisher_reprint",
    "parent_printed_total": 16,
@@ -200,6 +204,7 @@
    "primary": "M2-5.1.2",
    "secondary": [],
    "text_verbatim": "Find the area of the region bounded by the curve y = x\u00b2 and the line y = 9.",
+   "app_text": "Area between a parabola and a horizontal line",
    "url": "https://cdn.targetpublications.org/admin/downloads/11-16-2022_073915.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -216,6 +221,7 @@
    "primary": "M2-5.1.1",
    "secondary": [],
    "text_verbatim": "Find the area of the region bounded by the curve y^2 = 4x, the X-axis and the lines x = 1, x = 4 for y >= 0.",
+   "app_text": "Area under a parabola between two ordinates",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -232,6 +238,7 @@
    "primary": "M2-5.1.2",
    "secondary": [],
    "text_verbatim": "Find the area of the region bounded by the curve y = x^2 and the line y = 4.",
+   "app_text": "Area between a parabola and a line",
    "url": "https://static.collegedekho.com/media/uploads/2025/02/14/maths-march-2023.pdf#page=2",
    "provenance": "publisher_reprint",
    "subpart_marks": null
@@ -248,6 +255,7 @@
    "primary": "M2-5.1.1",
    "secondary": [],
    "text_verbatim": "The area bounded by the curve y = 2x, the Y-axis, the X-axis and x = 3 is ______. (a) 3 sq. units (b) 6 sq. units (c) 9 sq. units (d) 12 sq. units",
+   "app_text": "Area bounded by a line and the axes",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=22",
    "provenance": "third_party_compilation",
    "parent_printed_total": 16,
@@ -266,6 +274,7 @@
    "primary": "M2-5.1.1",
    "secondary": [],
    "text_verbatim": "Find the area of the region bounded by the curve y = x\u00b2, the X-axis and the lines x = 1, x = 3.",
+   "app_text": "Area under a parabola between two ordinates",
    "url": "https://saiphy.com/wp-content/uploads/2024/12/2.PCMBEM-July-2023.pdf#page=23",
    "provenance": "third_party_compilation",
    "subpart_marks": null
@@ -282,6 +291,7 @@
    "primary": "M2-5.1.1",
    "secondary": [],
    "text_verbatim": "Find the area of the region bounded by the curve y = x^2, and the lines x = 1, x = 2 and y = 0.",
+   "app_text": "Area under a parabola between two ordinates",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_862_2d4e70c02a.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -298,6 +308,7 @@
    "primary": "M2-5.1.1",
    "secondary": [],
    "text_verbatim": "Find the area of the ellipse x^2/a^2 + y^2/b^2 = 1. Hence write area of x^2/25 + y^2/16 = 1.",
+   "app_text": "Area of an ellipse by integration",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_174_0c38290d8a.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -314,6 +325,7 @@
    "primary": "M2-5.1.1",
    "secondary": [],
    "text_verbatim": "The area bounded by the line y = x, X-axis and the lines x = \u22121 and x = 4 is equal to ______. (in square units) (a) 2/17 (b) 8 (c) 17/2 (d) 1/2",
+   "app_text": "Definite integral for area when the curve crosses the axis inside the interval",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=3",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -332,6 +344,7 @@
    "primary": "M2-5.1.1",
    "secondary": [],
    "text_verbatim": "Find the area of the region bounded by the parabola y\u00b2 = 16x and its latus rectum.",
+   "app_text": "Area between a parabola and its latus rectum",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_312_7ea142d8f8.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -348,6 +361,7 @@
    "primary": "M2-5.1.2",
    "secondary": [],
    "text_verbatim": "Find the area of the region lying between the parabolas y\u00b2 = 4x and x\u00b2 = 4y.",
+   "app_text": "Area enclosed between two parabolas",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/j_384_2e2059557c.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -364,6 +378,7 @@
    "primary": "M2-5.1.2",
    "secondary": [],
    "text_verbatim": "Find the area enclosed between the circle x\u00b2 + y\u00b2 = 1 and the line x + y = 1 lying in the first quadrant.",
+   "app_text": "Area between a circle and a chord",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J_165_31fb54981b.pdf#page=8",
    "provenance": "board_published_pdf",
    "subpart_marks": null
@@ -380,6 +395,7 @@
    "primary": "M2-5.1.1",
    "secondary": [],
    "text_verbatim": "The area bounded by the line y = 2x, X-axis and the lines x = \u22121, x = 4 is ______ sq. units. (a) 15 (b) 17 (c) 16 (d) 14",
+   "app_text": "Definite integral for area when the line crosses the axis inside the interval",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=3",
    "provenance": "board_published_pdf",
    "parent_printed_total": 16,
@@ -398,6 +414,7 @@
    "primary": "M2-5.1.1",
    "secondary": [],
    "text_verbatim": "Find the area bounded by curve x\u00b2 + y = 0, X-axis and lines x = 1 and x = 4.",
+   "app_text": "Area under a downward parabola between two ordinates",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J276_587a6e34a6.pdf#page=5",
    "provenance": "board_published_pdf",
    "subpart_marks": null
