@@ -19,6 +19,28 @@ import {
 
 const seriesKey = getExtraLectureSeriesKey;
 
+// Every batch must end up with a complete settings object. Imported batches and
+// older synced data can carry a partial one (for example { startDate, holidays }),
+// which used to blank the whole app on switch or add.
+export function normalizeBatchSettings(raw, startDate, endDate) {
+  const defaults = getDefaultBatchSettings(startDate, endDate);
+  const given = raw && typeof raw === 'object' ? raw : {};
+  const offDays = Array.isArray(given.offDays) ? given.offDays : defaults.offDays;
+  return {
+    ...defaults,
+    ...given,
+    offDays: Array.isArray(offDays) ? offDays : [],
+    startDate: given.startDate || defaults.startDate,
+    autoShift: given.autoShift !== undefined ? given.autoShift : defaults.autoShift,
+    adaptivePhases:
+      given.adaptivePhases !== undefined ? given.adaptivePhases : defaults.adaptivePhases,
+    chapterPhases: given.chapterPhases && typeof given.chapterPhases === 'object' ? given.chapterPhases : {},
+    chapterOrder: given.chapterOrder && typeof given.chapterOrder === 'object' ? given.chapterOrder : {},
+    manualOverrides:
+      given.manualOverrides && typeof given.manualOverrides === 'object' ? given.manualOverrides : {},
+  };
+}
+
 function parseLocalDate(dateStr) {
   if (!dateStr) return new Date();
   if (dateStr instanceof Date) return new Date(dateStr.getTime());
@@ -862,8 +884,14 @@ const useStore = create(
           const dashboard = batchInput.dashboard || deriveDashboard(name, lectures);
           const chapterProgress =
             batchInput.chapterProgress || deriveChapterProgress(lectures);
-          const settings =
-            batchInput.settings || getDefaultBatchSettings(startDate, endDate);
+          // Merge over the defaults: an imported batch may ship a partial settings
+          // object (the JSON schema only carries startDate and holidays), and a
+          // settings without offDays crashes every page that reads settings.offDays.
+          const settings = normalizeBatchSettings(
+            batchInput.settings,
+            startDate,
+            endDate
+          );
           const completions = batchInput.completions || {};
           const extraLectureCounts = batchInput.extraLectureCounts || {};
 
@@ -1784,6 +1812,12 @@ const useStore = create(
           } else {
             base.batches[MHBOARD34_BATCH_ID] = initialMhBoard34Batch;
           }
+          // Repair any batch whose settings came in partial (imported or older sync data).
+          Object.values(base.batches).forEach((b) => {
+            if (!b || !Array.isArray(b.lectures) || !b.lectures.length) return;
+            const range = getBatchOriginalDates(b.lectures);
+            b.settings = normalizeBatchSettings(b.settings, range.startDate, range.endDate);
+          });
           return {
             ...base,
             activeBatchId: base.activeBatchId || DEFAULT_BATCH_ID,
