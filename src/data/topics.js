@@ -167,9 +167,12 @@ export async function listSubjects() {
   return subjectRows().map((s) => ({
     id: s.id,
     name: s.name,
-    chapterCount: s.chaptersTotal,
-    completeChapters: s.chaptersComplete,
-    researched: s.chaptersComplete > 0,
+    chapterCount: s.rows.length || s.chaptersTotal,
+    // Counted from the rows, not taken from the manifest's summary field: if a
+    // bundle is stale and a row flips to validated=false, the subject must stop
+    // claiming it is complete.
+    completeChapters: s.rows.filter(isOpenable).length,
+    researched: s.rows.filter(isOpenable).length > 0,
     corpusLabel: s.corpusStatus?.label || '',
     gaps: s.corpusStatus?.gap_sessions || [],
     unverified: s.corpusStatus?.unverified_sessions || [],
