@@ -1,0 +1,874 @@
+{
+ "schema_version": "1.0",
+ "generated_for": "Topics tab",
+ "note": "Status is per chapter and comes from this manifest, never from the absence of a file. A chapter is complete only when complete=true and validated=true. Anything else must render as not checked yet or in progress, with the missing list shown.",
+ "subjects": {
+  "physics": {
+   "chapters_total": 16,
+   "chapters_complete": 16,
+   "corpus": null,
+   "chapters": [
+    {
+     "chapter_no": 1,
+     "title": "Rotational Dynamics",
+     "file": "physics-ch01.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; cross-chapter shared-question pass clean",
+     "questions": 39,
+     "subtopics": 20,
+     "must_practice": 7,
+     "corpus_label": "11 papers checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [],
+     "board_weight_present": true,
+     "missing": []
+    },
+    {
+     "chapter_no": 2,
+     "title": "Mechanical Properties of Fluids",
+     "file": "physics-ch02.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; cross-chapter shared-question pass clean",
+     "questions": 38,
+     "subtopics": 16,
+     "must_practice": 7,
+     "corpus_label": "11 papers checked",
+     "coverage_range": "March 2022 to September 2021",
+     "gap_sessions": [],
+     "board_weight_present": true,
+     "missing": []
+    },
+    {
+     "chapter_no": 3,
+     "title": "Kinetic Theory of Gases and Radiation",
+     "file": "physics-ch03.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; cross-chapter shared-question pass clean",
+     "questions": 30,
+     "subtopics": 14,
+     "must_practice": 5,
+     "corpus_label": "11 papers checked",
+     "coverage_range": "March 2022 to September 2021",
+     "gap_sessions": [],
+     "board_weight_present": true,
+     "missing": []
+    },
+    {
+     "chapter_no": 4,
+     "title": "Thermodynamics",
+     "file": "physics-ch04.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; cross-chapter shared-question pass clean",
+     "questions": 36,
+     "subtopics": 16,
+     "must_practice": 4,
+     "corpus_label": "11 papers checked",
+     "coverage_range": "March 2022 to September 2021",
+     "gap_sessions": [],
+     "board_weight_present": true,
+     "missing": []
+    },
+    {
+     "chapter_no": 5,
+     "title": "Oscillations",
+     "file": "physics-ch05.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; cross-chapter shared-question pass clean",
+     "questions": 23,
+     "subtopics": 14,
+     "must_practice": 3,
+     "corpus_label": "11 papers checked",
+     "coverage_range": "March 2022 to September 2021",
+     "gap_sessions": [],
+     "board_weight_present": true,
+     "missing": []
+    },
+    {
+     "chapter_no": 6,
+     "title": "Superposition of Waves",
+     "file": "physics-ch06.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; cross-chapter shared-question pass clean",
+     "questions": 25,
+     "subtopics": 14,
+     "must_practice": 3,
+     "corpus_label": "11 papers checked",
+     "coverage_range": "March 2022 to September 2021",
+     "gap_sessions": [],
+     "board_weight_present": true,
+     "missing": []
+    },
+    {
+     "chapter_no": 7,
+     "title": "Wave Optics",
+     "file": "physics-ch07.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; cross-chapter shared-question pass clean",
+     "questions": 33,
+     "subtopics": 14,
+     "must_practice": 6,
+     "corpus_label": "11 papers checked",
+     "coverage_range": "March 2022 to September 2021",
+     "gap_sessions": [],
+     "board_weight_present": true,
+     "missing": []
+    },
+    {
+     "chapter_no": 8,
+     "title": "Electrostatics",
+     "file": "physics-ch08.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; cross-chapter shared-question pass clean",
+     "questions": 27,
+     "subtopics": 16,
+     "must_practice": 3,
+     "corpus_label": "11 papers checked",
+     "coverage_range": "March 2022 to September 2021",
+     "gap_sessions": [],
+     "board_weight_present": true,
+     "missing": []
+    },
+    {
+     "chapter_no": 9,
+     "title": "Current Electricity",
+     "file": "physics-ch09.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; cross-chapter shared-question pass clean",
+     "questions": 32,
+     "subtopics": 13,
+     "must_practice": 6,
+     "corpus_label": "11 papers checked",
+     "coverage_range": "March 2022 to September 2021",
+     "gap_sessions": [],
+     "board_weight_present": true,
+     "missing": []
+    },
+    {
+     "chapter_no": 10,
+     "title": "Magnetic Fields due to Electric Current",
+     "file": "physics-ch10.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; cross-chapter shared-question pass clean",
+     "questions": 28,
+     "subtopics": 15,
+     "must_practice": 5,
+     "corpus_label": "11 papers checked",
+     "coverage_range": "March 2022 to September 2021",
+     "gap_sessions": [],
+     "board_weight_present": true,
+     "missing": []
+    },
+    {
+     "chapter_no": 11,
+     "title": "Magnetic Materials",
+     "file": "physics-ch11.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; cross-chapter shared-question pass clean",
+     "questions": 25,
+     "subtopics": 11,
+     "must_practice": 4,
+     "corpus_label": "11 papers checked",
+     "coverage_range": "March 2022 to September 2021",
+     "gap_sessions": [],
+     "board_weight_present": true,
+     "missing": []
+    },
+    {
+     "chapter_no": 12,
+     "title": "Electromagnetic Induction",
+     "file": "physics-ch12.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; cross-chapter shared-question pass clean",
+     "questions": 31,
+     "subtopics": 9,
+     "must_practice": 6,
+     "corpus_label": "11 papers checked",
+     "coverage_range": "March 2022 to September 2021",
+     "gap_sessions": [],
+     "board_weight_present": true,
+     "missing": []
+    },
+    {
+     "chapter_no": 13,
+     "title": "AC Circuits",
+     "file": "physics-ch13.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; cross-chapter shared-question pass clean",
+     "questions": 30,
+     "subtopics": 7,
+     "must_practice": 3,
+     "corpus_label": "11 papers checked",
+     "coverage_range": "March 2022 to September 2021",
+     "gap_sessions": [],
+     "board_weight_present": true,
+     "missing": []
+    },
+    {
+     "chapter_no": 14,
+     "title": "Dual Nature of Radiation and Matter",
+     "file": "physics-ch14.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; cross-chapter shared-question pass clean",
+     "questions": 23,
+     "subtopics": 9,
+     "must_practice": 4,
+     "corpus_label": "11 papers checked",
+     "coverage_range": "March 2022 to September 2021",
+     "gap_sessions": [],
+     "board_weight_present": true,
+     "missing": []
+    },
+    {
+     "chapter_no": 15,
+     "title": "Structure of Atoms and Nuclei",
+     "file": "physics-ch15.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; cross-chapter shared-question pass clean",
+     "questions": 30,
+     "subtopics": 11,
+     "must_practice": 3,
+     "corpus_label": "11 papers checked",
+     "coverage_range": "March 2022 to September 2021",
+     "gap_sessions": [],
+     "board_weight_present": true,
+     "missing": []
+    },
+    {
+     "chapter_no": 16,
+     "title": "Semiconductor Devices",
+     "file": "physics-ch16.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; cross-chapter shared-question pass clean",
+     "questions": 25,
+     "subtopics": 11,
+     "must_practice": 3,
+     "corpus_label": "11 papers checked",
+     "coverage_range": "March 2022 to September 2021",
+     "gap_sessions": [],
+     "board_weight_present": true,
+     "missing": []
+    }
+   ],
+   "corpus_status": {
+    "papers_checked": 11,
+    "known_sessions": 11,
+    "label": "11 papers checked",
+    "coverage_range": "September 2021 to June 2026",
+    "gap_sessions": [],
+    "unverified_sessions": [],
+    "gaps_ref": "corpus_gaps.json"
+   }
+  },
+  "chemistry": {
+   "chapters_total": 16,
+   "chapters_complete": 16,
+   "corpus": null,
+   "chapters": [
+    {
+     "chapter_no": 1,
+     "title": "Solid State",
+     "file": "chemistry-ch01.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; shared-question pass reconciled; per-paper coverage counted",
+     "questions": 30,
+     "subtopics": 22,
+     "must_practice": 4,
+     "corpus_label": "10 of 11 known sessions checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [
+      "July 2022"
+     ],
+     "board_weight_present": false,
+     "missing": [
+      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
+     ]
+    },
+    {
+     "chapter_no": 2,
+     "title": "Solutions",
+     "file": "chemistry-ch02.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; shared-question pass reconciled; per-paper coverage counted",
+     "questions": 28,
+     "subtopics": 11,
+     "must_practice": 5,
+     "corpus_label": "10 of 11 known sessions checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [
+      "July 2022"
+     ],
+     "board_weight_present": false,
+     "missing": [
+      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
+     ]
+    },
+    {
+     "chapter_no": 3,
+     "title": "Ionic Equilibria",
+     "file": "chemistry-ch03.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; shared-question pass reconciled; per-paper coverage counted",
+     "questions": 21,
+     "subtopics": 18,
+     "must_practice": 5,
+     "corpus_label": "10 of 11 known sessions checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [
+      "July 2022"
+     ],
+     "board_weight_present": false,
+     "missing": [
+      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
+     ]
+    },
+    {
+     "chapter_no": 4,
+     "title": "Chemical Thermodynamics",
+     "file": "chemistry-ch04.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; shared-question pass reconciled; per-paper coverage counted",
+     "questions": 35,
+     "subtopics": 21,
+     "must_practice": 5,
+     "corpus_label": "10 of 11 known sessions checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [
+      "July 2022"
+     ],
+     "board_weight_present": false,
+     "missing": [
+      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
+     ]
+    },
+    {
+     "chapter_no": 5,
+     "title": "Electrochemistry",
+     "file": "chemistry-ch05.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; shared-question pass reconciled; per-paper coverage counted",
+     "questions": 29,
+     "subtopics": 32,
+     "must_practice": 5,
+     "corpus_label": "10 of 11 known sessions checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [
+      "July 2022"
+     ],
+     "board_weight_present": false,
+     "missing": [
+      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
+     ]
+    },
+    {
+     "chapter_no": 6,
+     "title": "Chemical Kinetics",
+     "file": "chemistry-ch06.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; shared-question pass reconciled; per-paper coverage counted",
+     "questions": 31,
+     "subtopics": 24,
+     "must_practice": 5,
+     "corpus_label": "10 of 11 known sessions checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [
+      "July 2022"
+     ],
+     "board_weight_present": false,
+     "missing": [
+      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
+     ]
+    },
+    {
+     "chapter_no": 7,
+     "title": "Elements of Groups 16, 17 and 18",
+     "file": "chemistry-ch07.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; shared-question pass reconciled; per-paper coverage counted",
+     "questions": 22,
+     "subtopics": 22,
+     "must_practice": 2,
+     "corpus_label": "10 of 11 known sessions checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [
+      "July 2022"
+     ],
+     "board_weight_present": false,
+     "missing": [
+      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
+     ]
+    },
+    {
+     "chapter_no": 8,
+     "title": "Transition and Inner Transition Elements",
+     "file": "chemistry-ch08.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; shared-question pass reconciled; per-paper coverage counted",
+     "questions": 32,
+     "subtopics": 23,
+     "must_practice": 5,
+     "corpus_label": "10 of 11 known sessions checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [
+      "July 2022"
+     ],
+     "board_weight_present": false,
+     "missing": [
+      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
+     ]
+    },
+    {
+     "chapter_no": 9,
+     "title": "Coordination Compounds",
+     "file": "chemistry-ch09.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; shared-question pass reconciled; per-paper coverage counted",
+     "questions": 41,
+     "subtopics": 24,
+     "must_practice": 8,
+     "corpus_label": "10 of 11 known sessions checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [
+      "July 2022"
+     ],
+     "board_weight_present": false,
+     "missing": [
+      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
+     ]
+    },
+    {
+     "chapter_no": 10,
+     "title": "Halogen Derivatives",
+     "file": "chemistry-ch10.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; shared-question pass reconciled; per-paper coverage counted",
+     "questions": 21,
+     "subtopics": 24,
+     "must_practice": 4,
+     "corpus_label": "10 of 11 known sessions checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [
+      "July 2022"
+     ],
+     "board_weight_present": false,
+     "missing": [
+      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
+     ]
+    },
+    {
+     "chapter_no": 11,
+     "title": "Alcohols, Phenols and Ethers",
+     "file": "chemistry-ch11.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; shared-question pass reconciled; per-paper coverage counted",
+     "questions": 26,
+     "subtopics": 14,
+     "must_practice": 4,
+     "corpus_label": "10 of 11 known sessions checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [
+      "July 2022"
+     ],
+     "board_weight_present": false,
+     "missing": [
+      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
+     ]
+    },
+    {
+     "chapter_no": 12,
+     "title": "Aldehydes, Ketones and Carboxylic Acids",
+     "file": "chemistry-ch12.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; shared-question pass reconciled; per-paper coverage counted",
+     "questions": 35,
+     "subtopics": 20,
+     "must_practice": 4,
+     "corpus_label": "10 of 11 known sessions checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [
+      "July 2022"
+     ],
+     "board_weight_present": false,
+     "missing": [
+      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
+     ]
+    },
+    {
+     "chapter_no": 13,
+     "title": "Amines",
+     "file": "chemistry-ch13.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; shared-question pass reconciled; per-paper coverage counted",
+     "questions": 21,
+     "subtopics": 19,
+     "must_practice": 2,
+     "corpus_label": "10 of 11 known sessions checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [
+      "July 2022"
+     ],
+     "board_weight_present": false,
+     "missing": [
+      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
+     ]
+    },
+    {
+     "chapter_no": 14,
+     "title": "Biomolecules",
+     "file": "chemistry-ch14.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; shared-question pass reconciled; per-paper coverage counted",
+     "questions": 22,
+     "subtopics": 19,
+     "must_practice": 3,
+     "corpus_label": "10 of 11 known sessions checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [
+      "July 2022"
+     ],
+     "board_weight_present": false,
+     "missing": [
+      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
+     ]
+    },
+    {
+     "chapter_no": 15,
+     "title": "Polymers",
+     "file": "chemistry-ch15.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; shared-question pass reconciled; per-paper coverage counted",
+     "questions": 22,
+     "subtopics": 21,
+     "must_practice": 3,
+     "corpus_label": "10 of 11 known sessions checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [
+      "July 2022"
+     ],
+     "board_weight_present": false,
+     "missing": [
+      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
+     ]
+    },
+    {
+     "chapter_no": 16,
+     "title": "Green Chemistry and Nanochemistry",
+     "file": "chemistry-ch16.json",
+     "complete": true,
+     "validated": true,
+     "validated_by": "every row has verbatim text or a scan note; shared-question pass reconciled; per-paper coverage counted",
+     "questions": 17,
+     "subtopics": 15,
+     "must_practice": 5,
+     "corpus_label": "10 of 11 known sessions checked",
+     "coverage_range": "September 2021 to June 2026",
+     "gap_sessions": [
+      "July 2022"
+     ],
+     "board_weight_present": false,
+     "missing": [
+      "SCERT chapter marks weight not extracted (board_weight.marks null by design)"
+     ]
+    }
+   ],
+   "corpus_status": {
+    "papers_checked": 10,
+    "known_sessions": 11,
+    "label": "10 of 11 known sessions checked",
+    "coverage_range": "September 2021 to June 2026",
+    "gap_sessions": [
+     {
+      "session": "July 2022",
+      "status": "paper_exists_copy_not_found"
+     }
+    ],
+    "unverified_sessions": [],
+    "gaps_ref": "corpus_gaps.json"
+   }
+  },
+  "maths": {
+   "chapters_total": 15,
+   "chapters_complete": 0,
+   "corpus_status": {
+    "papers_checked": 8,
+    "known_sessions": 10,
+    "label": "8 of 10 known sessions checked",
+    "coverage_range": "March 2022 to June 2026",
+    "gap_sessions": [
+     {
+      "session": "July 2022",
+      "status": "paper_exists_copy_not_found"
+     },
+     {
+      "session": "July 2023",
+      "status": "paper_exists_copy_not_found"
+     }
+    ],
+    "unverified_sessions": [
+     {
+      "session": "September 2021",
+      "status": "existence_unverified"
+     }
+    ],
+    "gaps_ref": "corpus_gaps.json"
+   },
+   "chapters": [
+    {
+     "part": "I",
+     "chapter_no": 1,
+     "title": "Mathematical Logic",
+     "file": null,
+     "complete": false,
+     "validated": false,
+     "questions": 0,
+     "subtopics": 14,
+     "must_practice": 0,
+     "missing": [
+      "chapter not built yet: no question ledger, no subtopic priorities"
+     ],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf"
+    },
+    {
+     "part": "I",
+     "chapter_no": 2,
+     "title": "Matrices",
+     "file": null,
+     "complete": false,
+     "validated": false,
+     "questions": 0,
+     "subtopics": 7,
+     "must_practice": 0,
+     "missing": [
+      "chapter not built yet: no question ledger, no subtopic priorities"
+     ],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf"
+    },
+    {
+     "part": "I",
+     "chapter_no": 3,
+     "title": "Trigonometric Functions",
+     "file": null,
+     "complete": false,
+     "validated": false,
+     "questions": 0,
+     "subtopics": 18,
+     "must_practice": 0,
+     "missing": [
+      "chapter not built yet: no question ledger, no subtopic priorities"
+     ],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf"
+    },
+    {
+     "part": "I",
+     "chapter_no": 4,
+     "title": "Pair of Straight Lines",
+     "file": null,
+     "complete": false,
+     "validated": false,
+     "questions": 0,
+     "subtopics": 7,
+     "must_practice": 0,
+     "missing": [
+      "chapter not built yet: no question ledger, no subtopic priorities"
+     ],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf"
+    },
+    {
+     "part": "I",
+     "chapter_no": 5,
+     "title": "Vectors",
+     "file": null,
+     "complete": false,
+     "validated": false,
+     "questions": 0,
+     "subtopics": 20,
+     "must_practice": 0,
+     "missing": [
+      "chapter not built yet: no question ledger, no subtopic priorities"
+     ],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf"
+    },
+    {
+     "part": "I",
+     "chapter_no": 6,
+     "title": "Line and Plane",
+     "file": null,
+     "complete": false,
+     "validated": false,
+     "questions": 0,
+     "subtopics": 18,
+     "must_practice": 0,
+     "missing": [
+      "chapter not built yet: no question ledger, no subtopic priorities"
+     ],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf"
+    },
+    {
+     "part": "I",
+     "chapter_no": 7,
+     "title": "Linear Programming",
+     "file": null,
+     "complete": false,
+     "validated": false,
+     "questions": 0,
+     "subtopics": 8,
+     "must_practice": 0,
+     "missing": [
+      "chapter not built yet: no question ledger, no subtopic priorities"
+     ],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020423.pdf"
+    },
+    {
+     "part": "II",
+     "chapter_no": 1,
+     "title": "Differentiation",
+     "file": null,
+     "complete": false,
+     "validated": false,
+     "questions": 0,
+     "subtopics": 14,
+     "must_practice": 0,
+     "missing": [
+      "chapter not built yet: no question ledger, no subtopic priorities"
+     ],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
+    },
+    {
+     "part": "II",
+     "chapter_no": 2,
+     "title": "Applications of Derivatives",
+     "file": null,
+     "complete": false,
+     "validated": false,
+     "questions": 0,
+     "subtopics": 11,
+     "must_practice": 0,
+     "missing": [
+      "chapter not built yet: no question ledger, no subtopic priorities"
+     ],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
+    },
+    {
+     "part": "II",
+     "chapter_no": 3,
+     "title": "Indefinite Integration",
+     "file": null,
+     "complete": false,
+     "validated": false,
+     "questions": 0,
+     "subtopics": 10,
+     "must_practice": 0,
+     "missing": [
+      "chapter not built yet: no question ledger, no subtopic priorities"
+     ],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
+    },
+    {
+     "part": "II",
+     "chapter_no": 4,
+     "title": "Definite Integration",
+     "file": null,
+     "complete": false,
+     "validated": false,
+     "questions": 0,
+     "subtopics": 1,
+     "must_practice": 0,
+     "missing": [
+      "chapter not built yet: no question ledger, no subtopic priorities"
+     ],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
+    },
+    {
+     "part": "II",
+     "chapter_no": 5,
+     "title": "Application of Definite Integration",
+     "file": null,
+     "complete": false,
+     "validated": false,
+     "questions": 0,
+     "subtopics": 3,
+     "must_practice": 0,
+     "missing": [
+      "chapter not built yet: no question ledger, no subtopic priorities"
+     ],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
+    },
+    {
+     "part": "II",
+     "chapter_no": 6,
+     "title": "Differential Equations",
+     "file": null,
+     "complete": false,
+     "validated": false,
+     "questions": 0,
+     "subtopics": 12,
+     "must_practice": 0,
+     "missing": [
+      "chapter not built yet: no question ledger, no subtopic priorities"
+     ],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
+    },
+    {
+     "part": "II",
+     "chapter_no": 7,
+     "title": "Probability Distributions",
+     "file": null,
+     "complete": false,
+     "validated": false,
+     "questions": 0,
+     "subtopics": 11,
+     "must_practice": 0,
+     "missing": [
+      "chapter not built yet: no question ledger, no subtopic priorities"
+     ],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
+    },
+    {
+     "part": "II",
+     "chapter_no": 8,
+     "title": "Binomial Distribution",
+     "file": null,
+     "complete": false,
+     "validated": false,
+     "questions": 0,
+     "subtopics": 3,
+     "must_practice": 0,
+     "missing": [
+      "chapter not built yet: no question ledger, no subtopic priorities"
+     ],
+     "textbook_url": "https://ebooks.ebalbharati.in/pdfs/1203020424.pdf"
+    }
+   ]
+  }
+ }
+}

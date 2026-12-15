@@ -19,9 +19,11 @@ const marksText = (q) => {
 };
 
 const marksRange = (list) => {
-  if (!list.length) return '';
-  if (list.length === 1) return `${list[0]} mark${list[0] === 1 ? '' : 's'}`;
-  return `${list[list.length - 1]}-${list[0]} marks`;
+  if (!list || !list.length) return '';
+  const lo = Math.min(...list);
+  const hi = Math.max(...list);
+  if (lo === hi) return `${lo} mark${lo === 1 ? '' : 's'}`;
+  return `${lo}-${hi} marks`;
 };
 
 function PriorityChip({ topic }) {
@@ -47,42 +49,37 @@ function Skeleton({ rows = 3 }) {
   );
 }
 
-// "9 of 11 known sessions checked" when the subject reports gaps, plain
-// "11 papers checked" when it does not. Both come from the data, never from a
-// constant here.
-const countLine = (context) => {
-  const known = context.knownSessions;
-  const checked = context.checkedSessions ?? context.papersChecked;
-  if (known && known !== checked) return `${checked} of ${known} known sessions checked`;
-  return `${context.papersChecked} papers checked`;
-};
-
-const gapLine = (gaps) => {
-  if (!gaps || gaps.length === 0) return null;
-  const missing = gaps.filter((g) => /not obtained|missing|unobtained/i.test(g.status || '')).map((g) => g.session);
-  const unverified = gaps.filter((g) => /unverified|unconfirmed/i.test(g.status || '')).map((g) => g.session);
+// The header count label is the data's own words (corpus_status.label), never
+// rebuilt here, so Physics reads "11 papers checked" and Chemistry reads
+// "10 of 11 known sessions checked" without the page knowing which is which.
+const gapLine = (gaps, unverified) => {
+  const missing = (gaps || []).map((g) => (typeof g === 'string' ? g : g.session)).filter(Boolean);
+  const unv = (unverified || []).map((g) => (typeof g === 'string' ? g : g.session)).filter(Boolean);
   const parts = [];
   if (missing.length) parts.push(`Not yet obtained: ${missing.join(', ')}`);
-  if (unverified.length) parts.push(`${unverified.join(', ')}: existence unverified`);
+  if (unv.length) parts.push(`${unv.join(', ')}: existence unverified`);
   return parts.length ? `${parts.join(' · ')}.` : null;
 };
 
 function ChapterContext({ context }) {
   const prov = context.provenance || {};
-  const gap = gapLine(context.gaps);
+  const gap = gapLine(context.gaps, context.unverified);
   return (
     <div className="tp-ctx">
       <p className="tp-ctx-line tnum">
-        <b>{countLine(context)}</b> · {context.range} · current syllabus
-        {context.oldExcluded ? ` · ${context.oldExcluded} old-syllabus papers kept out` : ''}
+        <b>{context.label}</b>{context.range ? ` · ${context.range}` : ''}
       </p>
       {gap && <p className="tp-ctx-line tnum">{gap}</p>}
-      <p className="tp-ctx-line">
-        SCERT chapter weight {context.boardWeight.marks} marks ({context.boardWeight.marks_with_option} with option). Chapter-level context, not a per-topic promise.
-      </p>
-      <p className="tp-ctx-line">
-        Provenance: {Object.entries(prov).map(([k, v]) => `${v} ${k.replace(/_/g, ' ')}`).join(', ')}.
-      </p>
+      {context.boardWeight && (
+        <p className="tp-ctx-line">
+          SCERT chapter weight {context.boardWeight.marks} marks ({context.boardWeight.marks_with_option} with option). Chapter-level context, not a per-topic promise.
+        </p>
+      )}
+      {Object.keys(prov).length > 0 && (
+        <p className="tp-ctx-line">
+          Provenance: {Object.entries(prov).map(([k, v]) => `${v} ${k.replace(/_/g, ' ')}`).join(', ')}.
+        </p>
+      )}
     </div>
   );
 }
@@ -125,7 +122,7 @@ function TopicCard({ topic, open, onToggle }) {
             <span className="tp-reps">
               {topic.reps.map((q) => (
                 <span key={q.id} className="tp-rep">
-                  <span className="tp-rep-label">{q.paraphrase}</span>
+                  <span className="tp-rep-label">{q.text}</span>
                   <span className="tp-rep-meta tnum">{q.session} · {q.question} · {q.printedMarks}m</span>
                 </span>
               ))}
@@ -199,7 +196,7 @@ function TopicCard({ topic, open, onToggle }) {
                   {(seeAll ? shown : topic.questions.slice(0, 2)).map((q) => (
                     <li key={q.id} className="tp-ev">
                       <span className="tp-ev-main">
-                        <span className="tp-ev-title">{q.paraphrase}</span>
+                        <span className="tp-ev-title">{q.text}</span>
                         <span className="tp-ev-meta tnum">{q.session} · {q.paperCode} · {q.question} · {q.format} · {marksText(q)}</span>
                       </span>
                       {q.url ? (
@@ -326,10 +323,16 @@ export default function TopicsPage() {
                   <span className="tp-card-body">
                     <span className="tp-card-title">{s.name}</span>
                     <span className="tp-card-meta tnum">
-                      {s.chapterCount ? `${plural(s.chapterCount, 'chapter', 'chapters')} checked · ${plural(s.topicCount, 'topic', 'topics')}` : 'Not checked yet'}
+                      {s.researched
+                        ? `${s.completeChapters} of ${plural(s.chapterCount, 'chapter', 'chapters')} checked`
+                        : 'Not checked yet'}
                     </span>
                     <span className="tp-card-sub">
-                      {s.chapterCount ? `${s.mustCount} must practice` : 'Topics appear once the research pass covers this subject'}
+                      {s.researched
+                        ? s.corpusLabel || 'Open to see chapters and topics'
+                        : s.chapterCount
+                          ? `${plural(s.chapterCount, 'chapter', 'chapters')} listed, none checked yet`
+                          : 'Topics appear once the research pass covers this subject'}
                     </span>
                   </span>
                   <ChevronRight size={16} className="tp-chev" aria-hidden="true" />
@@ -352,17 +355,37 @@ export default function TopicsPage() {
             {chapters
               .filter((c) => !q || c.name.toLowerCase().includes(q))
               .map((c) => (
-                <button key={c.id} type="button" onClick={() => { setChapterId(c.id); setOpenTopic(null); setQuery(''); }} className="tp-row">
+                <button
+                  key={c.id}
+                  type="button"
+                  disabled={!c.complete}
+                  aria-disabled={c.complete ? undefined : 'true'}
+                  onClick={() => { if (!c.complete) return; setChapterId(c.id); setOpenTopic(null); setQuery(''); }}
+                  className="tp-row"
+                  data-pending={c.complete ? undefined : ''}
+                >
                   <span className="tp-row-num tnum" aria-hidden="true">{c.number}</span>
                   <span className="tp-row-main">
                     <span className="tp-row-title">{c.name}</span>
                     <span className="tp-row-meta tnum">
-                      {plural(c.topicCount, 'topic', 'topics')} · {c.mustCount} must · {c.context.papersChecked} papers checked
+                      {c.complete
+                        ? [c.topics != null ? plural(c.topics, 'topic', 'topics') : null,
+                           c.mustPractice ? `${c.mustPractice} must` : null]
+                            .filter(Boolean).join(' · ') || 'Checked'
+                        : 'Not checked yet'}
                     </span>
                   </span>
-                  <ChevronRight size={16} className="tp-chev" aria-hidden="true" />
+                  {c.complete
+                    ? <ChevronRight size={16} className="tp-chev" aria-hidden="true" />
+                    : <span className="tp-chev-spacer" aria-hidden="true" />}
                 </button>
               ))}
+            {chapters.length > 0 && chapters.every((c) => !c.complete) && (
+              <EmptyState
+                title={`${subject ? subject.name : 'This subject'} is not checked yet`}
+                body="Every chapter is listed from the manifest, but none is checked and validated, so none opens. Chapters become openable as the research pass finishes them."
+              />
+            )}
             {chapters.length > 0 && (
               <p className="tp-pending-note">
                 Only chapters the research pass has finished appear here. Every other chapter is not checked yet, and is not filled in with guesses.

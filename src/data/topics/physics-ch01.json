@@ -97,6 +97,14 @@
    "provenance": "board_published_pdf",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J229_6d379aed1c.pdf",
    "syllabus_era": "current (2020-21 syllabus)"
+  },
+  {
+   "id": "phy-2021-09",
+   "session": "September 2021",
+   "paper_code": "J-565-type (transcription)",
+   "provenance": "third_party_transcription",
+   "url": "https://www.omtexclasses.com/2025/12/maharashtra-board-12th-physics-question-paper-solution-september-2021.html",
+   "syllabus_era": "current"
   }
  ],
  "subtopics": [
@@ -104,241 +112,322 @@
    "id": "P1-1.1",
    "name": "Introduction",
    "textbook_section": "1.1",
-   "seen_primary": 0,
-   "seen_secondary": 0,
    "marks_observed": [],
-   "priority": "Lower priority",
-   "priority_reason": "not seen in 10 checked papers (Mar 2022 - Jun 2026)"
+   "priority": "Not a question topic",
+   "priority_reason": "no question in 11 checked papers",
+   "questions_primary": 0,
+   "questions_secondary": 0,
+   "papers_primary": 0,
+   "papers_secondary": 0,
+   "papers_any": 0,
+   "foundational": false
   },
   {
    "id": "P1-1.2.1",
    "name": "Kinematics of circular motion",
    "textbook_section": "1.2.1",
-   "seen_primary": 1,
-   "seen_secondary": 0,
    "marks_observed": [
     1
    ],
    "priority": "Learn",
-   "priority_reason": "seen once in 10 checked papers"
+   "priority_reason": "asked in 1 of 11 checked papers",
+   "questions_primary": 1,
+   "questions_secondary": 0,
+   "papers_primary": 1,
+   "papers_secondary": 0,
+   "papers_any": 1,
+   "foundational": false
   },
   {
    "id": "P1-1.2.2",
    "name": "Dynamics of circular motion (centripetal force)",
    "textbook_section": "1.2.2",
-   "seen_primary": 1,
-   "seen_secondary": 0,
    "marks_observed": [
     1
    ],
    "priority": "Learn",
-   "priority_reason": "seen once in 10 checked papers"
+   "priority_reason": "asked in 1 of 11 checked papers",
+   "questions_primary": 1,
+   "questions_secondary": 0,
+   "papers_primary": 1,
+   "papers_secondary": 0,
+   "papers_any": 1,
+   "foundational": false
   },
   {
    "id": "P1-1.3.1",
    "name": "Vehicle along a horizontal circular road",
    "textbook_section": "1.3.1",
-   "seen_primary": 3,
-   "seen_secondary": 0,
    "marks_observed": [
     2,
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 3 of 10 checked papers (primary 3, secondary 0)"
+   "priority_reason": "asked in 3 of 11 checked papers (3 questions)",
+   "questions_primary": 3,
+   "questions_secondary": 0,
+   "papers_primary": 3,
+   "papers_secondary": 0,
+   "papers_any": 3,
+   "foundational": false
   },
   {
    "id": "P1-1.3.2",
    "name": "Well (wall) of death",
    "textbook_section": "1.3.2",
-   "seen_primary": 3,
-   "seen_secondary": 0,
    "marks_observed": [
     1,
     2,
     4
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 3 of 10 checked papers (primary 3, secondary 0)"
+   "priority_reason": "asked in 4 of 11 checked papers (4 questions)",
+   "questions_primary": 4,
+   "questions_secondary": 0,
+   "papers_primary": 4,
+   "papers_secondary": 0,
+   "papers_any": 4,
+   "foundational": false
   },
   {
    "id": "P1-1.3.3",
    "name": "Vehicle on a banked road",
    "textbook_section": "1.3.3",
-   "seen_primary": 3,
-   "seen_secondary": 1,
    "marks_observed": [
     1,
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 4 of 10 checked papers (primary 3, secondary 1)"
+   "priority_reason": "asked in 4 of 11 checked papers (4 questions)",
+   "questions_primary": 3,
+   "questions_secondary": 1,
+   "papers_primary": 3,
+   "papers_secondary": 1,
+   "papers_any": 4,
+   "foundational": false
   },
   {
    "id": "P1-1.3.4",
    "name": "Conical pendulum",
    "textbook_section": "1.3.4",
-   "seen_primary": 1,
-   "seen_secondary": 0,
    "marks_observed": [
     1
    ],
    "priority": "Learn",
-   "priority_reason": "seen once in 10 checked papers"
+   "priority_reason": "asked in 1 of 11 checked papers",
+   "questions_primary": 1,
+   "questions_secondary": 0,
+   "papers_primary": 1,
+   "papers_secondary": 0,
+   "papers_any": 1,
+   "foundational": false
   },
   {
    "id": "P1-1.4.1",
    "name": "Velocity and tension at positions in a vertical circle",
    "textbook_section": "1.4",
-   "seen_primary": 2,
-   "seen_secondary": 0,
    "marks_observed": [
     1,
     4
    ],
-   "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority": "Must practice",
+   "priority_reason": "asked in 3 of 11 checked papers (3 questions)",
+   "questions_primary": 3,
+   "questions_secondary": 0,
+   "papers_primary": 3,
+   "papers_secondary": 0,
+   "papers_any": 3,
+   "foundational": false
   },
   {
    "id": "P1-1.4.2",
    "name": "Sphere of death",
    "textbook_section": "1.4.2",
-   "seen_primary": 0,
-   "seen_secondary": 0,
    "marks_observed": [],
-   "priority": "Lower priority",
-   "priority_reason": "not seen in 10 checked papers (Mar 2022 - Jun 2026)"
+   "priority": "Later if short on time",
+   "priority_reason": "not seen in the 11 checked papers",
+   "questions_primary": 0,
+   "questions_secondary": 0,
+   "papers_primary": 0,
+   "papers_secondary": 0,
+   "papers_any": 0,
+   "foundational": false
   },
   {
    "id": "P1-1.4.3",
    "name": "Vehicle at the top of a convex over-bridge",
    "textbook_section": "1.4.3",
-   "seen_primary": 0,
-   "seen_secondary": 0,
    "marks_observed": [],
-   "priority": "Lower priority",
-   "priority_reason": "not seen in 10 checked papers (Mar 2022 - Jun 2026)"
+   "priority": "Later if short on time",
+   "priority_reason": "not seen in the 11 checked papers",
+   "questions_primary": 0,
+   "questions_secondary": 0,
+   "papers_primary": 0,
+   "papers_secondary": 0,
+   "papers_any": 0,
+   "foundational": false
   },
   {
    "id": "P1-1.5",
    "name": "Moment of inertia (concept, definition, units)",
    "textbook_section": "1.5",
-   "seen_primary": 1,
-   "seen_secondary": 0,
    "marks_observed": [
+    1,
     2
    ],
    "priority": "Learn",
-   "priority_reason": "seen once in 10 checked papers"
+   "priority_reason": "asked in 2 of 11 checked papers (2 questions)",
+   "questions_primary": 2,
+   "questions_secondary": 0,
+   "papers_primary": 2,
+   "papers_secondary": 0,
+   "papers_any": 2,
+   "foundational": false
   },
   {
    "id": "P1-1.5.1",
    "name": "MI of a uniform ring",
    "textbook_section": "1.5.1",
-   "seen_primary": 1,
-   "seen_secondary": 0,
    "marks_observed": [
     1
    ],
    "priority": "Learn",
-   "priority_reason": "seen once in 10 checked papers"
+   "priority_reason": "asked in 1 of 11 checked papers",
+   "questions_primary": 1,
+   "questions_secondary": 0,
+   "papers_primary": 1,
+   "papers_secondary": 0,
+   "papers_any": 1,
+   "foundational": false
   },
   {
    "id": "P1-1.5.2",
    "name": "MI of a uniform disc",
    "textbook_section": "1.5.2",
-   "seen_primary": 4,
-   "seen_secondary": 0,
    "marks_observed": [
     1,
     2
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 4 of 10 checked papers (primary 4, secondary 0)"
+   "priority_reason": "asked in 4 of 11 checked papers (4 questions)",
+   "questions_primary": 4,
+   "questions_secondary": 0,
+   "papers_primary": 4,
+   "papers_secondary": 0,
+   "papers_any": 4,
+   "foundational": false
   },
   {
    "id": "P1-1.5.3",
    "name": "Torque, I*alpha, rotational KE and power",
    "textbook_section": "1.5, 1.8",
-   "seen_primary": 8,
-   "seen_secondary": 0,
    "marks_observed": [
     1,
     2,
     3
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 8 of 10 checked papers (primary 8, secondary 0)"
+   "priority_reason": "asked in 6 of 11 checked papers (8 questions)",
+   "questions_primary": 8,
+   "questions_secondary": 0,
+   "papers_primary": 6,
+   "papers_secondary": 0,
+   "papers_any": 6,
+   "foundational": false
   },
   {
    "id": "P1-1.6",
    "name": "Radius of gyration",
    "textbook_section": "1.6",
-   "seen_primary": 2,
-   "seen_secondary": 0,
    "marks_observed": [
     1
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "asked in 2 of 11 checked papers (2 questions)",
+   "questions_primary": 2,
+   "questions_secondary": 0,
+   "papers_primary": 2,
+   "papers_secondary": 0,
+   "papers_any": 2,
+   "foundational": false
   },
   {
    "id": "P1-1.7.1",
    "name": "Theorem of parallel axes",
    "textbook_section": "1.7.1",
-   "seen_primary": 1,
-   "seen_secondary": 1,
    "marks_observed": [
     4
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "asked in 2 of 11 checked papers (2 questions)",
+   "questions_primary": 1,
+   "questions_secondary": 1,
+   "papers_primary": 1,
+   "papers_secondary": 1,
+   "papers_any": 2,
+   "foundational": false
   },
   {
    "id": "P1-1.7.2",
    "name": "Theorem of perpendicular axes",
    "textbook_section": "1.7.2",
-   "seen_primary": 2,
-   "seen_secondary": 0,
    "marks_observed": [
     1,
     3
    ],
    "priority": "Learn",
-   "priority_reason": "seen in 2 of 10 checked papers"
+   "priority_reason": "asked in 2 of 11 checked papers (2 questions)",
+   "questions_primary": 2,
+   "questions_secondary": 0,
+   "papers_primary": 2,
+   "papers_secondary": 0,
+   "papers_any": 2,
+   "foundational": false
   },
   {
    "id": "P1-1.8.1",
    "name": "Expression for angular momentum (L = I*omega)",
    "textbook_section": "1.8.1",
-   "seen_primary": 0,
-   "seen_secondary": 0,
    "marks_observed": [],
-   "priority": "Lower priority",
-   "priority_reason": "not seen in 10 checked papers (Mar 2022 - Jun 2026)"
+   "priority": "Later if short on time",
+   "priority_reason": "not seen in the 11 checked papers",
+   "questions_primary": 0,
+   "questions_secondary": 0,
+   "papers_primary": 0,
+   "papers_secondary": 0,
+   "papers_any": 0,
+   "foundational": false
   },
   {
    "id": "P1-1.10",
    "name": "Conservation of angular momentum",
    "textbook_section": "1.10",
-   "seen_primary": 3,
-   "seen_secondary": 0,
    "marks_observed": [
     1,
     2
    ],
    "priority": "Must practice",
-   "priority_reason": "seen in 3 of 10 checked papers (primary 3, secondary 0)"
+   "priority_reason": "asked in 3 of 11 checked papers (3 questions)",
+   "questions_primary": 3,
+   "questions_secondary": 0,
+   "papers_primary": 3,
+   "papers_secondary": 0,
+   "papers_any": 3,
+   "foundational": false
   },
   {
    "id": "P1-1.11",
    "name": "Rolling motion",
    "textbook_section": "1.11",
-   "seen_primary": 0,
-   "seen_secondary": 0,
    "marks_observed": [],
-   "priority": "Lower priority",
-   "priority_reason": "not seen in 10 checked papers (Mar 2022 - Jun 2026)"
+   "priority": "Later if short on time",
+   "priority_reason": "not seen in the 11 checked papers",
+   "questions_primary": 0,
+   "questions_secondary": 0,
+   "papers_primary": 0,
+   "papers_secondary": 0,
+   "papers_any": 0,
+   "foundational": false
   }
  ],
  "questions": [
@@ -957,11 +1046,80 @@
    "paraphrase": "State and prove perpendicular axes theorem",
    "url": "https://state-board-strapi-upload.blr1.digitaloceanspaces.com/J229_6d379aed1c.pdf#page=5",
    "provenance": "board_published_pdf"
+  },
+  {
+   "qid": "SEP21-Q.2(i)",
+   "paper": "phy-2021-09",
+   "session": "September 2021",
+   "paper_code": "J-565-type (transcription)",
+   "question": "Q.2 (i)",
+   "printed_marks": 1,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": 1,
+   "format": "Very short answer",
+   "primary": "P1-1.5",
+   "secondary": [],
+   "text_verbatim": "State the formula for the moment of inertia of a solid sphere about an axis passing through its centre. The moment of inertia of a solid sphere, of mass \\(M\\) and radius \\(R\\), about its diameter is \\(I = \\frac{2}{5} MR^2\\).",
+   "research_only_verbatim": true,
+   "app_text": "Formula for MI of a solid sphere about a diameter",
+   "url": "https://www.omtexclasses.com/2025/12/maharashtra-board-12th-physics-question-paper-solution-september-2021.html",
+   "provenance": "third_party_transcription"
+  },
+  {
+   "qid": "SEP21-Q.10",
+   "paper": "phy-2021-09",
+   "session": "September 2021",
+   "paper_code": "J-565-type (transcription)",
+   "question": "Q.10",
+   "printed_marks": 2,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Numerical",
+   "primary": "P1-1.3.2",
+   "secondary": [],
+   "text_verbatim": "A motorcyclist (treated as a point mass) is to undertake horizontal circles inside the cylindrical wall of a well of inner radius 4 m. The coefficient of static friction between the tyres and the wall is 0.2. Calculate the minimum speed and period necessary to perform this stunt. Data: \\(r = 4 \\text{ m}\\), \\(\\mu_s = 0.2\\), \\(g = 9.8 \\text{ m/s}^2\\) \\[ v_{min} = \\sqrt{\\frac{rg}{\\mu_s}} = \\sqrt{\\frac{4 \\times 9.8}{0.2}} = \\sqrt{4 \\times 49} = 14 \\text{ m/s} \\] \\[ T = \\frac{2\\pi r}{v_{min}} = \\frac{2 \\times 3.142 \\times 4}{14} = \\frac{12.568}{7} = 1.795 \\text{ s} \\]",
+   "research_only_verbatim": true,
+   "app_text": "Motorcyclist inside a well of death of 4 m radius, minimum speed",
+   "url": "https://www.omtexclasses.com/2025/12/maharashtra-board-12th-physics-question-paper-solution-september-2021.html",
+   "provenance": "third_party_transcription"
+  },
+  {
+   "qid": "SEP21-Q.27",
+   "paper": "phy-2021-09",
+   "session": "September 2021",
+   "paper_code": "J-565-type (transcription)",
+   "question": "Q.27",
+   "printed_marks": 4,
+   "marks_basis": "printed on question paper",
+   "subpart_marks": null,
+   "format": "Derivation",
+   "primary": "P1-1.4.1",
+   "secondary": [],
+   "text_verbatim": "Using the principle of energy conservation, derive the expression for the minimum speeds at different locations along a vertical circular motion controlled by gravity. Consider a particle of mass \\(m\\) attached to a string and revolved in a vertical circle of radius \\(r\\). At every instant of its motion, the particle is acted upon by its weight \\(m\\vec{g}\\) and the tension \\(\\vec{T}\\) in the string. The particle may not complete the circle if the string slackens before the particle reaches the top. This requires that the particle must have some minimum speed. (i) At the top (point A): Let \\(v_1\\) be the speed of the particle and \\(T_1\\) the tension in the string at the top. Here, both \\(\\vec{T}_1\\) and weight \\(m\\vec{g}\\) are vertically downward. Hence, the net force on the particle towards the centre O is \\(T_1 + mg\\), which is the necessary centripetal force. \\[ \\therefore T_1 + mg = \\frac{mv_1^2}{r} \\quad ... (1) \\] To find the minimum value of \\(v_1\\) that the particle must have at the top, we consider the limiting case when the tension \\(T_1\\) just becomes zero. \\[ \\therefore \\frac{mv_1^2}{r} = mg \\] that is, the particle's weight alone is the necessary centripetal force at the point A. \\[ \\therefore v_1^2 = gr \\quad \\therefore v_1 = \\sqrt{gr} \\quad ... (2) \\] (ii) At the bottom (point B): Let \\(v_2\\) be the speed at the bottom. Taking the reference level for zero potential energy to be the bottom of the circle, the particle has only kinetic energy \\(\\frac{1}{2}mv_2^2\\) at the lowest point. \\[ \\text{Total energy at the bottom} = \\text{KE} + \\text{PE} = \\frac{1}{2}mv_2^2 + 0 = \\frac{1}{2}mv_2^2 \\quad ... (3) \\] As the particle goes from the bottom to the top of the circle, it rises through a height \\(h = 2r\\). Therefore, its potential energy at the top is \\[ mgh = mg(2r) \\] and, from Eq. (2), its minimum kinetic energy there is \\[ \\frac{1}{2}mv_1^2 = \\frac{1}{2}mgr \\quad ... (4) \\] \\[ \\text{Minimum total energy at the top} = \\text{KE} + \\text{PE} = \\frac{1}{2}mgr + 2mgr = \\frac{5}{2}mgr \\quad ... (5) \\] Assuming that the total energy of the particle is conserved, total energy at the bottom = total energy at the top. Then, from Eqs. (4) and (5), \\[ \\frac{1}{2}mv_2^2 = \\frac{5}{2}mgr \\] The minimum speed the particle must have at the lowest position is \\[ v_2 = \\sqrt{5gr} \\quad ... (6) \\] (iii) At the midway (point C): Let \\(v_3\\) be the speed at point C, so that its kinetic energy is \\(\\frac{1}{2}mv_3^2\\). At C, the particle is at a height \\(r\\) from the bottom of the circle. Therefore, its potential energy at C is \\(mgr\\). \\[ \\text{Total energy at C} = \\frac{1}{2}mv_3^2 + mgr \\quad ... (7) \\] From the law of conservation of energy, total energy at C = total energy at B \\[ \\therefore \\frac{1}{2}mv_3^2 + mgr = \\frac{5}{2}mgr \\] \\[ \\therefore v_3^2 = 5gr - 2gr = 3gr \\] \\(\\therefore\\) The minimum speed the particle must have midway up is \\[ v_3 = \\sqrt{3gr} \\quad ... (8) \\]",
+   "research_only_verbatim": true,
+   "app_text": "Minimum speeds at different points of vertical circular motion from energy conservation",
+   "url": "https://www.omtexclasses.com/2025/12/maharashtra-board-12th-physics-question-paper-solution-september-2021.html",
+   "provenance": "third_party_transcription"
   }
  ],
  "coverage": {
-  "papers_checked": 10,
-  "questions_assigned": 36,
-  "note": "Chapter assigned by reading every question in all 10 papers; items belonging to other chapters were recorded there, not here."
+  "papers_checked": 11,
+  "questions_assigned": 39,
+  "note": "Chapter assigned by reading every question in all 10 papers; items belonging to other chapters were recorded there, not here.",
+  "coverage_range": "September 2021 to June 2026",
+  "corpus_provenance": {
+   "board_published_pdf": 6,
+   "publisher_reprint": 4,
+   "third_party_transcription": 1
+  }
+ },
+ "corpus_status": {
+  "papers_checked": 11,
+  "known_sessions": 11,
+  "label": "11 papers checked",
+  "coverage_range": "September 2021 to June 2026",
+  "gap_sessions": [],
+  "unverified_sessions": [],
+  "gaps_ref": "corpus_gaps.json"
  }
 }
