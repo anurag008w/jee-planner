@@ -5,6 +5,7 @@ import LectureCard from '../components/LectureCard';
 import LectureAdjustModal from '../components/LectureAdjustModal';
 import { formatDate } from '../utils/helpers';
 import { buildExtras } from '../store/extras';
+import { dayCountLabel, dayCountPhrase, isPracticeItem } from '../utils/dayCount';
 import { Filter, Search, X, Inbox, SlidersHorizontal, ChevronRight } from 'lucide-react';
 
 const weekdayOf = (dateStr) => {
@@ -100,7 +101,7 @@ export default function MasterSchedulePage() {
 
   const pastDates = sortedDates.filter((d) => d < schedule.today);
   const futureDates = sortedDates.filter((d) => d >= schedule.today);
-  const pastLectureCount = pastDates.reduce((n, d) => n + (groupedByDate[d] || []).length, 0);
+  const pastLectureCount = pastDates.reduce((n, d) => n + (groupedByDate[d] || []).filter((l) => !isPracticeItem(l)).length, 0);
 
   const defaultOpen = useMemo(() => {
     const set = new Set();
@@ -138,6 +139,8 @@ export default function MasterSchedulePage() {
     const missed = date < schedule.today && rows.some((l) => l.isBacklog);
     const doneCount = rows.filter((l) => completions[l.id] === 'completed').length;
     const dayBacklog = rows.filter((l) => l.isBacklog).length;
+    const pendingRows = rows.filter((l) => completions[l.id] !== 'completed');
+    const dayLabel = dayCountLabel(rows) || (dayExtras.length ? 'Mock test day' : 'No lectures');
     return (
       <div key={date} className={`card-surface overflow-hidden ${isToday ? 'border-[var(--accent-line)]' : ''}`}>
         <div className="day-head">
@@ -155,14 +158,14 @@ export default function MasterSchedulePage() {
           {doneAll && rows.length > 0 && <span className="w-1.5 h-1.5 rounded-full bg-[var(--ok)] shrink-0" />}
           <span className="ml-auto flex items-center gap-2 min-w-0">
             <span className="day-count text-[10.5px] text-[var(--text-3)] tnum">
-              {rows.length > 0 ? `${rows.length} lecture${rows.length > 1 ? 's' : ''}${doneCount > 0 ? ` · ${doneCount} done` : ''}` : dayExtras.length ? 'Mock test day' : 'No lectures'}
+              {dayLabel}{doneCount > 0 ? ` · ${doneCount} done` : ''}
             </span>
             <ChevronRight size={14} className={`shrink-0 text-[var(--text-3)] transition-transform ${open ? 'rotate-90' : ''}`} />
           </span>
         </button>
         {rows.length > 0 && !doneAll && (
           <button
-            onClick={() => markAttended(rows.filter((l) => completions[l.id] !== 'completed').map((l) => l.id), `Marked ${rows.filter((l) => completions[l.id] !== 'completed').length} lectures attended on ${formatDate(date)}`)}
+            onClick={() => markAttended(pendingRows.map((l) => l.id), `Marked ${dayCountPhrase(pendingRows)} attended on ${formatDate(date)}`)}
             className="day-mark"
             title="Mark every lecture on this day as attended"
           >
