@@ -46,6 +46,18 @@ lectures.forEach((l) => {
 const chapters = new Set(lectures.map((l) => `${l.subject}|${l.chapterName}`));
 assert.strictEqual(chapters.size, 70, 'chapter count: Physics 16 + Chemistry 17 + Maths 15 + English 22');
 
+// No chapter name is shared by two subjects: the app groups chapters by name,
+// so a shared name would merge two subjects into one chapter card.
+const byName = new Map();
+lectures.forEach((l) => {
+  const seen = byName.get(l.chapterName) || new Set();
+  seen.add(l.subject);
+  byName.set(l.chapterName, seen);
+});
+[...byName.entries()].forEach(([name, subjects]) => {
+  assert.strictEqual(subjects.size, 1, `chapter "${name}" belongs to one subject only`);
+});
+
 // Every lecture sits on a day the planners actually use, and no day is invented.
 const dayCounts = lectures.reduce((acc, l) => {
   acc[l.newStudyDate] = (acc[l.newStudyDate] || 0) + 1;
