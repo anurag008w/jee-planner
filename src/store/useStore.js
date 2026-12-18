@@ -591,6 +591,11 @@ const initialYalgaarBatch = {
   settings: {
     ...getDefaultBatchSettings(yalgaarDates.startDate, yalgaarDates.endDate),
     offDays: yalgaarDataset.settings.offDays,
+    // The planners print the date of every lecture, and some days carry four or
+    // five. Both switches stay off so nothing is moved or spread: each lecture
+    // sits on the date its planner gives it.
+    autoShift: false,
+    adaptivePhases: false,
   },
   createdAt: '2026-12-18',
 };
