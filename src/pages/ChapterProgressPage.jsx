@@ -57,7 +57,7 @@ export default function ChapterProgressPage() {
       const chapterLectures = lectures.filter(l => l.chapterName === cp.chapter);
       const completed = chapterLectures.filter(l => completions[l.id] === 'completed').length;
       const remaining = chapterLectures.length - completed;
-      const pct = Math.round((completed / chapterLectures.length) * 100);
+      const pct = chapterLectures.length ? Math.round((completed / chapterLectures.length) * 100) : 0;
       const isAllDone = completed === chapterLectures.length;
 
       const sorted = [...chapterLectures].sort((a, b) => a.lectureNumber - b.lectureNumber);
