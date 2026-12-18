@@ -11,7 +11,7 @@ export default function StatisticsPage() {
   const totalLectures = lectures.length;
   const totalCompleted = Object.values(completions).filter(v => v === 'completed').length;
   const totalRemaining = totalLectures - totalCompleted;
-  const overallPct = Math.round((totalCompleted / totalLectures) * 100);
+  const overallPct = totalLectures ? Math.round((totalCompleted / totalLectures) * 100) : 0;
 
   const pace = computePace(lectures, completions, schedule, settings);
 
@@ -64,7 +64,7 @@ export default function StatisticsPage() {
       name: p,
       total: pLectures.length,
       completed: pCompleted,
-      pct: Math.round((pCompleted / pLectures.length) * 100),
+      pct: pLectures.length ? Math.round((pCompleted / pLectures.length) * 100) : 0,
       studyDays: pDates.length,
       color: getPhaseColor(p),
     };
