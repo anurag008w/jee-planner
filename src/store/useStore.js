@@ -4,6 +4,7 @@ import dataset from '../data/dataset.json' with { type: 'json' };
 import mission100Dataset from '../data/mission100Dataset.json' with { type: 'json' };
 import mhBoardDataset from '../data/mhBoardDataset.json' with { type: 'json' };
 import mhBoard34Dataset from '../data/mhBoard34Dataset.json' with { type: 'json' };
+import yalgaarDataset from '../data/yalgaarDataset.json' with { type: 'json' };
 import { computeResolvedSchedule, getSundaysBetween, getSaturdaysBetween, COMMON_HOLIDAYS } from './scheduleEngine.js';
 import { getToday, detectChapterClass } from '../utils/helpers.js';
 import { datasetStamp, reconcileDatasetChange, consolidateBoardBatches, isBoardFamilyBatch } from './datasetSync.js';
@@ -502,6 +503,7 @@ export const DEFAULT_BATCH_ID = 'default';
 export const MISSION100_BATCH_ID = 'mission-100-2027';
 export const MHBOARD_BATCH_ID = 'mh-board-12th-dec-2026';
 export const MHBOARD34_BATCH_ID = 'mh-board-34day-2026';
+export const YALGAAR_BATCH_ID = 'yalgaar-hsc12-2027';
 
 const defaultDates = getBatchOriginalDates(dataset.lectures);
 const initialDefaultBatch = {
@@ -576,6 +578,23 @@ const initialMhBoard34Batch = {
   createdAt: '2026-12-16',
 };
 
+const yalgaarDates = getBatchOriginalDates(yalgaarDataset.lectures);
+const initialYalgaarBatch = {
+  id: YALGAAR_BATCH_ID,
+  name: yalgaarDataset.name,
+  isInbuilt: true,
+  dashboard: deriveDashboard(yalgaarDataset.name, yalgaarDataset.lectures),
+  lectures: yalgaarDataset.lectures,
+  chapterProgress: deriveChapterProgress(yalgaarDataset.lectures),
+  completions: {},
+  extraLectureCounts: {},
+  settings: {
+    ...getDefaultBatchSettings(yalgaarDates.startDate, yalgaarDates.endDate),
+    offDays: yalgaarDataset.settings.offDays,
+  },
+  createdAt: '2026-12-18',
+};
+
 const useStore = create(
   persist(
     (set, get) => {
@@ -596,6 +615,7 @@ const useStore = create(
           [MISSION100_BATCH_ID]: initialMission100Batch,
           [MHBOARD_BATCH_ID]: initialMhBoardBatch,
           [MHBOARD34_BATCH_ID]: initialMhBoard34Batch,
+          [YALGAAR_BATCH_ID]: initialYalgaarBatch,
         },
         activeBatchId: MHBOARD34_BATCH_ID,
         defaultBatchId: MHBOARD34_BATCH_ID,
@@ -1924,6 +1944,18 @@ const useStore = create(
           } else {
             base.batches[MHBOARD34_BATCH_ID] = initialMhBoard34Batch;
           }
+          if (base.batches[YALGAAR_BATCH_ID]) {
+            const yg = base.batches[YALGAAR_BATCH_ID];
+            yg.isInbuilt = true;
+            if (!yg.settings) yg.settings = initialYalgaarBatch.settings;
+            if (!yg.lectures || yg.lectures.length < initialYalgaarBatch.lectures.length) {
+              yg.lectures = initialYalgaarBatch.lectures;
+              yg.dashboard = initialYalgaarBatch.dashboard;
+              yg.chapterProgress = initialYalgaarBatch.chapterProgress;
+            }
+          } else {
+            base.batches[YALGAAR_BATCH_ID] = initialYalgaarBatch;
+          }
           // Repair any batch whose settings came in partial (imported or older sync data).
           Object.values(base.batches).forEach((b) => {
             if (!b || !Array.isArray(b.lectures) || !b.lectures.length) return;
@@ -1971,6 +2003,7 @@ const useStore = create(
             [DEFAULT_BATCH_ID]: migratedDefaultBatch,
             [MISSION100_BATCH_ID]: initialMission100Batch,
             [MHBOARD_BATCH_ID]: initialMhBoardBatch,
+            [YALGAAR_BATCH_ID]: initialYalgaarBatch,
           },
           activeBatchId: DEFAULT_BATCH_ID,
           defaultBatchId: DEFAULT_BATCH_ID,
@@ -2071,6 +2104,18 @@ const useStore = create(
               mh34.lectures = initialMhBoard34Batch.lectures;
               mh34.dashboard = initialMhBoard34Batch.dashboard;
               mh34.chapterProgress = initialMhBoard34Batch.chapterProgress;
+            }
+          }
+          if (!state.batches[YALGAAR_BATCH_ID]) {
+            state.batches[YALGAAR_BATCH_ID] = JSON.parse(JSON.stringify(initialYalgaarBatch));
+          } else {
+            const yg = state.batches[YALGAAR_BATCH_ID];
+            yg.isInbuilt = true;
+            if (!yg.settings) yg.settings = JSON.parse(JSON.stringify(initialYalgaarBatch.settings));
+            if (!yg.lectures || yg.lectures.length < initialYalgaarBatch.lectures.length) {
+              yg.lectures = JSON.parse(JSON.stringify(initialYalgaarBatch.lectures));
+              yg.dashboard = initialYalgaarBatch.dashboard;
+              yg.chapterProgress = initialYalgaarBatch.chapterProgress;
             }
           }
           // Preview date is a testing switch, not a setting that should survive a
