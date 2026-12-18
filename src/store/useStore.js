@@ -597,6 +597,9 @@ const initialYalgaarBatch = {
     autoShift: false,
     adaptivePhases: false,
   },
+  // The Chapters page shows an "11th Foundation Plan" card. This batch is 12th
+  // only, so that card has nothing to pair and is not drawn for it.
+  hideFoundationPlan: true,
   createdAt: '2026-12-18',
 };
 
