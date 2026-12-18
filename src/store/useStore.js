@@ -560,6 +560,9 @@ const initialMhBoard34Batch = {
   id: MHBOARD34_BATCH_ID,
   name: mhBoard34Dataset.name,
   isInbuilt: true,
+  // 12th-class plan only: the Chapters page's "11th Foundation Plan" card has
+  // nothing to pair here, so it is not drawn for this batch either.
+  hideFoundationPlan: true,
   datasetVersion: mhBoard34Dataset.datasetVersion,
   datasetStamp: datasetStamp(mhBoard34Dataset),
   planItems: mhBoard34Dataset.planItems,
@@ -1936,6 +1939,7 @@ const useStore = create(
           if (base.batches[MHBOARD34_BATCH_ID]) {
             const mh34 = base.batches[MHBOARD34_BATCH_ID];
             mh34.isInbuilt = true;
+            mh34.hideFoundationPlan = true;
             if (!mh34.settings) mh34.settings = initialMhBoard34Batch.settings;
             if (!mh34.datasetVersion || mh34.datasetVersion !== initialMhBoard34Batch.datasetVersion) {
               mh34.datasetVersion = initialMhBoard34Batch.datasetVersion;
@@ -2100,6 +2104,7 @@ const useStore = create(
           } else {
             const mh34 = state.batches[MHBOARD34_BATCH_ID];
             mh34.isInbuilt = true;
+            mh34.hideFoundationPlan = true;
             if (!mh34.settings) mh34.settings = JSON.parse(JSON.stringify(initialMhBoard34Batch.settings));
             if (!mh34.datasetVersion || mh34.datasetVersion !== initialMhBoard34Batch.datasetVersion) {
               mh34.datasetVersion = initialMhBoard34Batch.datasetVersion;
