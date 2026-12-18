@@ -19,8 +19,13 @@ export default function ChapterProgressPage() {
   const {
     lectures, completions, chapterProgress, settings,
     setChapterPhase, resetChapterPhases, moveChapter, resetChapterOrder,
-    chapterPairing: batchPairings, foundations: batchFoundations
+    chapterPairing: batchPairings, foundations: batchFoundations,
+    batches, activeBatchId
   } = useStore();
+  // A batch built only from 12th-class planners has no 11th pairing to show, so
+  // the 11th Foundation card is left out for it. Other batches keep it.
+  const activeBatch = (batches && activeBatchId && batches[activeBatchId]) || null;
+  const showFoundationPlan = !(activeBatch && activeBatch.hideFoundationPlan);
   const [sortBy, setSortBy] = useState('current');
   const [sortDir, setSortDir] = useState('asc');
   const [filterSubject, setFilterSubject] = useState('All');
@@ -209,6 +214,7 @@ export default function ChapterProgressPage() {
         </span>
       </div>
 
+      {showFoundationPlan && (
       <div className="ui-plan-card bg-white dark:bg-[#1a1c2b] rounded-2xl border border-gray-100 dark:border-white/5 overflow-hidden">
         <button
           onClick={() => setFoundationOpen(o => !o)}
@@ -272,6 +278,7 @@ export default function ChapterProgressPage() {
           </div>
         )}
       </div>
+      )}
 
       <div className="ui-metrics">
         <div className="ui-metric">
