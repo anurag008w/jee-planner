@@ -80,6 +80,125 @@ export const contentSignature = (dataset) => {
 
 // The inbuilt board plan's batch id, kept as a literal so this module never
 // imports the store it is used from.
+// ---------------------------------------------------------------------------
+// Yalgaar batch. Its planner prints a date and a lecture number, never a
+// video range, so the board sitting key (chapter + startSec + endSec) would
+// collapse every lecture of a chapter into one sitting and carry ticks onto
+// the wrong lecture. The Yalgaar key is the printed identity instead: chapter,
+// lecture number, topic and the date the planner gives it. Ids are not part of
+// it, so a re-cut that renumbers the plan still matches the same sittings.
+export const YALGAAR_PLAN_BATCH_ID = 'yalgaar-hsc12-2027';
+
+export const yalgaarSittingKey = (item) => {
+  if (!item || !item.chapterName) return '';
+  const date = item.newStudyDate || item.originalDate || '';
+  if (item.kind === 'lecture') {
+    return `lecture|${item.chapterName}|${item.lectureNumber ?? ''}|${item.topic || ''}|${date}`;
+  }
+  return `${item.kind || 'practice'}|${item.chapterName}|${date}`;
+};
+
+// The board signature reads id|startSec|endSec|chapter|kind, which cannot see a
+// Yalgaar date or topic change (it has no video range, and ids may survive a
+// re-cut). This one hashes the sittings themselves, so a planner that moves a
+// lecture to another date still counts as new data even if nobody bumps the
+// version.
+export const yalgaarContentSignature = (dataset) => {
+  if (!dataset || !Array.isArray(dataset.lectures)) return '';
+  const parts = dataset.lectures
+    .map((l) => `${l.id}|${yalgaarSittingKey(l)}|${l.slot ?? ''}|${l.subject ?? ''}`)
+    .sort();
+  return `${parts.length}:${contentHash(parts.join(';'))}`;
+};
+
+const yalgaarIdsBySitting = (lectures = []) => {
+  const map = new Map();
+  lectures.forEach((lecture) => {
+    const key = yalgaarSittingKey(lecture);
+    if (key) map.set(key, String(lecture.id));
+  });
+  return map;
+};
+
+const yalgaarSittingById = (lectures = []) => {
+  const map = new Map();
+  lectures.forEach((lecture) => {
+    const key = yalgaarSittingKey(lecture);
+    if (key) map.set(String(lecture.id), key);
+  });
+  return map;
+};
+
+export const rekeyYalgaarCompletions = (batch, builtIn) => {
+  const oldSitting = yalgaarSittingById(batch.lectures || []);
+  const newId = yalgaarIdsBySitting(builtIn.lectures || []);
+  const kept = {};
+  const keptDates = {};
+  let dropped = 0;
+  Object.entries(batch.completions || {}).forEach(([id, value]) => {
+    const key = oldSitting.get(String(id));
+    const mapped = key ? newId.get(key) : undefined;
+    if (!mapped) { dropped += 1; return; }
+    kept[mapped] = value;
+  });
+  Object.entries(batch.completionDates || {}).forEach(([id, date]) => {
+    const key = oldSitting.get(String(id));
+    const mapped = key ? newId.get(key) : undefined;
+    if (mapped) keptDates[mapped] = date;
+  });
+  return { completions: kept, completionDates: keptDates, dropped };
+};
+
+// Replacing the Yalgaar plan: ticks follow the sitting they were earned on,
+// anything whose sitting is gone is dropped, and the plan's own dates and
+// holidays come from the shipped dataset. Everything else the student chose
+// (auto-shift, chapter order, manual overrides) is left alone.
+export const reconcileYalgaarDatasetChange = (batch, builtIn, builtInBatch) => {
+  if (!batch || !builtIn || !Array.isArray(builtIn.lectures)) {
+    return { batch, changed: false, dropped: 0, stamp: '' };
+  }
+  const stamp = datasetStamp(builtIn);
+  const signature = yalgaarContentSignature(builtIn);
+  if (batch.datasetVersion === builtIn.datasetVersion
+      && batch.datasetStamp === stamp
+      && batch.contentSignature === signature) {
+    return { batch, changed: false, dropped: 0, stamp };
+  }
+  const { completions, completionDates, dropped } = rekeyYalgaarCompletions(batch, builtIn);
+  const shipped = (builtInBatch && builtInBatch.settings) || {};
+  // The plan's name carries its date range, so a re-cut renames it - unless the
+  // student renamed the batch himself, in which case his name stays.
+  const nameIsGenerated = !batch.name || /^yalgaar hsc 12th/i.test(batch.name);
+  const nextName = nameIsGenerated && builtIn.name ? builtIn.name : batch.name;
+  const next = {
+    ...batch,
+    name: nextName,
+    datasetVersion: builtIn.datasetVersion,
+    datasetStamp: stamp,
+    contentSignature: signature,
+    lectures: builtIn.lectures.map((lecture) => ({ ...lecture })),
+    dashboard: { ...((builtInBatch && builtInBatch.dashboard) || batch.dashboard || {}), title: nextName },
+    chapterProgress: (builtInBatch && builtInBatch.chapterProgress) || batch.chapterProgress,
+    completions,
+    completionDates,
+    settings: {
+      ...(batch.settings || {}),
+      // The plan's own range and holidays belong to the plan, not to the user.
+      startDate: shipped.startDate ?? batch.settings?.startDate,
+      offDays: Array.isArray(shipped.offDays) ? shipped.offDays : batch.settings?.offDays,
+    },
+    // Anything derived from the old plan goes, for the same reason the board
+    // reconcile drops it: a resolution for an id that still exists is the
+    // dangerous case.
+    todayAssignments: null,
+    resolved: undefined,
+    dayMap: undefined,
+    backlogList: undefined,
+    missedDates: undefined,
+  };
+  return { batch: next, changed: true, dropped, stamp };
+};
+
 export const BOARD_PLAN_BATCH_ID = 'mh-board-34day-2026';
 
 // Every batch that carries the board plan: the inbuilt one, a duplicate of it,

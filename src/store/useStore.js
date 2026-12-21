@@ -7,7 +7,7 @@ import mhBoard34Dataset from '../data/mhBoard34Dataset.json' with { type: 'json'
 import yalgaarDataset from '../data/yalgaarDataset.json' with { type: 'json' };
 import { computeResolvedSchedule, getSundaysBetween, getSaturdaysBetween, COMMON_HOLIDAYS } from './scheduleEngine.js';
 import { getToday, detectChapterClass } from '../utils/helpers.js';
-import { datasetStamp, reconcileDatasetChange, consolidateBoardBatches, isBoardFamilyBatch } from './datasetSync.js';
+import { datasetStamp, reconcileDatasetChange, reconcileYalgaarDatasetChange, consolidateBoardBatches, isBoardFamilyBatch } from './datasetSync.js';
 import { DEFAULT_ROUTINE, DEFAULT_SUNDAY_ROUTINE, buildRoutineForHours, buildSundayRoutineForHours, enrichRoutine, removeAutoClassBlock, rebuildAroundLectures } from './routine.js';
 import { DEFAULT_ADAPTIVE } from './adaptive.js';
 import { shiftLecturesToStartDate, shiftSundayOffDays, getNextStudyDate } from './scheduleDateUtils.js';
@@ -586,6 +586,11 @@ const initialYalgaarBatch = {
   id: YALGAAR_BATCH_ID,
   name: yalgaarDataset.name,
   isInbuilt: true,
+  // The planner is shipped data, and a re-cut can be shorter than what came
+  // before (21 Dec - 1 Feb is fewer lectures than 15 Dec - 1 Feb). Replacement
+  // is decided by this version and the lecture stamp, never by lecture count.
+  datasetVersion: yalgaarDataset.datasetVersion,
+  datasetStamp: datasetStamp(yalgaarDataset),
   dashboard: deriveDashboard(yalgaarDataset.name, yalgaarDataset.lectures),
   lectures: yalgaarDataset.lectures,
   chapterProgress: deriveChapterProgress(yalgaarDataset.lectures),
@@ -1957,14 +1962,10 @@ const useStore = create(
             base.batches[MHBOARD34_BATCH_ID] = initialMhBoard34Batch;
           }
           if (base.batches[YALGAAR_BATCH_ID]) {
-            const yg = base.batches[YALGAAR_BATCH_ID];
-            yg.isInbuilt = true;
-            if (!yg.settings) yg.settings = initialYalgaarBatch.settings;
-            if (!yg.lectures || yg.lectures.length < initialYalgaarBatch.lectures.length) {
-              yg.lectures = initialYalgaarBatch.lectures;
-              yg.dashboard = initialYalgaarBatch.dashboard;
-              yg.chapterProgress = initialYalgaarBatch.chapterProgress;
-            }
+            const stored = base.batches[YALGAAR_BATCH_ID];
+            if (!stored.settings) stored.settings = initialYalgaarBatch.settings;
+            const reconciled = reconcileYalgaarDatasetChange(stored, yalgaarDataset, initialYalgaarBatch);
+            base.batches[YALGAAR_BATCH_ID] = { ...reconciled.batch, isInbuilt: true };
           } else {
             base.batches[YALGAAR_BATCH_ID] = initialYalgaarBatch;
           }
@@ -2122,14 +2123,10 @@ const useStore = create(
           if (!state.batches[YALGAAR_BATCH_ID]) {
             state.batches[YALGAAR_BATCH_ID] = JSON.parse(JSON.stringify(initialYalgaarBatch));
           } else {
-            const yg = state.batches[YALGAAR_BATCH_ID];
-            yg.isInbuilt = true;
-            if (!yg.settings) yg.settings = JSON.parse(JSON.stringify(initialYalgaarBatch.settings));
-            if (!yg.lectures || yg.lectures.length < initialYalgaarBatch.lectures.length) {
-              yg.lectures = JSON.parse(JSON.stringify(initialYalgaarBatch.lectures));
-              yg.dashboard = initialYalgaarBatch.dashboard;
-              yg.chapterProgress = initialYalgaarBatch.chapterProgress;
-            }
+            const stored = state.batches[YALGAAR_BATCH_ID];
+            if (!stored.settings) stored.settings = JSON.parse(JSON.stringify(initialYalgaarBatch.settings));
+            const reconciled = reconcileYalgaarDatasetChange(stored, yalgaarDataset, initialYalgaarBatch);
+            state.batches[YALGAAR_BATCH_ID] = { ...reconciled.batch, isInbuilt: true };
           }
           // Preview date is a testing switch, not a setting that should survive a
           // restart: a stale one silently holds the whole app on another day.
