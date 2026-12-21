@@ -129,21 +129,60 @@ const yalgaarSittingById = (lectures = []) => {
   return map;
 };
 
+// A planner re-cut can re-case a chapter ("Halogen Derivatives" becomes
+// "halogen derivatives") without touching the lecture. That is the same
+// sitting, so ticks must not fall off it: the exact key is tried first, then
+// this case- and space-insensitive one, used only when it is unambiguous on
+// both sides.
+const normaliseSittingKey = (key) => String(key || '').toLowerCase().replace(/[,\s]+/g, ' ').trim();
+
+const yalgaarSittingByNormalisedKey = (lectures = []) => {
+  const map = new Map();
+  const ambiguous = new Set();
+  lectures.forEach((lecture) => {
+    const key = yalgaarSittingKey(lecture);
+    if (!key) return;
+    const normalised = normaliseSittingKey(key);
+    if (map.has(normalised)) ambiguous.add(normalised);
+    else map.set(normalised, String(lecture.id));
+  });
+  ambiguous.forEach((key) => map.delete(key));
+  return map;
+};
+
+const yalgaarNormalisedKeyById = (lectures = []) => {
+  const map = new Map();
+  lectures.forEach((lecture) => {
+    const key = yalgaarSittingKey(lecture);
+    if (key) map.set(String(lecture.id), normaliseSittingKey(key));
+  });
+  return map;
+};
+
 export const rekeyYalgaarCompletions = (batch, builtIn) => {
-  const oldSitting = yalgaarSittingById(batch.lectures || []);
-  const newId = yalgaarIdsBySitting(builtIn.lectures || []);
+  const oldLectures = batch.lectures || [];
+  const newLectures = builtIn.lectures || [];
+  const oldSitting = yalgaarSittingById(oldLectures);
+  const newId = yalgaarIdsBySitting(newLectures);
+  const oldNormalised = yalgaarNormalisedKeyById(oldLectures);
+  const newIdNormalised = yalgaarSittingByNormalisedKey(newLectures);
+  const mapId = (id) => {
+    const key = oldSitting.get(String(id));
+    const exact = key ? newId.get(key) : undefined;
+    if (exact) return exact;
+    const normalised = oldNormalised.get(String(id));
+    return normalised ? newIdNormalised.get(normalised) : undefined;
+  };
   const kept = {};
   const keptDates = {};
   let dropped = 0;
   Object.entries(batch.completions || {}).forEach(([id, value]) => {
-    const key = oldSitting.get(String(id));
-    const mapped = key ? newId.get(key) : undefined;
+    const mapped = mapId(id);
     if (!mapped) { dropped += 1; return; }
     kept[mapped] = value;
   });
   Object.entries(batch.completionDates || {}).forEach(([id, date]) => {
-    const key = oldSitting.get(String(id));
-    const mapped = key ? newId.get(key) : undefined;
+    const mapped = mapId(id);
     if (mapped) keptDates[mapped] = date;
   });
   return { completions: kept, completionDates: keptDates, dropped };

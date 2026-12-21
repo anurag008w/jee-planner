@@ -89,11 +89,13 @@ export default function StatisticsPage() {
 
   const completionDates = (batches && activeBatchId && batches[activeBatchId] && batches[activeBatchId].completionDates) || {};
 
-  const lectureIds = new Set(lectures.filter((l) => l.kind !== 'practice').map((l) => l.id));
+  // completionDates is keyed by the string form of the id (object keys), so the
+  // set has to hold strings too - otherwise the 70-day strip never sees a tick.
+  const lectureIds = new Set(lectures.filter((l) => l.kind !== 'practice').map((l) => String(l.id)));
   const heat = (() => {
     const counts = {};
     Object.entries(completionDates).forEach(([id, d]) => {
-      if (d && lectureIds.has(id)) counts[d] = (counts[d] || 0) + 1;
+      if (d && lectureIds.has(String(id))) counts[d] = (counts[d] || 0) + 1;
     });
     const todayStr = schedule.today || new Date().toISOString().slice(0, 10);
     let base;

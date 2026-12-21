@@ -103,7 +103,7 @@ import useStore from './src/store/useStore.js';
 // Try deleting inbuilt batch -> must throw
 assert.throws(() => {
   useStore.getState().deleteBatch('default');
-}, /Inbuilt batch/);
+}, /built-in batch/);
 
 // Add custom batch -> can be deleted
 useStore.getState().addBatch({
@@ -237,7 +237,7 @@ assert.strictEqual(missionBatch.dashboard.endDate, '2027-01-09');
 // Attempting to delete Mission 100 batch must throw
 assert.throws(() => {
   useStore.getState().deleteBatch('mission-100-2027');
-}, /Inbuilt batch/);
+}, /built-in batch/);
 
 // Switch to Mission 100 batch
 useStore.getState().setActiveBatch('mission-100-2027');
